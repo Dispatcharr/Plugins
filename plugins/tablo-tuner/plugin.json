@@ -1,6 +1,6 @@
 {
   "name": "Tablo Tuner",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV source, channels and EPG mapping, and keeps them in sync.",
   "author": "jkoehler11",
   "license": "MIT",
