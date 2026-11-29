@@ -2,7 +2,7 @@
 
 # Tablo Tuner
 
-**Version:** `0.1.0` | **Author:** jkoehler11 | **Last Updated:** Nov 01 2026, 16:21 UTC
+**Version:** `0.1.2` | **Author:** jkoehler11 | **Last Updated:** Nov 29 2026, 23:08 UTC
 
 Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV source, channels and EPG mapping, and keeps them in sync.
 
@@ -12,20 +12,21 @@ Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV sou
 
 ### Latest Release
 
-- **Download:** [`tablo-tuner-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/tablo-tuner-0.1.0/tablo-tuner-0.1.0.zip)
-- **Built:** Nov 01 2026, 16:22 UTC
-- **Source Commit:** [`7c61de3`](https://github.com/Dispatcharr/Plugins/commit/7c61de324ad4d0db9ce863ebc2818277083277b3)
+- **Download:** [`tablo-tuner-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/tablo-tuner-0.1.2/tablo-tuner-0.1.2.zip)
+- **Built:** Nov 29 2026, 23:08 UTC
+- **Source Commit:** [`990ba90`](https://github.com/Dispatcharr/Plugins/commit/990ba906d6ecde4b82df62022c1b4dc35a9c9f94)
 
 **Checksums:**
 ```
-MD5:    7d3e4ad64e6039cdc6f0d499a10286f8
-SHA256: 97740df8e8fac980632a8d8d65014b2aa4b8edae73f60e7ddb52604e4aeb6640
+MD5:    ecab42c533d39c347431de97370ebf0f
+SHA256: e801f58ed11690bf6c17a4d4e53c9b3d1f8a9b88e4caac1ba37e8b73c77a5781
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `0.1.2` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/tablo-tuner-0.1.2/tablo-tuner-0.1.2.zip) | Nov 29 2026, 23:08 UTC | [`990ba90`](https://github.com/Dispatcharr/Plugins/commit/990ba906d6ecde4b82df62022c1b4dc35a9c9f94) | ecab42c533d39c347431de97370ebf0f | e801f58ed11690bf6c17a4d4e53c9b3d1f8a9b88e4caac1ba37e8b73c77a5781 |
 | `0.1.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/tablo-tuner-0.1.0/tablo-tuner-0.1.0.zip) | Nov 01 2026, 16:22 UTC | [`7c61de3`](https://github.com/Dispatcharr/Plugins/commit/7c61de324ad4d0db9ce863ebc2818277083277b3) | 7d3e4ad64e6039cdc6f0d499a10286f8 | 97740df8e8fac980632a8d8d65014b2aa4b8edae73f60e7ddb52604e4aeb6640 |
 
 ---

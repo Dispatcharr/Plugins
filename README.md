@@ -44,7 +44,7 @@ This branch contains all published plugin releases.
 | [`Stream-Mapparr`](#stream-mapparr) | `1.26.3331356` | PiratesIRC | MIT | Automatically add matching streams to channels based on name similarity and quality precedence. Supports unlimited stream matching, channel visibility management, and CSV export cleanup. |
 | [`Stream Probe`](#stream-probe) | `1.2.2` | funkasaur | MIT | Plays each channel for a few seconds through Dispatcharr's own proxy, one at a time, and records resolution, codec, frame rate and bitrate on the stream that served it. Connection limits are respected, so a busy account is skipped, never kicked. Report-only. |
 | [`Stream Usage`](#stream-usage) | `0.2.2` | funkasaur | MIT | Track sampled streaming traffic by user and channel. |
-| [`Tablo Tuner`](#tablo-tuner) | `0.1.0` | jkoehler11 | MIT | Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV source, channels and EPG mapping, and keeps them in sync. |
+| [`Tablo Tuner`](#tablo-tuner) | `0.1.2` | jkoehler11 | MIT | Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV source, channels and EPG mapping, and keeps them in sync. |
 | [`Telegram Alerts`](#telegram-alerts) | `0.4.5` | R3XCHRIS | MIT | Push Dispatcharr channel/stream/VOD events to a Telegram chat via a bot. Includes a manual test action, per-event toggles, and an optional cron-driven daily report (public IP + geo + speedtest + activity + source health). |
 | [`Ticker`](#ticker) | `0.6.01` | jstevenscl | MIT | Dynamic text overlays for IPTV channels — Satellite Radio Now Playing, Sports Ticker, Custom Text, EAS/JAS Weather Alerts |
 | [`Twitcharr`](#twitcharr) | `1.3.7` | eliasbruno124-dev | MIT | Twitch live-TV plugin for Dispatcharr with automatic channels, streams, XMLTV guide data and Streamlink playback. |
@@ -672,17 +672,17 @@ Track sampled streaming traffic by user and channel.
 
 ### [Tablo Tuner](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/tablo-tuner/README.md)
 
-**Version:** `0.1.0` | **Author:** jkoehler11 | **Last Updated:** Nov 01 2026, 16:21 UTC
+**Version:** `0.1.2` | **Author:** jkoehler11 | **Last Updated:** Nov 29 2026, 23:08 UTC
 
 Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV source, channels and EPG mapping, and keeps them in sync.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/jkoehler11/tablo-dispatcharr-plugin)
 
 **Downloads:**
-- [Latest Release (`0.1.0`)](https://github.com/Dispatcharr/Plugins/releases/download/tablo-tuner-0.1.0/tablo-tuner-0.1.0.zip)
-- [All Versions (1 available)](./metadata/tablo-tuner)
+- [Latest Release (`0.1.2`)](https://github.com/Dispatcharr/Plugins/releases/download/tablo-tuner-0.1.2/tablo-tuner-0.1.2.zip)
+- [All Versions (2 available)](./metadata/tablo-tuner)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/tablo-tuner) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/tablo-tuner/README.md) | **Last Change:** [`7c61de3`](https://github.com/Dispatcharr/Plugins/commit/7c61de324ad4d0db9ce863ebc2818277083277b3)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/tablo-tuner) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/tablo-tuner/README.md) | **Last Change:** [`990ba90`](https://github.com/Dispatcharr/Plugins/commit/990ba906d6ecde4b82df62022c1b4dc35a9c9f94)
 
 ---
 
@@ -863,4 +863,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Nov 29 2026, 14:46 UTC*
+*Last updated: Nov 29 2026, 23:08 UTC*
