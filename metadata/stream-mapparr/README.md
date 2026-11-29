@@ -2,7 +2,7 @@
 
 # Stream-Mapparr
 
-**Version:** `1.26.3302105` | **Author:** PiratesIRC | **Last Updated:** Nov 26 2026, 23:25 UTC
+**Version:** `1.26.3331356` | **Author:** PiratesIRC | **Last Updated:** Nov 29 2026, 14:45 UTC
 
 Automatically add matching streams to channels based on name similarity and quality precedence. Supports unlimited stream matching, channel visibility management, and CSV export cleanup.
 
@@ -14,20 +14,21 @@ Automatically add matching streams to channels based on name similarity and qual
 
 ### Latest Release
 
-- **Download:** [`stream-mapparr-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.3302105/stream-mapparr-1.26.3302105.zip)
-- **Built:** Nov 26 2026, 23:26 UTC
-- **Source Commit:** [`3a9b0c0`](https://github.com/Dispatcharr/Plugins/commit/3a9b0c061ab8fc98714dc626653c095bb57e5d9b)
+- **Download:** [`stream-mapparr-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip)
+- **Built:** Nov 29 2026, 14:45 UTC
+- **Source Commit:** [`d545b86`](https://github.com/Dispatcharr/Plugins/commit/d545b8618cf5cfe5d7ff48425de6663f87b9f4d7)
 
 **Checksums:**
 ```
-MD5:    3b51037d491fff825fe454f0e9d185ba
-SHA256: 13c387dcb5e4999f73ffcee2208146234607985fbd682374ba871bc3dcdfc4c9
+MD5:    1a7fdbb49161592082ee7a598c36dd3e
+SHA256: 94111d6ad5d558f2f5035df128a6621080215c57e6635b8447b558beafad55a1
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `1.26.3331356` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip) | Nov 29 2026, 14:45 UTC | [`d545b86`](https://github.com/Dispatcharr/Plugins/commit/d545b8618cf5cfe5d7ff48425de6663f87b9f4d7) | 1a7fdbb49161592082ee7a598c36dd3e | 94111d6ad5d558f2f5035df128a6621080215c57e6635b8447b558beafad55a1 |
 | `1.26.3302105` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.3302105/stream-mapparr-1.26.3302105.zip) | Nov 26 2026, 23:26 UTC | [`3a9b0c0`](https://github.com/Dispatcharr/Plugins/commit/3a9b0c061ab8fc98714dc626653c095bb57e5d9b) | 3b51037d491fff825fe454f0e9d185ba | 13c387dcb5e4999f73ffcee2208146234607985fbd682374ba871bc3dcdfc4c9 |
 | `1.26.3301534` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.3301534/stream-mapparr-1.26.3301534.zip) | Nov 26 2026, 15:45 UTC | [`ce3c53b`](https://github.com/Dispatcharr/Plugins/commit/ce3c53b29aeec32ac7d17b4c3a42cf2e5ca6bd8e) | 6e9a60bc32249944cdaa91a8414b8239 | 3cf71d455385cb1b50cc2fb6039eb9b025489bed48842cbc98d7f8b1a4810cb2 |
 | `1.26.3281300` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.3281300/stream-mapparr-1.26.3281300.zip) | Nov 24 2026, 13:10 UTC | [`9b43e62`](https://github.com/Dispatcharr/Plugins/commit/9b43e6226e91fd0d125e22e9c8ca1885f94f38f2) | 68ffe22b04c5ea191f4a2e15205acfd2 | bb4501b86e6be244c01b3d3445366069eec872715e4e0145ead4b8f7814a0d35 |
@@ -37,7 +38,6 @@ SHA256: 13c387dcb5e4999f73ffcee2208146234607985fbd682374ba871bc3dcdfc4c9
 | `1.26.3052124` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.3052124/stream-mapparr-1.26.3052124.zip) | Nov 01 2026, 21:37 UTC | [`2bfc663`](https://github.com/Dispatcharr/Plugins/commit/2bfc66325972f34a8194440859fb3bcb28bbe634) | ac97f20d0188c39426f1ad346af738c4 | f1b01dd40b5e3726cd8e142ba1f617c799efbb26859d7aa1777e1981db8d7414 |
 | `1.26.3021330` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.3021330/stream-mapparr-1.26.3021330.zip) | Oct 29 2026, 13:40 UTC | [`f501499`](https://github.com/Dispatcharr/Plugins/commit/f501499754f0e8819f2c17d33f5f09e12076ba33) | 70386a6879155e1d928f3e9e1f518823 | 79698da9f9a6ad0d902212625918035927e9a9ec0d0df1fded3a154ee60e3643 |
 | `1.26.2981400` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.2981400/stream-mapparr-1.26.2981400.zip) | Oct 25 2026, 14:09 UTC | [`878c8e0`](https://github.com/Dispatcharr/Plugins/commit/878c8e0ff3413d753294702c23d245e6e106b83d) | 9a6bee09934b90dc16f00442121dea57 | 0f39d7c1fc820c6a16e34e59091f092a4d8032eed0fcb1ffe07aa4ae5834cd7e |
-| `1.26.2911937` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.2911937/stream-mapparr-1.26.2911937.zip) | Oct 18 2026, 19:54 UTC | [`79767cd`](https://github.com/Dispatcharr/Plugins/commit/79767cd3ca436d0a626727af77fa4fe3ce3829b5) | b424c81027fd9bb5052c788b8c8c14df | 7cbe5837dbf7b300b86bae06871d8cb4cc2fd31aa9de2708351d4800b4022cc6 |
 
 ---
 

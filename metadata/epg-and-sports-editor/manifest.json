@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T04:27:05Z",
+  "generated_at": "2026-11-29T14:46:03Z",
   "manifest": {
     "slug": "epg-and-sports-editor",
     "name": "EPG & Sports Editor",
@@ -12,7 +12,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-28T06:11:42Z",
-    "download_count": 591,
+    "download_count": 599,
     "latest": {
       "version": "0.6.06",
       "commit_sha": "36e09c52142ae77cc87245d4a807b7d2604c0277",
@@ -28,7 +28,7 @@
       "latest_url": "epg-and-sports-editor-0.6.06/epg-and-sports-editor-0.6.06.zip",
       "url": "epg-and-sports-editor-0.6.06/epg-and-sports-editor-0.6.06.zip",
       "size": 192,
-      "download_count": 41
+      "download_count": 49
     },
     "versions": [
       {
@@ -44,7 +44,7 @@
         "source_url": "https://github.com/jstevenscl/epg-and-sports-editor/releases/download/v0.6.06/epg-and-sports-editor-v0.6.06.zip",
         "url": "epg-and-sports-editor-0.6.06/epg-and-sports-editor-0.6.06.zip",
         "size": 192,
-        "download_count": 41
+        "download_count": 49
       },
       {
         "version": "0.6.05",
@@ -180,5 +180,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCawupnwAKCRB+wDprTCI0\nztcNAP4hRblsfHlaRLOihBTbsFD3/9wOT04rIjFc6cUWQRIfkgEAzP3H87vyktwc\nEsqPOSGD2x/hjrpAsCczeV6JCDwIsQ0=\n=Hp/p\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaww6sgAKCRB+wDprTCI0\nzpj5AP4gJFVBm3I1NxezOrKRaxFSgnH9NnjOCoAY/Ua2KXqH/gD+Nrxxgr57Nw+8\nO6Zy0HKpaX+xiYh8ZAn/HipxWVEhLQg=\n=H0ZI\n-----END PGP SIGNATURE-----"
 }
