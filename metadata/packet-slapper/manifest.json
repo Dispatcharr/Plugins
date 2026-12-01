@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T16:11:39Z",
+  "generated_at": "2026-12-01T21:03:54Z",
   "manifest": {
     "slug": "packet-slapper",
     "name": "Packet Slapper",
@@ -11,26 +11,41 @@
     "repo_url": "https://github.com/write-erase/packet-slapper",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-11-28T21:17:18Z",
-    "download_count": 427,
+    "last_updated": "2026-12-01T21:03:02Z",
+    "download_count": 347,
     "latest": {
-      "version": "2.3.0",
-      "commit_sha": "5b18dc02f328fa328b10751d351d5f11bfe2b817",
-      "commit_sha_short": "5b18dc0",
-      "changelog": "658",
-      "build_timestamp": "2026-11-28T21:17:38Z",
-      "last_updated": "2026-11-28T21:17:18Z",
-      "checksum_md5": "866fb32e6b2409f41f4662481c8d07c2",
-      "checksum_sha256": "3211f0259a9a2c36152f52500545d0eee03365422953e6779624ac3f16a80834",
+      "version": "2.4.0",
+      "commit_sha": "3eedb1ad54a487ab7dc8e422791354d5135800c0",
+      "commit_sha_short": "3eedb1a",
+      "changelog": "664",
+      "build_timestamp": "2026-12-01T21:03:36Z",
+      "last_updated": "2026-12-01T21:03:02Z",
+      "checksum_md5": "a060da45e81d2c8b6d219bcc7c23dfe6",
+      "checksum_sha256": "cac7305e832a73dcb5bacf31021a6311a5a9a98e6f72fd1d0375ff0f234d47ae",
       "min_dispatcharr_version": "0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.3.0/packet-slapper.zip",
-      "latest_url": "packet-slapper-2.3.0/packet-slapper-2.3.0.zip",
-      "url": "packet-slapper-2.3.0/packet-slapper-2.3.0.zip",
-      "size": 74,
-      "download_count": 34
+      "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.4.0/packet-slapper.zip",
+      "latest_url": "packet-slapper-2.4.0/packet-slapper-2.4.0.zip",
+      "url": "packet-slapper-2.4.0/packet-slapper-2.4.0.zip",
+      "size": 78,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "2.4.0",
+        "commit_sha": "3eedb1ad54a487ab7dc8e422791354d5135800c0",
+        "commit_sha_short": "3eedb1a",
+        "changelog": "664",
+        "build_timestamp": "2026-12-01T21:03:36Z",
+        "last_updated": "2026-12-01T21:03:02Z",
+        "checksum_md5": "a060da45e81d2c8b6d219bcc7c23dfe6",
+        "checksum_sha256": "cac7305e832a73dcb5bacf31021a6311a5a9a98e6f72fd1d0375ff0f234d47ae",
+        "min_dispatcharr_version": "0.34.0",
+        "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.4.0/packet-slapper.zip",
+        "url": "packet-slapper-2.4.0/packet-slapper-2.4.0.zip",
+        "size": 78,
+        "download_count": 0
+      },
       {
         "version": "2.3.0",
         "commit_sha": "5b18dc02f328fa328b10751d351d5f11bfe2b817",
@@ -44,7 +59,7 @@
         "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.3.0/packet-slapper.zip",
         "url": "packet-slapper-2.3.0/packet-slapper-2.3.0.zip",
         "size": 74,
-        "download_count": 34
+        "download_count": 35
       },
       {
         "version": "2.2.1",
@@ -162,22 +177,8 @@
         "url": "packet-slapper-1.1.0/packet-slapper-1.1.0.zip",
         "size": 43,
         "download_count": 96
-      },
-      {
-        "version": "1.0.4",
-        "commit_sha": "172f4b44d3b7063dca5a8fc1ccb005be67ab2611",
-        "commit_sha_short": "172f4b4",
-        "changelog": "445",
-        "build_timestamp": "2026-10-15T21:43:28Z",
-        "last_updated": "2026-10-15T21:43:06Z",
-        "checksum_md5": "2be84dbd3f27df76bf6a281d423891ac",
-        "checksum_sha256": "dae9f339c9b4ef100e8e1996921a8d89fe9de5078ad05cca466a2254f9b25c9a",
-        "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v1.0.4/packet-slapper.zip",
-        "url": "packet-slapper-1.0.4/packet-slapper-1.0.4.zip",
-        "size": 42,
-        "download_count": 81
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaw7xxQAKCRB+wDprTCI0\nzoevAQDFrDTOIsj+JOzIwNrM+zMszwnkjK1ghKQf6eMl5CqxcgD+K8rl4gcnMRRd\nqnEfWOopWn5EoIpnYJJ9xpdKW+CEBQ4=\n=ec2E\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaw82RAAKCRB+wDprTCI0\nzs+1AQDaWllzOi76NFMSKHKOdtoL81lKphZoX/s5rrWRpK554AD9HszOp6MpmR9k\nc4EEzrT2FmAGlml2czD5O9uFaoTXAAc=\n=+asA\n-----END PGP SIGNATURE-----"
 }
