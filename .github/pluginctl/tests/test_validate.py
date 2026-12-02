@@ -6,6 +6,7 @@ import zipfile
 import pytest
 
 from pluginctl.validate import plugin as validate
+from pluginctl import capabilities
 from pluginctl.core import gh, git
 
 
@@ -149,6 +150,30 @@ def test_external_download_failure(plugin_repo, monkeypatch):
     rc, outputs, text, _ = _external(plugin_repo, monkeypatch, {"manifest_version": 2}, None, "404")
     assert rc == 1 and outputs["result"] == "fail"
     assert "HTTP `404`" in text
+
+
+@pytest.mark.parametrize("maximum,expected", [("v0.34.9", 1), ("0.35.0", 0), ("v0.36.0", 0)])
+def test_external_frontend_range_uses_release_manifest(plugin_repo, monkeypatch, maximum, expected):
+    monkeypatch.setitem(capabilities.CAPABILITY_MIN_APP_VERSIONS, "plugin_frontend", "v0.35.0")
+    release = {"version": "1.0.0", "manifest_version": 2, "capabilities": ["plugin_frontend"]}
+    rc, _, text, _ = _external(
+        plugin_repo, monkeypatch, {"manifest_version": 2, "max_dispatcharr_version": maximum},
+        _zip([("plugin.json", json.dumps(release)), ("plugin.py", "")]),
+    )
+    assert rc == expected
+    if expected:
+        assert "effective `min_dispatcharr_version` (`v0.35.0`)" in text
+
+
+@pytest.mark.parametrize("maximum,expected", [("v0.34.9", 1), ("v0.35.0", 0)])
+def test_local_frontend_range(plugin_repo, monkeypatch, maximum, expected):
+    monkeypatch.setitem(capabilities.CAPABILITY_MIN_APP_VERSIONS, "plugin_frontend", "v0.35.0")
+    tmp_path, _ = plugin_repo
+    path = tmp_path / "plugins" / "demo-plugin" / "plugin.json"
+    raw = json.loads(path.read_text())
+    raw.update(manifest_version=2, capabilities=["plugin_frontend"], max_dispatcharr_version=maximum)
+    path.write_text(json.dumps(raw))
+    assert validate.run("demo-plugin", "alice", "main", str(tmp_path / "frag.md")) == expected
 
 
 def test_fetch_release_streams_and_reads_manifest(monkeypatch):

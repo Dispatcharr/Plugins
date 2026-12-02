@@ -18,11 +18,11 @@ import subprocess
 import tempfile
 from typing import Optional
 
-from .. import capabilities, feature_flags, messages, runtime_manifest
+from .. import feature_flags, messages, runtime_manifest
 from ..core import jsonio
 from ..core.jsonio import drop_none
 from ..core.timeutil import now_iso
-from ..core.version import higher_dispatcharr_version, versioned_tags
+from ..core.version import versioned_tags
 from . import ai_assisted
 
 
@@ -48,15 +48,10 @@ def _metadata_fields(metadata: dict, min_da, max_da) -> dict:
 
 
 def effective_min_dispatcharr_version(plugin_dir: str, plugin_raw: dict) -> str:
-    """Return the higher catalog or versioned-runtime-manifest minimum."""
-    declared_minimum = str(plugin_raw.get("min_dispatcharr_version") or "")
-    manifest = runtime_manifest.load(plugin_dir, plugin_raw)
-    if manifest is None or not capabilities.manifest_version_is_valid(manifest):
-        return declared_minimum
-    schema_minimum = capabilities.manifest_version_min_app_version(
-        capabilities.parse_manifest_version(manifest)
+    """Return the effective minimum for the selected runtime manifest."""
+    return runtime_manifest.effective_min_dispatcharr_version(
+        plugin_raw, runtime_manifest.load_for_compatibility(plugin_dir, plugin_raw)
     )
-    return higher_dispatcharr_version(declared_minimum, schema_minimum) or ""
 
 
 def build_version_entry(metadata: dict, url: str, size, canonical_version: str,

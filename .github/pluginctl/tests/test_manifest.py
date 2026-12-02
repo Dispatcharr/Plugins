@@ -1,8 +1,10 @@
 import json
 
+import pytest
+
 from pluginctl.core import jsonio
 from pluginctl.core import gh
-from pluginctl import feature_flags
+from pluginctl import capabilities, feature_flags
 from pluginctl.publish import manifest as m
 
 
@@ -114,6 +116,52 @@ def test_effective_minimum_uses_an_external_runtime_manifest_sidecar(tmp_path):
         "source_type": "external",
         "min_dispatcharr_version": "v0.20.0",
     }) == "v0.34.0"
+
+
+@pytest.mark.parametrize("schema", [0, 1, 2])
+@pytest.mark.parametrize("declared,expected", [
+    ("", "v0.35.0"), ("0.35.0", "0.35.0"), ("v0.36.0", "v0.36.0"),
+])
+def test_frontend_capability_minimum(tmp_path, monkeypatch, schema, declared, expected):
+    monkeypatch.setitem(capabilities.CAPABILITY_MIN_APP_VERSIONS, "plugin_frontend", "v0.35.0")
+    assert m.effective_min_dispatcharr_version(str(tmp_path), {
+        "manifest_version": schema,
+        "capabilities": [None, "plugin_frontend"],
+        "min_dispatcharr_version": declared,
+    }) == expected
+
+
+def test_frontend_capability_floor_is_not_enabled(tmp_path):
+    assert m.effective_min_dispatcharr_version(str(tmp_path), {
+        "manifest_version": 2, "capabilities": ["plugin_frontend"],
+    }) == "v0.34.0"
+
+
+@pytest.mark.parametrize("declared", [None, "plugin_frontend", [None, "other"]])
+def test_frontend_minimum_ignores_invalid_or_absent_declarations(tmp_path, declared):
+    assert m.effective_min_dispatcharr_version(str(tmp_path), {
+        "manifest_version": 2, "capabilities": declared,
+    }) == "v0.34.0"
+
+
+def test_frontend_minimum_uses_external_release_not_catalog(tmp_path, monkeypatch):
+    monkeypatch.setitem(capabilities.CAPABILITY_MIN_APP_VERSIONS, "plugin_frontend", "v0.35.0")
+    sidecar = tmp_path / ".dispatcharr-runtime-manifest.json"
+    catalog = {"source_type": "external", "manifest_version": 2,
+               "capabilities": ["plugin_frontend"]}
+    sidecar.write_text(json.dumps({"manifest_version": 2}), encoding="utf-8")
+    assert m.effective_min_dispatcharr_version(str(tmp_path), catalog) == "v0.34.0"
+    sidecar.write_text(json.dumps({"manifest_version": 2, "capabilities": ["plugin_frontend"]}), encoding="utf-8")
+    assert m.effective_min_dispatcharr_version(str(tmp_path), catalog) == "v0.35.0"
+    sidecar.write_text(json.dumps({"manifest_version": "2", "capabilities": ["plugin_frontend"]}), encoding="utf-8")
+    assert m.effective_min_dispatcharr_version(str(tmp_path), catalog) == ""
+
+
+def test_frontend_minimum_uses_implicit_legacy_local_manifest(tmp_path, monkeypatch):
+    monkeypatch.setitem(capabilities.CAPABILITY_MIN_APP_VERSIONS, "plugin_frontend", "v0.35.0")
+    assert m.effective_min_dispatcharr_version(str(tmp_path), {
+        "capabilities": ["plugin_frontend"],
+    }) == "v0.35.0"
 
 
 def test_external_legacy_sidecar_does_not_inherit_catalog_schema(tmp_path):
@@ -377,14 +425,22 @@ def test_generate_uses_legacy_manifest_by_default(tmp_path, monkeypatch):
     assert root["plugins"][0]["manifest_url"].startswith("https://raw.githubusercontent.com/")
 
 
-def test_generate_writes_the_effective_minimum_to_all_manifest_entries(tmp_path, monkeypatch):
+@pytest.mark.parametrize("source,frontend,expected", [
+    ("local", False, "v0.34.0"), ("local", True, "v0.35.0"),
+    ("external", True, "v0.35.0"),
+])
+def test_generate_writes_the_effective_minimum_to_all_manifest_entries(tmp_path, monkeypatch, source, frontend, expected):
+    monkeypatch.setitem(capabilities.CAPABILITY_MIN_APP_VERSIONS, "plugin_frontend", "v0.35.0")
     monkeypatch.chdir(tmp_path)
     plugin_dir = tmp_path / "plugins" / "demo"
     plugin_dir.mkdir(parents=True)
+    runtime = {"manifest_version": 2, "capabilities": ["plugin_frontend"] if frontend else []}
     (plugin_dir / "plugin.json").write_text(json.dumps({
         "name": "Demo", "version": "1.0.0", "description": "d",
-        "manifest_version": 2, "min_dispatcharr_version": "v0.20.0",
+        **runtime, "source_type": source, "min_dispatcharr_version": "v0.20.0",
     }), encoding="utf-8")
+    if source == "external":
+        (plugin_dir / ".dispatcharr-runtime-manifest.json").write_text(json.dumps(runtime), encoding="utf-8")
     build_meta = tmp_path / "build-meta" / "demo"
     build_meta.mkdir(parents=True)
     (build_meta / "demo-1.0.0.json").write_text(json.dumps({
@@ -400,9 +456,9 @@ def test_generate_writes_the_effective_minimum_to_all_manifest_entries(tmp_path,
         (tmp_path / "metadata" / "demo" / "manifest.json").read_text(encoding="utf-8")
     )["manifest"]
     root_manifest = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))["manifest"]
-    assert plugin_manifest["latest"]["min_dispatcharr_version"] == "v0.34.0"
-    assert plugin_manifest["versions"][0]["min_dispatcharr_version"] == "v0.34.0"
-    assert root_manifest["plugins"][0]["min_dispatcharr_version"] == "v0.34.0"
+    assert plugin_manifest["latest"]["min_dispatcharr_version"] == expected
+    assert plugin_manifest["versions"][0]["min_dispatcharr_version"] == expected
+    assert root_manifest["plugins"][0]["min_dispatcharr_version"] == expected
 
 
 def test_generate_uses_split_manifest_and_copies_icon_when_enabled(tmp_path, monkeypatch):
