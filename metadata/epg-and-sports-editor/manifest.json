@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:03:54Z",
+  "generated_at": "2026-12-02T19:29:59Z",
   "manifest": {
     "slug": "epg-and-sports-editor",
     "name": "EPG & Sports Editor",
@@ -12,7 +12,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-28T06:11:42Z",
-    "download_count": 650,
+    "download_count": 663,
     "latest": {
       "version": "0.6.06",
       "commit_sha": "36e09c52142ae77cc87245d4a807b7d2604c0277",
@@ -28,7 +28,7 @@
       "latest_url": "epg-and-sports-editor-0.6.06/epg-and-sports-editor-0.6.06.zip",
       "url": "epg-and-sports-editor-0.6.06/epg-and-sports-editor-0.6.06.zip",
       "size": 192,
-      "download_count": 100
+      "download_count": 112
     },
     "versions": [
       {
@@ -44,7 +44,7 @@
         "source_url": "https://github.com/jstevenscl/epg-and-sports-editor/releases/download/v0.6.06/epg-and-sports-editor-v0.6.06.zip",
         "url": "epg-and-sports-editor-0.6.06/epg-and-sports-editor-0.6.06.zip",
         "size": 192,
-        "download_count": 100
+        "download_count": 112
       },
       {
         "version": "0.6.05",
@@ -148,7 +148,7 @@
         "source_url": "https://github.com/jstevenscl/epg-and-sports-editor/releases/download/v0.5.23/epg-and-sports-editor-v0.5.23.zip",
         "url": "epg-and-sports-editor-0.5.23/epg-and-sports-editor-0.5.23.zip",
         "size": 183,
-        "download_count": 61
+        "download_count": 62
       },
       {
         "version": "0.5.22",
@@ -180,5 +180,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaw82QQAKCRB+wDprTCI0\nzvpZAP0ZrfofKWWajZ/8McXKKWrNRYEczVGy2RbuxOY8ceXWIwD+ODyNXgJbom8t\n8iJLmlDKSLZy1dYFsoDpW2mJJEs7wgU=\n=slBE\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxBxvgAKCRB+wDprTCI0\nzhl0AP4oyxxmLDC1pqhYD2zqQQmfgD2p0qvkLBJXW0VQgYhGTQD/ZNa0z6zGJhPs\ncfyriHUgZGceK9iPCu+mHRg8mczmgQk=\n=6wEx\n-----END PGP SIGNATURE-----"
 }

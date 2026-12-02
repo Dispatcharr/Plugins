@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:03:54Z",
+  "generated_at": "2026-12-02T19:29:59Z",
   "manifest": {
     "slug": "vod-probe",
     "name": "VOD Probe",
@@ -12,7 +12,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-10-24T07:02:13Z",
-    "download_count": 361,
+    "download_count": 367,
     "latest": {
       "version": "1.3.4",
       "commit_sha": "6aed02022cc080d7109f9519db52b6982313c0af",
@@ -28,7 +28,7 @@
       "latest_url": "vod-probe-1.3.4/vod-probe-1.3.4.zip",
       "url": "vod-probe-1.3.4/vod-probe-1.3.4.zip",
       "size": 590,
-      "download_count": 194
+      "download_count": 200
     },
     "versions": [
       {
@@ -43,7 +43,7 @@
         "source_url": "https://github.com/oxios0x00/dispatcharr-vod-probe/releases/download/v1.3.4/vod_probe.zip",
         "url": "vod-probe-1.3.4/vod-probe-1.3.4.zip",
         "size": 590,
-        "download_count": 194
+        "download_count": 200
       },
       {
         "version": "1.3.3",
@@ -75,5 +75,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaw82RwAKCRB+wDprTCI0\nzvO/AQClCj9DcXI6Ei9aVTWsKVpIK0MZNDWoTypZuZiRYfWWWQEAj9DxsbgHbgB5\nQm36x+XR3amC6eq/i8w3YHoM6wIOUQE=\n=S1xM\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxBxxQAKCRB+wDprTCI0\nzto0AP4/c6q/9m4EZbLPXlBFnQrvUbotkAoh+7xCKE8D9VhwJgD9E6PQD3sNUjoV\nEdrIC5/zsQEHcFMb9IlPqAiMop6ORwc=\n=BE12\n-----END PGP SIGNATURE-----"
 }
