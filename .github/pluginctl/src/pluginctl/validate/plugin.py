@@ -22,6 +22,7 @@ from typing import Optional
 
 from ..core import actions, gh, git, release_links
 from ..capabilities import manifest_version_is_valid
+from .. import runtime_manifest
 from ..release_archive import inspect_archive
 from ..core.version import (is_prerelease_semver, is_semver, is_dispatcharr_version,
                             prerelease_base, version_greater_than)
@@ -226,6 +227,7 @@ def run(plugin_name: str, pr_author: str, base_ref: str, output_file: str,
 
     # External source checks
     source_type = jq_r(raw.get("source_type"), "local")
+    runtime = runtime_manifest.load_for_compatibility(plugin_dir, raw) if source_type != "external" else None
     release_link = ""
     compare_link = ""
     release_links_data = release_links.Links()
@@ -263,6 +265,7 @@ def run(plugin_name: str, pr_author: str, base_ref: str, output_file: str,
                         failed = True
                     else:
                         assert manifest is not None
+                        runtime = manifest
                         if (not isinstance(raw.get("version"), str)
                                 or not isinstance(manifest.get("version"), str)
                                 or raw["version"] != manifest["version"]):
@@ -404,12 +407,13 @@ def run(plugin_name: str, pr_author: str, base_ref: str, output_file: str,
         rows.append(f"| `max_dispatcharr_version` | ❌ | `{max_da}` is not valid semver - "
                     "expected `X.Y.Z` or `vX.Y.Z` |")
         failed = True
-    if min_da and max_da and max_ok and min_ok:
+    effective_min = runtime_manifest.effective_min_dispatcharr_version(raw, runtime)
+    if max_da and max_ok and (not min_da or min_ok) and is_dispatcharr_version(effective_min):
         _max = max_da[1:] if max_da.startswith("v") else max_da
-        _min = min_da[1:] if min_da.startswith("v") else min_da
-        if not version_greater_than(_max, _min) and _max != _min:
+        _min = effective_min[1:] if effective_min.startswith("v") else effective_min
+        if version_greater_than(_min, _max):
             rows.append(f"| Version range | ❌ | `max_dispatcharr_version` (`{max_da}`) must be ≥ "
-                        f"`min_dispatcharr_version` (`{min_da}`) |")
+                        f"the effective `min_dispatcharr_version` (`{effective_min}`) |")
             failed = True
 
     # Optional link fields

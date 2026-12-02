@@ -18,6 +18,11 @@ CAPABILITY_GROUPS: dict[str, dict[str, Any]] = {
     "other": {"label": "Other", "order": 99},
 }
 
+# Registry compatibility floors, independent of manifest schema versions.
+CAPABILITY_MIN_APP_VERSIONS: dict[str, str] = {
+    # "plugin_frontend": "v0.XX.0",
+}
+
 KNOWN_CAPABILITIES: dict[str, dict[str, Any]] = {
     "background_tasks": {
         "group": "system",
