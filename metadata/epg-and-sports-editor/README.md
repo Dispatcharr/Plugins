@@ -2,7 +2,7 @@
 
 # EPG & Sports Editor
 
-**Version:** `0.6.06` | **Author:** jstevenscl | **Last Updated:** Nov 28 2026, 06:11 UTC
+**Version:** `0.6.07` | **Author:** jstevenscl | **Last Updated:** Dec 03 2026, 17:19 UTC
 
 Transform and clean your EPG data using regex and find/replace rules. Creates virtual copies of your sources — originals are never touched. Fills placeholder schedules for channels with no EPG, and includes a Sports Editor: automatically renames Auto Channel Sync-created sports channels, assigns matchup logos, and generates real Pregame/Live/Postgame EPG data by matching against a live public schedule (93 leagues — every major US team sport, 30+ soccer competitions, tennis, golf, NASCAR, F1, UFC/MMA/boxing/darts, and more). Renamed from EPGeditARR; existing installs carry their settings forward automatically.
 
@@ -14,20 +14,21 @@ Transform and clean your EPG data using regex and find/replace rules. Creates vi
 
 ### Latest Release
 
-- **Download:** [`epg-and-sports-editor-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.6.06/epg-and-sports-editor-0.6.06.zip)
-- **Built:** Nov 28 2026, 06:12 UTC
-- **Source Commit:** [`36e09c5`](https://github.com/Dispatcharr/Plugins/commit/36e09c52142ae77cc87245d4a807b7d2604c0277)
+- **Download:** [`epg-and-sports-editor-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.6.07/epg-and-sports-editor-0.6.07.zip)
+- **Built:** Dec 03 2026, 17:19 UTC
+- **Source Commit:** [`bf97a4d`](https://github.com/Dispatcharr/Plugins/commit/bf97a4da31bfed0dee469ce8c77b64a9d02da7a9)
 
 **Checksums:**
 ```
-MD5:    7da305f09a639f24430dd13cb324ded4
-SHA256: 9aa144e15bf6404004ed1bbded7a75f32ee1e85b26d8bc065028768048aafc5e
+MD5:    c44025ad18eb4c45b025aa8037595fcb
+SHA256: 4f83226de008a762e9c2c457c4838f85e3eb4ce57df39c70a086908ababf56ac
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `0.6.07` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.6.07/epg-and-sports-editor-0.6.07.zip) | Dec 03 2026, 17:19 UTC | [`bf97a4d`](https://github.com/Dispatcharr/Plugins/commit/bf97a4da31bfed0dee469ce8c77b64a9d02da7a9) | c44025ad18eb4c45b025aa8037595fcb | 4f83226de008a762e9c2c457c4838f85e3eb4ce57df39c70a086908ababf56ac |
 | `0.6.06` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.6.06/epg-and-sports-editor-0.6.06.zip) | Nov 28 2026, 06:12 UTC | [`36e09c5`](https://github.com/Dispatcharr/Plugins/commit/36e09c52142ae77cc87245d4a807b7d2604c0277) | 7da305f09a639f24430dd13cb324ded4 | 9aa144e15bf6404004ed1bbded7a75f32ee1e85b26d8bc065028768048aafc5e |
 | `0.6.05` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.6.05/epg-and-sports-editor-0.6.05.zip) | Nov 24 2026, 04:54 UTC | [`11becc3`](https://github.com/Dispatcharr/Plugins/commit/11becc369c620580c8b60326fdd75292ee58089e) | c4b9ca80b6f28b9f06cb54cce53faedb | 6aee78675f41a7d6216029c215ed87f6f72a780b047acd6b74a68d74d80957a2 |
 | `0.6.04` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.6.04/epg-and-sports-editor-0.6.04.zip) | Nov 23 2026, 19:24 UTC | [`da28a7a`](https://github.com/Dispatcharr/Plugins/commit/da28a7a264b5912714f2529ee9446b7ad2ced415) | 9753a3a479aaf62eb5f330042bde75bb | 47ca738443a1bcd40531756fa8ad966d4bc3393880c6f64081ff31afeeff55e6 |
@@ -37,7 +38,6 @@ SHA256: 9aa144e15bf6404004ed1bbded7a75f32ee1e85b26d8bc065028768048aafc5e
 | `0.6.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.6.0/epg-and-sports-editor-0.6.0.zip) | Nov 17 2026, 20:56 UTC | [`7072b06`](https://github.com/Dispatcharr/Plugins/commit/7072b066ebb901d36fc88d068f8fd9c667d0fd98) | e7a927efac7c92c615e2eeec3b4cdd38 | bd58f26c8fa923a1b88929df78203e51ae2efb15440b1658a329ed1f442cec09 |
 | `0.5.23` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.5.23/epg-and-sports-editor-0.5.23.zip) | Nov 16 2026, 03:01 UTC | [`7041747`](https://github.com/Dispatcharr/Plugins/commit/70417476525fe72bd0c60f71c2925170c13ec04c) | d49e3d29b71f98e20e1f7d8e95d95411 | 0a011b137a0ec6370fec7308c4e435df6cd4743edd797ba6f8b0f04e5d883364 |
 | `0.5.22` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.5.22/epg-and-sports-editor-0.5.22.zip) | Nov 16 2026, 02:02 UTC | [`c7915a1`](https://github.com/Dispatcharr/Plugins/commit/c7915a14a7cc3df9cda43e3ca311816aef334419) | f36629a0a3c67f51ed022fb67d0a55ba | 2022b18c2fcbaf5650e71f0ec64e4786fa58a9f4b7caa985e4c11323f182bc7a |
-| `0.5.21` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.5.21/epg-and-sports-editor-0.5.21.zip) | Nov 07 2026, 01:30 UTC | [`012d797`](https://github.com/Dispatcharr/Plugins/commit/012d7970a89a8e3db1fcf15b1e5bdd4afb60ea96) | f64956ac86a591c0e27099722a013eb0 | 6a90cc4f01b216f1ccf271011f85fedf82bf6e98ff9a3b4bfad7900dfc3b4b27 |
 
 ---
 
