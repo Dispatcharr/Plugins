@@ -26,6 +26,9 @@ def effective_min_dispatcharr_version(catalog: dict[str, Any], manifest: dict[st
                 minimum = higher_dispatcharr_version(
                     minimum, capabilities.CAPABILITY_MIN_APP_VERSIONS.get(value)
                 ) or ""
+    # When frontend inference is enabled, apply its capability floor here too.
+    # if isinstance(manifest.get("frontend"), dict) and frontend_contract_for_manifest_version(capabilities.parse_manifest_version(manifest)) is not None:
+    #     minimum = higher_dispatcharr_version(minimum, capabilities.CAPABILITY_MIN_APP_VERSIONS.get("plugin_frontend")) or ""
     return minimum
 
 

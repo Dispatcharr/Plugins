@@ -295,4 +295,7 @@ def effective_capabilities(manifest: dict[str, Any]) -> set[str]:
         isinstance(action, dict) and action.get("async") for action in actions
     ) and capability_supported_by_manifest_version("background_tasks", version):
         declared.add("background_tasks")
+    # Enable when the frontend contract and its supported schema versions are defined.
+    # if isinstance(manifest.get("frontend"), dict) and frontend_contract_for_manifest_version(version) is not None:
+    #     declared.add("plugin_frontend")
     return declared
