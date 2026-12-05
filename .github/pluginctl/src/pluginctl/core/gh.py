@@ -136,6 +136,41 @@ def release_list(repo: str, limit: int = 500) -> list[dict[str, object]]:
     ]
 
 
+def release_download_observations(repo: str) -> list[dict]:
+    """Fetch complete accounting data, raising instead of treating failures as zero."""
+    def pages(endpoint: str) -> list[dict]:
+        proc = _run(["api", endpoint, "--paginate", "--slurp"])
+        if proc.returncode != 0:
+            raise ValueError(f"Could not collect download counts from {endpoint}")
+        data = json.loads(proc.stdout)
+        if not isinstance(data, list) or not data or not all(isinstance(page, list) for page in data):
+            raise ValueError("Invalid paginated download response")
+        entries = [entry for page in data for entry in page]
+        if not all(isinstance(entry, dict) for entry in entries):
+            raise ValueError("Invalid download response entry")
+        return entries
+
+    releases = pages(f"repos/{repo}/releases?per_page=100")
+    seen_releases: set[int] = set()
+    seen_assets: set[int] = set()
+    for release in releases:
+        release_id = release.get("id")
+        if type(release_id) is not int or release_id <= 0 or release_id in seen_releases:
+            raise ValueError("Invalid or duplicate release ID")
+        seen_releases.add(release_id)
+        if not isinstance(release.get("tag_name"), str) or not release["tag_name"]:
+            raise ValueError("Missing release tag")
+        # The embedded assets array has no pagination contract. Enumerate it explicitly.
+        release["assets"] = pages(f"repos/{repo}/releases/{release_id}/assets?per_page=100")
+        for asset in release["assets"]:
+            asset_id, count = asset.get("id"), asset.get("download_count")
+            if (type(asset_id) is not int or asset_id <= 0 or asset_id in seen_assets
+                    or type(count) is not int or count < 0):
+                raise ValueError("Invalid or duplicate download asset")
+            seen_assets.add(asset_id)
+    return releases
+
+
 def release_download_counts(repo: str) -> dict[str, int]:
     """Return GitHub Release asset download totals keyed by release tag.
 

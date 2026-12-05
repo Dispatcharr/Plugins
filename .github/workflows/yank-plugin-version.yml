@@ -25,6 +25,10 @@ on:
         type: string
         required: true
 
+concurrency:
+  group: publish-plugins
+  cancel-in-progress: false
+
 jobs:
   yank:
     runs-on: ubuntu-latest

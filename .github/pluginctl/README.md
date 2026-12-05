@@ -23,6 +23,33 @@ tests/              pytest suite (pure logic + golden outputs)
 fixtures/           sample SARIF and other test inputs
 ```
 
+## Download accounting
+
+Publishing runs at 00:00 and 12:00 UTC and on relevant pushes. Lifetime asset counts
+and daily history live in `metadata/_download_ledger.json` on the releases branch.
+Release/asset IDs prevent double-counting retries or rebuilt tags. Pruning,
+yanking, and force rebuilds preserve this ledger; do not delete it as a cache.
+
+Both the root manifest's plugin entries and each per-plugin manifest expose:
+
+```json
+{
+  "download_count": 12500,
+  "download_stats": {"7d": 210, "30d": 840, "90d": null, "1y": null}
+}
+```
+
+`download_count` is the lifetime total; latest/version counts describe only the
+current release. Window gains use daily observations (`1y` = 365 days): `null`
+means missing boundary coverage, while `0` means observed zero growth. Initial
+counts are a baseline, not new downloads. Same-day runs update that day's point.
+`MANIFEST_DOWNLOAD_TOTALS` controls both manifest fields, not collection.
+
+Deletion requires a successful remote ledger checkpoint. API/checkpoint failures
+stop deletion. Counts already lost before collection, or downloads between the
+final observation and deletion, cannot be recovered exactly. Manual deletions
+preserve only previously observed counts.
+
 ## Develop
 
 ```bash
