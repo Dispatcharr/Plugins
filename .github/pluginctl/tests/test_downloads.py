@@ -8,6 +8,11 @@ from pluginctl.core import gh
 from pluginctl.publish import downloads as d
 
 
+@pytest.fixture(autouse=True)
+def no_release_history(monkeypatch):
+    monkeypatch.setattr(d.download_history, "snapshots", lambda: iter(()))
+
+
 def observation(count=100, release_id=1, asset_id=10, tag="demo-1.0.0"):
     return {"id": release_id, "tag_name": tag, "assets": [
         {"id": asset_id, "download_count": count},

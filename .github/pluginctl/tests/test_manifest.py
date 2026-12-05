@@ -10,6 +10,8 @@ from pluginctl.publish import manifest as m
 
 @pytest.fixture(autouse=True)
 def mock_download_observations(monkeypatch):
+    from pluginctl.publish import download_history
+    monkeypatch.setattr(download_history, "snapshots", lambda: iter(()))
     monkeypatch.setattr(gh, "release_download_observations", lambda repo: [])
 
 

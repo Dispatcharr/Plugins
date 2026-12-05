@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 
 from ..core import actions, gh, git
+from . import download_history
 
 LEDGER = Path("metadata/_download_ledger.json")
 WINDOWS = {"7d": 7, "30d": 30, "90d": 90, "1y": 365}
@@ -53,6 +54,11 @@ def validate(data: dict, repository: str) -> None:
                 raise ValueError("Invalid statistics slug")
             _time(plugin["baseline"]["observed_at"])
             _count(plugin["baseline"]["total"])
+            for tag, record in plugin.get("historical", {}).items():
+                if plugin_for_tag(tag) != slug or not re.fullmatch(r"[0-9a-f]{40,64}", record["source_commit"]):
+                    raise ValueError("Invalid recovered download provenance")
+                _count(record["download_count"])
+                _time(record["observed_at"])
             for day, point in plugin["daily"].items():
                 if _time(point["observed_at"]).date().isoformat() != day:
                     raise ValueError("Invalid daily observation date")
@@ -85,7 +91,8 @@ def load(repository: str) -> dict:
 
 
 def total(plugin: dict) -> int:
-    return sum(sum(release["assets"].values()) for release in plugin["releases"].values())
+    return (sum(sum(release["assets"].values()) for release in plugin["releases"].values())
+            + sum(record["download_count"] for record in plugin.get("historical", {}).values()))
 
 
 def statistics(plugin: dict) -> dict:
@@ -144,8 +151,17 @@ def save(data: dict) -> None:
 
 
 def collect(repository: str) -> dict:
+    bootstrap = not LEDGER.exists()
     data = load(repository)
     observations = gh.release_download_observations(repository)
+    if bootstrap:
+        recovered = download_history.recover(observations)
+        for slug, records in recovered.items():
+            data["plugins"][slug] = {"releases": {}, "daily": {}, "historical": records}
+        recovered_count = sum(record["download_count"]
+                              for records in recovered.values() for record in records.values())
+        actions.log(f"Download bootstrap recovered {recovered_count} downloads from pruned tags "
+                    f"across {len(recovered)} plugins")
     slugs = {path.name for root in ("plugins", "metadata")
              for path in Path(root).glob("*") if path.is_dir() and _SLUG.fullmatch(path.name)}
     data = merge(data, observations, timestamp(), slugs)

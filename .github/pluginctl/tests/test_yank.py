@@ -51,6 +51,7 @@ def test_open_pr_for_branch_returns_matching_pr(monkeypatch):
 @pytest.mark.parametrize("delete_result", [0, 1])
 def test_yank_checkpoints_and_preserves_history(tmp_path, monkeypatch, last_version, delete_result):
     from pluginctl.publish import downloads
+    monkeypatch.setattr(downloads.download_history, "snapshots", lambda: iter(()))
 
     repo = tmp_path / "work/repo"
     (repo / "metadata/demo").mkdir(parents=True)

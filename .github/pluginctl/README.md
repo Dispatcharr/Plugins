@@ -45,9 +45,16 @@ means missing boundary coverage, while `0` means observed zero growth. Initial
 counts are a baseline, not new downloads. Same-day runs update that day's point.
 `MANIFEST_DOWNLOAD_TOTALS` controls both manifest fields, not collection.
 
+If the ledger is missing, the first collection scans releases-branch manifests
+for pruned versions' recorded counts. Unambiguous absent tags contribute their
+highest recorded count, with source commits retained; live tags are not added
+twice. Rebuilt/reset tags are skipped conservatively. Recovered counts increase
+both manifests' lifetime totals, but become part of the initial trend baseline.
+Existing ledgers are never automatically backfilled again.
+
 Deletion requires a successful remote ledger checkpoint. API/checkpoint failures
-stop deletion. Counts already lost before collection, or downloads between the
-final observation and deletion, cannot be recovered exactly. Manual deletions
+stop deletion. Counts never recorded in history, or downloads between the final
+observation and deletion, cannot be recovered exactly. Manual deletions
 preserve only previously observed counts.
 
 ## Develop
