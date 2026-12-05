@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:04:19Z",
+  "generated_at": "2026-12-05T13:05:28Z",
   "manifest": {
     "slug": "stream-mapparr",
     "name": "Stream-Mapparr",
@@ -12,7 +12,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-29T14:45:26Z",
-    "download_count": 3229,
+    "download_count": 3246,
     "latest": {
       "version": "1.26.3331356",
       "commit_sha": "d545b8618cf5cfe5d7ff48425de6663f87b9f4d7",
@@ -28,7 +28,7 @@
       "latest_url": "stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip",
       "url": "stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip",
       "size": 645,
-      "download_count": 463
+      "download_count": 479
     },
     "versions": [
       {
@@ -44,7 +44,7 @@
         "source_url": "https://github.com/PiratesIRC/Stream-Mapparr/releases/download/1.26.3331356/Stream-Mapparr.zip",
         "url": "stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip",
         "size": 645,
-        "download_count": 463
+        "download_count": 479
       },
       {
         "version": "1.26.3302105",
@@ -134,7 +134,7 @@
         "source_url": "https://github.com/PiratesIRC/Stream-Mapparr/releases/download/1.26.3221213/Stream-Mapparr.zip",
         "url": "stream-mapparr-1.26.3221213/stream-mapparr-1.26.3221213.zip",
         "size": 613,
-        "download_count": 286
+        "download_count": 287
       },
       {
         "version": "1.26.3052124",
@@ -183,5 +183,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxNjHQAKCRB+wDprTCI0\nzoPLAQDEJow+yMDIwoAWLF3nXCtAL34UaxraUWCBkwg92JABCQEAgKTBR2X+xdQL\nr06Y4lcq4K+iqznXZvANmFUTXTDF2QI=\n=QFjW\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQMIAAKCRB+wDprTCI0\nzv/sAP9qEYuSGQ9rcnYFXkwnUvtQ4Ai005gWQdQHlHKqwKR8MgEAluX5ALnuJcmx\nBbIZlCG2xXpneUr5La9HeCEEGT7+9gA=\n=ps0q\n-----END PGP SIGNATURE-----"
 }

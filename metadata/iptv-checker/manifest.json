@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:04:19Z",
+  "generated_at": "2026-12-05T13:05:28Z",
   "manifest": {
     "slug": "iptv-checker",
     "name": "IPTV Checker",
@@ -11,26 +11,41 @@
     "repo_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-11-26T18:26:33-05:00",
-    "download_count": 5205,
+    "last_updated": "2026-12-05T13:04:46Z",
+    "download_count": 4229,
     "latest": {
-      "version": "1.26.3302104",
-      "commit_sha": "8754fb34044158b4eb98e9f87739ab178b282e03",
-      "commit_sha_short": "8754fb3",
-      "changelog": "653",
-      "build_timestamp": "2026-11-26T23:27:38Z",
-      "last_updated": "2026-11-26T18:26:33-05:00",
-      "checksum_md5": "b7b100c80ee88a7f650f8e0dfe64cad6",
-      "checksum_sha256": "11bb87c067c66837b5383760b21df5005d66d4f06ecec608fc79fd2aabd1025f",
+      "version": "1.26.3391240",
+      "commit_sha": "ab815f2d31b72bacb6e25c1a63197e1c1657039d",
+      "commit_sha_short": "ab815f2",
+      "changelog": "669",
+      "build_timestamp": "2026-12-05T13:05:09Z",
+      "last_updated": "2026-12-05T13:04:46Z",
+      "checksum_md5": "81fd89eceade47b5c38473c238b0e4a7",
+      "checksum_sha256": "589054aea4474f9ef8340b8ca4c7b31040c9d7890e92cb1568a85263b32d24a9",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3302104/iptv_checker-v1.26.3302104.zip",
-      "latest_url": "iptv-checker-1.26.3302104/iptv-checker-1.26.3302104.zip",
-      "url": "iptv-checker-1.26.3302104/iptv-checker-1.26.3302104.zip",
-      "size": 438,
-      "download_count": 716
+      "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3391240/iptv_checker-v1.26.3391240.zip",
+      "latest_url": "iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip",
+      "url": "iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip",
+      "size": 440,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "1.26.3391240",
+        "commit_sha": "ab815f2d31b72bacb6e25c1a63197e1c1657039d",
+        "commit_sha_short": "ab815f2",
+        "changelog": "669",
+        "build_timestamp": "2026-12-05T13:05:09Z",
+        "last_updated": "2026-12-05T13:04:46Z",
+        "checksum_md5": "81fd89eceade47b5c38473c238b0e4a7",
+        "checksum_sha256": "589054aea4474f9ef8340b8ca4c7b31040c9d7890e92cb1568a85263b32d24a9",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3391240/iptv_checker-v1.26.3391240.zip",
+        "url": "iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip",
+        "size": 440,
+        "download_count": 0
+      },
       {
         "version": "1.26.3302104",
         "commit_sha": "8754fb34044158b4eb98e9f87739ab178b282e03",
@@ -44,7 +59,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3302104/iptv_checker-v1.26.3302104.zip",
         "url": "iptv-checker-1.26.3302104/iptv-checker-1.26.3302104.zip",
         "size": 438,
-        "download_count": 716
+        "download_count": 735
       },
       {
         "version": "1.26.3301646",
@@ -165,23 +180,8 @@
         "url": "iptv-checker-1.26.2831712/iptv-checker-1.26.2831712.zip",
         "size": 413,
         "download_count": 540
-      },
-      {
-        "version": "1.26.2561754",
-        "commit_sha": "507db2c9b9b094551de71ea534566b08864d3c0d",
-        "commit_sha_short": "507db2c",
-        "changelog": "320",
-        "build_timestamp": "2026-09-19T14:41:56Z",
-        "last_updated": "2026-09-19T14:41:34Z",
-        "checksum_md5": "6f4528c378c4000896f9453bdb1c790f",
-        "checksum_sha256": "c011b8921ff2fa76450889123b068c6e95a2ad68bf5ab3bf381d399a8c768632",
-        "min_dispatcharr_version": "v0.20.0",
-        "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.2561754/iptv_checker-v1.26.2561754.zip",
-        "url": "iptv-checker-1.26.2561754/iptv-checker-1.26.2561754.zip",
-        "size": 406,
-        "download_count": 995
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxNjGgAKCRB+wDprTCI0\nzn9/AQDK0uaprtOVwf2ixuZLkv97L915SN/4GtMkOiE5MzxY1QEA1hQlribXYeTP\n4BRffQ+ppX5Yk/GvfF6gtG397Psrhgo=\n=wUn8\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQMHgAKCRB+wDprTCI0\nzs/wAPwOtgmr9Ffl+18Edv+xCT83DWGJ2otB0D1CczY/ym+EXAEAhYn84TYX3Lsv\nHiA8fl0Gc9J95mTvObH6XTn3GrcIQw0=\n=RwmF\n-----END PGP SIGNATURE-----"
 }
