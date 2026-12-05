@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:04:19Z",
+  "generated_at": "2026-12-05T15:43:47Z",
   "manifest": {
     "slug": "packet-slapper",
     "name": "Packet Slapper",
@@ -12,7 +12,13 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-01T21:03:02Z",
-    "download_count": 388,
+    "download_count": 583,
+    "download_stats": {
+      "7d": null,
+      "30d": null,
+      "90d": null,
+      "1y": null
+    },
     "latest": {
       "version": "2.4.0",
       "commit_sha": "3eedb1ad54a487ab7dc8e422791354d5135800c0",
@@ -180,5 +186,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxNjHAAKCRB+wDprTCI0\nzvRaAQCY8eU36WV1oF/lcjfqnK2+VT3CN2U7F4oLAVAq/M62uAD9Gk49IuoOyHYo\n08HK7s2TnQIBBV9Sw8o16MMOi3fdYg0=\n=LmP6\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxhAAKCRB+wDprTCI0\nzrNsAQDAEWlqNRKwa0f5sEDO6L3UWKb5LqPBA3BMnaN2V1kwHwEA5aoLWNofq/Db\nU9kucWOoy/ZslJR8GVmDICEjaA5iUg8=\n=ENjc\n-----END PGP SIGNATURE-----"
 }

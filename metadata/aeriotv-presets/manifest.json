@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:04:19Z",
+  "generated_at": "2026-12-05T15:43:47Z",
   "manifest": {
     "slug": "aeriotv-presets",
     "name": "AerioTV Presets",
@@ -13,6 +13,12 @@
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-13T20:03:24Z",
     "download_count": 101,
+    "download_stats": {
+      "7d": null,
+      "30d": null,
+      "90d": null,
+      "1y": null
+    },
     "latest": {
       "version": "0.0.8",
       "commit_sha": "221dcd559adc08adc8019630368a45cbcbfdf7e4",
@@ -138,5 +144,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxNjFgAKCRB+wDprTCI0\nzjztAP97KVlaXaclzRymvbvKT23hs1rn8mZhQEWiFfICg8KUpwEAxSihigrUdiDg\n9vVnXcAD74FBMR8KYyBGLyiYbfK8awQ=\n=iEUx\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxfgAKCRB+wDprTCI0\nzmqNAQC77LYgmjNYs6GwCWDIXB2N0a0a+JJH27RUKJYjwZS/QgD+PD7xdHWE/9Tm\n7Popi5ZSYiInVHH8iRZLVKYgKf0qxwM=\n=kbDG\n-----END PGP SIGNATURE-----"
 }

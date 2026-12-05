@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T13:05:28Z",
+  "generated_at": "2026-12-05T15:43:47Z",
   "manifest": {
     "slug": "iptv-checker",
     "name": "IPTV Checker",
@@ -12,7 +12,13 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-05T13:04:46Z",
-    "download_count": 4229,
+    "download_count": 8638,
+    "download_stats": {
+      "7d": null,
+      "30d": null,
+      "90d": null,
+      "1y": null
+    },
     "latest": {
       "version": "1.26.3391240",
       "commit_sha": "ab815f2d31b72bacb6e25c1a63197e1c1657039d",
@@ -28,7 +34,7 @@
       "latest_url": "iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip",
       "url": "iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip",
       "size": 440,
-      "download_count": 0
+      "download_count": 18
     },
     "versions": [
       {
@@ -44,7 +50,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3391240/iptv_checker-v1.26.3391240.zip",
         "url": "iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip",
         "size": 440,
-        "download_count": 0
+        "download_count": 18
       },
       {
         "version": "1.26.3302104",
@@ -59,7 +65,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3302104/iptv_checker-v1.26.3302104.zip",
         "url": "iptv-checker-1.26.3302104/iptv-checker-1.26.3302104.zip",
         "size": 438,
-        "download_count": 735
+        "download_count": 737
       },
       {
         "version": "1.26.3301646",
@@ -183,5 +189,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQMHgAKCRB+wDprTCI0\nzs/wAPwOtgmr9Ffl+18Edv+xCT83DWGJ2otB0D1CczY/ym+EXAEAhYn84TYX3Lsv\nHiA8fl0Gc9J95mTvObH6XTn3GrcIQw0=\n=RwmF\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxgwAKCRB+wDprTCI0\nzoDDAP90NiDd9ZLBlLIq9/zeZwh5tnv89Ecifq93JyVhf5Y17QEAvgdpD9T1+s0T\njbAn3QDAF75/sT2w+4S8OSJqYC5yJgo=\n=vXGi\n-----END PGP SIGNATURE-----"
 }

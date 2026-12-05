@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T13:05:28Z",
+  "generated_at": "2026-12-05T15:43:47Z",
   "manifest": {
     "slug": "dispatcharr-ranked-matchups",
     "name": "Ranked Matchups (Top Games)",
@@ -13,7 +13,13 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-26T15:15:23Z",
-    "download_count": 1055,
+    "download_count": 1333,
+    "download_stats": {
+      "7d": null,
+      "30d": null,
+      "90d": null,
+      "1y": null
+    },
     "latest": {
       "version": "2.0.2",
       "commit_sha": "56f9fa53c013cb8b121114aac980da83bbf92c69",
@@ -177,5 +183,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQMHAAKCRB+wDprTCI0\nztKPAP47JQ4Y/bn7ZmCI2F85vkvM6P2aMs8R6eQaOcudzoZ6JgEA5yGj+5zxn6Zf\neynaQErUXMeMgTcIUtlZbrE4Ss4Fxgs=\n=OtyS\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxgQAKCRB+wDprTCI0\nzlGyAQDCnuvosQBuh7+MaEQ2S2n/P1uS/g/x7MLSDm6hnsnXtwD/QmWT8DFI24P2\nHvfq+ve4lm6NdykWIuEHgk7bRSqFWQU=\n=USxB\n-----END PGP SIGNATURE-----"
 }

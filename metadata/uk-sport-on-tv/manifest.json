@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T13:05:28Z",
+  "generated_at": "2026-12-05T15:43:47Z",
   "manifest": {
     "slug": "uk-sport-on-tv",
     "name": "UK Sport on TV",
@@ -12,7 +12,13 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-12T12:07:43-05:00",
-    "download_count": 115,
+    "download_count": 117,
+    "download_stats": {
+      "7d": null,
+      "30d": null,
+      "90d": null,
+      "1y": null
+    },
     "latest": {
       "version": "0.3.0",
       "commit_sha": "b7fef30cae184337cd5ac0ea7337ed101c1c63e6",
@@ -28,7 +34,7 @@
       "latest_url": "uk-sport-on-tv-0.3.0/uk-sport-on-tv-0.3.0.zip",
       "url": "uk-sport-on-tv-0.3.0/uk-sport-on-tv-0.3.0.zip",
       "size": 12,
-      "download_count": 115
+      "download_count": 117
     },
     "versions": [
       {
@@ -43,9 +49,9 @@
         "source_url": "https://github.com/petebutty/uk-sport-on-tv/releases/download/v0.3.0/uk-sport-on-tv-0.3.0.zip",
         "url": "uk-sport-on-tv-0.3.0/uk-sport-on-tv-0.3.0.zip",
         "size": 12,
-        "download_count": 115
+        "download_count": 117
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQMIQAKCRB+wDprTCI0\nzjITAQCegzX4F7I5IYVTKAaA8KMO9WDMkoQpCrSbwt2tscmAnAD/VOUUee7fA8M6\nD6qaL9innK1Vpqcn0bzGpT7OHiePDgs=\n=QN1G\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxiAAKCRB+wDprTCI0\nzrCdAP4gSepYcevZmhVI/pVBVuOCEtt9PxH0AH0HxWs1NUEZVgEAlFy4K+7dNU0O\nDxQ4/kPNWg/lB+5nFhP2fGhkvRqYowI=\n=WHVn\n-----END PGP SIGNATURE-----"
 }

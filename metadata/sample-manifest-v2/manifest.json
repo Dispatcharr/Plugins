@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-29T13:40:52Z",
+  "generated_at": "2026-12-05T15:43:47Z",
   "manifest": {
     "slug": "sample-manifest-v2",
     "name": "Manifest v2 Example",
@@ -13,6 +13,12 @@
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-10-22T19:01:08-04:00",
     "download_count": 2,
+    "download_stats": {
+      "7d": null,
+      "30d": null,
+      "90d": null,
+      "1y": null
+    },
     "latest": {
       "version": "1.0.0",
       "commit_sha": "f01f575bc5179f37597415b9ad1e496307b845d1",
@@ -46,5 +52,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCauNM7gAKCRB+wDprTCI0\nzh6CAQCESDLaNNYzc+GDGinKrlwfxxomGThK9Ux3tfvw5TGywQD/RNm7m5haFLqg\nxEgnqR77xJW5lI2aDKZ/RMMI21FZ6QI=\n=ssra\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxhQAKCRB+wDprTCI0\nznKmAQCLdxrK1w8ISVnGmK4wsZmxu9hOkbzwaISlaQ8czzYSEwEAwC8uDI1WLY6U\nRUvjiG31wnqmCh5cy9vBaYZfm1OQZgA=\n=OgUr\n-----END PGP SIGNATURE-----"
 }

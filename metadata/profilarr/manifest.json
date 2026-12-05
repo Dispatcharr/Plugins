@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T13:05:28Z",
+  "generated_at": "2026-12-05T15:43:47Z",
   "manifest": {
     "slug": "profilarr",
     "name": "Profilarr",
@@ -16,6 +16,12 @@
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-09-24T04:31:02Z",
     "download_count": 745,
+    "download_stats": {
+      "7d": null,
+      "30d": null,
+      "90d": null,
+      "1y": null
+    },
     "latest": {
       "version": "2.1.6",
       "commit_sha": "f5a6a0bd3da24796156d458289cd813bf713e9d6",
@@ -176,5 +182,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQMHwAKCRB+wDprTCI0\nzsW8AQDpvLjMD66MIVeXaALjjE+U/WkSjpn3m8/Z1nc/6THC8gEAo/eyVSK6b7G8\nkABNZAwJGUeSY9IWSsRerZZGibRM2A0=\n=CNeH\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxhQAKCRB+wDprTCI0\nztQ7AQCT7mi6U7CIeh6zqHH+Pq3RkCplBYVyk71saHB5c2/+qgD9FoVuq8BLPIZe\n11IYVKnVHH6L4YB30QGV/J3nr0KNawA=\n=V19D\n-----END PGP SIGNATURE-----"
 }
