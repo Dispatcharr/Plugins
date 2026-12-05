@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:20:15Z",
+  "generated_at": "2026-12-05T01:04:19Z",
   "manifest": {
     "slug": "reservoarr",
     "name": "reservoarr",
@@ -14,26 +14,41 @@
     "repo_url": "https://github.com/brko7/reservoarr",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-11-08T02:28:52Z",
-    "download_count": 1976,
+    "last_updated": "2026-12-05T01:03:41Z",
+    "download_count": 1800,
     "latest": {
-      "version": "6.8.0",
-      "commit_sha": "523fbc98ab92211c19c35f0f20b16f53ece9d6bc",
-      "commit_sha_short": "523fbc9",
-      "changelog": "530",
-      "build_timestamp": "2026-11-08T02:29:15Z",
-      "last_updated": "2026-11-08T02:28:52Z",
-      "checksum_md5": "df146465205796e0cbdf00556513a577",
-      "checksum_sha256": "fd3cce52f6c3d0d9cd0f4d1071aadc8038260c17693a2640f377c79abd9965c0",
+      "version": "6.9.0",
+      "commit_sha": "fd390c44c313420f7aafe18294642b9404cafdcb",
+      "commit_sha_short": "fd390c4",
+      "changelog": "668",
+      "build_timestamp": "2026-12-05T01:04:07Z",
+      "last_updated": "2026-12-05T01:03:41Z",
+      "checksum_md5": "1ef6e4e80f9059df242e8f51200bc281",
+      "checksum_sha256": "3469d84ef54ba5269cf57824d478a643fb21b713cac00e401bfc5a07a201d675",
       "min_dispatcharr_version": "v0.25.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.8.0/reservoarr-6.8.0.zip",
-      "latest_url": "reservoarr-6.8.0/reservoarr-6.8.0.zip",
-      "url": "reservoarr-6.8.0/reservoarr-6.8.0.zip",
-      "size": 53,
-      "download_count": 694
+      "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.9.0/reservoarr-6.9.0.zip",
+      "latest_url": "reservoarr-6.9.0/reservoarr-6.9.0.zip",
+      "url": "reservoarr-6.9.0/reservoarr-6.9.0.zip",
+      "size": 56,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "6.9.0",
+        "commit_sha": "fd390c44c313420f7aafe18294642b9404cafdcb",
+        "commit_sha_short": "fd390c4",
+        "changelog": "668",
+        "build_timestamp": "2026-12-05T01:04:07Z",
+        "last_updated": "2026-12-05T01:03:41Z",
+        "checksum_md5": "1ef6e4e80f9059df242e8f51200bc281",
+        "checksum_sha256": "3469d84ef54ba5269cf57824d478a643fb21b713cac00e401bfc5a07a201d675",
+        "min_dispatcharr_version": "v0.25.0",
+        "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.9.0/reservoarr-6.9.0.zip",
+        "url": "reservoarr-6.9.0/reservoarr-6.9.0.zip",
+        "size": 56,
+        "download_count": 0
+      },
       {
         "version": "6.8.0",
         "commit_sha": "523fbc98ab92211c19c35f0f20b16f53ece9d6bc",
@@ -47,7 +62,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.8.0/reservoarr-6.8.0.zip",
         "url": "reservoarr-6.8.0/reservoarr-6.8.0.zip",
         "size": 53,
-        "download_count": 694
+        "download_count": 714
       },
       {
         "version": "6.7.0",
@@ -168,23 +183,8 @@
         "url": "reservoarr-6.3.9/reservoarr-6.3.9.zip",
         "size": 40,
         "download_count": 15
-      },
-      {
-        "version": "6.3.8",
-        "commit_sha": "b3756ca44380c1fd3e33a6c2ada26e6705725144",
-        "commit_sha_short": "b3756ca",
-        "changelog": "396",
-        "build_timestamp": "2026-10-07T12:55:14Z",
-        "last_updated": "2026-10-07T12:54:47Z",
-        "checksum_md5": "c984b43f8b6b80d27bfd0a9eecb8eb20",
-        "checksum_sha256": "bc2e5222cea3da65b114dee414befef854e989db6cb4f51e42f06327866a1442",
-        "min_dispatcharr_version": "v0.25.0",
-        "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.3.8/reservoarr-6.3.8.zip",
-        "url": "reservoarr-6.3.8/reservoarr-6.3.8.zip",
-        "size": 40,
-        "download_count": 196
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxGk2AAKCRB+wDprTCI0\nzr//AQDvYkTt6+y27GTEXtBRRtP68bgsQceHLw9E18PPWYVYbwEA+SDxwm3dME9z\nDXawN2o0FODnFflXW4SIE45rScBrOwE=\n=p2kp\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxNjHAAKCRB+wDprTCI0\nznidAPwPh1ojTVYRXb+MjVkHhpoSARhF+5vQU9A9uio6uTwr1gD/W9FE46P4KzbZ\nBN4h9Pu9sjEt9TWqnfmBM+qrzAAaSgQ=\n=toyM\n-----END PGP SIGNATURE-----"
 }

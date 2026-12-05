@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:20:15Z",
+  "generated_at": "2026-12-05T01:04:19Z",
   "manifest": {
     "slug": "event-channel-managarr",
     "name": "Event Channel Managarr",
@@ -15,7 +15,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-28T20:18:38Z",
-    "download_count": 2007,
+    "download_count": 2050,
     "latest": {
       "version": "1.26.3321948",
       "commit_sha": "d7a97e044a7fd11d7203c69e2888358244282c32",
@@ -31,7 +31,7 @@
       "latest_url": "event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip",
       "url": "event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip",
       "size": 292,
-      "download_count": 205
+      "download_count": 247
     },
     "versions": [
       {
@@ -47,7 +47,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3321948/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip",
         "size": 292,
-        "download_count": 205
+        "download_count": 247
       },
       {
         "version": "1.26.3302104",
@@ -62,7 +62,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3302104/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3302104/event-channel-managarr-1.26.3302104.zip",
         "size": 290,
-        "download_count": 121
+        "download_count": 122
       },
       {
         "version": "1.26.3301557",
@@ -186,5 +186,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxGk1gAKCRB+wDprTCI0\nznB8AP9H96B28yOEVcjXLmK47qgAN+XI5oWSMNV8YeTW/35rqwEAwXHrJpTfeLAo\nDXR8Unq8csauNfGTHeUBOsw7mLqUDAs=\n=CQzf\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxNjGgAKCRB+wDprTCI0\nznhlAQCF0gwMiAsZwP9uZV2AOGrzcJ3Fb0gyvh63vAvDR66j/QD+PnHp355sMPrJ\ntB2wMgenJ9FJN5LI2lEZS040VS1KmA0=\n=y4zY\n-----END PGP SIGNATURE-----"
 }

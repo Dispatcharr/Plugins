@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:20:15Z",
+  "generated_at": "2026-12-05T01:04:19Z",
   "manifest": {
     "slug": "pirate-weatharr-station",
     "name": "PWS - Pirate Weatharr Station",
@@ -12,7 +12,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-10-06T08:09:42Z",
-    "download_count": 1320,
+    "download_count": 1322,
     "latest": {
       "version": "1.6.0",
       "commit_sha": "c2e3d69ab46b4bfc91ed80ae219cb234a7c7c60c",
@@ -28,7 +28,7 @@
       "latest_url": "pirate-weatharr-station-1.6.0/pirate-weatharr-station-1.6.0.zip",
       "url": "pirate-weatharr-station-1.6.0/pirate-weatharr-station-1.6.0.zip",
       "size": 35837,
-      "download_count": 504
+      "download_count": 506
     },
     "versions": [
       {
@@ -43,7 +43,7 @@
         "source_url": "https://github.com/dexdeadly/pirate-weatharr-station/releases/download/v1.6.0/pirate-weatharr-station-1.6.0.zip",
         "url": "pirate-weatharr-station-1.6.0/pirate-weatharr-station-1.6.0.zip",
         "size": 35837,
-        "download_count": 504
+        "download_count": 506
       },
       {
         "version": "1.5.1",
@@ -103,5 +103,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxGk2AAKCRB+wDprTCI0\nzhtDAQCwXwli338fwzbE22eBOvBZx/OMSjWnYkiHYBa8KHKf0QD8DPjQMMacDkc7\nQ4KBATdJtXj/GwaGrFRfK51ByCSN+w0=\n=HRcL\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxNjHAAKCRB+wDprTCI0\nzvd8AQCEbYHs7HesLDjj2UsRKHXK42ipTBm+cZgS7B8/XsoQBAEAla9Wwg2+PYi+\nIk9K9fMhUtvv3RrAUruY0EjcY3L9SgM=\n=Ua0T\n-----END PGP SIGNATURE-----"
 }

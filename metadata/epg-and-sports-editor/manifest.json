@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:20:15Z",
+  "generated_at": "2026-12-05T01:04:19Z",
   "manifest": {
     "slug": "epg-and-sports-editor",
     "name": "EPG & Sports Editor",
@@ -12,7 +12,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-03T17:19:31Z",
-    "download_count": 459,
+    "download_count": 504,
     "latest": {
       "version": "0.6.07",
       "commit_sha": "bf97a4da31bfed0dee469ce8c77b64a9d02da7a9",
@@ -28,7 +28,7 @@
       "latest_url": "epg-and-sports-editor-0.6.07/epg-and-sports-editor-0.6.07.zip",
       "url": "epg-and-sports-editor-0.6.07/epg-and-sports-editor-0.6.07.zip",
       "size": 192,
-      "download_count": 0
+      "download_count": 44
     },
     "versions": [
       {
@@ -44,7 +44,7 @@
         "source_url": "https://github.com/jstevenscl/epg-and-sports-editor/releases/download/v0.6.07/epg-and-sports-editor-v0.6.07.zip",
         "url": "epg-and-sports-editor-0.6.07/epg-and-sports-editor-0.6.07.zip",
         "size": 192,
-        "download_count": 0
+        "download_count": 44
       },
       {
         "version": "0.6.06",
@@ -59,7 +59,7 @@
         "source_url": "https://github.com/jstevenscl/epg-and-sports-editor/releases/download/v0.6.06/epg-and-sports-editor-v0.6.06.zip",
         "url": "epg-and-sports-editor-0.6.06/epg-and-sports-editor-0.6.06.zip",
         "size": 192,
-        "download_count": 133
+        "download_count": 134
       },
       {
         "version": "0.6.05",
@@ -181,5 +181,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxGk1QAKCRB+wDprTCI0\nzoWoAQDXEgY0CgzamtELFwbnj8ddcHe0NGCWpd0Rl7Tos2BV3QD7B5IJh38CFSkH\n4bVLJ/GH6HZKxSgtmrp09hlqz0S0mw8=\n=o4l3\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxNjGQAKCRB+wDprTCI0\nziplAQCkNEKZPskC4uCgV+nzGAxu41pBZb4vRWDJWvAXDy0gJgD/WsXQpyAhHr/2\nGixuZpa4AZKsravyEW2cwL50ZJ1ngwM=\n=of8z\n-----END PGP SIGNATURE-----"
 }
