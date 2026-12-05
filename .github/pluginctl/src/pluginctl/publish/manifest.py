@@ -101,7 +101,8 @@ def build_plugin_entry(plugin_raw: dict, plugin_name: str, latest_url: str,
                         download_count: Optional[int] = None,
                         latest_download_count: Optional[int] = None,
                         min_da: Optional[str] = None,
-                        max_da: Optional[str] = None) -> dict:
+                        max_da: Optional[str] = None,
+                        download_stats: Optional[dict] = None) -> dict:
     """Per-plugin manifest ``.manifest`` payload (metadata/<slug>/manifest.json)."""
     def g(key):
         return plugin_raw.get(key)
@@ -137,6 +138,7 @@ def build_plugin_entry(plugin_raw: dict, plugin_name: str, latest_url: str,
         "registry_name": registry_name,
         "last_updated": latest_metadata.get("last_updated") if latest_metadata else None,
         "download_count": download_count,
+        "download_stats": download_stats,
         "latest": latest,
         "versions": versioned_zips,
     })
@@ -151,7 +153,8 @@ def build_root_entry(plugin_raw: dict, plugin_name: str, latest_metadata: dict,
                        latest_size_kb, min_da: str, max_da: str,
                        latest_url: str, manifest_url: str,
                        ai_assisted_disclosed: bool = False,
-                       download_count: Optional[int] = None) -> dict:
+                       download_count: Optional[int] = None,
+                       download_stats: Optional[dict] = None) -> dict:
     """Compact entry for the root manifest's ``plugins[]``."""
     license_id = plugin_raw.get("license") or ""
     return drop_none({
@@ -165,6 +168,7 @@ def build_root_entry(plugin_raw: dict, plugin_name: str, latest_metadata: dict,
         "deprecated": True if plugin_raw.get("deprecated") is True else None,
         "last_updated": latest_metadata.get("last_updated") if latest_metadata else None,
         "download_count": download_count,
+        "download_stats": download_stats,
         "latest_version": latest_metadata.get("version") if latest_metadata else None,
         "latest_changelog": latest_metadata.get("changelog") if latest_metadata else None,
         "latest_md5": latest_metadata.get("checksum_md5") if latest_metadata else None,
@@ -340,7 +344,7 @@ def strip_signatures() -> None:
 
 
 def generate(source_branch: str, releases_branch: str, repository: str,
-             build_meta_dir: str) -> int:
+             build_meta_dir: str, download_context: Optional[dict] = None) -> int:
     """Full generate-manifest.sh: per-plugin manifests, root manifest, signing."""
     import glob
     from ..core import actions, gh
@@ -369,11 +373,11 @@ def generate(source_branch: str, releases_branch: str, repository: str,
         elif key_id and not signing_failed and not sig_is_current(path, key_id):
             maybe_sign(path)
 
+    from . import downloads
+    if download_context is None:
+        download_context = downloads.collect(repository)
     releases = gh.release_list(repository)
-    release_download_counts = (
-        gh.release_download_counts(repository)
-        if feature_flags.MANIFEST_DOWNLOAD_TOTALS else {}
-    )
+    release_download_counts = download_context["counts"]
     root_entries: list[dict] = []
     plugin_count = 0
     changelog_numbers: dict[str, Optional[str]] = {}
@@ -411,9 +415,11 @@ def generate(source_branch: str, releases_branch: str, repository: str,
 
         prefix = f"{plugin_name}-"
         stable_tags = [str(release["tag"]) for release in releases
-                       if str(release["tag"]).startswith(prefix) and not release.get("prerelease")]
+                       if downloads.plugin_for_tag(str(release["tag"])) == plugin_name
+                       and not release.get("prerelease")]
         prerelease_tags = [str(release["tag"]) for release in releases
-                           if str(release["tag"]).startswith(prefix) and release.get("prerelease")]
+                           if downloads.plugin_for_tag(str(release["tag"])) == plugin_name
+                           and release.get("prerelease")]
         tags = versioned_tags(stable_tags, plugin_name) + sorted(prerelease_tags)
 
         versioned_zips: list[dict] = []
@@ -421,7 +427,14 @@ def generate(source_branch: str, releases_branch: str, repository: str,
         latest_zip_version = ""
         latest_size_kb = 0
         latest_size_set = False
-        plugin_download_count = 0
+        plugin_history = download_context["ledger"]["plugins"].get(plugin_name)
+        plugin_download_count = downloads.total(plugin_history) if plugin_history else 0
+        plugin_download_stats = (downloads.statistics(plugin_history) if plugin_history else
+                                 dict.fromkeys(downloads.WINDOWS))
+        manifest_download_count = (plugin_download_count
+                                   if feature_flags.MANIFEST_DOWNLOAD_TOTALS else None)
+        manifest_download_stats = (plugin_download_stats
+                                   if feature_flags.MANIFEST_DOWNLOAD_TOTALS else None)
         latest_download_count = None
 
         for release_tag in tags:
@@ -432,8 +445,6 @@ def generate(source_branch: str, releases_branch: str, repository: str,
                 release_download_counts.get(release_tag, 0)
                 if feature_flags.MANIFEST_DOWNLOAD_TOTALS else None
             )
-            if download_count is not None:
-                plugin_download_count += download_count
 
             metadata: dict = {}
             fresh = os.path.join(build_meta_dir, plugin_key, f"{plugin_key}-{canonical_version}.json")
@@ -477,12 +488,11 @@ def generate(source_branch: str, releases_branch: str, repository: str,
 
         versioned_zips = override_current_min_max(versioned_zips, current_version, min_da, max_da)
 
-        plugin_entry = build_plugin_entry(raw, plugin_name, latest_url, registry_url,
-                                           registry_name, versioned_zips, latest_metadata,
-                                            latest_size_kb, ai_assisted_disclosed,
-                                            (plugin_download_count
-                                             if feature_flags.MANIFEST_DOWNLOAD_TOTALS else None),
-                                            latest_download_count, min_da, max_da)
+        plugin_entry = build_plugin_entry(
+            raw, plugin_name, latest_url, registry_url, registry_name,
+            versioned_zips, latest_metadata, latest_size_kb, ai_assisted_disclosed,
+            download_count=manifest_download_count, latest_download_count=latest_download_count,
+            min_da=min_da, max_da=max_da, download_stats=manifest_download_stats)
         written = write_manifest_if_changed(existing_manifest_file, plugin_entry, generated_at)
         sign_if_needed(existing_manifest_file, written)
 
@@ -492,12 +502,10 @@ def generate(source_branch: str, releases_branch: str, repository: str,
         manifest_url = (f"metadata/{plugin_name}/manifest.json"
                         if feature_flags.SPLIT_MANIFEST_BASE_URLS
                         else f"{raw_releases_url}/metadata/{plugin_name}/manifest.json")
-        root_entries.append(build_root_entry(raw, plugin_name, latest_metadata,
-                                               latest_size_kb, min_da, max_da,
-                                               latest_url, manifest_url,
-                                               ai_assisted_disclosed,
-                                               (plugin_download_count
-                                                if feature_flags.MANIFEST_DOWNLOAD_TOTALS else None)))
+        root_entries.append(build_root_entry(
+            raw, plugin_name, latest_metadata, latest_size_kb, min_da, max_da,
+            latest_url, manifest_url, ai_assisted_disclosed,
+            download_count=manifest_download_count, download_stats=manifest_download_stats))
         plugin_count += 1
 
     try:

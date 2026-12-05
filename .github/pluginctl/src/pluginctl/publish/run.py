@@ -15,7 +15,7 @@ import tempfile
 
 from ..core import actions
 from ..core.git import configure_identity, run as _git
-from . import cleanup, manifest, readmes, zips
+from . import cleanup, downloads, manifest, readmes, zips
 
 RELEASES_BRANCH = "releases"
 MAX_VERSIONED_ZIPS = 10
@@ -64,12 +64,16 @@ def run(source_branch: str) -> int:
         rc = zips.run(source_branch, repository, build_meta_dir)
         if rc != 0:
             return rc
+        # Save observations even when there are no releases to prune.
+        downloads.collect(repository)
         actions.log("\n=== Cleaning up old releases ===")
         rc = cleanup.run(repository, MAX_VERSIONED_ZIPS)
         if rc != 0:
             return rc
         actions.log("\n=== Generating manifests ===")
-        manifest.generate(source_branch, RELEASES_BRANCH, repository, build_meta_dir)
+        rc = manifest.generate(source_branch, RELEASES_BRANCH, repository, build_meta_dir)
+        if rc != 0:
+            return rc
         actions.log("\n=== Generating per-plugin READMEs ===")
         readmes.generate_plugin_readmes(source_branch, repository)
         actions.log("\n=== Generating releases README ===")
@@ -86,37 +90,43 @@ def _setup_releases_branch(repository, source_branch, token, remote,
     from ..core import gh
     branch_exists = _git("ls-remote", "--exit-code", "--heads", "origin",
                          RELEASES_BRANCH, check=False).returncode == 0
+    if branch_exists:
+        _checkout_existing()
+    else:
+        _orphan_init()
+    downloads.load(repository)
 
     if force_rebuild and force_plugin:
-        if branch_exists:
-            _checkout_existing()
-        else:
-            _orphan_init()
         actions.log(f"Targeted force rebuild: deleting GitHub Releases for {force_plugin}")
-        for tag in gh.release_list_tags(repository):
-            if tag.startswith(f"{force_plugin}-"):
-                gh.release_delete(tag, repository)
+        tags = [tag for tag in gh.release_list_tags(repository)
+                if downloads.plugin_for_tag(tag) == force_plugin]
+        if downloads.delete_releases(tags, repository) != 0:
+            raise RuntimeError(f"Could not delete releases for {force_plugin}")
         mf = f"metadata/{force_plugin}/manifest.json"
         if os.path.exists(mf):
             os.remove(mf)
     elif force_rebuild:
-        actions.log(f"Force rebuild requested - deleting all plugin GitHub Releases and resetting {RELEASES_BRANCH}.")
+        actions.log(f"Force rebuild requested: rebuilding releases while retaining download history.")
         _git("fetch", "origin", source_branch, check=False)
         _git("checkout", f"origin/{source_branch}", "--", "plugins", check=False)
         if os.path.isdir("plugins"):
             import glob
-            for plugin_dir in glob.glob("plugins/*/"):
-                pname = os.path.basename(plugin_dir.rstrip("/"))
-                for tag in gh.release_list_tags(repository):
-                    if tag.startswith(f"{pname}-"):
-                        gh.release_delete(tag, repository)
+            names = {os.path.basename(path.rstrip("/")) for path in glob.glob("plugins/*/")}
+            tags = [tag for tag in gh.release_list_tags(repository)
+                    if downloads.plugin_for_tag(tag) in names]
+            if downloads.delete_releases(tags, repository) != 0:
+                raise RuntimeError("Could not delete releases for rebuild")
             subprocess.run(["rm", "-rf", "plugins"], check=False)
-        _orphan_init(f"Initialize {RELEASES_BRANCH} branch (force rebuild)")
-        _git("push", "--force", remote, RELEASES_BRANCH)
-    elif branch_exists:
-        _checkout_existing()
-    else:
-        _orphan_init()
+        # Rebuild generated metadata in place. Never orphan away statistics/history.
+        if os.path.isdir("metadata"):
+            import shutil
+            for entry in os.scandir("metadata"):
+                if entry.path == str(downloads.LEDGER):
+                    continue
+                if entry.is_dir(follow_symlinks=False):
+                    shutil.rmtree(entry.path)
+                else:
+                    os.remove(entry.path)
 
 
 def _orphan_init(message: str = f"Initialize {RELEASES_BRANCH} branch") -> None:
@@ -127,7 +137,7 @@ def _orphan_init(message: str = f"Initialize {RELEASES_BRANCH} branch") -> None:
 
 def _checkout_existing() -> None:
     _git("checkout", RELEASES_BRANCH)
-    _git("pull", "origin", RELEASES_BRANCH, check=False)
+    _git("pull", "--ff-only", "origin", RELEASES_BRANCH)
 
 
 def _commit_and_push(repository, source_branch, remote) -> int:

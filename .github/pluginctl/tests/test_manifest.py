@@ -8,6 +8,13 @@ from pluginctl import capabilities, feature_flags
 from pluginctl.publish import manifest as m
 
 
+@pytest.fixture(autouse=True)
+def mock_download_observations(monkeypatch):
+    from pluginctl.publish import download_history
+    monkeypatch.setattr(download_history, "snapshots", lambda: iter(()))
+    monkeypatch.setattr(gh, "release_download_observations", lambda repo: [])
+
+
 META = {
     "version": "1.2.0",
     "commit_sha": "abcdef0",
@@ -521,10 +528,10 @@ def test_generate_emits_and_removes_download_totals_with_feature_flag(tmp_path, 
         {"tag": "demo-1.2.0", "prerelease": False},
         {"tag": "demo-1.1.0", "prerelease": False},
     ])
-    monkeypatch.setattr(gh, "release_download_counts", lambda repo: {
-        "demo-1.2.0": 8,
-        "demo-1.1.0": 3,
-    })
+    monkeypatch.setattr(gh, "release_download_observations", lambda repo: [
+        {"id": 1, "tag_name": "demo-1.2.0", "assets": [{"id": 10, "download_count": 8}]},
+        {"id": 2, "tag_name": "demo-1.1.0", "assets": [{"id": 20, "download_count": 3}]},
+    ])
     monkeypatch.setattr(gh, "commit_pull_number", lambda repo, sha: ("42", "https://example.test/pr/42"))
     monkeypatch.setattr(feature_flags, "MANIFEST_DOWNLOAD_TOTALS", True)
 
@@ -535,6 +542,10 @@ def test_generate_emits_and_removes_download_totals_with_feature_flag(tmp_path, 
     assert plugin["latest"]["download_count"] == 8
     assert [entry["download_count"] for entry in plugin["versions"]] == [8, 3]
     assert root["plugins"][0]["download_count"] == 11
+    assert plugin["download_stats"] == {"7d": None, "30d": None, "90d": None, "1y": None}
+    assert root["plugins"][0]["download_stats"] == plugin["download_stats"]
+    assert "download_stats" not in plugin["latest"]
+    assert all("download_stats" not in entry for entry in plugin["versions"])
     assert [entry["changelog"] for entry in plugin["versions"]] == ["42", "42"]
     assert plugin["latest"]["changelog"] == "42"
     assert root["plugins"][0]["latest_changelog"] == "42"
@@ -544,11 +555,43 @@ def test_generate_emits_and_removes_download_totals_with_feature_flag(tmp_path, 
     plugin = json.loads((tmp_path / "metadata/demo/manifest.json").read_text(encoding="utf-8"))["manifest"]
     root = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))["manifest"]
     assert "download_count" not in plugin
+    assert "download_stats" not in plugin
     assert "download_count" not in plugin["latest"]
     assert all("download_count" not in entry for entry in plugin["versions"])
     assert "download_count" not in root["plugins"][0]
+    assert "download_stats" not in root["plugins"][0]
     assert root["plugins"][0]["latest_changelog"] == "42"
 
+
+def test_generate_lifetime_and_windows_survive_pruning(tmp_path, monkeypatch):
+    from pluginctl.publish import downloads as d
+
+    monkeypatch.chdir(tmp_path)
+    plugin_dir = tmp_path / "plugins/demo"
+    plugin_dir.mkdir(parents=True)
+    (plugin_dir / "plugin.json").write_text(json.dumps(PLUGIN_RAW))
+    old = [
+        {"id": 1, "tag_name": "demo-1.2.0", "assets": [{"id": 10, "download_count": 8}]},
+        {"id": 2, "tag_name": "demo-1.1.0", "assets": [{"id": 20, "download_count": 3}]},
+    ]
+    initial = {"schema_version": 1, "repository": "org/repo",
+               "observed_at": "2025-01-01T00:00:00Z", "plugins": {}}
+    d.save(d.merge(initial, old, "2025-01-01T00:00:00Z", {"demo"}))
+    monkeypatch.setattr(d, "timestamp", lambda: "2025-01-31T00:00:00Z")
+    monkeypatch.setattr(gh, "release_download_observations", lambda repo: [
+        {"id": 1, "tag_name": "demo-1.2.0", "assets": [{"id": 10, "download_count": 13}]},
+    ])
+    monkeypatch.setattr(gh, "release_list", lambda repo: [{"tag": "demo-1.2.0", "prerelease": False}])
+    monkeypatch.setattr(gh, "commit_pull_number", lambda *args: (None, None))
+    assert m.generate("main", "releases", "org/repo", "") == 0
+    plugin = json.loads((tmp_path / "metadata/demo/manifest.json").read_text())["manifest"]
+    root = json.loads((tmp_path / "manifest.json").read_text())["manifest"]["plugins"][0]
+    assert plugin["download_count"] == root["download_count"] == 16
+    assert plugin["download_stats"] == root["download_stats"] == {
+        "7d": None, "30d": 5, "90d": None, "1y": None,
+    }
+    assert len(plugin["versions"]) == 1
+    assert plugin["versions"][0]["download_count"] == 13
 
 def test_generate_emits_ai_assisted_for_history_evidence(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
