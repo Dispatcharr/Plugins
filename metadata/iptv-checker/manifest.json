@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:43:47Z",
+  "generated_at": "2026-12-06T06:51:40Z",
   "manifest": {
     "slug": "iptv-checker",
     "name": "IPTV Checker",
@@ -12,7 +12,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-05T13:04:46Z",
-    "download_count": 8638,
+    "download_count": 8742,
     "download_stats": {
       "7d": null,
       "30d": null,
@@ -34,7 +34,7 @@
       "latest_url": "iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip",
       "url": "iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip",
       "size": 440,
-      "download_count": 18
+      "download_count": 121
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3391240/iptv_checker-v1.26.3391240.zip",
         "url": "iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip",
         "size": 440,
-        "download_count": 18
+        "download_count": 121
       },
       {
         "version": "1.26.3302104",
@@ -65,7 +65,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3302104/iptv_checker-v1.26.3302104.zip",
         "url": "iptv-checker-1.26.3302104/iptv-checker-1.26.3302104.zip",
         "size": 438,
-        "download_count": 737
+        "download_count": 738
       },
       {
         "version": "1.26.3301646",
@@ -189,5 +189,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxgwAKCRB+wDprTCI0\nzoDDAP90NiDd9ZLBlLIq9/zeZwh5tnv89Ecifq93JyVhf5Y17QEAvgdpD9T1+s0T\njbAn3QDAF75/sT2w+4S8OSJqYC5yJgo=\n=vXGi\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxUGeQAKCRB+wDprTCI0\nzrpsAPkBC68QtSmKkf6PtJK/WJbEKSts3vPJSJ8P9E8c9Us3pAD9HHfXqQcVgLf6\nuwGEi+eD/WK2WtoEGOkAXL7LDsTqmA8=\n=BcmU\n-----END PGP SIGNATURE-----"
 }

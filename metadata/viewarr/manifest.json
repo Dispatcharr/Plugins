@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:43:47Z",
+  "generated_at": "2026-12-06T06:51:40Z",
   "manifest": {
     "slug": "viewarr",
     "name": "Viewarr",
@@ -12,7 +12,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-29T18:28:12-05:00",
-    "download_count": 40,
+    "download_count": 49,
     "download_stats": {
       "7d": null,
       "30d": null,
@@ -34,7 +34,7 @@
       "latest_url": "viewarr-0.6.14/viewarr-0.6.14.zip",
       "url": "viewarr-0.6.14/viewarr-0.6.14.zip",
       "size": 98,
-      "download_count": 40
+      "download_count": 49
     },
     "versions": [
       {
@@ -50,9 +50,9 @@
         "source_url": "https://github.com/petebutty/viewarr-plugin/releases/download/v0.6.14/viewarr-plugin-0.6.14.zip",
         "url": "viewarr-0.6.14/viewarr-0.6.14.zip",
         "size": 98,
-        "download_count": 40
+        "download_count": 49
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxiAAKCRB+wDprTCI0\nzkITAP0a2r85/kkP9veA4//YEWcrlpfUw2l4ZTndkX/jge0gAgD/QlQu9NpVDwP2\nqB5LNNyMZ98EKCBB0xp4cgyEzcdsMAI=\n=Oo6w\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxUGfgAKCRB+wDprTCI0\nztT6AQDXP+2A7T9XK7MRUfY15/Ri8nB2sg5d8enJcI59LrVhPwEAr5fi5my2Z5yX\nWYtlbJnxtLx7NbHrCUfjfGD+Ff544wk=\n=fe9N\n-----END PGP SIGNATURE-----"
 }
