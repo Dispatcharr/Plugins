@@ -28,7 +28,7 @@ This branch contains all published plugin releases.
 | [`Event Channel Managarr`](#event-channel-managarr) | `1.26.3321948` | PiratesIRC | MIT | Automates channel visibility by hiding channels without events and showing those with events, based on EPG data and channel names. Optionally manages dummy EPG for channels without real EPG. |
 | [`Gluetun Rotate`](#gluetun-rotate) | `0.6.0` | PilaScat | MIT | Moves Gluetun to another VPN server when the IPTV provider refuses the current exit address. |
 | [`Guide Watchdog`](#guide-watchdog) | `1.2.2` | funkasaur | MIT | Alerts by Telegram/email when an EPG source errors, stops refreshing or is about to run out of listings, or guide coverage drops; one alert when it starts, one when it clears. |
-| [`IPTV Checker`](#iptv-checker) | `1.26.3391240` | PiratesIRC | MIT | A Dispatcharr Plugin that goes through a playlist to check IPTV channels |
+| [`IPTV Checker`](#iptv-checker) | `1.26.3401200` | PiratesIRC | MIT | A Dispatcharr Plugin that goes through a playlist to check IPTV channels |
 | [`Lineuparr`](#lineuparr) | `1.26.3302148` | PiratesIRC | MIT | Mirror real-world provider channel lineups by creating channel groups, channels, and fuzzy-matching IPTV streams to them. |
 | [`Logo Library`](#logo-library) | `0.2.0` | sethwv | MIT | Assign channel logos from a catalog (like the tv-logo/tv-logos repo) using manual mappings or group-based automatic matching. |
 | [`M3U Expiration Notifier`](#m3u-expiration-notifier) | `1.0.0` | barryanderson | MIT | Checks your M3U account expiration dates on a schedule and emails you before (and when) they expire. |
@@ -377,7 +377,7 @@ Alerts by Telegram/email when an EPG source errors, stops refreshing or is about
 
 ### [IPTV Checker](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/iptv-checker/README.md)
 
-**Version:** `1.26.3391240` | **Author:** PiratesIRC | **Last Updated:** Dec 05 2026, 13:04 UTC
+**Version:** `1.26.3401200` | **Author:** PiratesIRC | **Last Updated:** Dec 06 2026, 12:33 UTC
 
 A Dispatcharr Plugin that goes through a playlist to check IPTV channels
 
@@ -386,10 +386,10 @@ A Dispatcharr Plugin that goes through a playlist to check IPTV channels
 ![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
 
 **Downloads:**
-- [Latest Release (`1.26.3391240`)](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip)
+- [Latest Release (`1.26.3401200`)](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3401200/iptv-checker-1.26.3401200.zip)
 - [All Versions (10 available)](./metadata/iptv-checker)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/iptv-checker) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/iptv-checker/README.md) | **Last Change:** [`ab815f2`](https://github.com/Dispatcharr/Plugins/commit/ab815f2d31b72bacb6e25c1a63197e1c1657039d)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/iptv-checker) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/iptv-checker/README.md) | **Last Change:** [`dc92307`](https://github.com/Dispatcharr/Plugins/commit/dc9230749c6a699aaf1b78608aa81adfcac8fd08)
 
 ---
 
@@ -881,4 +881,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 06 2026, 06:53 UTC*
+*Last updated: Dec 06 2026, 12:39 UTC*
