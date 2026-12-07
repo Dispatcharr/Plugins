@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T20:13:03Z",
+  "generated_at": "2026-12-07T07:22:48Z",
   "manifest": {
     "slug": "dustarr",
     "name": "Dustarr",
@@ -16,7 +16,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-26T18:25:48-05:00",
-    "download_count": 1131,
+    "download_count": 1140,
     "download_stats": {
       "7d": null,
       "30d": null,
@@ -38,7 +38,7 @@
       "latest_url": "dustarr-1.26.3302105/dustarr-1.26.3302105.zip",
       "url": "dustarr-1.26.3302105/dustarr-1.26.3302105.zip",
       "size": 151,
-      "download_count": 120
+      "download_count": 129
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Dustarr-Plugin/releases/download/1.26.3302105/Dustarr-1.26.3302105.zip",
         "url": "dustarr-1.26.3302105/dustarr-1.26.3302105.zip",
         "size": 151,
-        "download_count": 120
+        "download_count": 129
       },
       {
         "version": "1.26.3301548",
@@ -163,5 +163,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxXCTwAKCRB+wDprTCI0\nzrVSAP9Tcsoz/EE5hx3VI7za8ANAJaXLCyBUEQBQvSnyFQFxmAEAuLZBW8noxy7D\n3uX6fNdhlKqSSBgXD5YTdLQQ43Bo2w0=\n=Br05\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxZfSQAKCRB+wDprTCI0\nzi6MAQDPJLlE1w5hVY3sxva29JwvCMfkaPQDOuJrZ4BDiyZIewEA8RciUCFvDUMX\nU0FSK3gmFaD1/B61TYSriX+YlOtJdgE=\n=dNH+\n-----END PGP SIGNATURE-----"
 }
