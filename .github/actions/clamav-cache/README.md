@@ -5,9 +5,10 @@ packages and engine-compatible definitions, installs current ClamAV packages,
 and always runs `freshclam`, including after an exact cache hit. Restore failures
 fall back to local downloads. Install or update failures fail the job rather
 than scanning with definitions that could not be checked.
-The updater starts without sudo as the runner account and uses a runner-temporary
-log. Starting as root would let the configured `DatabaseOwner` drop privileges
-to `clamav`, which cannot traverse private runner-temporary directories.
+The cache stays in runner temp, but definitions are synchronized into
+`/var/lib/clamav` before updating and back only after success. `freshclam` uses
+the packaged database and log paths, compatible with Ubuntu's AppArmor profile
+and the `clamav` service account. No security profiles are disabled.
 
 The action never saves caches. PR scans explicitly use read-only cache access.
 Only the main-branch warming workflow publishes nonempty bounded payloads:

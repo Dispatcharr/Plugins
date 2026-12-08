@@ -88,11 +88,14 @@ runs:
         DEFINITIONS: ${{ steps.paths.outputs.definitions-path }}
       run: |
         sudo systemctl stop clamav-freshclam 2>/dev/null || true
-        sudo mkdir -p "$DEFINITIONS"
+        mkdir -p "$DEFINITIONS"
+        sudo mkdir -p /var/lib/clamav
+        # Use packaged paths allowed by Ubuntu's AppArmor profile.
+        sudo rsync -a --delete "$DEFINITIONS/" /var/lib/clamav/
+        sudo chown -R clamav:clamav /var/lib/clamav
+        sudo freshclam
+        sudo rsync -a --delete /var/lib/clamav/ "$DEFINITIONS/"
         sudo chown -R "$(id -u):$(id -g)" "$DEFINITIONS"
-        # Start unprivileged so DatabaseOwner cannot switch to the clamav account.
-        freshclam --datadir="$DEFINITIONS" \
-          --log="$RUNNER_TEMP/pluginctl-freshclam.log"
 
     - name: Bound cache payloads
       id: bounds

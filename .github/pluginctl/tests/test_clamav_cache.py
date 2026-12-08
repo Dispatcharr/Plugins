@@ -53,29 +53,29 @@ def test_consumers_cannot_publish():
 @pytest.mark.parametrize("exit_code", [0, 1])
 def test_freshclam_always_runs_and_failures_stop_preparation(tmp_path, exit_code):
     source = script(ACTION, "Check and update virus definitions")
-    # Reject privileged updater invocations and preserve freshclam's exit status.
+    # Record privileged operations without accessing system paths.
     source = f"""
     sudo() {{
+      printf '%s\\n' "$*" >> "$DEFINITIONS/commands"
       if [[ "$1" == freshclam ]]; then
-        return 99
+        return {exit_code}
       fi
       return 0
-    }}
-    freshclam() {{
-      printf '%s\\n' "$@" > "$DEFINITIONS/arguments"
-      echo called > "$DEFINITIONS/called"
-      return {exit_code}
     }}
     """ + source
     result, _ = run_script(
         tmp_path, source, DEFINITIONS=str(tmp_path), RUNNER_TEMP=str(tmp_path),
     )
-    assert (tmp_path / "called").exists()
-    arguments = (tmp_path / "arguments").read_text().splitlines()
-    assert not any(argument.startswith("--user") for argument in arguments)
-    assert f"--datadir={tmp_path}" in arguments
-    assert f"--log={tmp_path}/pluginctl-freshclam.log" in arguments
-    assert "clamav:clamav" not in source
+    commands = (tmp_path / "commands").read_text().splitlines()
+    assert f"rsync -a --delete {tmp_path}/ /var/lib/clamav/" in commands
+    assert "chown -R clamav:clamav /var/lib/clamav" in commands
+    assert "freshclam" in commands
+    assert commands.index("chown -R clamav:clamav /var/lib/clamav") < commands.index("freshclam")
+    copy_back = f"rsync -a --delete /var/lib/clamav/ {tmp_path}/"
+    assert (copy_back in commands) == (exit_code == 0)
+    if exit_code == 0:
+        assert commands.index("freshclam") < commands.index(copy_back)
+    assert "--datadir" not in source and "--log=" not in source
     assert result.returncode == exit_code
     assert "cache-hit" not in source
 
