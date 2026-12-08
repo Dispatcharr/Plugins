@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T19:01:51Z",
+  "generated_at": "2026-12-08T19:33:43Z",
   "manifest": {
     "slug": "twitcharr",
     "name": "Twitcharr",
@@ -14,8 +14,8 @@
     "repo_url": "https://github.com/eliasbruno124-dev/Twitcharr",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-08T18:58:02Z",
-    "download_count": 1340,
+    "last_updated": "2026-12-08T19:30:04Z",
+    "download_count": 1343,
     "download_stats": {
       "7d": null,
       "30d": null,
@@ -23,23 +23,37 @@
       "1y": null
     },
     "latest": {
-      "version": "1.4.0",
-      "commit_sha": "b22eb4e2f5ae42191b995a6713449e3e584e9224",
-      "commit_sha_short": "b22eb4e2",
-      "changelog": "679",
-      "build_timestamp": "2026-12-08T18:58:34Z",
-      "last_updated": "2026-12-08T18:58:02Z",
-      "checksum_md5": "0766fe88193d8848c38b4a1a3bd96141",
-      "checksum_sha256": "402e5d9f80b4324da941c6b2ab590442bfd5739b01011f0ed91a41e3252a1b41",
+      "version": "1.4.1",
+      "commit_sha": "f2c9ce76df35eebb492f6e68b3e8ac0ad0191b71",
+      "commit_sha_short": "f2c9ce76",
+      "changelog": "680",
+      "build_timestamp": "2026-12-08T19:30:32Z",
+      "last_updated": "2026-12-08T19:30:04Z",
+      "checksum_md5": "2ddb22ef184d1a1648ebcdd64cd3cffa",
+      "checksum_sha256": "9f1c52468d3028dbd06468cf625a4cba89f2e33aa3c686792792373786c92e84",
       "min_dispatcharr_version": "",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.4.0/twitcharr.zip",
-      "latest_url": "twitcharr-1.4.0/twitcharr-1.4.0.zip",
-      "url": "twitcharr-1.4.0/twitcharr-1.4.0.zip",
+      "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.4.1/twitcharr.zip",
+      "latest_url": "twitcharr-1.4.1/twitcharr-1.4.1.zip",
+      "url": "twitcharr-1.4.1/twitcharr-1.4.1.zip",
       "size": 605,
       "download_count": 0
     },
     "versions": [
+      {
+        "version": "1.4.1",
+        "commit_sha": "f2c9ce76df35eebb492f6e68b3e8ac0ad0191b71",
+        "commit_sha_short": "f2c9ce76",
+        "changelog": "680",
+        "build_timestamp": "2026-12-08T19:30:32Z",
+        "last_updated": "2026-12-08T19:30:04Z",
+        "checksum_md5": "2ddb22ef184d1a1648ebcdd64cd3cffa",
+        "checksum_sha256": "9f1c52468d3028dbd06468cf625a4cba89f2e33aa3c686792792373786c92e84",
+        "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.4.1/twitcharr.zip",
+        "url": "twitcharr-1.4.1/twitcharr-1.4.1.zip",
+        "size": 605,
+        "download_count": 0
+      },
       {
         "version": "1.4.0",
         "commit_sha": "b22eb4e2f5ae42191b995a6713449e3e584e9224",
@@ -52,7 +66,7 @@
         "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.4.0/twitcharr.zip",
         "url": "twitcharr-1.4.0/twitcharr-1.4.0.zip",
         "size": 605,
-        "download_count": 0
+        "download_count": 3
       },
       {
         "version": "1.3.9",
@@ -165,22 +179,8 @@
         "url": "twitcharr-1.3.2/twitcharr-1.3.2.zip",
         "size": 67,
         "download_count": 551
-      },
-      {
-        "version": "1.3.1",
-        "commit_sha": "e7c35b1506985c50d060ff8cb79e0c613129ea84",
-        "commit_sha_short": "e7c35b1",
-        "changelog": "140",
-        "build_timestamp": "2026-06-21T18:14:53Z",
-        "last_updated": "2026-06-21T14:14:16-04:00",
-        "checksum_md5": "09e3b557f19263ffee7b2add67d36c9b",
-        "checksum_sha256": "f8af7cbd7acf5d0c6cbef65d2daab87b3f9059d8716095dfca271cf4efa85998",
-        "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.3.1/twitcharr.zip",
-        "url": "twitcharr-1.3.1/twitcharr-1.3.1.zip",
-        "size": 59,
-        "download_count": 149
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxhUgAAKCRB+wDprTCI0\nzneGAQCu7vHAB8SPmV1NDCv1AcMghm9uxZkKm5sqmIiDpnN2fwEAmoOHZSyXPyZp\n1CCD3OflxXuCiNbucRKmap+m/b7XIAQ=\n=WyKb\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxhb9QAKCRB+wDprTCI0\nzrf8AQChB+euJaOvaNhO4E+k3fQNm6mwr6DOCzyzxyv0qyv0mgD+MYhytsegEqxf\nPY5fnpap89K5fPAso+AsavBZQt4TPgQ=\n=XfqR\n-----END PGP SIGNATURE-----"
 }

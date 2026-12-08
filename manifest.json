@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T19:01:51Z",
+  "generated_at": "2026-12-08T19:33:43Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -297,7 +297,7 @@
         "author": "jstevenscl",
         "license": "MIT",
         "last_updated": "2026-12-03T17:19:31Z",
-        "download_count": 2119,
+        "download_count": 2121,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -320,7 +320,7 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-11-28T21:25:38Z",
-        "download_count": 7796,
+        "download_count": 7797,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -411,7 +411,7 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-12-06T12:33:43Z",
-        "download_count": 9075,
+        "download_count": 9078,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -457,7 +457,7 @@
         "author": "sethwv",
         "license": "MIT",
         "last_updated": "2026-11-17T01:31:49Z",
-        "download_count": 278,
+        "download_count": 279,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -615,7 +615,7 @@
         "author": "brko7",
         "license": "MIT",
         "last_updated": "2026-12-08T11:06:37-05:00",
-        "download_count": 2990,
+        "download_count": 2992,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -638,7 +638,7 @@
         "author": "Tw1zT3d2four7",
         "license": "MIT",
         "last_updated": "2026-10-09T14:25:33Z",
-        "download_count": 343,
+        "download_count": 344,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -729,7 +729,7 @@
         "author": "funkasaur",
         "license": "MIT",
         "last_updated": "2026-11-21T12:40:21-05:00",
-        "download_count": 164,
+        "download_count": 166,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -841,19 +841,19 @@
         "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/twitcharr/manifest.json",
         "author": "eliasbruno124-dev",
         "license": "MIT",
-        "last_updated": "2026-12-08T18:58:02Z",
-        "download_count": 1340,
+        "last_updated": "2026-12-08T19:30:04Z",
+        "download_count": 1343,
         "download_stats": {
           "7d": null,
           "30d": null,
           "90d": null,
           "1y": null
         },
-        "latest_version": "1.4.0",
-        "latest_changelog": "679",
-        "latest_md5": "0766fe88193d8848c38b4a1a3bd96141",
-        "latest_sha256": "402e5d9f80b4324da941c6b2ab590442bfd5739b01011f0ed91a41e3252a1b41",
-        "latest_url": "twitcharr-1.4.0/twitcharr-1.4.0.zip",
+        "latest_version": "1.4.1",
+        "latest_changelog": "680",
+        "latest_md5": "2ddb22ef184d1a1648ebcdd64cd3cffa",
+        "latest_sha256": "9f1c52468d3028dbd06468cf625a4cba89f2e33aa3c686792792373786c92e84",
+        "latest_url": "twitcharr-1.4.1/twitcharr-1.4.1.zip",
         "latest_size": 605
       },
       {
@@ -976,7 +976,7 @@
         "author": "R3XCHRIS",
         "license": "MIT",
         "last_updated": "2026-10-05T21:29:03Z",
-        "download_count": 3892,
+        "download_count": 3893,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -1016,5 +1016,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxhUggAKCRB+wDprTCI0\nzr6xAP0YeUPGLkXs+1WDnVi4TYKZMj4a3H6lCsM5jsxuN+LvVgEA6GRWA2kY49kg\nwj4xECK31dyv27Cuvt5wumTF2BM2KQs=\n=qxYa\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxhb9gAKCRB+wDprTCI0\nzqb7AQD8GBhsKBkHRlikvaDo+L98zlHSy0OU02OIYhZ6SiVAgQEAzo0EAt6uXkMu\nF4djLGKhnJcRLDOaagQk6TA+PCS2tAg=\n=QIYT\n-----END PGP SIGNATURE-----"
 }
