@@ -34,14 +34,33 @@ LABELS = (
 
 
 def ensure(repo: str = "") -> bool:
-    """Create or update every managed label without touching unrelated labels."""
+    """Reconcile only changed managed labels, leaving unrelated labels alone."""
     repository = repo or os.environ.get("GH_REPO") or os.environ.get("GITHUB_REPOSITORY", "")
     if not repository:
         actions.error("No repository provided while ensuring labels.")
         return False
-    failed = [label.name for label in LABELS
-              if gh.label_create(label.name, label.color, label.description, repository) != 0]
+    existing = gh.repository_labels(repository)
+    if existing is None:
+        actions.error("Could not read a complete, valid repository label list.")
+        return False
+    by_name = {label["name"].casefold(): label for label in existing}
+    failed = []
+    changed = 0
+    for label in LABELS:
+        current = by_name.get(label.name.casefold())
+        if current is None:
+            result = gh.label_create(label.name, label.color, label.description, repository)
+        elif (current["name"] != label.name or current["color"].lower() != label.color.lower()
+              or (current["description"] or "") != label.description):
+            result = gh.label_edit(
+                current["name"], label.name, label.color, label.description, repository)
+        else:
+            continue
+        changed += 1
+        if result != 0:
+            failed.append(label.name)
     if failed:
         actions.error(f"Could not ensure labels: {', '.join(failed)}")
         return False
+    actions.log(f"Reconciled {len(LABELS)} managed labels; {changed} required updates.")
     return True

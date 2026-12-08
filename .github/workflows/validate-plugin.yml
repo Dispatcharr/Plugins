@@ -29,44 +29,15 @@ concurrency:
 
 jobs:
   # --------------------------------------------------------------------------
-  # Job 1: Reconcile labels before any PR automation uses them
-  # --------------------------------------------------------------------------
-  ensure-labels:
-    name: Prepare labels
-    if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Checkout config
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ github.event.pull_request.base.ref }}
-          fetch-depth: 1
-          sparse-checkout: .github
-          sparse-checkout-cone-mode: false
-
-      - name: GitHub App token
-        id: token
-        uses: ./.github/actions/gh-app-token
-        with:
-          app-id: ${{ vars.GH_APP_ID }}
-          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
-
-      - name: Ensure automation labels
-        env:
-          GH_TOKEN: ${{ steps.token.outputs.token }}
-          GH_REPO: ${{ github.repository }}
-        run: python -m pluginctl ensure-labels
-
-  # --------------------------------------------------------------------------
-  # Job 2: Detect which plugins changed and build the matrix (+ blacklist)
+  # Detect changed plugins and reconcile required labels before downstream jobs
   # --------------------------------------------------------------------------
   detect-changes:
     name: Detect changes
-    needs: [ensure-labels]
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      PYTHONPATH: ${{ github.workspace }}/_trusted/.github/pluginctl/src
     outputs:
       matrix: ${{ steps.detect.outputs.matrix }}
       plugin_count: ${{ steps.detect.outputs.plugin_count }}
@@ -81,32 +52,44 @@ jobs:
       has_updated_plugin: ${{ steps.detect.outputs.has_updated_plugin }}
       metadata_only: ${{ steps.detect.outputs.metadata_only }}
     steps:
-      # A local composite action must exist in the workspace before `uses:` can load it.
-      - name: Checkout trusted action
+      - name: Checkout trusted tooling
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: _trusted
           fetch-depth: 1
-          sparse-checkout: .github/actions/trusted-checkout
+          persist-credentials: false
+          sparse-checkout: |
+            .github/pluginctl
+            .github/actions/trusted-checkout
+            .github/actions/gh-app-token
           sparse-checkout-cone-mode: false
-
-      - name: Trusted checkout
-        uses: ./.github/actions/trusted-checkout
-        with:
-          base-ref: ${{ github.event.pull_request.base.ref }}
-          head-repo: ${{ github.event.pull_request.head.repo.full_name }}
-          head-sha: ${{ github.event.pull_request.head.sha }}
-          repository: ${{ github.repository }}
 
       - name: GitHub App token
         id: token
-        uses: ./.github/actions/gh-app-token
+        uses: ./_trusted/.github/actions/gh-app-token
         with:
           app-id: ${{ vars.GH_APP_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
+      - name: Ensure automation labels
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python -m pluginctl ensure-labels
+
+      - name: Trusted checkout
+        uses: ./_trusted/.github/actions/trusted-checkout
+        with:
+          base-ref: ${{ github.event.pull_request.base.ref }}
+          base-sha: ${{ github.event.pull_request.base.sha }}
+          head-repo: ${{ github.event.pull_request.head.repo.full_name }}
+          head-sha: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ github.repository }}
+
       - name: Detect changed plugins
         id: detect
+        working-directory: _source
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -120,7 +103,7 @@ jobs:
             --head-ref "$HEAD_REF"
 
   # --------------------------------------------------------------------------
-  # Job 3: Apply PR labels based on change classification
+  # Apply PR labels based on change classification
   # --------------------------------------------------------------------------
   label-pr:
     name: Apply PR labels
@@ -158,7 +141,7 @@ jobs:
             --close-pr "${{ needs.detect-changes.outputs.close_pr }}"
 
   # --------------------------------------------------------------------------
-  # Job 4: Validate PR title format
+  # Validate PR title format
   # --------------------------------------------------------------------------
   validate-title:
     name: Check title
@@ -191,7 +174,7 @@ jobs:
             --matrix '${{ needs.detect-changes.outputs.matrix }}'
 
   # --------------------------------------------------------------------------
-  # Job 5: CodeQL security and quality analysis (reusable workflow)
+  # CodeQL security analysis (reusable workflow)
   # --------------------------------------------------------------------------
   codeql-analyze:
     name: CodeQL
@@ -204,7 +187,7 @@ jobs:
       base_ref: ${{ github.event.pull_request.base.ref }}
 
   # --------------------------------------------------------------------------
-  # Job 6: ClamAV antivirus scan (reusable workflow)
+  # ClamAV antivirus scan (reusable workflow)
   # --------------------------------------------------------------------------
   clamav-scan:
     name: ClamAV
@@ -221,7 +204,7 @@ jobs:
       gh_app_private_key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
   # --------------------------------------------------------------------------
-  # Job 7: Tooling test suite (reusable workflow) for authorized repo updates
+  # Tooling test suite (reusable workflow) for authorized repo updates
   # --------------------------------------------------------------------------
   test-suite:
     name: Tooling tests
@@ -236,7 +219,7 @@ jobs:
       ref: refs/pull/${{ github.event.pull_request.number }}/merge
 
   # --------------------------------------------------------------------------
-  # Job 8: Validate each plugin in parallel via matrix
+  # Validate each plugin in parallel via matrix
   # --------------------------------------------------------------------------
   validate-plugin:
     name: Validate plugin (${{ matrix.plugin }})
@@ -244,37 +227,46 @@ jobs:
     if: needs.detect-changes.outputs.close_pr == 'false' && needs.detect-changes.outputs.skip_validation != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      PYTHONPATH: ${{ github.workspace }}/_trusted/.github/pluginctl/src
     strategy:
       fail-fast: false
       matrix:
         plugin: ${{ fromJson(needs.detect-changes.outputs.matrix) }}
     steps:
-      # A local composite action must exist in the workspace before `uses:` can load it.
-      - name: Checkout trusted action
+      - name: Checkout trusted tooling
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: _trusted
           fetch-depth: 1
-          sparse-checkout: .github/actions/trusted-checkout
+          persist-credentials: false
+          sparse-checkout: |
+            .github/pluginctl
+            .github/actions/trusted-checkout
+            .github/actions/gh-app-token
           sparse-checkout-cone-mode: false
 
       - name: Trusted checkout
-        uses: ./.github/actions/trusted-checkout
+        uses: ./_trusted/.github/actions/trusted-checkout
         with:
           base-ref: ${{ github.event.pull_request.base.ref }}
+          base-sha: ${{ github.event.pull_request.base.sha }}
           head-repo: ${{ github.event.pull_request.head.repo.full_name }}
           head-sha: ${{ github.event.pull_request.head.sha }}
           repository: ${{ github.repository }}
+          plugin: ${{ matrix.plugin }}
 
       - name: GitHub App token
         id: token
-        uses: ./.github/actions/gh-app-token
+        uses: ./_trusted/.github/actions/gh-app-token
         with:
           app-id: ${{ vars.GH_APP_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
       - name: Validate ${{ matrix.plugin }}
         id: validate
+        working-directory: _source
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -285,14 +277,14 @@ jobs:
             --author "${{ github.event.pull_request.user.login }}" \
             --base-ref "${{ github.event.pull_request.base.ref }}" \
             --out "${{ matrix.plugin }}.fragment.md"
-          echo "exit_code=$?" >> $GITHUB_OUTPUT
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
         continue-on-error: true
 
       - name: Upload report fragment
         uses: actions/upload-artifact@v7
         with:
           name: fragment-${{ matrix.plugin }}
-          path: ${{ matrix.plugin }}.fragment.md
+          path: _source/${{ matrix.plugin }}.fragment.md
           if-no-files-found: warn
 
       - name: Fail step if validation failed
@@ -300,7 +292,7 @@ jobs:
         run: exit 1
 
   # --------------------------------------------------------------------------
-  # Job 9: Aggregate all fragments, post PR comment, set final status
+  # Aggregate all fragments, post PR comment, set final status
   # --------------------------------------------------------------------------
   report:
     name: Report results
@@ -444,7 +436,7 @@ jobs:
           exit 1
 
   # --------------------------------------------------------------------------
-  # Job 10: Auto-close unauthorized PRs
+  # Auto-close unauthorized PRs
   # --------------------------------------------------------------------------
   close-unauthorized:
     name: Close unauthorized PR
@@ -485,7 +477,7 @@ jobs:
             --fragments-dir /dev/null
 
   # --------------------------------------------------------------------------
-  # Job 11: Gate, single fixed status check for branch protection rules
+  # Gate, single fixed status check for branch protection rules
   # --------------------------------------------------------------------------
   plugin-pr-check:
     name: Plugin PR Check

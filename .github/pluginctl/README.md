@@ -98,16 +98,29 @@ PYTHONPATH=.github/pluginctl/src python -m pluginctl \
 - `.github/workflows/_codeql-scan.yml` and `_clamav-scan.yml` are reusable
   *workflows* (whole jobs), called by `validate-plugin.yml`. They must live in
   `.github/workflows/` per GitHub; the `_` prefix marks them as internal.
-- Every `python -m pluginctl` step sets `PYTHONPATH=.github/pluginctl/src`. In
-  the CodeQL/ClamAV jobs the package is loaded from a separate base-branch
-  checkout (`_trusted/`) so fork code from the PR merge tree is never executed.
+- Root-level trusted jobs use `PYTHONPATH=.github/pluginctl/src`. Detection,
+  per-plugin validation, and CodeQL/ClamAV use an absolute path into `_trusted/`,
+  so PR-provided tooling is never imported.
+- Detection and per-plugin validation shallow-check out trusted tooling at the
+  event's base SHA into `_trusted/`. The trusted-checkout action puts PR plugin
+  data in `_source/`; validation workers materialize only their selected plugin.
+  Run detection/validation from `_source` and upload fragments from that directory.
+- Source history is retained for merge-base and version checks. The action fetches
+  the exact event base SHA once through a filtered `trusted-base` remote and
+  exposes it as `origin/<base-ref>` in `_source`. This alias is the pinned base
+  repository commit, not the fork's potentially different branch of the same name.
+  The separate promisor remote permits lazy reads of base-only metadata.
 
 ## Labels and auto-merge controls
 
-Run `python -m pluginctl ensure-labels --repo <owner/repo>` to create or update
-the labels used by pluginctl. The catalog mirrors the baseline labels from
-`Dispatcharr/Plugins` and adds workflow labels such as `Auto Merged`; it does
-not change unrelated labels.
+Run `python -m pluginctl ensure-labels --repo <owner/repo>` to reconcile the labels
+used by pluginctl. It reads all label pages, creates missing labels, and edits
+only changed managed names, colors, or descriptions. Color case alone does not
+cause a write. Failed or invalid listings fail without blind updates.
+The catalog mirrors the baseline labels from `Dispatcharr/Plugins` and adds
+workflow labels such as `Auto Merged`; unrelated labels are left untouched.
+Validation performs reconciliation inside detection, reusing its trusted
+checkout and GitHub App token rather than starting a separate preparation job.
 
 `AUTO_MERGE_UPDATES=true` enables automatic merging of eligible plugin updates.
 `AUTO_MERGE_BLACKLIST` is an optional, case-insensitive comma-separated list of

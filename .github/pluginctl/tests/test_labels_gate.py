@@ -44,6 +44,7 @@ def test_label_catalog_contains_required_automation_labels():
 
 def test_label_catalog_ensure_reconciles_all_labels(monkeypatch):
     calls = []
+    monkeypatch.setattr(label_catalog.gh, "repository_labels", lambda repo: [])
     monkeypatch.setattr(label_catalog.gh, "label_create",
                         lambda name, color, description, repo: calls.append((name, color, description, repo)) or 0)
     assert label_catalog.ensure("owner/repo")
