@@ -402,8 +402,8 @@ jobs:
           CODEQL_SANDBOX_BYPASS: ${{ needs.codeql-analyze.outputs.codeql_sandbox_bypass }}
           CODEQL_CAPABILITY_CONTRACT: ${{ needs.codeql-analyze.outputs.codeql_capability_contract }}
           CODEQL_CAPABILITY_INFO: ${{ needs.codeql-analyze.outputs.codeql_capability_contract_info }}
-          CODEQL_SANDBOX_DETECTED: ${{ needs.codeql-analyze.outputs.codeql_sandbox_bypass_detected }}
-          CODEQL_CAPABILITY_DETECTED: ${{ needs.codeql-analyze.outputs.codeql_capability_contract_detected }}
+          CODEQL_SANDBOX_REVIEW: ${{ needs.codeql-analyze.outputs.codeql_sandbox_bypass_review }}
+          CODEQL_CAPABILITY_REVIEW: ${{ needs.codeql-analyze.outputs.codeql_capability_contract_review }}
           HAS_NEW_PLUGIN: ${{ needs.detect-changes.outputs.has_new_plugin }}
           CODEQL_UNSCANNED_LANGS: ${{ needs.codeql-analyze.outputs.codeql_unscanned_langs }}
           CLAMAV_RESULT: ${{ needs.clamav-scan.outputs.clamav_status }}
@@ -530,7 +530,7 @@ jobs:
         run: python -m pluginctl gate
 
       - name: Request maintainer review after successful validation
-        if: success() && (needs.detect-changes.outputs.has_new_plugin == 'true' || needs.codeql-analyze.outputs.codeql_suppressed != '0' || needs.codeql-analyze.outputs.codeql_sandbox_bypass_detected != '0' || needs.codeql-analyze.outputs.codeql_capability_contract_detected != '0')
+        if: success() && (needs.detect-changes.outputs.has_new_plugin == 'true' || needs.codeql-analyze.outputs.codeql_suppressed > 0 || needs.codeql-analyze.outputs.codeql_sandbox_bypass_review > 0 || needs.codeql-analyze.outputs.codeql_capability_contract_review > 0)
         env:
           GH_TOKEN: ${{ steps.token.outputs.token || github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}

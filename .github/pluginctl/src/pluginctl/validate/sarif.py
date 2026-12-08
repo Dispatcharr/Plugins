@@ -26,6 +26,48 @@ ZWSP = "​"
 CAPABILITY_CONTRACT_PREFIX = "plugin/capability-contract/"
 SANDBOX_BYPASS_PREFIX = "plugin/sandbox-bypass/"
 
+
+def load_informational_rules(path: str) -> dict[str, str]:
+    """Read a mandatory trusted policy, rejecting ambiguous or broad entries."""
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"Duplicate policy key: {key}")
+            obj[key] = value
+        return obj
+
+    with open(path, encoding="utf-8") as fh:
+        entries = json.load(fh, object_pairs_hook=unique_object)
+    if not isinstance(entries, list):
+        raise ValueError("Informational policy must be a list")
+    policy = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or set(entry) != {"rule_id", "reason"}:
+            raise ValueError("Policy entries require rule_id and reason")
+        rule, reason = entry["rule_id"], entry["reason"]
+        if (not isinstance(rule, str) or not re.fullmatch(r"[A-Za-z0-9_./-]+", rule)
+                or "/" not in rule or not isinstance(reason, str) or not reason.strip()):
+            raise ValueError("Policy requires an exact rule ID and nonempty reason")
+        if rule in policy:
+            raise ValueError(f"Duplicate informational rule: {rule}")
+        policy[rule] = reason
+    return policy
+
+
+def is_informational(result: dict, policy: dict[str, str] | None) -> bool:
+    return bool(policy and _rule_id(result) in policy and not is_suppressed(result))
+
+
+def applicable(result: dict) -> bool:
+    rid = _rule_id(result)
+    if is_sandbox_bypass_rule(rid):
+        return feature_flags.SANDBOX_BYPASS_DETECTION and sandbox_result_requires_review(result)
+    if is_capability_contract_rule(rid):
+        return feature_flags.CAPABILITY_CONTRACT_DETECTION and contract_result_is_finding(result)
+    return True
+
+
 # jq: \[(?<c>[^\]]+)\][(][0-9]+[)]  ->  .c   (strip markdown [text](123) links)
 _MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([0-9]+\)")
 _HASH_DIGIT_RE = re.compile(r"#(?=[0-9])")
@@ -181,37 +223,40 @@ class Counts:
     capability_contract_detected: int = 0
     capability_contract_info: int = 0
     total: int = 0
+    informational: int = 0
+    sandbox_bypass_review: int = 0
+    capability_contract_review: int = 0
 
     @property
     def warnings(self) -> int:
         return self.total - self.blocking if self.total > self.blocking else 0
 
 
-def classify(sarif_objs: list[dict]) -> Counts:
+def classify(sarif_objs: list[dict], policy: dict[str, str] | None = None) -> Counts:
     counts = Counts()
     for obj in sarif_objs:
         for run in obj.get("runs", []):
             secmap = build_secmap(run)
             for result in (run.get("results") or []):
+                if not applicable(result):
+                    continue
                 is_sandbox = is_sandbox_bypass_rule(_rule_id(result))
                 is_contract = is_capability_contract_rule(_rule_id(result))
-                if is_sandbox and (
-                    not feature_flags.SANDBOX_BYPASS_DETECTION
-                    or not sandbox_result_requires_review(result)
-                ):
-                    continue
-                if is_contract and (
-                    not feature_flags.CAPABILITY_CONTRACT_DETECTION
-                    or not contract_result_is_finding(result)
-                ):
-                    continue
-                if is_contract and not contract_result_requires_review(result):
+                informational = is_informational(result, policy)
+                if is_contract and not contract_result_requires_review(result) and not informational:
                     counts.capability_contract_info += 1
                     continue
                 if is_sandbox:
                     counts.sandbox_bypass_detected += 1
                 if is_contract:
                     counts.capability_contract_detected += 1
+                if informational:
+                    counts.informational += 1
+                    continue
+                if is_sandbox:
+                    counts.sandbox_bypass_review += 1
+                if is_contract:
+                    counts.capability_contract_review += 1
                 if is_suppressed(result):
                     counts.suppressed += 1
                     continue
@@ -263,7 +308,8 @@ def _location(result: dict) -> tuple[str, str]:
 
 
 def findings_table(sarif_objs: list[dict], predicate, repo: str, sha: str,
-                   external_prefixes: list[str], *, exclude_sandbox_bypass: bool = False) -> str:
+                   external_prefixes: list[str], *, exclude_sandbox_bypass: bool = False,
+                   policy: dict[str, str] | None = None, informational: bool = False) -> str:
     """Render the ``| Rule | Location | Description |`` markdown table.
 
     ``predicate(sev)`` selects the severity bucket. Locations for files sourced
@@ -277,15 +323,19 @@ def findings_table(sarif_objs: list[dict], predicate, repo: str, sha: str,
             for result in (run.get("results") or []):
                 if is_suppressed(result):
                     continue
+                if not applicable(result) or is_informational(result, policy) != informational:
+                    continue
                 rid = _rule_id(result)
-                if is_sandbox_bypass_rule(rid):
+                if not informational and exclude_sandbox_bypass and is_capability_contract_rule(rid):
+                    continue
+                if not informational and is_sandbox_bypass_rule(rid):
                     if (
                         not feature_flags.SANDBOX_BYPASS_DETECTION
                         or exclude_sandbox_bypass
                         or not sandbox_result_requires_review(result)
                     ):
                         continue
-                if is_capability_contract_rule(rid) and (
+                if not informational and is_capability_contract_rule(rid) and (
                     not feature_flags.CAPABILITY_CONTRACT_DETECTION
                     or not contract_result_requires_review(result)
                 ):
@@ -295,6 +345,9 @@ def findings_table(sarif_objs: list[dict], predicate, repo: str, sha: str,
                     continue
                 uri, line = _location(result)
                 msg = process_message((result.get("message") or {}).get("text"))
+                if informational:
+                    msg += " (Informational policy: " + process_message(policy[rid]) + ")"
+                    msg = msg.replace("|", "&#124;")
                 is_external = any(uri.startswith(p) for p in external_prefixes)
                 if uri != "?" and line != "?" and not is_external:
                     loc = f"[{uri}:{line}](https://github.com/{repo}/blob/{sha}/{uri}#L{line})"
@@ -305,7 +358,7 @@ def findings_table(sarif_objs: list[dict], predicate, repo: str, sha: str,
 
 
 def sandbox_findings_table(sarif_objs: list[dict], repo: str, sha: str,
-                           external_prefixes: list[str]) -> str:
+                           external_prefixes: list[str], policy: dict[str, str] | None = None) -> str:
     """Render unsuppressed custom sandbox-bypass findings only."""
     lines = ["| Rule | Location | Description |", "|------|----------|-------------|"]
     if not feature_flags.SANDBOX_BYPASS_DETECTION:
@@ -313,7 +366,7 @@ def sandbox_findings_table(sarif_objs: list[dict], repo: str, sha: str,
     for obj in sarif_objs:
         for run in obj.get("runs", []):
             for result in (run.get("results") or []):
-                if is_suppressed(result):
+                if is_suppressed(result) or is_informational(result, policy):
                     continue
                 rid = _rule_id(result)
                 if (
@@ -333,7 +386,8 @@ def sandbox_findings_table(sarif_objs: list[dict], repo: str, sha: str,
 
 
 def capability_contract_findings_table(sarif_objs: list[dict], repo: str, sha: str,
-                                       external_prefixes: list[str], *, informational: bool = False) -> str:
+                                       external_prefixes: list[str], *, informational: bool = False,
+                                       policy: dict[str, str] | None = None) -> str:
     """Render unsuppressed undeclared-capability findings only."""
     lines = ["| Rule | Location | Description |", "|------|----------|-------------|"]
     if not feature_flags.CAPABILITY_CONTRACT_DETECTION:
@@ -341,6 +395,8 @@ def capability_contract_findings_table(sarif_objs: list[dict], repo: str, sha: s
     for obj in sarif_objs:
         for run in obj.get("runs", []):
             for result in (run.get("results") or []):
+                if is_informational(result, policy):
+                    continue
                 if not is_capability_contract_rule(_rule_id(result)):
                     continue
                 if not contract_result_is_finding(result):
@@ -438,52 +494,61 @@ def compute_status(blocking: int, analyze_failed: bool, languages_found: bool,
 
 def run(results_dir: str, repo: str, sha: str, matrix: list[str],
         analyze_outcome: str, languages_found: bool, languages: str,
-        unscanned_langs: str, job_status: str) -> int:
+        unscanned_langs: str, job_status: str, *, policy_path: str,
+        sarif_objs: list[dict] | None = None, config_skipped: bool = False) -> int:
     """Full ``pluginctl sarif`` handler: counts, findings files, status outputs."""
     from ..core import actions
 
-    objs = load_sarif_dir(results_dir)
-    counts = classify(objs)
+    policy = load_informational_rules(policy_path)
+    objs = load_sarif_dir(results_dir) if sarif_objs is None else sarif_objs
+    counts = classify(objs, policy)
     external_prefixes = external_prefixes_for(matrix)
 
     actions.log(
         f"Found {counts.blocking} high/critical, {counts.medium} medium, "
         f"{counts.low} low, {counts.suppressed} suppressed, "
+        f"{counts.informational} informational policy, "
         f"{counts.sandbox_bypass} sandbox-bypass, {counts.capability_contract} capability-contract, and "
         f"{counts.warnings} other CodeQL result(s)"
     )
     actions.set_output("codeql_errors", str(counts.blocking))
     actions.set_output("codeql_warnings", str(counts.warnings))
     actions.set_output("codeql_mediums", str(counts.medium))
-    actions.set_output("codeql_lows", str(counts.low))
+    actions.set_output("codeql_lows", str(counts.low + counts.informational))
     actions.set_output("codeql_suppressed", str(counts.suppressed))
     actions.set_output("codeql_sandbox_bypass", str(counts.sandbox_bypass))
     actions.set_output("codeql_sandbox_bypass_detected", str(counts.sandbox_bypass_detected))
     actions.set_output("codeql_capability_contract", str(counts.capability_contract))
     actions.set_output("codeql_capability_contract_detected", str(counts.capability_contract_detected))
     actions.set_output("codeql_capability_contract_info", str(counts.capability_contract_info))
+    actions.set_output("codeql_sandbox_bypass_review", str(counts.sandbox_bypass_review))
+    actions.set_output("codeql_capability_contract_review", str(counts.capability_contract_review))
 
-    if counts.blocking > 0 and results_dir:
+    if counts.blocking > 0:
         _write("codeql-findings.md",
                findings_table(objs, is_blocking, repo, sha, external_prefixes,
-                              exclude_sandbox_bypass=True))
+                               exclude_sandbox_bypass=True, policy=policy))
     if counts.medium > 0:
         _write("codeql-medium-findings.md",
                findings_table(objs, is_medium, repo, sha, external_prefixes,
-                              exclude_sandbox_bypass=True))
-    if counts.low > 0:
+                               exclude_sandbox_bypass=True, policy=policy))
+    if counts.low + counts.informational > 0:
+        table = findings_table(objs, is_low, repo, sha, external_prefixes,
+                               exclude_sandbox_bypass=True, policy=policy)
+        informational = findings_table(objs, lambda sev: True, repo, sha, external_prefixes,
+                                       policy=policy, informational=True)
         _write("codeql-low-findings.md",
-               findings_table(objs, is_low, repo, sha, external_prefixes,
-                              exclude_sandbox_bypass=True))
+               table + "\n".join(informational.splitlines()[2:]) + ("\n" if counts.informational else ""))
     if counts.sandbox_bypass > 0:
         _write("codeql-sandbox-findings.md",
-               sandbox_findings_table(objs, repo, sha, external_prefixes))
+               sandbox_findings_table(objs, repo, sha, external_prefixes, policy))
     if counts.capability_contract > 0:
         _write("codeql-capability-contract-findings.md",
-               capability_contract_findings_table(objs, repo, sha, external_prefixes))
+               capability_contract_findings_table(objs, repo, sha, external_prefixes, policy=policy))
     if counts.capability_contract_info > 0:
         _write("codeql-capability-info-findings.md",
-               capability_contract_findings_table(objs, repo, sha, external_prefixes, informational=True))
+               capability_contract_findings_table(objs, repo, sha, external_prefixes,
+                                                  informational=True, policy=policy))
     if counts.suppressed > 0:
         _write("codeql-suppressed-findings.md",
                suppressed_findings_table(objs, repo, sha, external_prefixes))
@@ -499,7 +564,7 @@ def run(results_dir: str, repo: str, sha: str, matrix: list[str],
         unscanned_langs = f"{unscanned_langs},{config_error_langs}" if unscanned_langs else config_error_langs
         analyze_failed = False
 
-    status = compute_status(counts.blocking, analyze_failed, languages_found, bool(config_error_langs))
+    status = compute_status(counts.blocking, analyze_failed, languages_found, bool(config_error_langs) or config_skipped)
     actions.set_output("codeql_status", status)
     actions.set_output("codeql_unscanned_langs", unscanned_langs)
     # Always exit 0: the workflow fails the job from a separate step keyed on

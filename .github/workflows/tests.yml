@@ -64,6 +64,12 @@ jobs:
         run: ${{ steps.codeql.outputs.codeql-path }} pack install --additional-packs=..
         working-directory: .github/codeql/queries/python/tests
 
+      - name: Resolve and verify actual Python query shard coverage
+        env:
+          PYTHONPATH: .github/pluginctl/src
+          CODEQL: ${{ steps.codeql.outputs.codeql-path }}
+        run: python -m pluginctl.validate.codeql prepare --languages python --codeql "$CODEQL"
+
       - name: Run CodeQL query tests
         run: |
           ${{ steps.codeql.outputs.codeql-path }} query compile --check-only .github/codeql/queries/python

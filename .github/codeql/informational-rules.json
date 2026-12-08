@@ -1,0 +1,6 @@
+[
+  {
+    "rule_id": "py/overly-permissive-file",
+    "reason": "Registry policy treats overly permissive file permissions as informational."
+  }
+]

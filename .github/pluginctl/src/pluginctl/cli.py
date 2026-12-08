@@ -113,6 +113,7 @@ def cmd_sarif(args) -> int:
         languages=args.languages or "",
         unscanned_langs=args.unscanned_langs or "",
         job_status=_env("CODEQL_ACTION_JOB_STATUS"),
+        policy_path=args.informational_rules,
     )
 
 
@@ -404,6 +405,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--found", default="false")
     p.add_argument("--languages", default="")
     p.add_argument("--unscanned-langs", default="")
+    p.add_argument("--informational-rules", required=True,
+                   help="Path to the trusted base-branch informational policy")
     p.set_defaults(func=cmd_sarif)
 
     p = sub.add_parser("validate", help="Validate one plugin -> markdown fragment")

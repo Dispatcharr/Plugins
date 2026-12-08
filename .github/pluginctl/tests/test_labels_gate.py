@@ -3,6 +3,14 @@ from pluginctl.validate.labels import decide_labels
 from pluginctl import label_catalog
 
 
+def test_cancelled_codeql_fails_gate():
+    result = gate.evaluate(
+        "success", "false", "false", "false", "success",
+        "cancelled", "", "success", "success", "success", "success")
+    assert not result.ok
+    assert "CodeQL" in result.message
+
+
 def test_labels_new_plugin():
     d = decide_labels(True, False, "", False, False)
     assert d == {"New Plugin": True, "Plugin Update": False,

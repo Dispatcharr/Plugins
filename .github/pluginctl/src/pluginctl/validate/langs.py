@@ -7,6 +7,7 @@ the "unscanned file types" notice are unchanged.
 
 from __future__ import annotations
 
+import json
 import os
 
 from ..core import actions
@@ -65,11 +66,25 @@ def detect(root: str = "plugins") -> tuple[bool, str, str]:
     return bool(langs), ",".join(langs), ",".join(unscanned)
 
 
+def analysis_matrix(languages: str) -> list[dict[str, str]]:
+    """Stable worker identities, independent of the changed-plugin matrix."""
+    entries = []
+    for language in filter(None, languages.split(",")):
+        if language == "python":
+            entries.extend({"id": f"python-standard-{i}", "language": language,
+                            "shard": str(i)} for i in range(2))
+            entries.append({"id": "python-custom", "language": language, "shard": "custom"})
+        else:
+            entries.append({"id": language, "language": language, "shard": "standard"})
+    return entries
+
+
 def run(root: str = "plugins") -> int:
     found, languages, unscanned = detect(root)
     actions.set_output("unscanned_langs", unscanned)
     actions.set_output("found", "true" if found else "false")
     actions.set_output("languages", languages)
+    actions.set_output("analysis_matrix", json.dumps(analysis_matrix(languages)))
     if found:
         actions.log(f"Detected languages for CodeQL: {languages}")
     else:

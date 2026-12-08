@@ -23,6 +23,24 @@ def test_pass_comment_has_marker_and_success():
     assert "This PR modifies **1** plugin(s) and all checks have passed." in c
 
 
+def test_policy_results_use_low_block_without_manual_review():
+    c = report.build_comment(**_base_kwargs(
+        codeql_result="success", codeql_lows="1",
+        codeql_low_findings="| `py/overly-permissive-file` | file.py:1 | Informational policy: accepted |"))
+    assert "1 low severity or informational result(s)" in c
+    assert "Informational policy: accepted" in c
+    assert "All validation checks passed" in c
+    assert "**Manual review required:**" not in c
+
+
+def test_policy_results_remain_visible_when_other_findings_fail():
+    c = report.build_comment(**_base_kwargs(
+        codeql_result="failure", codeql_errors="1", codeql_lows="1",
+        codeql_low_findings="Informational policy: accepted"))
+    assert "Validation failed" in c
+    assert "Informational policy: accepted" in c
+
+
 def test_manual_review_summary_includes_validation_reasons():
     c = report.build_comment(**_base_kwargs(
         has_new_plugin=True, codeql_result="success", codeql_suppressed="1",

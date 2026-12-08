@@ -271,7 +271,8 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
 
         if _needs_separator(codeql_result, codeql_mediums, codeql_lows,
                               codeql_unscanned_langs, clamav_result, codeql_suppressed,
-                              codeql_sandbox_bypass, codeql_capability_contract):
+                              codeql_sandbox_bypass, codeql_capability_contract,
+                              codeql_capability_info):
             L.append("")
             L.append("---")
             L.append("")
@@ -357,14 +358,13 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
         if codeql_result == "skipped" and codeql_unscanned_langs:
             display = codeql_unscanned_langs.replace(",", " ")
             L.append("")
-            L.append("**CodeQL analysis was skipped** - no supported source files were found. "
-                     f"The following bundled file type(s) are not covered by CodeQL: `{display}`.")
+            L.append("**CodeQL analysis was skipped or incomplete.** "
+                     f"Unscanned languages or configuration errors: `{display}`.")
             L.append("")
         elif codeql_unscanned_langs and codeql_result != "skipped" and codeql_result:
             display = codeql_unscanned_langs.replace(",", " ")
             L.append("")
-            L.append(f"**Note:** The following bundled file type(s) were not scanned by CodeQL "
-                     f"(unsupported language): `{display}`.")
+            L.append(f"**Note:** Unscanned languages or CodeQL configuration errors: `{display}`.")
             L.append("")
 
         if title_valid and title_valid != "true":
@@ -418,7 +418,10 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
 
 def _needs_separator(codeql_result, codeql_mediums, codeql_lows,
                      codeql_unscanned_langs, clamav_result, codeql_suppressed="",
-                      codeql_sandbox_bypass="", codeql_capability_contract="") -> bool:
+                     codeql_sandbox_bypass="", codeql_capability_contract="",
+                     codeql_capability_info="") -> bool:
+    if codeql_capability_info and codeql_capability_info != "0" and codeql_result != "skipped":
+        return True
     if codeql_result and codeql_result != "skipped" and codeql_result != "success":
         return True
     if codeql_mediums and codeql_mediums != "0" and codeql_result != "skipped":
@@ -552,8 +555,8 @@ def run(pr_number: str, pr_author: str, plugin_count: str, close_pr: bool,
         ),
         prerelease_plugins=parsed.prerelease_plugins,
         has_new_plugin=os.environ.get("HAS_NEW_PLUGIN") == "true",
-        codeql_sandbox_detected=os.environ.get("CODEQL_SANDBOX_DETECTED", ""),
-        codeql_capability_detected=os.environ.get("CODEQL_CAPABILITY_DETECTED", ""),
+        codeql_sandbox_detected=os.environ.get("CODEQL_SANDBOX_REVIEW", ""),
+        codeql_capability_detected=os.environ.get("CODEQL_CAPABILITY_REVIEW", ""),
         codeql_capability_info=os.environ.get("CODEQL_CAPABILITY_INFO", ""),
         codeql_capability_info_findings=_read(
             "codeql-capability-info-findings/codeql-capability-info-findings.md"
