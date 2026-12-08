@@ -53,15 +53,18 @@ def test_consumers_cannot_publish():
 @pytest.mark.parametrize("exit_code", [0, 1])
 def test_freshclam_always_runs_and_failures_stop_preparation(tmp_path, exit_code):
     source = script(ACTION, "Check and update virus definitions")
-    # Mock privileged commands, preserving freshclam's failure status.
+    # Reject privileged updater invocations and preserve freshclam's exit status.
     source = f"""
     sudo() {{
       if [[ "$1" == freshclam ]]; then
-        printf '%s\\n' "$@" > "$DEFINITIONS/arguments"
-        echo called > "$DEFINITIONS/called"
-        return {exit_code}
+        return 99
       fi
       return 0
+    }}
+    freshclam() {{
+      printf '%s\\n' "$@" > "$DEFINITIONS/arguments"
+      echo called > "$DEFINITIONS/called"
+      return {exit_code}
     }}
     """ + source
     result, _ = run_script(
@@ -69,8 +72,7 @@ def test_freshclam_always_runs_and_failures_stop_preparation(tmp_path, exit_code
     )
     assert (tmp_path / "called").exists()
     arguments = (tmp_path / "arguments").read_text().splitlines()
-    runner_user = subprocess.check_output(["id", "-un"], text=True).strip()
-    assert f"--user={runner_user}" in arguments
+    assert not any(argument.startswith("--user") for argument in arguments)
     assert f"--datadir={tmp_path}" in arguments
     assert f"--log={tmp_path}/pluginctl-freshclam.log" in arguments
     assert "clamav:clamav" not in source

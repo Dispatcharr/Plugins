@@ -90,8 +90,8 @@ runs:
         sudo systemctl stop clamav-freshclam 2>/dev/null || true
         sudo mkdir -p "$DEFINITIONS"
         sudo chown -R "$(id -u):$(id -g)" "$DEFINITIONS"
-        # The clamav account cannot traverse the runner's private temp directory.
-        sudo freshclam --user="$(id -un)" --datadir="$DEFINITIONS" \
+        # Start unprivileged so DatabaseOwner cannot switch to the clamav account.
+        freshclam --datadir="$DEFINITIONS" \
           --log="$RUNNER_TEMP/pluginctl-freshclam.log"
 
     - name: Bound cache payloads

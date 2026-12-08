@@ -5,8 +5,9 @@ packages and engine-compatible definitions, installs current ClamAV packages,
 and always runs `freshclam`, including after an exact cache hit. Restore failures
 fall back to local downloads. Install or update failures fail the job rather
 than scanning with definitions that could not be checked.
-The updater uses the runner account and a runner-temporary log, since the
-default `clamav` account cannot traverse private runner-temporary directories.
+The updater starts without sudo as the runner account and uses a runner-temporary
+log. Starting as root would let the configured `DatabaseOwner` drop privileges
+to `clamav`, which cannot traverse private runner-temporary directories.
 
 The action never saves caches. PR scans explicitly use read-only cache access.
 Only the main-branch warming workflow publishes nonempty bounded payloads:
