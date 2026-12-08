@@ -1,13 +1,14 @@
 name: Warm CodeQL compilation cache
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
       - '.github/codeql/queries/python/**'
       - '!.github/codeql/queries/python/tests/**'
   schedule:
-    - cron: '23 4 * * *'
+    - cron: '23 4 * * 1'
 
 permissions:
   contents: read

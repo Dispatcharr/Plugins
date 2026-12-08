@@ -195,7 +195,9 @@ def test_workflows_keep_publication_trusted_and_small():
     assert "branches: [main]" in publisher
     assert "'!.github/codeql/queries/python/tests/**'" in publisher
     assert "schedule:" in publisher
-    for forbidden in ("workflow_dispatch", "workflow_call", "pull_request", "workflow_run"):
+    assert "workflow_dispatch:" in publisher
+    assert "cron: '23 4 * * 1'" in publisher
+    for forbidden in ("workflow_call", "pull_request", "workflow_run"):
         assert forbidden not in publisher
     assert "github.ref == 'refs/heads/main'" in publisher
     assert "cancel-in-progress: false" in publisher
