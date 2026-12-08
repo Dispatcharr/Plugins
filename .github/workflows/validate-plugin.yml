@@ -192,6 +192,7 @@ jobs:
   # --------------------------------------------------------------------------
   clamav-scan:
     name: ClamAV
+    cache-mode: read
     needs: [detect-changes, validate-plugin, validate-title]
     if: needs.validate-plugin.result == 'success' && needs.detect-changes.outputs.skip_validation != 'true' && needs.validate-title.outputs.title_valid == 'true'
     uses: ./.github/workflows/_clamav-scan.yml

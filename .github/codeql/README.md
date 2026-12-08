@@ -57,7 +57,7 @@ source, runs every selected query, and produces fresh SARIF. Bundled standard
 query caches remain enabled.
 
 `.github/actions/codeql-compilation-cache` shares this restore/build logic with
-`codeql-compile-cache.yml`. Only that publisher saves caches: Mondays at 04:23 UTC,
+`warm-scan-caches.yml`. Only that publisher saves caches: Mondays at 04:23 UTC,
 on main pushes changing the runtime custom query pack, or by manual dispatch
 on main. Test-only changes are excluded from push triggers. PR workflows
 explicitly use read-only cache access.

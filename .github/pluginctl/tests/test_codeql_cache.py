@@ -188,7 +188,7 @@ def test_oversized_build_is_not_publishable(build, monkeypatch):
 
 
 def test_workflows_keep_publication_trusted_and_small():
-    publisher = (GITHUB / "workflows/codeql-compile-cache.yml").read_text()
+    publisher = (GITHUB / "workflows/warm-scan-caches.yml").read_text()
     consumer = (GITHUB / "workflows/_codeql-scan.yml").read_text()
     caller = (GITHUB / "workflows/validate-plugin.yml").read_text()
     composite = (GITHUB / "actions/codeql-compilation-cache/action.yml").read_text()

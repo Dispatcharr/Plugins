@@ -56,7 +56,7 @@ env:
 
 jobs:
   analyze:
-    name: Scan plugins
+    name: scan
     cache-mode: read
     runs-on: ubuntu-latest
     timeout-minutes: 15

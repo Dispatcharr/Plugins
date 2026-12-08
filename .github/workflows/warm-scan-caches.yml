@@ -1,0 +1,163 @@
+name: Warm scan caches
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/codeql/queries/python/**'
+      - '!.github/codeql/queries/python/tests/**'
+      - '.github/actions/clamav-cache/**'
+  schedule:
+    # Monday warms both; other days refresh ClamAV only.
+    - cron: '23 4 * * 1'
+    - cron: '23 4 * * 0,2-6'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scan-cache-publisher
+  cancel-in-progress: false
+
+jobs:
+  select:
+    name: Select caches to warm
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      codeql: ${{ steps.select.outputs.codeql }}
+      clamav: ${{ steps.select.outputs.clamav }}
+    steps:
+      - name: Checkout trusted main revision for change detection
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: .gitignore
+          sparse-checkout-cone-mode: false
+
+      - name: Select scheduled or changed cache inputs
+        id: select
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          codeql=false
+          clamav=false
+          case "$EVENT_NAME" in
+            workflow_dispatch)
+              codeql=true
+              clamav=true
+              ;;
+            schedule)
+              clamav=true
+              if [[ "$SCHEDULE" == '23 4 * * 1' ]]; then codeql=true; fi
+              ;;
+            push)
+              if [[ "$BEFORE" == 0000000000000000000000000000000000000000 ]]; then
+                changed="$(git ls-tree -r --name-only "$GITHUB_SHA")"
+              else
+                [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]]
+                git fetch --no-tags --depth=1 origin "$BEFORE"
+                changed="$(git diff --name-only "$BEFORE" "$GITHUB_SHA")"
+              fi
+              while IFS= read -r path; do
+                case "$path" in
+                  .github/codeql/queries/python/tests/*) ;;
+                  .github/codeql/queries/python/*) codeql=true ;;
+                  .github/actions/clamav-cache/*) clamav=true ;;
+                esac
+              done <<< "$changed"
+              ;;
+          esac
+          echo "codeql=$codeql" >> "$GITHUB_OUTPUT"
+          echo "clamav=$clamav" >> "$GITHUB_OUTPUT"
+
+  codeql:
+    name: Warm CodeQL query plans
+    needs: select
+    if: needs.select.outputs.codeql == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    cache-mode: write
+    env:
+      PYTHONPATH: ${{ github.workspace }}/_trusted/.github/pluginctl/src
+    steps:
+      - name: Checkout trusted main sources
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: _trusted
+          persist-credentials: false
+          sparse-checkout: |
+            .github/pluginctl
+            .github/codeql
+            .github/actions/codeql-compilation-cache
+          sparse-checkout-cone-mode: false
+
+      - name: Expose trusted custom pack at the analysis path
+        run: |
+          mkdir -p .github
+          cp -R _trusted/.github/codeql .github/codeql
+
+      - name: Install CodeQL for compilation only
+        id: setup
+        uses: github/codeql-action/setup-codeql@v4
+        with:
+          languages: python
+
+      - name: Restore or build trusted query plans
+        id: compilation
+        uses: ./_trusted/.github/actions/codeql-compilation-cache
+        with:
+          codeql: ${{ steps.setup.outputs.codeql-path }}
+          version: ${{ steps.setup.outputs.codeql-version }}
+          trusted-pack: _trusted/.github/codeql/queries/python
+
+      - name: Publish bounded compiled query plans
+        if: steps.compilation.outputs.exact-hit != 'true' && steps.compilation.outputs.publishable == 'true'
+        uses: actions/cache/save@v5
+        with:
+          key: ${{ steps.compilation.outputs.key }}
+          path: ${{ steps.compilation.outputs.path }}
+        continue-on-error: true
+
+  clamav:
+    name: Warm ClamAV packages and definitions
+    needs: select
+    if: needs.select.outputs.clamav == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    cache-mode: write
+    steps:
+      - name: Checkout trusted preparation action
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: _trusted
+          persist-credentials: false
+          sparse-checkout: .github/actions/clamav-cache
+          sparse-checkout-cone-mode: false
+
+      - name: Restore or prepare ClamAV
+        id: prepare
+        uses: ./_trusted/.github/actions/clamav-cache
+
+      - name: Publish bounded ClamAV packages
+        if: steps.prepare.outputs.packages-hit != 'true' && steps.prepare.outputs.packages-publishable == 'true'
+        uses: actions/cache/save@v5
+        with:
+          key: ${{ steps.prepare.outputs.packages-key }}
+          path: ${{ steps.prepare.outputs.packages-path }}
+        continue-on-error: true
+
+      - name: Publish bounded ClamAV definitions
+        if: steps.prepare.outputs.definitions-hit != 'true' && steps.prepare.outputs.definitions-publishable == 'true'
+        uses: actions/cache/save@v5
+        with:
+          key: ${{ steps.prepare.outputs.definitions-key }}
+          path: ${{ steps.prepare.outputs.definitions-path }}
+        continue-on-error: true
