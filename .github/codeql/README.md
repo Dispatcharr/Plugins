@@ -26,10 +26,14 @@ Detected custom-query telemetry is retained separately from review counts.
 
 Python standard queries are resolved from the installed `security-extended`
 suite and split deterministically into two disjoint shards. Custom Python
-queries run separately. Each worker validates the full partition and the
-preparation job's bundle/query fingerprint before initialization. No static
-query allowlist is maintained. Adding informational rules does not save query
-execution time.
+queries run separately. Preparation resolves and validates portable suites using
+pack-relative query paths, then includes them in the analysis manifest.
+Workers configure those suites without installing CodeQL first. `init` installs
+the preparation job's exact CLI release; workers then revalidate the full
+partition, prepared selections, and bundle/query fingerprint before analysis.
+`setup-codeql` runs only in preparation, never in a job that also runs `init`.
+No static query allowlist is maintained. Adding informational rules does not
+save query execution time.
 
 `codeql-config.yml` is the trusted common configuration template. Its contents
 use JSON syntax (valid YAML), so pluginctl can load it with the Python standard

@@ -72,10 +72,14 @@ def analysis_matrix(languages: str) -> list[dict[str, str]]:
     for language in filter(None, languages.split(",")):
         if language == "python":
             entries.extend({"id": f"python-standard-{i}", "language": language,
-                            "shard": str(i)} for i in range(2))
-            entries.append({"id": "python-custom", "language": language, "shard": "custom"})
+                            "shard": str(i), "label": f"Python shard {i + 1}"} for i in range(2))
+            entries.append({"id": "python-custom", "language": language,
+                            "shard": "custom", "label": "Python custom"})
         else:
-            entries.append({"id": language, "language": language, "shard": "standard"})
+            label = {"javascript": "JavaScript", "java-kotlin": "Java / Kotlin",
+                     "c-cpp": "C / C++"}.get(language, language.title())
+            entries.append({"id": language, "language": language,
+                            "shard": "standard", "label": label})
     return entries
 
 

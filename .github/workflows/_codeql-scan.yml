@@ -59,6 +59,7 @@ env:
 
 jobs:
   prepare:
+    name: Prepare source and queries
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -67,6 +68,7 @@ jobs:
       unscanned_langs: ${{ steps.detect-langs.outputs.unscanned_langs }}
       source_sha: ${{ steps.source.outputs.sha }}
       trusted_sha: ${{ steps.trusted.outputs.sha }}
+      codeql_version: ${{ steps.setup.outputs.codeql-version }}
     steps:
       - name: Checkout PR merge commit for analysis
         uses: actions/checkout@v6
@@ -128,11 +130,11 @@ jobs:
 
       - name: Set up CodeQL for query resolution
         id: setup
-        if: contains(steps.detect-langs.outputs.languages, 'python')
+        if: steps.detect-langs.outputs.found == 'true'
         uses: github/codeql-action/setup-codeql@v4
         with:
           tools: linked
-          languages: python
+          languages: ${{ steps.detect-langs.outputs.languages }}
 
       - name: Resolve and validate query partition
         env:
@@ -157,6 +159,7 @@ jobs:
           if-no-files-found: error
 
   analyze:
+    name: ${{ matrix.label }}
     needs: prepare
     if: needs.prepare.outputs.found == 'true'
     runs-on: ubuntu-latest
@@ -203,28 +206,31 @@ jobs:
           mkdir -p .github
           cp -R _trusted/.github/codeql .github/codeql
 
-      - name: Install the same linked CodeQL bundle
-        id: setup
-        uses: github/codeql-action/setup-codeql@v4
-        with:
-          tools: linked
-          languages: ${{ matrix.language }}
-
-      - name: Validate and configure query selection
+      - name: Configure prepared query selection
         id: configure
         env:
           ENTRY: ${{ toJSON(matrix) }}
-          CODEQL: ${{ steps.setup.outputs.codeql-path }}
-        run: python -m pluginctl.validate.codeql configure --entry "$ENTRY" --codeql "$CODEQL"
+        run: python -m pluginctl.validate.codeql configure --entry "$ENTRY"
 
       - name: Initialize CodeQL
         id: init
         uses: github/codeql-action/init@v4
         with:
-          tools: linked
+          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v${{ needs.prepare.outputs.codeql_version }}/codeql-bundle-linux64.tar.zst
           languages: ${{ matrix.language }}
           build-mode: none
           config-file: ${{ steps.configure.outputs.config }}
+
+      - name: Verify initialized bundle and query partition
+        id: verify
+        env:
+          ENTRY: ${{ toJSON(matrix) }}
+          CODEQL: ${{ steps.init.outputs.codeql-path }}
+          INIT_VERSION: ${{ steps.init.outputs.codeql-version }}
+          EXPECTED_VERSION: ${{ needs.prepare.outputs.codeql_version }}
+        run: |
+          test "$INIT_VERSION" = "$EXPECTED_VERSION"
+          python -m pluginctl.validate.codeql verify --entry "$ENTRY" --codeql "$CODEQL"
 
       - name: Perform CodeQL Analysis
         id: analyze
@@ -239,7 +245,7 @@ jobs:
         if: always()
         env:
           ENTRY: ${{ toJSON(matrix) }}
-          SETUP_OUTCOME: ${{ steps.configure.outcome }}
+          SETUP_OUTCOME: ${{ steps.verify.outcome }}
           INIT_OUTCOME: ${{ steps.init.outcome }}
           ANALYZE_OUTCOME: ${{ steps.analyze.outcome }}
         run: python -m pluginctl.validate.codeql record
@@ -253,6 +259,7 @@ jobs:
           if-no-files-found: error
 
   aggregate:
+    name: Combine CodeQL results
     needs: [prepare, analyze]
     if: always()
     runs-on: ubuntu-latest

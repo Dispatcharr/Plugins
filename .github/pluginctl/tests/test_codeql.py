@@ -48,7 +48,7 @@ def test_shards_cover_upstream_additions_without_duplicates():
         codeql.partition([])
 
 
-def test_real_resolution_revalidated_and_fingerprinted(tmp_path, monkeypatch):
+def test_portable_suites_are_revalidated_and_fingerprinted(tmp_path, monkeypatch):
     (tmp_path / "qlpack.yml").write_text("name: codeql/python-queries")
     queries = []
     for name in ("a", "b", "c"):
@@ -59,12 +59,30 @@ def test_real_resolution_revalidated_and_fingerprinted(tmp_path, monkeypatch):
     def resolve(_, selection):
         if selection == codeql.PYTHON_SUITE:
             return queries
-        return [entry["query"] for entry in json.loads(Path(selection).read_text())]
+        instructions = json.loads(Path(selection).read_text())
+        assert instructions[0] == {
+            "import": "codeql-suites/python-security-extended.qls", "from": "codeql/python-queries"}
+        assert instructions[1] == {"exclude": {}}
+        return [str(tmp_path / path) for path in instructions[2]["include"]["query path"]]
 
     monkeypatch.setattr(codeql, "resolve", resolve)
     monkeypatch.setattr(codeql.subprocess, "check_output", lambda *a, **k: '{"version":"2.99.0"}')
     suites, original = codeql.python_suites("codeql", tmp_path / "generated")
     assert len(suites) == 2
+    assert str(tmp_path) not in suites[0].read_text()
+    manifest = {"entries": langs.analysis_matrix("python"), "fingerprint": original,
+                "python_suites": [json.loads(path.read_text()) for path in suites]}
+    output = tmp_path / "manifest.json"
+    codeql.prepare("python", "codeql", output)
+    assert json.loads(output.read_text()) == manifest
+    generated = tmp_path / ".github/codeql/generated"
+    generated.mkdir(parents=True)
+    for index, suite in enumerate(suites):
+        (generated / f"python-standard-{index}.qls").write_text(suite.read_text())
+    codeql.verify("codeql", manifest["entries"][0], manifest, tmp_path)
+    (generated / "python-standard-0.qls").write_text("[]")
+    with pytest.raises(ValueError, match="selections differ"):
+        codeql.verify("codeql", manifest["entries"][0], manifest, tmp_path)
     _, unchanged = codeql.python_suites("codeql", tmp_path / "elsewhere")
     assert unchanged == original
     monkeypatch.setattr(codeql.subprocess, "check_output",
@@ -79,7 +97,8 @@ def test_real_resolution_revalidated_and_fingerprinted(tmp_path, monkeypatch):
 
 def test_config_disables_default_queries_and_preserves_suppression(tmp_path, monkeypatch):
     entries = langs.analysis_matrix("python,javascript")
-    manifest = {"entries": entries, "fingerprint": "expected"}
+    manifest = {"entries": entries, "fingerprint": "expected",
+                "python_suites": [[{"description": "first"}], [{"description": "second"}]]}
     config_dir = tmp_path / ".github/codeql"
     config_dir.mkdir(parents=True)
     (config_dir / "codeql-config.yml").write_text(json.dumps({
@@ -87,10 +106,12 @@ def test_config_disables_default_queries_and_preserves_suppression(tmp_path, mon
                   for language in ("python", "javascript")},
         "paths-ignore": [".github/codeql/**", "_trusted/**"],
     }))
-    monkeypatch.setattr(codeql, "python_suites",
-                        lambda *a: ([tmp_path / "a.qls", tmp_path / "b.qls"], "expected"))
+    def unexpected_resolution(*args):
+        pytest.fail("Configuring a worker must not require CodeQL before init")
+
+    monkeypatch.setattr(codeql, "python_suites", unexpected_resolution)
     for entry in entries:
-        path = codeql.configure("codeql", entry, manifest, tmp_path)
+        path = codeql.configure(entry, manifest, tmp_path)
         config = json.loads(path.read_text())
         assert config["disable-default-queries"]
         assert "AlertSuppression.ql" in config["packs"][0]
@@ -101,8 +122,25 @@ def test_config_disables_default_queries_and_preserves_suppression(tmp_path, mon
         else:
             assert config["queries"] == [{"uses": "security-extended"}]
     manifest["fingerprint"] = "changed"
+    monkeypatch.setattr(codeql, "python_suites", lambda *a: ([], "expected"))
     with pytest.raises(ValueError, match="changed"):
-        codeql.configure("codeql", entries[0], manifest, tmp_path)
+        codeql.verify("codeql", entries[0], manifest, tmp_path)
+
+
+def test_workflow_separates_setup_from_init_and_checks_initialized_queries():
+    workflow = (Path(__file__).resolve().parents[2] / "workflows/_codeql-scan.yml").read_text()
+    prepare, workers = workflow.split("\n  analyze:", 1)
+    analyze, aggregate = workers.split("\n  aggregate:", 1)
+    assert "github/codeql-action/setup-codeql@v4" in prepare
+    assert "github/codeql-action/init@v4" not in prepare
+    assert "github/codeql-action/setup-codeql@" not in analyze
+    assert "codeql-bundle-v${{ needs.prepare.outputs.codeql_version }}" in analyze
+    assert "name: ${{ matrix.label }}" in analyze
+    assert analyze.index("codeql configure") < analyze.index("github/codeql-action/init@v4")
+    assert analyze.index("github/codeql-action/init@v4") < analyze.index("codeql verify")
+    assert analyze.index("codeql verify") < analyze.index("github/codeql-action/analyze@v4")
+    assert "SETUP_OUTCOME: ${{ steps.verify.outcome }}" in analyze
+    assert "if: always()" in aggregate
 
 
 def test_aggregation_keeps_same_named_files_in_separate_worker_dirs(tmp_path):

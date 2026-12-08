@@ -32,6 +32,7 @@ jobs:
   # Job 1: Reconcile labels before any PR automation uses them
   # --------------------------------------------------------------------------
   ensure-labels:
+    name: Prepare labels
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -61,6 +62,7 @@ jobs:
   # Job 2: Detect which plugins changed and build the matrix (+ blacklist)
   # --------------------------------------------------------------------------
   detect-changes:
+    name: Detect changes
     needs: [ensure-labels]
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
@@ -121,6 +123,7 @@ jobs:
   # Job 3: Apply PR labels based on change classification
   # --------------------------------------------------------------------------
   label-pr:
+    name: Apply PR labels
     needs: [detect-changes]
     if: always() && needs.detect-changes.result == 'success'
     runs-on: ubuntu-latest
@@ -158,6 +161,7 @@ jobs:
   # Job 4: Validate PR title format
   # --------------------------------------------------------------------------
   validate-title:
+    name: Check title
     needs: [detect-changes]
     if: github.event.pull_request.draft == false && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.close_pr == 'false' && needs.detect-changes.outputs.skip_title_validation != 'true'
     runs-on: ubuntu-latest
@@ -190,6 +194,7 @@ jobs:
   # Job 5: CodeQL security and quality analysis (reusable workflow)
   # --------------------------------------------------------------------------
   codeql-analyze:
+    name: CodeQL
     needs: [detect-changes, validate-plugin, validate-title]
     if: needs.validate-plugin.result == 'success' && needs.detect-changes.outputs.skip_validation != 'true' && needs.detect-changes.outputs.metadata_only != 'true' && needs.validate-title.outputs.title_valid == 'true'
     uses: ./.github/workflows/_codeql-scan.yml
@@ -202,6 +207,7 @@ jobs:
   # Job 6: ClamAV antivirus scan (reusable workflow)
   # --------------------------------------------------------------------------
   clamav-scan:
+    name: ClamAV
     needs: [detect-changes, validate-plugin, validate-title]
     if: needs.validate-plugin.result == 'success' && needs.detect-changes.outputs.skip_validation != 'true' && needs.validate-title.outputs.title_valid == 'true'
     uses: ./.github/workflows/_clamav-scan.yml
@@ -218,6 +224,7 @@ jobs:
   # Job 7: Tooling test suite (reusable workflow) for authorized repo updates
   # --------------------------------------------------------------------------
   test-suite:
+    name: Tooling tests
     needs: [detect-changes]
     if: >-
       needs.detect-changes.result == 'success' &&
@@ -232,6 +239,7 @@ jobs:
   # Job 8: Validate each plugin in parallel via matrix
   # --------------------------------------------------------------------------
   validate-plugin:
+    name: Validate plugin (${{ matrix.plugin }})
     needs: [detect-changes]
     if: needs.detect-changes.outputs.close_pr == 'false' && needs.detect-changes.outputs.skip_validation != 'true'
     runs-on: ubuntu-latest
@@ -295,6 +303,7 @@ jobs:
   # Job 9: Aggregate all fragments, post PR comment, set final status
   # --------------------------------------------------------------------------
   report:
+    name: Report results
     needs: [detect-changes, validate-plugin, codeql-analyze, clamav-scan, validate-title, test-suite]
     if: ${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.close_pr == 'false' && (needs.detect-changes.outputs.skip_validation != 'true' || needs.detect-changes.outputs.pub_key_changed == 'true' || needs.validate-title.outputs.title_valid == 'false' || needs.test-suite.result == 'failure') }}
     runs-on: ubuntu-latest
@@ -438,6 +447,7 @@ jobs:
   # Job 10: Auto-close unauthorized PRs
   # --------------------------------------------------------------------------
   close-unauthorized:
+    name: Close unauthorized PR
     needs: detect-changes
     if: always() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.close_pr == 'true'
     runs-on: ubuntu-latest

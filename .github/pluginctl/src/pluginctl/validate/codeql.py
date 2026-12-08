@@ -41,6 +41,13 @@ def partition(queries: list[str], count: int = 2) -> list[list[str]]:
     return shards
 
 
+def pack_root(query: str) -> Path:
+    root = next((p for p in Path(query).parents if (p / "qlpack.yml").is_file()), None)
+    if root is None:
+        raise ValueError(f"Query has no pack root: {query}")
+    return root
+
+
 def python_suites(codeql: str, directory: Path) -> tuple[list[Path], str]:
     """Resolve, partition, and re-resolve suites before init consumes them."""
     queries = resolve(codeql, PYTHON_SUITE)
@@ -49,7 +56,17 @@ def python_suites(codeql: str, directory: Path) -> tuple[list[Path], str]:
     suites = []
     for index, selected in enumerate(shards):
         suite = directory / f"python-standard-{index}.qls"
-        suite.write_text(json.dumps([{"query": query} for query in selected]), encoding="utf-8")
+        # Import the resolved upstream suite, then select exact pack-relative
+        # paths. Unlike absolute query paths, these survive transfer to workers.
+        instructions = [
+            {"import": "codeql-suites/python-security-extended.qls",
+             "from": "codeql/python-queries"},
+            {"exclude": {}},
+            {"include": {"query path": [
+                Path(query).relative_to(pack_root(query)).as_posix() for query in selected
+            ]}},
+        ]
+        suite.write_text(json.dumps(instructions), encoding="utf-8")
         if set(resolve(codeql, str(suite))) != set(selected):
             raise ValueError(f"Generated suite changed query coverage: {suite}")
         suites.append(suite)
@@ -62,9 +79,7 @@ def python_suites(codeql: str, directory: Path) -> tuple[list[Path], str]:
                              sort_keys=True).encode())
     for query in sorted(queries):
         path = Path(query)
-        root = next((p for p in path.parents if (p / "qlpack.yml").is_file()), None)
-        if root is None:
-            raise ValueError(f"Query has no pack root: {query}")
+        root = pack_root(query)
         digest.update((root / "qlpack.yml").read_bytes())
         digest.update(str(path.relative_to(root)).encode())
         digest.update(path.read_bytes())
@@ -73,14 +88,17 @@ def python_suites(codeql: str, directory: Path) -> tuple[list[Path], str]:
 
 def prepare(languages: str, codeql: str, output: Path) -> None:
     fingerprint = ""
+    suites = []
     if "python" in languages.split(","):
-        _, fingerprint = python_suites(codeql, output.parent / "suites")
-    manifest = {"entries": langs.analysis_matrix(languages), "fingerprint": fingerprint}
+        paths, fingerprint = python_suites(codeql, output.parent / "suites")
+        suites = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+    manifest = {"entries": langs.analysis_matrix(languages), "fingerprint": fingerprint,
+                "python_suites": suites}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(manifest), encoding="utf-8")
 
 
-def configure(codeql: str, entry: dict, manifest: dict, trusted: Path) -> Path:
+def configure(entry: dict, manifest: dict, trusted: Path) -> Path:
     if entry not in manifest["entries"]:
         raise ValueError("Unexpected analysis matrix entry")
     language = entry["language"]
@@ -89,9 +107,13 @@ def configure(codeql: str, entry: dict, manifest: dict, trusted: Path) -> Path:
     generated = trusted / ".github/codeql/generated"
     generated.mkdir(parents=True, exist_ok=True)
     if language == "python":
-        suites, fingerprint = python_suites(codeql, generated)
-        if fingerprint != manifest["fingerprint"]:
-            raise ValueError("CodeQL bundle or resolved query set changed since preparation")
+        suites = []
+        for index, instructions in enumerate(manifest["python_suites"]):
+            suite = generated / f"python-standard-{index}.qls"
+            suite.write_text(json.dumps(instructions), encoding="utf-8")
+            suites.append(suite)
+        if len(suites) != 2:
+            raise ValueError("Missing prepared Python query suites")
         query = ("./.github/codeql/queries/python" if entry["shard"] == "custom"
                  else "./" + str(suites[int(entry["shard"])]))
     config = json.loads((trusted / ".github/codeql/codeql-config.yml").read_text(encoding="utf-8"))
@@ -101,6 +123,23 @@ def configure(codeql: str, entry: dict, manifest: dict, trusted: Path) -> Path:
     path = generated / "config.json"
     path.write_text(json.dumps(config), encoding="utf-8")
     return path
+
+
+def verify(codeql: str, entry: dict, manifest: dict, trusted: Path) -> None:
+    """Verify init's installed bundle before any analysis executes."""
+    if entry not in manifest["entries"]:
+        raise ValueError("Unexpected analysis matrix entry")
+    if entry["language"] != "python":
+        return
+    generated = trusted / ".github/codeql/generated"
+    _, fingerprint = python_suites(codeql, generated / "verification")
+    if fingerprint != manifest["fingerprint"]:
+        raise ValueError("CodeQL bundle or resolved query set changed since preparation")
+    for index, expected in enumerate(manifest["python_suites"]):
+        regenerated = json.loads((generated / f"verification/python-standard-{index}.qls").read_text())
+        configured = json.loads((generated / f"python-standard-{index}.qls").read_text())
+        if regenerated != expected or configured != expected:
+            raise ValueError("Prepared and initialized query shard selections differ")
 
 
 def worker_results(directory: Path, manifest: dict, matrix_result: str) -> tuple[list[dict], bool, list[str]]:
@@ -182,11 +221,13 @@ def main() -> int:
     p.add_argument("--languages", default="")
     p.add_argument("--codeql", default="")
     p.add_argument("--output", default="codeql-plan/manifest.json")
-    p = sub.add_parser("configure")
-    p.add_argument("--codeql", required=True)
-    p.add_argument("--entry", required=True)
-    p.add_argument("--manifest", default="codeql-plan/manifest.json")
-    p.add_argument("--trusted", default="_trusted")
+    for command in ("configure", "verify"):
+        p = sub.add_parser(command)
+        if command == "verify":
+            p.add_argument("--codeql", required=True)
+        p.add_argument("--entry", required=True)
+        p.add_argument("--manifest", default="codeql-plan/manifest.json")
+        p.add_argument("--trusted", default="_trusted")
     p = sub.add_parser("record")
     p.add_argument("--output", default="worker/status.json")
     p = sub.add_parser("aggregate")
@@ -197,9 +238,12 @@ def main() -> int:
     if args.command == "prepare":
         prepare(args.languages, args.codeql, Path(args.output))
     elif args.command == "configure":
-        path = configure(args.codeql, json.loads(args.entry),
+        path = configure(json.loads(args.entry),
                          json.loads(Path(args.manifest).read_text()), Path(args.trusted))
         actions.set_output("config", str(path))
+    elif args.command == "verify":
+        verify(args.codeql, json.loads(args.entry),
+               json.loads(Path(args.manifest).read_text()), Path(args.trusted))
     elif args.command == "record":
         record = {"entry": json.loads(os.environ["ENTRY"]),
                   "setup": os.environ["SETUP_OUTCOME"], "init": os.environ["INIT_OUTCOME"],
