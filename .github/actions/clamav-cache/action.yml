@@ -1,0 +1,123 @@
+name: Prepare ClamAV
+description: Restore packages and definitions, install ClamAV, and check definition updates without publishing.
+outputs:
+  packages-key:
+    description: Weekly package cache key
+    value: ${{ steps.paths.outputs.packages-key }}
+  packages-path:
+    description: Downloaded apt package directory
+    value: ${{ steps.paths.outputs.packages-path }}
+  packages-hit:
+    description: Exact package cache hit
+    value: ${{ steps.packages.outputs.cache-hit }}
+  packages-publishable:
+    description: Nonempty package payload within 256 MiB
+    value: ${{ steps.bounds.outputs.packages-publishable }}
+  definitions-key:
+    description: Daily definition cache key for the installed engine
+    value: ${{ steps.engine.outputs.definitions-key }}
+  definitions-path:
+    description: Updated definition directory used for scanning
+    value: ${{ steps.paths.outputs.definitions-path }}
+  definitions-hit:
+    description: Exact definition cache hit
+    value: ${{ steps.definitions.outputs.cache-hit }}
+  definitions-publishable:
+    description: Nonempty definition payload within 512 MiB
+    value: ${{ steps.bounds.outputs.definitions-publishable }}
+runs:
+  using: composite
+  steps:
+    - name: Identify ClamAV cache paths and package key
+      id: paths
+      shell: bash
+      run: |
+        prefix="pluginctl-clamav-apt-v1-${RUNNER_OS}-${RUNNER_ARCH}-${ImageOS:-linux}-"
+        {
+          echo "packages-prefix=$prefix"
+          echo "packages-key=${prefix}$(date -u +%G-W%V)"
+          echo "packages-path=$RUNNER_TEMP/pluginctl-clamav-apt"
+          echo "definitions-path=$RUNNER_TEMP/pluginctl-clamav-db"
+        } >> "$GITHUB_OUTPUT"
+
+    - name: Restore downloaded ClamAV packages
+      id: packages
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ steps.paths.outputs.packages-path }}
+        key: ${{ steps.paths.outputs.packages-key }}
+        restore-keys: ${{ steps.paths.outputs.packages-prefix }}
+      continue-on-error: true
+
+    - name: Install current ClamAV packages
+      shell: bash
+      env:
+        PACKAGE_CACHE: ${{ steps.paths.outputs.packages-path }}
+      run: |
+        mkdir -p "$PACKAGE_CACHE"
+        sudo apt-get update -qq
+        sudo apt-get -o "Dir::Cache::archives=$PACKAGE_CACHE" \
+          -o APT::Keep-Downloaded-Packages=true \
+          install -y --no-install-recommends clamav clamav-freshclam
+        sudo apt-get -o "Dir::Cache::archives=$PACKAGE_CACHE" autoclean -y
+        sudo chown -R "$(id -u):$(id -g)" "$PACKAGE_CACHE"
+
+    - name: Identify definition cache for installed engine
+      id: engine
+      shell: bash
+      run: |
+        engine="$(clamscan --version | awk '{print $2}' | cut -d/ -f1)"
+        prefix="pluginctl-clamav-defs-v1-${RUNNER_OS}-${RUNNER_ARCH}-${engine}-"
+        {
+          echo "definitions-prefix=$prefix"
+          echo "definitions-key=${prefix}$(date -u +%Y%m%d)"
+        } >> "$GITHUB_OUTPUT"
+
+    - name: Restore ClamAV definitions
+      id: definitions
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ steps.paths.outputs.definitions-path }}
+        key: ${{ steps.engine.outputs.definitions-key }}
+        restore-keys: ${{ steps.engine.outputs.definitions-prefix }}
+      continue-on-error: true
+
+    - name: Check and update virus definitions
+      shell: bash
+      env:
+        DEFINITIONS: ${{ steps.paths.outputs.definitions-path }}
+      run: |
+        sudo systemctl stop clamav-freshclam 2>/dev/null || true
+        mkdir -p "$DEFINITIONS"
+        sudo mkdir -p /var/lib/clamav
+        # Use packaged paths allowed by Ubuntu's AppArmor profile.
+        sudo rsync -a --delete "$DEFINITIONS/" /var/lib/clamav/
+        sudo chown -R clamav:clamav /var/lib/clamav
+        sudo freshclam
+        sudo rsync -a --delete /var/lib/clamav/ "$DEFINITIONS/"
+        sudo chown -R "$(id -u):$(id -g)" "$DEFINITIONS"
+
+    - name: Bound cache payloads
+      id: bounds
+      shell: bash
+      env:
+        PACKAGE_CACHE: ${{ steps.paths.outputs.packages-path }}
+        DEFINITIONS: ${{ steps.paths.outputs.definitions-path }}
+      run: |
+        packages_bytes=$(( $(du -sk "$PACKAGE_CACHE" | cut -f1) * 1024 ))
+        definitions_bytes=$(( $(du -sk "$DEFINITIONS" | cut -f1) * 1024 ))
+        packages_ok=false
+        definitions_ok=false
+        if (( packages_bytes <= 256 * 1024 * 1024 )) &&
+          find "$PACKAGE_CACHE" -maxdepth 1 -name '*.deb' -type f -print -quit | grep -q .; then
+          packages_ok=true
+        fi
+        if (( definitions_bytes <= 512 * 1024 * 1024 )) &&
+          find "$DEFINITIONS" -maxdepth 1 -type f \( -name '*.cvd' -o -name '*.cld' \) -print -quit | grep -q .; then
+          definitions_ok=true
+        fi
+        {
+          echo "packages-publishable=$packages_ok"
+          echo "definitions-publishable=$definitions_ok"
+        } >> "$GITHUB_OUTPUT"
+        echo "ClamAV cache sizes: packages=$packages_bytes bytes, definitions=$definitions_bytes bytes."

@@ -1,7 +1,7 @@
 """``pluginctl detect-langs``: which CodeQL languages are present in changed plugins.
 
 Ports the "Detect supported languages" bash step. Emits ``found`` / ``languages``
-/ ``unscanned_langs`` the same way, in the same order, so the CodeQL matrix and
+/ ``unscanned_langs`` the same way, in the same order, so CodeQL language coverage and
 the "unscanned file types" notice are unchanged.
 """
 

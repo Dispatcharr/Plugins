@@ -3,6 +3,14 @@ from pluginctl.validate.labels import decide_labels
 from pluginctl import label_catalog
 
 
+def test_cancelled_codeql_fails_gate():
+    result = gate.evaluate(
+        "success", "false", "false", "false", "success",
+        "cancelled", "", "success", "success", "success", "success")
+    assert not result.ok
+    assert "CodeQL" in result.message
+
+
 def test_labels_new_plugin():
     d = decide_labels(True, False, "", False, False)
     assert d == {"New Plugin": True, "Plugin Update": False,
@@ -36,6 +44,7 @@ def test_label_catalog_contains_required_automation_labels():
 
 def test_label_catalog_ensure_reconciles_all_labels(monkeypatch):
     calls = []
+    monkeypatch.setattr(label_catalog.gh, "repository_labels", lambda repo: [])
     monkeypatch.setattr(label_catalog.gh, "label_create",
                         lambda name, color, description, repo: calls.append((name, color, description, repo)) or 0)
     assert label_catalog.ensure("owner/repo")

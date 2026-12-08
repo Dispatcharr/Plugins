@@ -40,6 +40,10 @@ jobs:
           sparse-checkout: |
             .github/codeql
             .github/pluginctl
+            .github/actions/trusted-checkout
+            .github/actions/codeql-compilation-cache
+            .github/actions/clamav-cache
+            .github/workflows
           sparse-checkout-cone-mode: false
 
       - name: Set up Python

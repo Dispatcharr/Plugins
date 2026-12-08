@@ -37,7 +37,7 @@ def evaluate(detect_result: str, close_pr: str, skip_validation: str,
         return GateResult(False, "PR contains unauthorized changes outside the plugins/ directory.")
     if close_pr == "true":
         return GateResult(False, "PR is unauthorized - no permission to modify these plugins.")
-    if codeql_result == "failure" or codeql_status == "failure":
+    if codeql_result in ("failure", "cancelled") or codeql_status == "failure":
         return GateResult(False, "CodeQL security analysis failed. See the Security tab for details.")
     if clamav_result == "failure" or clamav_status == "failure":
         return GateResult(False, "ClamAV antivirus scan detected threats. See PR comment for details.")

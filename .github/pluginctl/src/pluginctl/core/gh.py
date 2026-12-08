@@ -9,6 +9,7 @@ did in Bash, so callers keep the same permissive behavior.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from typing import Any, Optional
 
@@ -88,6 +89,42 @@ def label_create(name: str, color: str, description: str, repo: str) -> int:
     """Create or reconcile a label without affecting unrelated repository labels."""
     return _run(["label", "create", name, "--color", color,
                  "--description", description, "--force", "--repo", repo]).returncode
+
+
+def repository_labels(repo: str) -> Optional[list[dict]]:
+    """Read the complete label catalog, never confusing an error with no labels."""
+    proc = _run(["api", f"repos/{repo}/labels?per_page=100", "--paginate", "--slurp"])
+    if proc.returncode != 0:
+        return None
+    try:
+        pages = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(pages, list) or not pages or not all(isinstance(page, list) for page in pages):
+        return None
+    labels = []
+    seen = set()
+    for page in pages:
+        for label in page:
+            if (not isinstance(label, dict)
+                    or not {"name", "color", "description"} <= label.keys()
+                    or not isinstance(label["name"], str) or not label["name"]
+                    or not isinstance(label["color"], str)
+                    or not re.fullmatch(r"[0-9a-fA-F]{6}", label["color"])
+                    or not (label["description"] is None or isinstance(label["description"], str))):
+                return None
+            key = label["name"].casefold()
+            if key in seen:
+                return None
+            seen.add(key)
+            labels.append(label)
+    return labels
+
+
+def label_edit(name: str, new_name: str, color: str, description: str, repo: str) -> int:
+    """Update only a managed label whose name, color, or description differs."""
+    return _run(["label", "edit", name, "--name", new_name, "--color", color,
+                 "--description", description, "--repo", repo]).returncode
 
 
 def pr_view_json(pr_number: str, fields: str, jq: Optional[str] = None,
