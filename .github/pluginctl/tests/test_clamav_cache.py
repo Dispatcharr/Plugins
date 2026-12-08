@@ -57,14 +57,23 @@ def test_freshclam_always_runs_and_failures_stop_preparation(tmp_path, exit_code
     source = f"""
     sudo() {{
       if [[ "$1" == freshclam ]]; then
+        printf '%s\\n' "$@" > "$DEFINITIONS/arguments"
         echo called > "$DEFINITIONS/called"
         return {exit_code}
       fi
       return 0
     }}
     """ + source
-    result, _ = run_script(tmp_path, source, DEFINITIONS=str(tmp_path))
+    result, _ = run_script(
+        tmp_path, source, DEFINITIONS=str(tmp_path), RUNNER_TEMP=str(tmp_path),
+    )
     assert (tmp_path / "called").exists()
+    arguments = (tmp_path / "arguments").read_text().splitlines()
+    runner_user = subprocess.check_output(["id", "-un"], text=True).strip()
+    assert f"--user={runner_user}" in arguments
+    assert f"--datadir={tmp_path}" in arguments
+    assert f"--log={tmp_path}/pluginctl-freshclam.log" in arguments
+    assert "clamav:clamav" not in source
     assert result.returncode == exit_code
     assert "cache-hit" not in source
 
