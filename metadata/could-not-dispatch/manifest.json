@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:17:13Z",
+  "generated_at": "2026-12-08T14:03:40Z",
   "manifest": {
     "slug": "could-not-dispatch",
     "name": "Could Not Dispatch",
@@ -12,7 +12,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-17T19:41:30Z",
-    "download_count": 2423,
+    "download_count": 2427,
     "download_stats": {
       "7d": null,
       "30d": null,
@@ -34,7 +34,7 @@
       "latest_url": "could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip",
       "url": "could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip",
       "size": 71,
-      "download_count": 392
+      "download_count": 396
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PilaScat/could-not-dispatch/releases/download/v0.8.0/could-not-dispatch-0.8.0.zip",
         "url": "could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip",
         "size": 71,
-        "download_count": 392
+        "download_count": 396
       },
       {
         "version": "0.7.5",
@@ -180,5 +180,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxe9YwAKCRB+wDprTCI0\nzopLAQCQxsKDpsGQFPE1cE48FUFI+w3+ayuzgSWIJcXBSjQIuwEAilcbPqDjkkc7\n8GLQIlC0C6uKRDekoQcqvhroK9cabgQ=\n=vc3e\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxgOmQAKCRB+wDprTCI0\nzkt2AP9Aw5/fRjwKMHpXYBgrbu6HP3U5jPSt1KMApkmBfMkKyQD/ZLcJJWttrCkb\nbZriAekE93+pa1cMttYAhpUtjxufNQE=\n=birl\n-----END PGP SIGNATURE-----"
 }

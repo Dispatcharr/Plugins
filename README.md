@@ -37,7 +37,7 @@ This branch contains all published plugin releases.
 | [`Packet Slapper`](#packet-slapper) | `2.4.0` | write-erase | MIT | Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network connection, with alerts and optional Discord posts and Prometheus metrics. |
 | [`PWS - Pirate Weatharr Station`](#pws-pirate-weatharr-station) | `1.6.0` | dexdeadly | MIT | TV-style weather channels powered by the Pirate Weather API & NOAA. Runs up to three stations, each with its own location and Dispatcharr channel. |
 | [`Profilarr`](#profilarr) | `2.1.6` | Tw1zT3d2four7 | MIT | Hybrid ffmpeg + cvlc stream profiles. ffmpeg fetches the provider stream directly with a custom user-agent and reconnect handling, and regenerates timestamps (+genpts+igndts+discardcorrupt); cvlc then buffers and delivers the already-clean stream, so downstream players don't freeze on a CDN-hiccup discontinuity. |
-| [`reservoarr`](#reservoarr) | `6.10.1` | brko7 | MIT | Delay-buffer stream profile that absorbs IPTV CDN gaps so Plex Live TV stops dying |
+| [`reservoarr`](#reservoarr) | `6.10.3` | brko7 | MIT | Delay-buffer stream profile that absorbs IPTV CDN gaps so Plex Live TV stops dying |
 | [`Segmentarr`](#segmentarr) | `1.5.7` | Tw1zT3d2four7 | MIT | HLS-segmenting stream profile for Dispatcharr: splits XC/URL provider streams into segments, repairs timestamp breaks, and delivers clean MPEG-TS through cvlc to a matching Output Profile. |
 | [`Stream Dripper`](#stream-dripper) | `2.0.0` | Megamannen | Artistic-2.0 | Automatically drops all active streams once per day at a configured time, with a manual drop-now button. |
 | [`Stream Guard`](#stream-guard) | `1.2.3` | funkasaur | MIT | Alerts when channels silently start playing a different stream (hash-key changes, provider renumbering) and can put the old streams back. |
@@ -72,7 +72,7 @@ Preconfigure a user's AerioTV favorites, group order, hidden groups, and setting
 - [Latest Release (`0.0.8`)](https://github.com/Dispatcharr/Plugins/releases/download/aeriotv-presets-0.0.8/aeriotv-presets-0.0.8.zip)
 - [All Versions (7 available)](./metadata/aeriotv-presets)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/aeriotv-presets) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/aeriotv-presets/README.md) | **Last Change:** [`221dcd5`](https://github.com/Dispatcharr/Plugins/commit/221dcd559adc08adc8019630368a45cbcbfdf7e4)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/aeriotv-presets) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/aeriotv-presets/README.md) | **Last Change:** [`221dcd55`](https://github.com/Dispatcharr/Plugins/commit/221dcd559adc08adc8019630368a45cbcbfdf7e4)
 
 ---
 
@@ -91,7 +91,7 @@ Speeds up channel startup for low-bitrate (usually audio only) streams by loweri
 - [Latest Release (`0.4.2`)](https://github.com/Dispatcharr/Plugins/releases/download/audio-buffer-tuner-0.4.2/audio-buffer-tuner-0.4.2.zip)
 - [All Versions (4 available)](./metadata/audio-buffer-tuner)
 
-**Maintainers:** CtznSniiips | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/audio-buffer-tuner) | **Last Change:** [`ad0311f`](https://github.com/Dispatcharr/Plugins/commit/ad0311fab4809bffbecf73e442fe4ab800442691)
+**Maintainers:** CtznSniiips | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/audio-buffer-tuner) | **Last Change:** [`ad0311fa`](https://github.com/Dispatcharr/Plugins/commit/ad0311fab4809bffbecf73e442fe4ab800442691)
 
 ---
 
@@ -110,7 +110,7 @@ Deterministic rule-based channel mapper: pools each M3U group's streams by norma
 - [Latest Release (`0.4.2`)](https://github.com/Dispatcharr/Plugins/releases/download/automap-channelarr-0.4.2/automap-channelarr-0.4.2.zip)
 - [All Versions (2 available)](./metadata/automap-channelarr)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/automap-channelarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/automap-channelarr/README.md) | **Last Change:** [`6ff3546`](https://github.com/Dispatcharr/Plugins/commit/6ff35461444b88cf3890c91197b15b06ed449b8b)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/automap-channelarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/automap-channelarr/README.md) | **Last Change:** [`6ff35461`](https://github.com/Dispatcharr/Plugins/commit/6ff35461444b88cf3890c91197b15b06ed449b8b)
 
 ---
 
@@ -129,7 +129,7 @@ Standardizes broadcast (OTA) and premium/cable channel names using network data 
 - [Latest Release (`1.26.3302105`)](https://github.com/Dispatcharr/Plugins/releases/download/channel-mapparr-1.26.3302105/channel-mapparr-1.26.3302105.zip)
 - [All Versions (10 available)](./metadata/channel-mapparr)
 
-**Maintainers:** PiratesIRC | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/channel-mapparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/channel-mapparr/README.md) | **Last Change:** [`9a6f5c1`](https://github.com/Dispatcharr/Plugins/commit/9a6f5c134baffd015391ecbd9efd7306c68150ef)
+**Maintainers:** PiratesIRC | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/channel-mapparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/channel-mapparr/README.md) | **Last Change:** [`9a6f5c13`](https://github.com/Dispatcharr/Plugins/commit/9a6f5c134baffd015391ecbd9efd7306c68150ef)
 
 ---
 
@@ -148,7 +148,7 @@ Clean up messy IPTV channel names — strip pipe/bracket quality tags (| HD |, (
 - [Latest Release (`0.2.0`)](https://github.com/Dispatcharr/Plugins/releases/download/channel-name-cleaner-0.2.0/channel-name-cleaner-0.2.0.zip)
 - [All Versions (1 available)](./metadata/channel-name-cleaner)
 
-**Maintainers:** noodlemctwoodle | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/channel-name-cleaner) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/channel-name-cleaner/README.md) | **Last Change:** [`e59d4dc`](https://github.com/Dispatcharr/Plugins/commit/e59d4dc67585aa93c278f17bb7307f8cdd539dc8)
+**Maintainers:** noodlemctwoodle | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/channel-name-cleaner) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/channel-name-cleaner/README.md) | **Last Change:** [`e59d4dc6`](https://github.com/Dispatcharr/Plugins/commit/e59d4dc67585aa93c278f17bb7307f8cdd539dc8)
 
 ---
 
@@ -167,7 +167,7 @@ The metadata slate for your DVR: writes Kodi/Plex NFO sidecars, posters and epis
 - [Latest Release (`1.3.0`)](https://github.com/Dispatcharr/Plugins/releases/download/clapparr-1.3.0/clapparr-1.3.0.zip)
 - [All Versions (1 available)](./metadata/clapparr)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/clapparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/clapparr/README.md) | **Last Change:** [`41752af`](https://github.com/Dispatcharr/Plugins/commit/41752afd9a5678d2f7a9a49f2209331a620e119f)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/clapparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/clapparr/README.md) | **Last Change:** [`41752afd`](https://github.com/Dispatcharr/Plugins/commit/41752afd9a5678d2f7a9a49f2209331a620e119f)
 
 ---
 
@@ -184,7 +184,7 @@ Plays a looping image or video when every stream on a channel has failed, so vie
 - [Latest Release (`0.8.0`)](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip)
 - [All Versions (10 available)](./metadata/could-not-dispatch)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/could-not-dispatch) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/could-not-dispatch/README.md) | **Last Change:** [`ef58756`](https://github.com/Dispatcharr/Plugins/commit/ef58756d8de3605ffaeb134d0e1af0e3c75eb9a6)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/could-not-dispatch) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/could-not-dispatch/README.md) | **Last Change:** [`ef58756d`](https://github.com/Dispatcharr/Plugins/commit/ef58756d8de3605ffaeb134d0e1af0e3c75eb9a6)
 
 ---
 
@@ -201,7 +201,7 @@ Native Dispatcharr VOD integration for Decypharr media, providing automatic scan
 - [Latest Release (`1.0.7`)](https://github.com/Dispatcharr/Plugins/releases/download/decypharr-vod-1.0.7/decypharr-vod-1.0.7.zip)
 - [All Versions (9 available)](./metadata/decypharr-vod)
 
-**Maintainers:** Tw1zT3d2four7 | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/decypharr-vod) | **Last Change:** [`2055cc8`](https://github.com/Dispatcharr/Plugins/commit/2055cc80f96ee26d0ebf3d5adfa2dd73c6bdf0d7)
+**Maintainers:** Tw1zT3d2four7 | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/decypharr-vod) | **Last Change:** [`2055cc80`](https://github.com/Dispatcharr/Plugins/commit/2055cc80f96ee26d0ebf3d5adfa2dd73c6bdf0d7)
 
 ---
 
@@ -220,7 +220,7 @@ Expose Dispatcharr metrics in Prometheus exporter-compatible format for monitori
 - [Latest Release (`3.4.0`)](https://github.com/Dispatcharr/Plugins/releases/download/dispatcharr-exporter-3.4.0/dispatcharr-exporter-3.4.0.zip)
 - [All Versions (7 available)](./metadata/dispatcharr-exporter)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr-exporter) | **Last Change:** [`c3d4ed9`](https://github.com/Dispatcharr/Plugins/commit/c3d4ed9e9bf785af4032a09c00768b23061c4d43)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr-exporter) | **Last Change:** [`c3d4ed9e`](https://github.com/Dispatcharr/Plugins/commit/c3d4ed9e9bf785af4032a09c00768b23061c4d43)
 
 ---
 
@@ -239,7 +239,7 @@ Never miss a good game. Scores every upcoming game across 39 leagues, tours and 
 - [Latest Release (`2.0.2`)](https://github.com/Dispatcharr/Plugins/releases/download/dispatcharr-ranked-matchups-2.0.2/dispatcharr-ranked-matchups-2.0.2.zip)
 - [All Versions (10 available)](./metadata/dispatcharr-ranked-matchups)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr-ranked-matchups) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/dispatcharr-ranked-matchups/README.md) | **Last Change:** [`56f9fa5`](https://github.com/Dispatcharr/Plugins/commit/56f9fa53c013cb8b121114aac980da83bbf92c69)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr-ranked-matchups) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/dispatcharr-ranked-matchups/README.md) | **Last Change:** [`56f9fa53`](https://github.com/Dispatcharr/Plugins/commit/56f9fa53c013cb8b121114aac980da83bbf92c69)
 
 ---
 
@@ -258,7 +258,7 @@ An intelligent DRM/Clearkey capable stream profile for Dispatcharr
 - [Latest Release (`1.7.8`)](https://github.com/Dispatcharr/Plugins/releases/download/dispatchwrapparr-1.7.8/dispatchwrapparr-1.7.8.zip)
 - [All Versions (10 available)](./metadata/dispatchwrapparr)
 
-**Maintainers:** michaelmurfy | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatchwrapparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/dispatchwrapparr/README.md) | **Last Change:** [`0543ea1`](https://github.com/Dispatcharr/Plugins/commit/0543ea1f4086b0da4e80e400422b2d0b72c70da9)
+**Maintainers:** michaelmurfy | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatchwrapparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/dispatchwrapparr/README.md) | **Last Change:** [`0543ea1f`](https://github.com/Dispatcharr/Plugins/commit/0543ea1f4086b0da4e80e400422b2d0b72c70da9)
 
 ---
 
@@ -277,7 +277,7 @@ Records which channels are actually watched and reports the ones that are not, s
 - [Latest Release (`1.26.3302105`)](https://github.com/Dispatcharr/Plugins/releases/download/dustarr-1.26.3302105/dustarr-1.26.3302105.zip)
 - [All Versions (8 available)](./metadata/dustarr)
 
-**Maintainers:** PiratesIRC | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dustarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/dustarr/README.md) | **Last Change:** [`bf84f62`](https://github.com/Dispatcharr/Plugins/commit/bf84f6245a02b58af5d4c2f458a95c8cad147304)
+**Maintainers:** PiratesIRC | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dustarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/dustarr/README.md) | **Last Change:** [`bf84f624`](https://github.com/Dispatcharr/Plugins/commit/bf84f6245a02b58af5d4c2f458a95c8cad147304)
 
 ---
 
@@ -296,7 +296,7 @@ Transform and clean your EPG data using regex and find/replace rules. Creates vi
 - [Latest Release (`0.6.07`)](https://github.com/Dispatcharr/Plugins/releases/download/epg-and-sports-editor-0.6.07/epg-and-sports-editor-0.6.07.zip)
 - [All Versions (10 available)](./metadata/epg-and-sports-editor)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/epg-and-sports-editor) | **Last Change:** [`bf97a4d`](https://github.com/Dispatcharr/Plugins/commit/bf97a4da31bfed0dee469ce8c77b64a9d02da7a9)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/epg-and-sports-editor) | **Last Change:** [`bf97a4da`](https://github.com/Dispatcharr/Plugins/commit/bf97a4da31bfed0dee469ce8c77b64a9d02da7a9)
 
 ---
 
@@ -315,7 +315,7 @@ Scans for channels with EPG assignments but no program data. Auto-matches EPG to
 - [Latest Release (`1.26.3322055`)](https://github.com/Dispatcharr/Plugins/releases/download/epg-janitor-1.26.3322055/epg-janitor-1.26.3322055.zip)
 - [All Versions (10 available)](./metadata/epg-janitor)
 
-**Maintainers:** PiratesIRC | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/epg-janitor) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/epg-janitor/README.md) | **Last Change:** [`31dc56e`](https://github.com/Dispatcharr/Plugins/commit/31dc56e4b7ca5ac14c65b068571ea23f6a466811)
+**Maintainers:** PiratesIRC | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/epg-janitor) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/epg-janitor/README.md) | **Last Change:** [`31dc56e4`](https://github.com/Dispatcharr/Plugins/commit/31dc56e4b7ca5ac14c65b068571ea23f6a466811)
 
 ---
 
@@ -334,7 +334,7 @@ Automates channel visibility by hiding channels without events and showing those
 - [Latest Release (`1.26.3321948`)](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip)
 - [All Versions (10 available)](./metadata/event-channel-managarr)
 
-**Maintainers:** PiratesIRC | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/event-channel-managarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/event-channel-managarr/README.md) | **Last Change:** [`d7a97e0`](https://github.com/Dispatcharr/Plugins/commit/d7a97e044a7fd11d7203c69e2888358244282c32)
+**Maintainers:** PiratesIRC | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/event-channel-managarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/event-channel-managarr/README.md) | **Last Change:** [`d7a97e04`](https://github.com/Dispatcharr/Plugins/commit/d7a97e044a7fd11d7203c69e2888358244282c32)
 
 ---
 
@@ -351,7 +351,7 @@ Moves Gluetun to another VPN server when the IPTV provider refuses the current e
 - [Latest Release (`0.6.0`)](https://github.com/Dispatcharr/Plugins/releases/download/gluetun-rotate-0.6.0/gluetun-rotate-0.6.0.zip)
 - [All Versions (6 available)](./metadata/gluetun-rotate)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/gluetun-rotate) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/gluetun-rotate/README.md) | **Last Change:** [`09c9303`](https://github.com/Dispatcharr/Plugins/commit/09c9303d5caea451d515a0af4af18b6f136b819d)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/gluetun-rotate) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/gluetun-rotate/README.md) | **Last Change:** [`09c9303d`](https://github.com/Dispatcharr/Plugins/commit/09c9303d5caea451d515a0af4af18b6f136b819d)
 
 ---
 
@@ -370,7 +370,7 @@ Alerts by Telegram/email when an EPG source errors, stops refreshing or is about
 - [Latest Release (`1.2.2`)](https://github.com/Dispatcharr/Plugins/releases/download/guide-watchdog-1.2.2/guide-watchdog-1.2.2.zip)
 - [All Versions (1 available)](./metadata/guide-watchdog)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/guide-watchdog) | **Last Change:** [`45be606`](https://github.com/Dispatcharr/Plugins/commit/45be606898d3bff538b4efbf1efe660446f7d6a6)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/guide-watchdog) | **Last Change:** [`45be6068`](https://github.com/Dispatcharr/Plugins/commit/45be606898d3bff538b4efbf1efe660446f7d6a6)
 
 ---
 
@@ -389,7 +389,7 @@ A Dispatcharr Plugin that goes through a playlist to check IPTV channels
 - [Latest Release (`1.26.3401200`)](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3401200/iptv-checker-1.26.3401200.zip)
 - [All Versions (10 available)](./metadata/iptv-checker)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/iptv-checker) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/iptv-checker/README.md) | **Last Change:** [`dc92307`](https://github.com/Dispatcharr/Plugins/commit/dc9230749c6a699aaf1b78608aa81adfcac8fd08)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/iptv-checker) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/iptv-checker/README.md) | **Last Change:** [`dc923074`](https://github.com/Dispatcharr/Plugins/commit/dc9230749c6a699aaf1b78608aa81adfcac8fd08)
 
 ---
 
@@ -408,7 +408,7 @@ Mirror real-world provider channel lineups by creating channel groups, channels,
 - [Latest Release (`1.26.3302148`)](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.3302148/lineuparr-1.26.3302148.zip)
 - [All Versions (10 available)](./metadata/lineuparr)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/lineuparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/lineuparr/README.md) | **Last Change:** [`462c5c7`](https://github.com/Dispatcharr/Plugins/commit/462c5c71fffe53b36b5f6260586eaea46d2d3ce6)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/lineuparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/lineuparr/README.md) | **Last Change:** [`462c5c71`](https://github.com/Dispatcharr/Plugins/commit/462c5c71fffe53b36b5f6260586eaea46d2d3ce6)
 
 ---
 
@@ -427,7 +427,7 @@ Assign channel logos from a catalog (like the tv-logo/tv-logos repo) using manua
 - [Latest Release (`0.2.0`)](https://github.com/Dispatcharr/Plugins/releases/download/logo-library-0.2.0/logo-library-0.2.0.zip)
 - [All Versions (4 available)](./metadata/logo-library)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/logo-library) | **Last Change:** [`27483a1`](https://github.com/Dispatcharr/Plugins/commit/27483a186b0fe69b33b582ec369dc3aca3bbaf8b)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/logo-library) | **Last Change:** [`27483a18`](https://github.com/Dispatcharr/Plugins/commit/27483a186b0fe69b33b582ec369dc3aca3bbaf8b)
 
 ---
 
@@ -444,7 +444,7 @@ Checks your M3U account expiration dates on a schedule and emails you before (an
 - [Latest Release (`1.0.0`)](https://github.com/Dispatcharr/Plugins/releases/download/m3u-expiration-notifier-1.0.0/m3u-expiration-notifier-1.0.0.zip)
 - [All Versions (1 available)](./metadata/m3u-expiration-notifier)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/m3u-expiration-notifier) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/m3u-expiration-notifier/README.md) | **Last Change:** [`af83e50`](https://github.com/Dispatcharr/Plugins/commit/af83e5054bf456bbe78b841eabc3a3373abbbae1)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/m3u-expiration-notifier) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/m3u-expiration-notifier/README.md) | **Last Change:** [`af83e505`](https://github.com/Dispatcharr/Plugins/commit/af83e5054bf456bbe78b841eabc3a3373abbbae1)
 
 ---
 
@@ -463,7 +463,7 @@ Tile multiple Dispatcharr channel streams into multi-view outputs using FFmpeg
 - [Latest Release (`0.7.0`)](https://github.com/Dispatcharr/Plugins/releases/download/multiview-0.7.0/multiview-0.7.0.zip)
 - [All Versions (10 available)](./metadata/multiview)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/multiview) | **Last Change:** [`eab5162`](https://github.com/Dispatcharr/Plugins/commit/eab5162c0f4ef513dcc73b1cd6d5932504274722)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/multiview) | **Last Change:** [`eab5162c`](https://github.com/Dispatcharr/Plugins/commit/eab5162c0f4ef513dcc73b1cd6d5932504274722)
 
 ---
 
@@ -482,7 +482,7 @@ Central notification service: other plugins drop events, Newsflasharr routes the
 - [Latest Release (`1.26.2832058`)](https://github.com/Dispatcharr/Plugins/releases/download/newsflasharr-1.26.2832058/newsflasharr-1.26.2832058.zip)
 - [All Versions (7 available)](./metadata/newsflasharr)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/newsflasharr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/newsflasharr/README.md) | **Last Change:** [`1382282`](https://github.com/Dispatcharr/Plugins/commit/13822829cdf4fed14bf51148eceb56804a0c57b8)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/newsflasharr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/newsflasharr/README.md) | **Last Change:** [`13822829`](https://github.com/Dispatcharr/Plugins/commit/13822829cdf4fed14bf51148eceb56804a0c57b8)
 
 ---
 
@@ -501,7 +501,7 @@ Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network c
 - [Latest Release (`2.4.0`)](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.4.0/packet-slapper-2.4.0.zip)
 - [All Versions (10 available)](./metadata/packet-slapper)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/packet-slapper) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/packet-slapper/README.md) | **Last Change:** [`3eedb1a`](https://github.com/Dispatcharr/Plugins/commit/3eedb1ad54a487ab7dc8e422791354d5135800c0)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/packet-slapper) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/packet-slapper/README.md) | **Last Change:** [`3eedb1ad`](https://github.com/Dispatcharr/Plugins/commit/3eedb1ad54a487ab7dc8e422791354d5135800c0)
 
 ---
 
@@ -518,7 +518,7 @@ TV-style weather channels powered by the Pirate Weather API & NOAA. Runs up to t
 - [Latest Release (`1.6.0`)](https://github.com/Dispatcharr/Plugins/releases/download/pirate-weatharr-station-1.6.0/pirate-weatharr-station-1.6.0.zip)
 - [All Versions (5 available)](./metadata/pirate-weatharr-station)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/pirate-weatharr-station) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/pirate-weatharr-station/README.md) | **Last Change:** [`c2e3d69`](https://github.com/Dispatcharr/Plugins/commit/c2e3d69ab46b4bfc91ed80ae219cb234a7c7c60c)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/pirate-weatharr-station) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/pirate-weatharr-station/README.md) | **Last Change:** [`c2e3d69a`](https://github.com/Dispatcharr/Plugins/commit/c2e3d69ab46b4bfc91ed80ae219cb234a7c7c60c)
 
 ---
 
@@ -535,14 +535,14 @@ Hybrid ffmpeg + cvlc stream profiles. ffmpeg fetches the provider stream directl
 - [Latest Release (`2.1.6`)](https://github.com/Dispatcharr/Plugins/releases/download/profilarr-2.1.6/profilarr-2.1.6.zip)
 - [All Versions (10 available)](./metadata/profilarr)
 
-**Maintainers:** Tw1zT3d2four7 | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/profilarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/profilarr/README.md) | **Last Change:** [`f5a6a0b`](https://github.com/Dispatcharr/Plugins/commit/f5a6a0bd3da24796156d458289cd813bf713e9d6)
+**Maintainers:** Tw1zT3d2four7 | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/profilarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/profilarr/README.md) | **Last Change:** [`f5a6a0bd`](https://github.com/Dispatcharr/Plugins/commit/f5a6a0bd3da24796156d458289cd813bf713e9d6)
 
 ---
 
 
 ### [reservoarr](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/reservoarr/README.md)
 
-**Version:** `6.10.1` | **Author:** brko7 | **Last Updated:** Dec 08 2026, 08:13 UTC
+**Version:** `6.10.3` | **Author:** brko7 | **Last Updated:** Dec 08 2026, 13:59 UTC
 
 Delay-buffer stream profile that absorbs IPTV CDN gaps so Plex Live TV stops dying
 
@@ -551,10 +551,10 @@ Delay-buffer stream profile that absorbs IPTV CDN gaps so Plex Live TV stops dyi
 ![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.25.0-brightgreen?style=flat-square)
 
 **Downloads:**
-- [Latest Release (`6.10.1`)](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.10.1/reservoarr-6.10.1.zip)
+- [Latest Release (`6.10.3`)](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.10.3/reservoarr-6.10.3.zip)
 - [All Versions (10 available)](./metadata/reservoarr)
 
-**Maintainers:** brko7 | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/reservoarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/reservoarr/README.md) | **Last Change:** [`9962d07`](https://github.com/Dispatcharr/Plugins/commit/9962d0714593f79122dbf2ea00d8eda43409c3d4)
+**Maintainers:** brko7 | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/reservoarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/reservoarr/README.md) | **Last Change:** [`40969654`](https://github.com/Dispatcharr/Plugins/commit/4096965478e3ad054b3b879087feb737f808f8f6)
 
 ---
 
@@ -571,7 +571,7 @@ HLS-segmenting stream profile for Dispatcharr: splits XC/URL provider streams in
 - [Latest Release (`1.5.7`)](https://github.com/Dispatcharr/Plugins/releases/download/segmentarr-1.5.7/segmentarr-1.5.7.zip)
 - [All Versions (3 available)](./metadata/segmentarr)
 
-**Maintainers:** Tw1zT3d2four7 | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/segmentarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/segmentarr/README.md) | **Last Change:** [`56c2220`](https://github.com/Dispatcharr/Plugins/commit/56c222040c2a2357c79de3d96d4142cbeeed01b6)
+**Maintainers:** Tw1zT3d2four7 | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/segmentarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/segmentarr/README.md) | **Last Change:** [`56c22204`](https://github.com/Dispatcharr/Plugins/commit/56c222040c2a2357c79de3d96d4142cbeeed01b6)
 
 ---
 
@@ -590,7 +590,7 @@ Automatically drops all active streams once per day at a configured time, with a
 - [Latest Release (`2.0.0`)](https://github.com/Dispatcharr/Plugins/releases/download/stream-dripper-2.0.0/stream-dripper-2.0.0.zip)
 - [All Versions (2 available)](./metadata/stream-dripper)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-dripper) | **Last Change:** [`11962f9`](https://github.com/Dispatcharr/Plugins/commit/11962f98d23be75084ab4c565f834e547c2ad0a3)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-dripper) | **Last Change:** [`11962f98`](https://github.com/Dispatcharr/Plugins/commit/11962f98d23be75084ab4c565f834e547c2ad0a3)
 
 ---
 
@@ -609,7 +609,7 @@ Alerts when channels silently start playing a different stream (hash-key changes
 - [Latest Release (`1.2.3`)](https://github.com/Dispatcharr/Plugins/releases/download/stream-guard-1.2.3/stream-guard-1.2.3.zip)
 - [All Versions (1 available)](./metadata/stream-guard)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-guard) | **Last Change:** [`270e74c`](https://github.com/Dispatcharr/Plugins/commit/270e74cc3e8ac5d0ed26f25ee882b3e0a00735e3)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-guard) | **Last Change:** [`270e74cc`](https://github.com/Dispatcharr/Plugins/commit/270e74cc3e8ac5d0ed26f25ee882b3e0a00735e3)
 
 ---
 
@@ -628,7 +628,7 @@ Automatically add matching streams to channels based on name similarity and qual
 - [Latest Release (`1.26.3331356`)](https://github.com/Dispatcharr/Plugins/releases/download/stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip)
 - [All Versions (10 available)](./metadata/stream-mapparr)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-mapparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/stream-mapparr/README.md) | **Last Change:** [`d545b86`](https://github.com/Dispatcharr/Plugins/commit/d545b8618cf5cfe5d7ff48425de6663f87b9f4d7)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-mapparr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/stream-mapparr/README.md) | **Last Change:** [`d545b861`](https://github.com/Dispatcharr/Plugins/commit/d545b8618cf5cfe5d7ff48425de6663f87b9f4d7)
 
 ---
 
@@ -647,7 +647,7 @@ Plays each channel for a few seconds through Dispatcharr's own proxy, one at a t
 - [Latest Release (`1.2.2`)](https://github.com/Dispatcharr/Plugins/releases/download/stream-probe-1.2.2/stream-probe-1.2.2.zip)
 - [All Versions (2 available)](./metadata/stream-probe)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-probe) | **Last Change:** [`24ddc0e`](https://github.com/Dispatcharr/Plugins/commit/24ddc0e14ab2f36b26a7577252a4488a7ff92adf)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-probe) | **Last Change:** [`24ddc0e1`](https://github.com/Dispatcharr/Plugins/commit/24ddc0e14ab2f36b26a7577252a4488a7ff92adf)
 
 ---
 
@@ -666,7 +666,7 @@ Track sampled streaming traffic by user and channel.
 - [Latest Release (`0.2.2`)](https://github.com/Dispatcharr/Plugins/releases/download/stream-usage-0.2.2/stream-usage-0.2.2.zip)
 - [All Versions (1 available)](./metadata/stream-usage)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-usage) | **Last Change:** [`9875ca9`](https://github.com/Dispatcharr/Plugins/commit/9875ca9b3c0d3e81885d74361ca84c913bc1de29)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-usage) | **Last Change:** [`9875ca9b`](https://github.com/Dispatcharr/Plugins/commit/9875ca9b3c0d3e81885d74361ca84c913bc1de29)
 
 ---
 
@@ -683,7 +683,7 @@ Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV sou
 - [Latest Release (`0.1.2`)](https://github.com/Dispatcharr/Plugins/releases/download/tablo-tuner-0.1.2/tablo-tuner-0.1.2.zip)
 - [All Versions (2 available)](./metadata/tablo-tuner)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/tablo-tuner) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/tablo-tuner/README.md) | **Last Change:** [`990ba90`](https://github.com/Dispatcharr/Plugins/commit/990ba906d6ecde4b82df62022c1b4dc35a9c9f94)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/tablo-tuner) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/tablo-tuner/README.md) | **Last Change:** [`990ba906`](https://github.com/Dispatcharr/Plugins/commit/990ba906d6ecde4b82df62022c1b4dc35a9c9f94)
 
 ---
 
@@ -702,7 +702,7 @@ Push Dispatcharr channel/stream/VOD events to a Telegram chat via a bot. Include
 - [Latest Release (`0.4.5`)](https://github.com/Dispatcharr/Plugins/releases/download/telegram-alerts-0.4.5/telegram-alerts-0.4.5.zip)
 - [All Versions (1 available)](./metadata/telegram-alerts)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/telegram-alerts) | **Last Change:** [`04aa4f4`](https://github.com/Dispatcharr/Plugins/commit/04aa4f43926c2ca7cefc5c802166a02fe43b3500)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/telegram-alerts) | **Last Change:** [`04aa4f43`](https://github.com/Dispatcharr/Plugins/commit/04aa4f43926c2ca7cefc5c802166a02fe43b3500)
 
 ---
 
@@ -721,7 +721,7 @@ Dynamic text overlays for IPTV channels — Satellite Radio Now Playing, Sports 
 - [Latest Release (`0.6.01`)](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.6.01/ticker-0.6.01.zip)
 - [All Versions (9 available)](./metadata/ticker)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/ticker) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/ticker/README.md) | **Last Change:** [`a34a834`](https://github.com/Dispatcharr/Plugins/commit/a34a834d297e319d33109032c5966013b5347601)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/ticker) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/ticker/README.md) | **Last Change:** [`a34a834d`](https://github.com/Dispatcharr/Plugins/commit/a34a834d297e319d33109032c5966013b5347601)
 
 ---
 
@@ -738,7 +738,7 @@ Twitch live-TV plugin for Dispatcharr with automatic channels, streams, XMLTV gu
 - [Latest Release (`1.3.9`)](https://github.com/Dispatcharr/Plugins/releases/download/twitcharr-1.3.9/twitcharr-1.3.9.zip)
 - [All Versions (10 available)](./metadata/twitcharr)
 
-**Maintainers:** eliasbruno124-dev | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/twitcharr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/twitcharr/README.md) | **Last Change:** [`19061d2`](https://github.com/Dispatcharr/Plugins/commit/19061d23b53498ccd5e278cd4e120b757e6a3239)
+**Maintainers:** eliasbruno124-dev | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/twitcharr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/twitcharr/README.md) | **Last Change:** [`19061d23`](https://github.com/Dispatcharr/Plugins/commit/19061d23b53498ccd5e278cd4e120b757e6a3239)
 
 ---
 
@@ -755,7 +755,7 @@ Which channel shows each UK football match, weeks ahead: UK TV (Sky Sports, TNT 
 - [Latest Release (`0.3.0`)](https://github.com/Dispatcharr/Plugins/releases/download/uk-sport-on-tv-0.3.0/uk-sport-on-tv-0.3.0.zip)
 - [All Versions (1 available)](./metadata/uk-sport-on-tv)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/uk-sport-on-tv) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/uk-sport-on-tv/README.md) | **Last Change:** [`b7fef30`](https://github.com/Dispatcharr/Plugins/commit/b7fef30cae184337cd5ac0ea7337ed101c1c63e6)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/uk-sport-on-tv) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/uk-sport-on-tv/README.md) | **Last Change:** [`b7fef30c`](https://github.com/Dispatcharr/Plugins/commit/b7fef30cae184337cd5ac0ea7337ed101c1c63e6)
 
 ---
 
@@ -772,7 +772,7 @@ Moves a channel off a source that is starving it, drifting its sound, missing wh
 - [Latest Release (`0.10.0`)](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.10.0/underfed-0.10.0.zip)
 - [All Versions (9 available)](./metadata/underfed)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/underfed) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/underfed/README.md) | **Last Change:** [`79d5fe6`](https://github.com/Dispatcharr/Plugins/commit/79d5fe6ebf7513d439210eba40de51767d9ed52d)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/underfed) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/underfed/README.md) | **Last Change:** [`79d5fe6e`](https://github.com/Dispatcharr/Plugins/commit/79d5fe6ebf7513d439210eba40de51767d9ed52d)
 
 ---
 
@@ -789,7 +789,7 @@ The server half of Viewarr: does the sports and guide work once for the whole ho
 - [Latest Release (`0.6.14`)](https://github.com/Dispatcharr/Plugins/releases/download/viewarr-0.6.14/viewarr-0.6.14.zip)
 - [All Versions (1 available)](./metadata/viewarr)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/viewarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/viewarr/README.md) | **Last Change:** [`ee3d28a`](https://github.com/Dispatcharr/Plugins/commit/ee3d28a439a323e9afc6feaf2697351cf2d5a9ed)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/viewarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/viewarr/README.md) | **Last Change:** [`ee3d28a4`](https://github.com/Dispatcharr/Plugins/commit/ee3d28a439a323e9afc6feaf2697351cf2d5a9ed)
 
 ---
 
@@ -806,7 +806,7 @@ Curates Dispatcharr's VOD catalogue from vod-probe's measurements: keeps the ver
 - [Latest Release (`2.6.5`)](https://github.com/Dispatcharr/Plugins/releases/download/vod-manager-2.6.5/vod-manager-2.6.5.zip)
 - [All Versions (3 available)](./metadata/vod-manager)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/vod-manager) | **Last Change:** [`4a21509`](https://github.com/Dispatcharr/Plugins/commit/4a21509c78d3d7b11c33487c8c8a73e7ff8e5b81)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/vod-manager) | **Last Change:** [`4a21509c`](https://github.com/Dispatcharr/Plugins/commit/4a21509c78d3d7b11c33487c8c8a73e7ff8e5b81)
 
 ---
 
@@ -823,7 +823,7 @@ Probes the real quality of each VOD relation (movies and every episode of every 
 - [Latest Release (`1.3.4`)](https://github.com/Dispatcharr/Plugins/releases/download/vod-probe-1.3.4/vod-probe-1.3.4.zip)
 - [All Versions (3 available)](./metadata/vod-probe)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/vod-probe) | **Last Change:** [`6aed020`](https://github.com/Dispatcharr/Plugins/commit/6aed02022cc080d7109f9519db52b6982313c0af)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/vod-probe) | **Last Change:** [`6aed0202`](https://github.com/Dispatcharr/Plugins/commit/6aed02022cc080d7109f9519db52b6982313c0af)
 
 ---
 
@@ -842,7 +842,7 @@ Generate .strm files (with optional NFO metadata) from your Dispatcharr VOD cata
 - [Latest Release (`1.18.1`)](https://github.com/Dispatcharr/Plugins/releases/download/vod2mlib-1.18.1/vod2mlib-1.18.1.zip)
 - [All Versions (9 available)](./metadata/vod2mlib)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/vod2mlib) | **Last Change:** [`5a85167`](https://github.com/Dispatcharr/Plugins/commit/5a85167a421f22ad9e0ec161b31662374deadc07)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/vod2mlib) | **Last Change:** [`5a85167a`](https://github.com/Dispatcharr/Plugins/commit/5a85167a421f22ad9e0ec161b31662374deadc07)
 
 ---
 
@@ -861,7 +861,7 @@ Zero-dependency YouTube livestream plugin with automatic monitoring and configur
 - [Latest Release (`1.40.1`)](https://github.com/Dispatcharr/Plugins/releases/download/youtubearr-1.40.1/youtubearr-1.40.1.zip)
 - [All Versions (8 available)](./metadata/youtubearr)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/youtubearr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/youtubearr/README.md) | **Last Change:** [`e14ea92`](https://github.com/Dispatcharr/Plugins/commit/e14ea92d80763c52784047f843aa76069b45c7c1)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/youtubearr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/youtubearr/README.md) | **Last Change:** [`e14ea92d`](https://github.com/Dispatcharr/Plugins/commit/e14ea92d80763c52784047f843aa76069b45c7c1)
 
 ---
 
@@ -881,4 +881,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 08 2026, 08:18 UTC*
+*Last updated: Dec 08 2026, 14:05 UTC*
