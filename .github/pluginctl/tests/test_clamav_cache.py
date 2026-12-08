@@ -4,6 +4,7 @@ import subprocess
 import textwrap
 
 import pytest
+from repo_files import read_repo_file
 
 
 GITHUB = Path(__file__).resolve().parents[2]
@@ -12,7 +13,7 @@ WARMER = GITHUB / "workflows/warm-scan-caches.yml"
 
 
 def script(path, name):
-    step = path.read_text().split(f"- name: {name}\n", 1)[1]
+    step = read_repo_file(path).split(f"- name: {name}\n", 1)[1]
     lines = step.split("run: |\n", 1)[1].splitlines()
     indent = len(lines[0]) - len(lines[0].lstrip())
     body = []
@@ -35,9 +36,9 @@ def run_script(tmp_path, source, **environment):
 
 
 def test_consumers_cannot_publish():
-    action = ACTION.read_text()
-    scan = (GITHUB / "workflows/_clamav-scan.yml").read_text()
-    caller = (GITHUB / "workflows/validate-plugin.yml").read_text().split("\n  clamav-scan:", 1)[1]
+    action = read_repo_file(ACTION)
+    scan = read_repo_file(GITHUB / "workflows/_clamav-scan.yml")
+    caller = read_repo_file(GITHUB / "workflows/validate-plugin.yml").split("\n  clamav-scan:", 1)[1]
     assert action.count("uses: actions/cache/restore@v5") == 2
     assert action.count("continue-on-error: true") == 2
     assert "actions/cache@" not in action + scan
@@ -125,7 +126,7 @@ def test_warmer_selects_only_requested_caches(tmp_path, event, schedule, changed
 
 
 def test_only_main_warmer_saves():
-    warmer = WARMER.read_text()
+    warmer = read_repo_file(WARMER)
     assert "if: github.ref == 'refs/heads/main'" in warmer
     assert "branches: [main]" in warmer
     assert "workflow_dispatch:" in warmer

@@ -4,6 +4,7 @@ import shutil
 import subprocess
 
 import pytest
+from repo_files import read_repo_file
 
 from pluginctl import codeql_cache as cache
 
@@ -188,10 +189,10 @@ def test_oversized_build_is_not_publishable(build, monkeypatch):
 
 
 def test_workflows_keep_publication_trusted_and_small():
-    publisher = (GITHUB / "workflows/warm-scan-caches.yml").read_text()
-    consumer = (GITHUB / "workflows/_codeql-scan.yml").read_text()
-    caller = (GITHUB / "workflows/validate-plugin.yml").read_text()
-    composite = (GITHUB / "actions/codeql-compilation-cache/action.yml").read_text()
+    publisher = read_repo_file(GITHUB / "workflows/warm-scan-caches.yml")
+    consumer = read_repo_file(GITHUB / "workflows/_codeql-scan.yml")
+    caller = read_repo_file(GITHUB / "workflows/validate-plugin.yml")
+    composite = read_repo_file(GITHUB / "actions/codeql-compilation-cache/action.yml")
     assert "branches: [main]" in publisher
     assert "'!.github/codeql/queries/python/tests/**'" in publisher
     assert "schedule:" in publisher

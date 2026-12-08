@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 import pytest
+from repo_files import read_repo_file
 
 from pluginctl.cli import main
 from pluginctl.core import actions
@@ -48,7 +49,7 @@ def scan(tmp_path, monkeypatch):
 
 
 def test_workflow_is_one_job_with_trusted_queries_and_policy():
-    workflow = (GITHUB / "workflows/_codeql-scan.yml").read_text()
+    workflow = read_repo_file(GITHUB / "workflows/_codeql-scan.yml")
     jobs = workflow.split("\njobs:", 1)[1]
     assert re.findall(r"^  ([a-z-]+):", jobs, re.MULTILINE) == ["analyze"]
     assert "strategy:" not in jobs

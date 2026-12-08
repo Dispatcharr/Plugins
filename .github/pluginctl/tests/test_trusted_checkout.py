@@ -9,13 +9,14 @@ import sys
 import textwrap
 
 import pytest
+from repo_files import read_repo_file
 
 from pluginctl.core import actions, gh, git
 from pluginctl.validate import detect, plugin as validate
 
 GITHUB = Path(__file__).resolve().parents[2]
-ACTION = (GITHUB / "actions/trusted-checkout/action.yml").read_text()
-WORKFLOW = (GITHUB / "workflows/validate-plugin.yml").read_text()
+ACTION = read_repo_file(GITHUB / "actions/trusted-checkout/action.yml")
+WORKFLOW = read_repo_file(GITHUB / "workflows/validate-plugin.yml")
 
 
 def action_script(name):
