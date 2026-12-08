@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T14:03:40Z",
+  "generated_at": "2026-12-08T19:01:51Z",
   "manifest": {
     "slug": "twitcharr",
     "name": "Twitcharr",
@@ -14,7 +14,7 @@
     "repo_url": "https://github.com/eliasbruno124-dev/Twitcharr",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-01T21:38:14Z",
+    "last_updated": "2026-12-08T18:58:02Z",
     "download_count": 1340,
     "download_stats": {
       "7d": null,
@@ -23,23 +23,37 @@
       "1y": null
     },
     "latest": {
-      "version": "1.3.9",
-      "commit_sha": "19061d23b53498ccd5e278cd4e120b757e6a3239",
-      "commit_sha_short": "19061d2",
-      "changelog": "665",
-      "build_timestamp": "2026-12-01T21:38:54Z",
-      "last_updated": "2026-12-01T21:38:14Z",
-      "checksum_md5": "9995fd10c7a18dfa481145e99a15f87c",
-      "checksum_sha256": "ed33970232ab729ba6f9e3dcc7ce208346fc80ed1da866cf235bd2a9a6dd6083",
+      "version": "1.4.0",
+      "commit_sha": "b22eb4e2f5ae42191b995a6713449e3e584e9224",
+      "commit_sha_short": "b22eb4e2",
+      "changelog": "679",
+      "build_timestamp": "2026-12-08T18:58:34Z",
+      "last_updated": "2026-12-08T18:58:02Z",
+      "checksum_md5": "0766fe88193d8848c38b4a1a3bd96141",
+      "checksum_sha256": "402e5d9f80b4324da941c6b2ab590442bfd5739b01011f0ed91a41e3252a1b41",
       "min_dispatcharr_version": "",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.3.9/twitcharr.zip",
-      "latest_url": "twitcharr-1.3.9/twitcharr-1.3.9.zip",
-      "url": "twitcharr-1.3.9/twitcharr-1.3.9.zip",
-      "size": 604,
-      "download_count": 121
+      "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.4.0/twitcharr.zip",
+      "latest_url": "twitcharr-1.4.0/twitcharr-1.4.0.zip",
+      "url": "twitcharr-1.4.0/twitcharr-1.4.0.zip",
+      "size": 605,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "1.4.0",
+        "commit_sha": "b22eb4e2f5ae42191b995a6713449e3e584e9224",
+        "commit_sha_short": "b22eb4e2",
+        "changelog": "679",
+        "build_timestamp": "2026-12-08T18:58:34Z",
+        "last_updated": "2026-12-08T18:58:02Z",
+        "checksum_md5": "0766fe88193d8848c38b4a1a3bd96141",
+        "checksum_sha256": "402e5d9f80b4324da941c6b2ab590442bfd5739b01011f0ed91a41e3252a1b41",
+        "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.4.0/twitcharr.zip",
+        "url": "twitcharr-1.4.0/twitcharr-1.4.0.zip",
+        "size": 605,
+        "download_count": 0
+      },
       {
         "version": "1.3.9",
         "commit_sha": "19061d23b53498ccd5e278cd4e120b757e6a3239",
@@ -165,22 +179,8 @@
         "url": "twitcharr-1.3.1/twitcharr-1.3.1.zip",
         "size": 59,
         "download_count": 149
-      },
-      {
-        "version": "1.3.0",
-        "commit_sha": "f7bca5e4f5ce34958d6ec2b906e59d2cf81a54b7",
-        "commit_sha_short": "f7bca5e",
-        "changelog": "132",
-        "build_timestamp": "2026-06-15T14:21:13Z",
-        "last_updated": "2026-06-15T10:20:31-04:00",
-        "checksum_md5": "a86bcdb52fc0b178580787c8635d243a",
-        "checksum_sha256": "d75a104aa0ec0383999f586c93c60d38f297256543f7a47c0fcddea8b3f8659a",
-        "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.3.0/twitcharr.zip",
-        "url": "twitcharr-1.3.0/twitcharr-1.3.0.zip",
-        "size": 57,
-        "download_count": 69
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxgOngAKCRB+wDprTCI0\nzm2GAP0b6COggQ948zmj/pDi6ieWsEkvYbtm0yUtMH7dQgnC+wD9G1iSqNPCpSkz\n3JCtvNf/HKsKpZ8okdK92xsX6LNMXg0=\n=AsSx\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxhUgAAKCRB+wDprTCI0\nzneGAQCu7vHAB8SPmV1NDCv1AcMghm9uxZkKm5sqmIiDpnN2fwEAmoOHZSyXPyZp\n1CCD3OflxXuCiNbucRKmap+m/b7XIAQ=\n=WyKb\n-----END PGP SIGNATURE-----"
 }
