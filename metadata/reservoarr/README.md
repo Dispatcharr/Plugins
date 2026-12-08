@@ -2,7 +2,7 @@
 
 # reservoarr
 
-**Version:** `6.10.3` | **Author:** brko7 | **Last Updated:** Dec 08 2026, 13:59 UTC
+**Version:** `6.11.0` | **Author:** brko7 | **Last Updated:** Dec 08 2026, 16:06 UTC
 
 Delay-buffer stream profile that absorbs IPTV CDN gaps so Plex Live TV stops dying
 
@@ -14,20 +14,21 @@ Delay-buffer stream profile that absorbs IPTV CDN gaps so Plex Live TV stops dyi
 
 ### Latest Release
 
-- **Download:** [`reservoarr-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.10.3/reservoarr-6.10.3.zip)
-- **Built:** Dec 08 2026, 14:00 UTC
-- **Source Commit:** [`40969654`](https://github.com/Dispatcharr/Plugins/commit/4096965478e3ad054b3b879087feb737f808f8f6)
+- **Download:** [`reservoarr-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.11.0/reservoarr-6.11.0.zip)
+- **Built:** Dec 08 2026, 16:07 UTC
+- **Source Commit:** [`c264b759`](https://github.com/Dispatcharr/Plugins/commit/c264b7594e6b2b08c82f640fe518321c0e3ecd94)
 
 **Checksums:**
 ```
-MD5:    759702ab4fbe41b0f226213dbd8d2abf
-SHA256: 6078f533eb6f55b5142bcdc94950b087743dbc138e8d77391681a9d8ce0083d2
+MD5:    5d709db0fcbcca90de4110ea69b6159f
+SHA256: 18f8d5d9ad091f21e0b03079eabe48b88f755d197bd94aa6d365bb49d2f77eb0
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `6.11.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.11.0/reservoarr-6.11.0.zip) | Dec 08 2026, 16:07 UTC | [`c264b759`](https://github.com/Dispatcharr/Plugins/commit/c264b7594e6b2b08c82f640fe518321c0e3ecd94) | 5d709db0fcbcca90de4110ea69b6159f | 18f8d5d9ad091f21e0b03079eabe48b88f755d197bd94aa6d365bb49d2f77eb0 |
 | `6.10.3` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.10.3/reservoarr-6.10.3.zip) | Dec 08 2026, 14:00 UTC | [`40969654`](https://github.com/Dispatcharr/Plugins/commit/4096965478e3ad054b3b879087feb737f808f8f6) | 759702ab4fbe41b0f226213dbd8d2abf | 6078f533eb6f55b5142bcdc94950b087743dbc138e8d77391681a9d8ce0083d2 |
 | `6.10.1` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.10.1/reservoarr-6.10.1.zip) | Dec 08 2026, 08:14 UTC | [`9962d07`](https://github.com/Dispatcharr/Plugins/commit/9962d0714593f79122dbf2ea00d8eda43409c3d4) | 66d47b1d400aec29f75cb436dd951a02 | e2d379bc8ff7cd2e23dc408c72100f7df15b9fc132fbf203a77de81a472cc980 |
 | `6.10.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.10.0/reservoarr-6.10.0.zip) | Dec 07 2026, 16:05 UTC | [`89d5dce`](https://github.com/Dispatcharr/Plugins/commit/89d5dcee5e77d2058b77b6b1dbaea73c80b0b7b0) | 4452a092a45b9ef2b310426bfe825879 | 75e9320cecc725e2bcbe9fb59f2bd2cd032fc22afde7abd498618e6915cfde38 |
@@ -37,7 +38,6 @@ SHA256: 6078f533eb6f55b5142bcdc94950b087743dbc138e8d77391681a9d8ce0083d2
 | `6.6.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.6.0/reservoarr-6.6.0.zip) | Oct 28 2026, 23:56 UTC | [`5ae46a3`](https://github.com/Dispatcharr/Plugins/commit/5ae46a36306304b783f6bec15b3c88d9f35d8304) | 3955229d1c12d5d55cc1150273a69264 | dcbe51a3948ef0db0e9735bccfb06aca54890d9c7da0ace7ecbc27a644ee4151 |
 | `6.5.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.5.0/reservoarr-6.5.0.zip) | Oct 25 2026, 10:14 UTC | [`1e7ee8e`](https://github.com/Dispatcharr/Plugins/commit/1e7ee8e75194316b1879059216526e8c96b60070) | f20a6ed95d636f12de600a48bb1463f0 | 011b3b182975e50a25adbc1c572e245687b0da234d9c5e709f87ec168a8db597 |
 | `6.4.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.4.0/reservoarr-6.4.0.zip) | Oct 14 2026, 14:48 UTC | [`c5aa56b`](https://github.com/Dispatcharr/Plugins/commit/c5aa56b2c0aa5634c1a9e84e335f9bd9adfd3ad6) | 46d46419b3dc05bb88646de5e4bb1b0c | 9a60fed3c2fc6ee7f145433d628f98a83ddeb6dbf0401ee066fefbbae31801be |
-| `6.3.12` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/reservoarr-6.3.12/reservoarr-6.3.12.zip) | Oct 14 2026, 11:14 UTC | [`25879af`](https://github.com/Dispatcharr/Plugins/commit/25879afa3d456e7820faaa5f24f72af1bb79565c) | 284156806e526d160b41fd1113a49220 | 000c539c0a58254cd2b4223ad83305aaec08f946cafba3b555eb18b5b9b39bbe |
 
 ---
 
