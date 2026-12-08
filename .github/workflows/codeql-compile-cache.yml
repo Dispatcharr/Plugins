@@ -1,0 +1,66 @@
+name: Warm CodeQL compilation cache
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/codeql/queries/python/**'
+      - '!.github/codeql/queries/python/tests/**'
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-compilation-cache-publisher
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    name: Build trusted query plans
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    cache-mode: write
+    env:
+      PYTHONPATH: ${{ github.workspace }}/_trusted/.github/pluginctl/src
+    steps:
+      - name: Checkout trusted main sources
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: _trusted
+          persist-credentials: false
+          sparse-checkout: |
+            .github/pluginctl
+            .github/codeql
+            .github/actions/codeql-compilation-cache
+          sparse-checkout-cone-mode: false
+
+      - name: Expose trusted custom pack at the analysis path
+        run: |
+          mkdir -p .github
+          cp -R _trusted/.github/codeql .github/codeql
+
+      - name: Install CodeQL for compilation only
+        id: setup
+        uses: github/codeql-action/setup-codeql@v4
+        with:
+          languages: python
+
+      - name: Restore or build trusted query plans
+        id: compilation
+        uses: ./_trusted/.github/actions/codeql-compilation-cache
+        with:
+          codeql: ${{ steps.setup.outputs.codeql-path }}
+          version: ${{ steps.setup.outputs.codeql-version }}
+          trusted-pack: _trusted/.github/codeql/queries/python
+
+      - name: Publish bounded compiled query plans
+        if: steps.compilation.outputs.exact-hit != 'true' && steps.compilation.outputs.publishable == 'true'
+        uses: actions/cache/save@v5
+        with:
+          key: ${{ steps.compilation.outputs.key }}
+          path: ${{ steps.compilation.outputs.path }}
+        continue-on-error: true

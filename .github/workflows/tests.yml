@@ -41,6 +41,7 @@ jobs:
             .github/codeql
             .github/pluginctl
             .github/actions/trusted-checkout
+            .github/actions/codeql-compilation-cache
             .github/workflows
           sparse-checkout-cone-mode: false
 

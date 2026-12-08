@@ -57,6 +57,7 @@ env:
 jobs:
   analyze:
     name: Scan plugins
+    cache-mode: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -92,6 +93,7 @@ jobs:
           sparse-checkout: |
             .github/pluginctl
             .github/codeql
+            .github/actions/codeql-compilation-cache
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -139,10 +141,21 @@ jobs:
           build-mode: none
           config-file: _trusted/.github/codeql/codeql-config.yml
 
+      - name: Restore or build trusted custom query plans
+        id: compilation
+        if: contains(steps.detect-langs.outputs.languages, 'python')
+        uses: ./_trusted/.github/actions/codeql-compilation-cache
+        with:
+          codeql: ${{ steps.init.outputs.codeql-path }}
+          version: ${{ steps.init.outputs.codeql-version }}
+          trusted-pack: _trusted/.github/codeql/queries/python
+
       - name: Perform CodeQL Analysis
         id: analyze
         if: steps.detect-langs.outputs.found == 'true'
         uses: github/codeql-action/analyze@v4
+        env:
+          CODEQL_ACTION_EXTRA_OPTIONS: ${{ steps.compilation.outputs.analysis-options }}
         with:
           category: pr-${{ inputs.pr_number }}
           output: sarif-results
