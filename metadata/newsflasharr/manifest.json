@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T07:22:48Z",
+  "generated_at": "2026-12-08T01:42:08Z",
   "manifest": {
     "slug": "newsflasharr",
     "name": "Newsflasharr",
@@ -13,7 +13,7 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-10-10T21:19:00Z",
-    "download_count": 618,
+    "download_count": 619,
     "download_stats": {
       "7d": null,
       "30d": null,
@@ -35,7 +35,7 @@
       "latest_url": "newsflasharr-1.26.2832058/newsflasharr-1.26.2832058.zip",
       "url": "newsflasharr-1.26.2832058/newsflasharr-1.26.2832058.zip",
       "size": 215,
-      "download_count": 288
+      "download_count": 289
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Newsflasharr-Plugin/releases/download/1.26.2832058/Newsflasharr.zip",
         "url": "newsflasharr-1.26.2832058/newsflasharr-1.26.2832058.zip",
         "size": 215,
-        "download_count": 288
+        "download_count": 289
       },
       {
         "version": "1.26.2821932",
@@ -145,5 +145,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxZfTAAKCRB+wDprTCI0\nzvb6AP4qCjqKw8ZN0Bdwz6hQ45NDGgbPDLYEniUONkRuUQWvKwD/Y8OSJqQ0Hn3Z\nO4a9J1p2zhOfvmFFZ/DyELIuXvuTzgY=\n=var4\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxdg3gAKCRB+wDprTCI0\nzr1kAQDu5D65bPPK5CgkYC14nxdxxLV1/VkrVTXgfNAJFfyqiwEAkzROYDrKvFtE\nTtFx0l9XJYSF3oeNREkVzXCP1Xv+TQc=\n=uI2T\n-----END PGP SIGNATURE-----"
 }
