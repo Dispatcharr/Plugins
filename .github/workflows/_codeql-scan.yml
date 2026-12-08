@@ -1,10 +1,7 @@
 name: CodeQL Scan (reusable)
 
-# Reusable workflow called by validate-plugin.yml. Runs CodeQL over the changed
-# plugins of a PR merge commit and turns the SARIF into PR-comment inputs.
-# pluginctl always runs from the base branch (checked out into _trusted), never
-# from the untrusted merge tree.
-
+# Analyze changed plugins in one job. Tooling, queries, and policy come only
+# from the trusted base branch; PR plugin source is never executed.
 on:
   workflow_call:
     inputs:
@@ -19,33 +16,33 @@ on:
         type: string
     outputs:
       codeql_status:
-        value: ${{ jobs.aggregate.outputs.codeql_status }}
+        value: ${{ jobs.analyze.outputs.codeql_status }}
       codeql_errors:
-        value: ${{ jobs.aggregate.outputs.codeql_errors }}
+        value: ${{ jobs.analyze.outputs.codeql_errors }}
       codeql_warnings:
-        value: ${{ jobs.aggregate.outputs.codeql_warnings }}
+        value: ${{ jobs.analyze.outputs.codeql_warnings }}
       codeql_mediums:
-        value: ${{ jobs.aggregate.outputs.codeql_mediums }}
+        value: ${{ jobs.analyze.outputs.codeql_mediums }}
       codeql_lows:
-        value: ${{ jobs.aggregate.outputs.codeql_lows }}
+        value: ${{ jobs.analyze.outputs.codeql_lows }}
       codeql_unscanned_langs:
-        value: ${{ jobs.aggregate.outputs.codeql_unscanned_langs }}
+        value: ${{ jobs.analyze.outputs.codeql_unscanned_langs }}
       codeql_suppressed:
-        value: ${{ jobs.aggregate.outputs.codeql_suppressed }}
+        value: ${{ jobs.analyze.outputs.codeql_suppressed }}
       codeql_sandbox_bypass:
-        value: ${{ jobs.aggregate.outputs.codeql_sandbox_bypass }}
+        value: ${{ jobs.analyze.outputs.codeql_sandbox_bypass }}
       codeql_sandbox_bypass_detected:
-        value: ${{ jobs.aggregate.outputs.codeql_sandbox_bypass_detected }}
+        value: ${{ jobs.analyze.outputs.codeql_sandbox_bypass_detected }}
       codeql_capability_contract:
-        value: ${{ jobs.aggregate.outputs.codeql_capability_contract }}
+        value: ${{ jobs.analyze.outputs.codeql_capability_contract }}
       codeql_capability_contract_detected:
-        value: ${{ jobs.aggregate.outputs.codeql_capability_contract_detected }}
+        value: ${{ jobs.analyze.outputs.codeql_capability_contract_detected }}
       codeql_capability_contract_info:
-        value: ${{ jobs.aggregate.outputs.codeql_capability_contract_info }}
+        value: ${{ jobs.analyze.outputs.codeql_capability_contract_info }}
       codeql_sandbox_bypass_review:
-        value: ${{ jobs.aggregate.outputs.codeql_sandbox_bypass_review }}
+        value: ${{ jobs.analyze.outputs.codeql_sandbox_bypass_review }}
       codeql_capability_contract_review:
-        value: ${{ jobs.aggregate.outputs.codeql_capability_contract_review }}
+        value: ${{ jobs.analyze.outputs.codeql_capability_contract_review }}
 
 permissions:
   actions: read
@@ -58,17 +55,25 @@ env:
   PYTHONPATH: ${{ github.workspace }}/_trusted/.github/pluginctl/src
 
 jobs:
-  prepare:
-    name: Prepare source and queries
+  analyze:
+    name: Scan plugins
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
-      found: ${{ steps.detect-langs.outputs.found }}
-      analysis_matrix: ${{ steps.detect-langs.outputs.analysis_matrix }}
-      unscanned_langs: ${{ steps.detect-langs.outputs.unscanned_langs }}
-      source_sha: ${{ steps.source.outputs.sha }}
-      trusted_sha: ${{ steps.trusted.outputs.sha }}
-      codeql_version: ${{ steps.setup.outputs.codeql-version }}
+      codeql_status: ${{ steps.status.outputs.codeql_status }}
+      codeql_errors: ${{ steps.status.outputs.codeql_errors }}
+      codeql_warnings: ${{ steps.status.outputs.codeql_warnings }}
+      codeql_mediums: ${{ steps.status.outputs.codeql_mediums }}
+      codeql_lows: ${{ steps.status.outputs.codeql_lows }}
+      codeql_unscanned_langs: ${{ steps.status.outputs.codeql_unscanned_langs }}
+      codeql_suppressed: ${{ steps.status.outputs.codeql_suppressed }}
+      codeql_sandbox_bypass: ${{ steps.status.outputs.codeql_sandbox_bypass }}
+      codeql_sandbox_bypass_detected: ${{ steps.status.outputs.codeql_sandbox_bypass_detected }}
+      codeql_capability_contract: ${{ steps.status.outputs.codeql_capability_contract }}
+      codeql_capability_contract_detected: ${{ steps.status.outputs.codeql_capability_contract_detected }}
+      codeql_capability_contract_info: ${{ steps.status.outputs.codeql_capability_contract_info }}
+      codeql_sandbox_bypass_review: ${{ steps.status.outputs.codeql_sandbox_bypass_review }}
+      codeql_capability_contract_review: ${{ steps.status.outputs.codeql_capability_contract_review }}
     steps:
       - name: Checkout PR merge commit for analysis
         uses: actions/checkout@v6
@@ -76,10 +81,9 @@ jobs:
           ref: refs/pull/${{ inputs.pr_number }}/merge
           sparse-checkout: .gitignore
           sparse-checkout-cone-mode: false
-          # Merge ref is analyzed statically by CodeQL only; fork code is not executed.
           allow-unsafe-pr-checkout: true
 
-      - name: Checkout trusted pluginctl (base)
+      - name: Checkout trusted tooling and policy
         uses: actions/checkout@v6
         with:
           repository: ${{ github.repository }}
@@ -89,6 +93,7 @@ jobs:
             .github/pluginctl
             .github/codeql
           sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: Limit checkout to changed plugin folders only
         env:
@@ -119,222 +124,53 @@ jobs:
         id: detect-langs
         run: python -m pluginctl detect-langs
 
-      - name: Pin source and trusted configuration revisions
-        id: source
-        run: |
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: Record trusted revision
-        id: trusted
-        run: echo "sha=$(git -C _trusted rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: Set up CodeQL for query resolution
-        id: setup
-        if: steps.detect-langs.outputs.found == 'true'
-        uses: github/codeql-action/setup-codeql@v4
-        with:
-          tools: linked
-          languages: ${{ steps.detect-langs.outputs.languages }}
-
-      - name: Resolve and validate query partition
-        env:
-          LANGUAGES: ${{ steps.detect-langs.outputs.languages }}
-          CODEQL: ${{ steps.setup.outputs.codeql-path }}
-        run: python -m pluginctl.validate.codeql prepare --languages "$LANGUAGES" --codeql "$CODEQL"
-
-      - name: Upload expected analysis manifest
-        uses: actions/upload-artifact@v7
-        with:
-          name: codeql-plan
-          path: codeql-plan/manifest.json
-          if-no-files-found: error
-
-      - name: Upload staged source
-        if: steps.detect-langs.outputs.found == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: codeql-source
-          path: plugins/
-          include-hidden-files: true
-          if-no-files-found: error
-
-  analyze:
-    name: ${{ matrix.label }}
-    needs: prepare
-    if: needs.prepare.outputs.found == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.prepare.outputs.analysis_matrix) }}
-    steps:
-      - name: Checkout source revision without executing PR code
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ needs.prepare.outputs.source_sha }}
-          sparse-checkout: .gitignore
-          sparse-checkout-cone-mode: false
-          allow-unsafe-pr-checkout: true
-          persist-credentials: false
-
-      - name: Checkout trusted tooling
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ needs.prepare.outputs.trusted_sha }}
-          path: _trusted
-          sparse-checkout: |
-            .github/pluginctl
-            .github/codeql
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
-
-      - name: Download staged source
-        uses: actions/download-artifact@v8
-        with:
-          name: codeql-source
-          path: plugins
-
-      - name: Download analysis manifest
-        uses: actions/download-artifact@v8
-        with:
-          name: codeql-plan
-          path: codeql-plan
-
       - name: Expose trusted custom pack
+        if: steps.detect-langs.outputs.found == 'true'
         run: |
           mkdir -p .github
           cp -R _trusted/.github/codeql .github/codeql
 
-      - name: Configure prepared query selection
-        id: configure
-        env:
-          ENTRY: ${{ toJSON(matrix) }}
-        run: python -m pluginctl.validate.codeql configure --entry "$ENTRY"
-
       - name: Initialize CodeQL
         id: init
+        if: steps.detect-langs.outputs.found == 'true'
         uses: github/codeql-action/init@v4
         with:
-          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v${{ needs.prepare.outputs.codeql_version }}/codeql-bundle-linux64.tar.zst
-          languages: ${{ matrix.language }}
+          languages: ${{ steps.detect-langs.outputs.languages }}
           build-mode: none
-          config-file: ${{ steps.configure.outputs.config }}
-
-      - name: Verify initialized bundle and query partition
-        id: verify
-        env:
-          ENTRY: ${{ toJSON(matrix) }}
-          CODEQL: ${{ steps.init.outputs.codeql-path }}
-          INIT_VERSION: ${{ steps.init.outputs.codeql-version }}
-          EXPECTED_VERSION: ${{ needs.prepare.outputs.codeql_version }}
-        run: |
-          test "$INIT_VERSION" = "$EXPECTED_VERSION"
-          python -m pluginctl.validate.codeql verify --entry "$ENTRY" --codeql "$CODEQL"
+          config-file: _trusted/.github/codeql/codeql-config.yml
 
       - name: Perform CodeQL Analysis
         id: analyze
+        if: steps.detect-langs.outputs.found == 'true'
         uses: github/codeql-action/analyze@v4
         with:
-          category: pr-${{ inputs.pr_number }}-${{ matrix.id }}
-          output: worker/sarif-results
+          category: pr-${{ inputs.pr_number }}
+          output: sarif-results
           upload: false
         continue-on-error: true
 
-      - name: Record worker status
-        if: always()
+      - name: Parse SARIF and apply trusted informational policy
+        id: status
+        if: always() && steps.detect-langs.outcome == 'success'
         env:
-          ENTRY: ${{ toJSON(matrix) }}
-          SETUP_OUTCOME: ${{ steps.verify.outcome }}
+          PLUGIN_MATRIX: ${{ inputs.matrix }}
           INIT_OUTCOME: ${{ steps.init.outcome }}
           ANALYZE_OUTCOME: ${{ steps.analyze.outcome }}
-        run: python -m pluginctl.validate.codeql record
-
-      - name: Upload raw SARIF and worker status
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: codeql-worker-${{ matrix.id }}
-          path: worker/
-          if-no-files-found: error
-
-  aggregate:
-    name: Combine CodeQL results
-    needs: [prepare, analyze]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      codeql_status: ${{ steps.status.outputs.codeql_status }}
-      codeql_errors: ${{ steps.status.outputs.codeql_errors }}
-      codeql_warnings: ${{ steps.status.outputs.codeql_warnings }}
-      codeql_mediums: ${{ steps.status.outputs.codeql_mediums }}
-      codeql_lows: ${{ steps.status.outputs.codeql_lows }}
-      codeql_unscanned_langs: ${{ steps.status.outputs.codeql_unscanned_langs }}
-      codeql_suppressed: ${{ steps.status.outputs.codeql_suppressed }}
-      codeql_sandbox_bypass: ${{ steps.status.outputs.codeql_sandbox_bypass }}
-      codeql_sandbox_bypass_detected: ${{ steps.status.outputs.codeql_sandbox_bypass_detected }}
-      codeql_capability_contract: ${{ steps.status.outputs.codeql_capability_contract }}
-      codeql_capability_contract_detected: ${{ steps.status.outputs.codeql_capability_contract_detected }}
-      codeql_capability_contract_info: ${{ steps.status.outputs.codeql_capability_contract_info }}
-      codeql_sandbox_bypass_review: ${{ steps.status.outputs.codeql_sandbox_bypass_review }}
-      codeql_capability_contract_review: ${{ steps.status.outputs.codeql_capability_contract_review }}
-    steps:
-      - name: Require successful preparation
-        env:
-          PREPARE_RESULT: ${{ needs.prepare.result }}
-        run: test "$PREPARE_RESULT" = success
-
-      - name: Checkout source revision
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ needs.prepare.outputs.source_sha }}
-          sparse-checkout: .gitignore
-          sparse-checkout-cone-mode: false
-          allow-unsafe-pr-checkout: true
-          persist-credentials: false
-
-      - name: Checkout trusted tooling
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ needs.prepare.outputs.trusted_sha }}
-          path: _trusted
-          sparse-checkout: |
-            .github/pluginctl
-            .github/codeql
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
-
-      - name: Download staged source and runtime manifests
-        if: needs.prepare.outputs.found == 'true'
-        uses: actions/download-artifact@v8
-        with:
-          name: codeql-source
-          path: plugins
-
-      - name: Download expected analysis manifest
-        uses: actions/download-artifact@v8
-        with:
-          name: codeql-plan
-          path: codeql-plan
-
-      - name: Download worker artifacts without flattening filenames
-        if: needs.prepare.outputs.found == 'true'
-        uses: actions/download-artifact@v8
-        with:
-          pattern: codeql-worker-*
-          path: codeql-workers
-
-      - name: Aggregate SARIF and apply trusted policy
-        id: status
-        env:
-          MATRIX_RESULT: ${{ needs.analyze.result }}
-          UNSCANNED_LANGS: ${{ needs.prepare.outputs.unscanned_langs }}
-          SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
-          PLUGIN_MATRIX: ${{ inputs.matrix }}
+          LANGUAGES_FOUND: ${{ steps.detect-langs.outputs.found }}
+          LANGUAGES: ${{ steps.detect-langs.outputs.languages }}
+          UNSCANNED_LANGS: ${{ steps.detect-langs.outputs.unscanned_langs }}
         run: |
-          python -m pluginctl.validate.codeql aggregate \
-            --policy _trusted/.github/codeql/informational-rules.json
+          python -m pluginctl sarif \
+            --results-dir sarif-results \
+            --repo "$GITHUB_REPOSITORY" \
+            --sha "$(git rev-parse HEAD)" \
+            --matrix "$PLUGIN_MATRIX" \
+            --init-outcome "$INIT_OUTCOME" \
+            --analyze-outcome "$ANALYZE_OUTCOME" \
+            --found "$LANGUAGES_FOUND" \
+            --languages "$LANGUAGES" \
+            --unscanned-langs "$UNSCANNED_LANGS" \
+            --informational-rules _trusted/.github/codeql/informational-rules.json
 
       - name: Upload findings detail for PR comment
         if: always() && steps.status.outputs.codeql_status == 'failure'
@@ -392,6 +228,6 @@ jobs:
           path: codeql-capability-info-findings.md
           if-no-files-found: ignore
 
-      - name: Fail job if CodeQL found high/error/critical issues
+      - name: Fail job unless analysis succeeded or was explicitly skipped
         if: always() && steps.status.outputs.codeql_status != 'success' && steps.status.outputs.codeql_status != 'skipped'
         run: exit 1

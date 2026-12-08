@@ -114,6 +114,7 @@ def cmd_sarif(args) -> int:
         unscanned_langs=args.unscanned_langs or "",
         job_status=_env("CODEQL_ACTION_JOB_STATUS"),
         policy_path=args.informational_rules,
+        init_outcome=args.init_outcome,
     )
 
 
@@ -402,6 +403,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sha", default="")
     p.add_argument("--matrix", default="[]")
     p.add_argument("--analyze-outcome", default="")
+    p.add_argument("--init-outcome", required=True)
     p.add_argument("--found", default="false")
     p.add_argument("--languages", default="")
     p.add_argument("--unscanned-langs", default="")

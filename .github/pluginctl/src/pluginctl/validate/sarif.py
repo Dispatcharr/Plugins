@@ -92,6 +92,35 @@ def load_sarif_dir(path: str) -> list[dict]:
     return objs
 
 
+def valid_sarif(obj: dict) -> bool:
+    """Reject malformed or unsuccessful output from a supposedly clean scan."""
+    if not isinstance(obj, dict) or obj.get("version") != "2.1.0":
+        return False
+    runs = obj.get("runs")
+    return isinstance(runs, list) and bool(runs) and all(
+        isinstance(run, dict)
+        and isinstance(run.get("tool"), dict)
+        and isinstance(run["tool"].get("driver"), dict)
+        and isinstance(run.get("results", []), list)
+        and all(isinstance(result, dict) and _rule_id(result)
+                for result in run.get("results", []))
+        and all(invocation.get("executionSuccessful", True)
+                for invocation in run.get("invocations", []))
+        for run in runs
+    )
+
+
+def has_language_results(path: str, languages: str) -> bool:
+    """CodeQL analyze writes one named SARIF file per initialized language."""
+    aliases = {"java-kotlin": "java", "c-cpp": "cpp"}
+    expected = [aliases.get(language, language) for language in languages.split(",") if language]
+    return bool(expected) and all(
+        any(os.path.isfile(os.path.join(path, language + suffix))
+            for suffix in (".sarif", ".sarif.gz"))
+        for language in expected
+    )
+
+
 def build_secmap(run: dict) -> dict[str, float]:
     """Map ``ruleId -> security-severity`` from driver rules then extension rules.
 
@@ -495,12 +524,14 @@ def compute_status(blocking: int, analyze_failed: bool, languages_found: bool,
 def run(results_dir: str, repo: str, sha: str, matrix: list[str],
         analyze_outcome: str, languages_found: bool, languages: str,
         unscanned_langs: str, job_status: str, *, policy_path: str,
-        sarif_objs: list[dict] | None = None, config_skipped: bool = False) -> int:
+        init_outcome: str) -> int:
     """Full ``pluginctl sarif`` handler: counts, findings files, status outputs."""
     from ..core import actions
 
     policy = load_informational_rules(policy_path)
-    objs = load_sarif_dir(results_dir) if sarif_objs is None else sarif_objs
+    objs = load_sarif_dir(results_dir)
+    if analyze_outcome == "success" and any(not valid_sarif(obj) for obj in objs):
+        raise ValueError("CodeQL reported success but produced invalid or unsuccessful SARIF")
     counts = classify(objs, policy)
     external_prefixes = external_prefixes_for(matrix)
 
@@ -553,9 +584,10 @@ def run(results_dir: str, repo: str, sha: str, matrix: list[str],
         _write("codeql-suppressed-findings.md",
                suppressed_findings_table(objs, repo, sha, external_prefixes))
 
-    analyze_failed = languages_found and analyze_outcome not in ("success", "")
+    analyze_failed = languages_found and (init_outcome != "success" or analyze_outcome != "success")
     config_error_langs = ""
-    if analyze_failed and job_status == "JOB_STATUS_CONFIGURATION_ERROR":
+    if (init_outcome == "success" and analyze_outcome == "failure"
+            and job_status == "JOB_STATUS_CONFIGURATION_ERROR"):
         actions.warning(
             "CodeQL reported a configuration error (no indexable source found) for "
             f"language(s): {languages}. Treating as skipped instead of failing the PR."
@@ -564,7 +596,11 @@ def run(results_dir: str, repo: str, sha: str, matrix: list[str],
         unscanned_langs = f"{unscanned_langs},{config_error_langs}" if unscanned_langs else config_error_langs
         analyze_failed = False
 
-    status = compute_status(counts.blocking, analyze_failed, languages_found, bool(config_error_langs) or config_skipped)
+    if (languages_found and not analyze_failed and not config_error_langs
+            and (not objs or not has_language_results(results_dir, languages))):
+        actions.error(f"CodeQL reported success but SARIF is missing for expected language(s): {languages}")
+        analyze_failed = True
+    status = compute_status(counts.blocking, analyze_failed, languages_found, bool(config_error_langs))
     actions.set_output("codeql_status", status)
     actions.set_output("codeql_unscanned_langs", unscanned_langs)
     # Always exit 0: the workflow fails the job from a separate step keyed on

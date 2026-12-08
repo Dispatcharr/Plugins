@@ -543,8 +543,11 @@ def test_policy_results_join_existing_low_output_and_artifact(tmp_path, monkeypa
     outputs = {}
     from pluginctl.core import actions
     monkeypatch.setattr(actions, "set_output", lambda key, value: outputs.update({key: value}))
-    sarif.run("", "org/repo", "sha", [], "success", True, "python", "", "",
-              policy_path=str(policy), sarif_objs=_load())
+    results = tmp_path / "sarif-results"
+    results.mkdir()
+    (results / "python.sarif").write_text(json.dumps(_load()[0]))
+    sarif.run(str(results), "org/repo", "sha", [], "success", True, "python", "", "",
+              policy_path=str(policy), init_outcome="success")
     counts = sarif.classify(_load(), {"py/sql-injection": "Accepted example"})
     assert outputs["codeql_lows"] == str(counts.low + counts.informational)
     assert outputs["codeql_errors"] == "0"

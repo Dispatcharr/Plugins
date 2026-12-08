@@ -1,5 +1,9 @@
 {
   "disable-default-queries": true,
+  "queries": [
+    {"uses": "security-extended"},
+    {"uses": "./.github/codeql/queries/python"}
+  ],
   "packs": {
     "python": ["codeql/python-queries:AlertSuppression.ql"],
     "javascript": ["codeql/javascript-queries:AlertSuppression.ql"],
