@@ -54,6 +54,7 @@ def _commit_info(source_branch: str, plugin_dir: str) -> tuple[str, str, str]:
 
 
 def run(source_branch: str, repository: str, build_meta_dir: str) -> int:
+    release_tags = {release["tag"] for release in gh.release_inventory(repository)}
     changed: list[str] = []
     open("changed_plugins.txt", "w", encoding="utf-8").close()
 
@@ -72,8 +73,7 @@ def run(source_branch: str, repository: str, build_meta_dir: str) -> int:
         zip_path = f"/tmp/{plugin_name}-{version}.zip"
         release_tag = f"{plugin_name}-{version}"
 
-        release_exists = gh.release_exists(release_tag, repository)
-        if release_exists:
+        if release_tag in release_tags:
             actions.log(f"  {plugin_name} v{version} - skipping (release already exists)")
             continue
 

@@ -184,7 +184,7 @@ def delete_release(tag: str, repository: str) -> int:
     return delete_releases([tag], repository)
 
 
-def delete_releases(tags: list[str], repository: str) -> int:
+def delete_releases(tags: list[str], repository: str, download_context: dict | None = None) -> int:
     """Checkpoint once for a deletion batch, avoiding a full scan per version."""
     if not tags:
         return 0
@@ -195,6 +195,8 @@ def delete_releases(tags: list[str], repository: str) -> int:
         if not _TAG.fullmatch(tag):
             raise ValueError(f"Cannot account for non-versioned release {tag}")
     checkpoint()
+    if download_context is not None:
+        download_context.update(context)
     for tag in tags:
         if gh.release_delete(tag, repository) != 0:
             actions.error(f"Could not delete release {tag}")

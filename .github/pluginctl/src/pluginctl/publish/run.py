@@ -12,6 +12,8 @@ import os
 import json
 import subprocess
 import tempfile
+import time
+from contextlib import contextmanager
 
 from ..core import actions
 from ..core.git import configure_identity, run as _git
@@ -20,6 +22,26 @@ from . import cleanup, downloads, manifest, readmes, zips
 RELEASES_BRANCH = "releases"
 MAX_VERSIONED_ZIPS = 10
 RELEASES_BRANCH_VERSION = "3"
+
+
+@contextmanager
+def _phase(name: str):
+    started = time.monotonic()
+    try:
+        yield
+    except BaseException:
+        actions.log(f"{name} failed after {time.monotonic() - started:.2f}s")
+        raise
+    else:
+        actions.log(f"{name} finished in {time.monotonic() - started:.2f}s")
+
+
+def _timed_result(name, function, *args, **kwargs):
+    with _phase(name):
+        result = function(*args, **kwargs)
+        if isinstance(result, int) and result != 0:
+            actions.log(f"{name} returned {result}")
+        return result
 
 
 def run(source_branch: str) -> int:
@@ -36,50 +58,56 @@ def run(source_branch: str) -> int:
     build_meta_dir = tempfile.mkdtemp()
     start_cwd = os.getcwd()
     try:
-        _git("clone", "--no-checkout", remote, f"{workdir}/repo")
-        os.chdir(f"{workdir}/repo")
-        configure_identity(app_slug)
-        _setup_releases_branch(repository, source_branch, token, remote,
-                               force_rebuild, force_plugin)
+        with _phase("Checkout and setup"):
+            _git("clone", "--no-checkout", remote, f"{workdir}/repo")
+            os.chdir(f"{workdir}/repo")
+            configure_identity(app_slug)
+            _setup_releases_branch(repository, source_branch, token, remote,
+                                   force_rebuild, force_plugin)
 
-        # Clean regenerated top-level artifacts and fetch source plugins.
-        for f in ("manifest.json", "README.md"):
-            if os.path.exists(f):
-                os.remove(f)
-        _git("fetch", "origin", source_branch)
-        _git("checkout", f"origin/{source_branch}", "--", "plugins",
-             ".github/pluginctl/registry-messages.json")
-        os.makedirs("zips", exist_ok=True)
+            # Clean regenerated top-level artifacts and fetch source plugins.
+            for f in ("manifest.json", "README.md"):
+                if os.path.exists(f):
+                    os.remove(f)
+            _git("fetch", "origin", source_branch)
+            _git("checkout", f"origin/{source_branch}", "--", "plugins",
+                 ".github/pluginctl/registry-messages.json")
+            os.makedirs("zips", exist_ok=True)
 
-        if not force_rebuild:
-            current = _read("REPO_VER")
-            if current != RELEASES_BRANCH_VERSION:
-                actions.error("Releases branch version mismatch.")
-                actions.error(f"  Expected : {RELEASES_BRANCH_VERSION}")
-                actions.error(f"  Found    : {current or '(none - migration not run)'}")
-                actions.error("Run the 'Migrate Releases to GitHub Releases' workflow first, then re-run.")
-                return 1
+            if not force_rebuild:
+                current = _read("REPO_VER")
+                if current != RELEASES_BRANCH_VERSION:
+                    actions.error("Releases branch version mismatch.")
+                    actions.error(f"  Expected : {RELEASES_BRANCH_VERSION}")
+                    actions.error(f"  Found    : {current or '(none - migration not run)'}")
+                    actions.error("Run the 'Migrate Releases to GitHub Releases' workflow first, then re-run.")
+                    return 1
 
         actions.log("\n=== Building ZIPs ===")
-        rc = zips.run(source_branch, repository, build_meta_dir)
+        rc = _timed_result("ZIP building", zips.run, source_branch, repository, build_meta_dir)
         if rc != 0:
             return rc
         # Save observations even when there are no releases to prune.
-        downloads.collect(repository)
+        context = _timed_result("Statistics collection", downloads.collect, repository)
         actions.log("\n=== Cleaning up old releases ===")
-        rc = cleanup.run(repository, MAX_VERSIONED_ZIPS)
+        rc = _timed_result("Cleanup", cleanup.run, repository, MAX_VERSIONED_ZIPS, context)
         if rc != 0:
             return rc
+        context["ledger"] = downloads.load(repository)
         actions.log("\n=== Generating manifests ===")
-        rc = manifest.generate(source_branch, RELEASES_BRANCH, repository, build_meta_dir)
+        rc = _timed_result("Manifest generation and signing", manifest.generate,
+                           source_branch, RELEASES_BRANCH, repository, build_meta_dir,
+                           download_context=context)
         if rc != 0:
             return rc
         actions.log("\n=== Generating per-plugin READMEs ===")
-        readmes.generate_plugin_readmes(source_branch, repository)
+        _timed_result("Plugin READMEs", readmes.generate_plugin_readmes, source_branch, repository)
         actions.log("\n=== Generating releases README ===")
-        readmes.generate_releases_readme(source_branch, RELEASES_BRANCH, repository)
+        _timed_result("Releases README", readmes.generate_releases_readme,
+                      source_branch, RELEASES_BRANCH, repository)
 
-        return _commit_and_push(repository, source_branch, remote)
+        return _timed_result("Commit, push and notifications",
+                             _commit_and_push, repository, source_branch, remote)
     finally:
         os.chdir(start_cwd)
         subprocess.run(["rm", "-rf", workdir, build_meta_dir], check=False)
