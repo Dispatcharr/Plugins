@@ -22,7 +22,7 @@ def test_run_skips_unsafe_named_plugin_directory(tmp_path, monkeypatch):
     unsafe_dir = tmp_path / "plugins" / "Bad_Plugin"
     unsafe_dir.mkdir(parents=True)
 
-    monkeypatch.setattr(gh, "release_exists", lambda *a, **k: True)
+    monkeypatch.setattr(gh, "release_inventory", lambda *a: [{"tag": "good-plugin-1.0.0"}])
 
     rc = zips.run("main", "org/repo", str(tmp_path / "build_meta"))
 
@@ -39,7 +39,7 @@ def test_run_writes_the_effective_manifest_minimum_to_build_metadata(tmp_path, m
         "name": "Demo", "version": "1.0.0", "manifest_version": 2,
         "min_dispatcharr_version": "v0.20.0",
     }), encoding="utf-8")
-    monkeypatch.setattr(gh, "release_exists", lambda *args: False)
+    monkeypatch.setattr(gh, "release_inventory", lambda *args: [])
     monkeypatch.setattr(gh, "commit_pull_number", lambda *args: (None, None))
     monkeypatch.setattr(gh, "release_create", lambda *args, **kwargs: 0)
     monkeypatch.setattr(zips, "_commit_info", lambda *args: ("", "", ""))
@@ -64,7 +64,7 @@ def test_run_skips_external_plugin_when_download_fails(tmp_path, monkeypatch):
     }), encoding="utf-8")
 
     warnings = []
-    monkeypatch.setattr(gh, "release_exists", lambda *args: False)
+    monkeypatch.setattr(gh, "release_inventory", lambda *args: [])
     monkeypatch.setattr(zips, "_download", lambda *args: False)
     monkeypatch.setattr(zips.actions, "warning", warnings.append)
 
@@ -87,7 +87,7 @@ def test_run_skips_existing_prerelease_without_republishing_or_webhook(tmp_path,
     }), encoding="utf-8")
 
     downloads = []
-    monkeypatch.setattr(gh, "release_exists", lambda *args: True)
+    monkeypatch.setattr(gh, "release_inventory", lambda *args: [{"tag": "demo-1.0.0-dev.1"}])
     monkeypatch.setattr(zips, "_download", lambda *args: downloads.append(args))
     monkeypatch.setattr(zips, "subprocess", None)
 

@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Optional
 
 
@@ -173,38 +175,72 @@ def release_list(repo: str, limit: int = 500) -> list[dict[str, object]]:
     ]
 
 
-def release_download_observations(repo: str) -> list[dict]:
-    """Fetch complete accounting data, raising instead of treating failures as zero."""
-    def pages(endpoint: str) -> list[dict]:
-        proc = _run(["api", endpoint, "--paginate", "--slurp"])
-        if proc.returncode != 0:
-            raise ValueError(f"Could not collect download counts from {endpoint}")
-        data = json.loads(proc.stdout)
-        if not isinstance(data, list) or not data or not all(isinstance(page, list) for page in data):
-            raise ValueError("Invalid paginated download response")
-        entries = [entry for page in data for entry in page]
-        if not all(isinstance(entry, dict) for entry in entries):
-            raise ValueError("Invalid download response entry")
-        return entries
+def _release_pages(endpoint: str) -> list[dict]:
+    proc = _run(["api", endpoint, "--paginate", "--slurp"])
+    if proc.returncode != 0:
+        raise ValueError(f"Could not collect releases from {endpoint}")
+    data = json.loads(proc.stdout)
+    if not isinstance(data, list) or not data or not all(isinstance(page, list) for page in data):
+        raise ValueError("Invalid paginated download response")
+    entries = [entry for page in data for entry in page]
+    if not all(isinstance(entry, dict) for entry in entries):
+        raise ValueError("Invalid download response entry")
+    return entries
 
-    releases = pages(f"repos/{repo}/releases?per_page=100")
+
+def _release_inventory(repo: str) -> list[dict]:
+    releases = _release_pages(f"repos/{repo}/releases?per_page=100")
     seen_releases: set[int] = set()
-    seen_assets: set[int] = set()
+    seen_tags: set[str] = set()
     for release in releases:
         release_id = release.get("id")
         if type(release_id) is not int or release_id <= 0 or release_id in seen_releases:
             raise ValueError("Invalid or duplicate release ID")
         seen_releases.add(release_id)
-        if not isinstance(release.get("tag_name"), str) or not release["tag_name"]:
+        if (not isinstance(release.get("tag_name"), str) or not release["tag_name"]
+                or release["tag_name"] in seen_tags):
             raise ValueError("Missing release tag")
+        seen_tags.add(release["tag_name"])
+    return releases
+
+
+def release_inventory(repo: str) -> list[dict]:
+    """Return a complete, validated inventory without fetching assets."""
+    releases = _release_inventory(repo)
+    if any(type(release.get("prerelease")) is not bool for release in releases):
+        raise ValueError("Invalid release prerelease flag")
+    return [{"tag": release["tag_name"], "prerelease": release["prerelease"]}
+            for release in releases]
+
+
+def release_download_observations(repo: str) -> list[dict]:
+    """Fetch complete accounting data, raising instead of treating failures as zero."""
+    from . import actions
+
+    started = time.monotonic()
+    releases = _release_inventory(repo)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(_release_pages,
+                   f"repos/{repo}/releases/{release['id']}/assets?per_page=100")
+                   for release in releases]
+        try:
+            assets_by_release = [future.result() for future in futures]
+        except BaseException:
+            for future in futures:
+                future.cancel()
+            raise
+    seen_assets: set[int] = set()
+    for release, assets in zip(releases, assets_by_release):
         # The embedded assets array has no pagination contract. Enumerate it explicitly.
-        release["assets"] = pages(f"repos/{repo}/releases/{release_id}/assets?per_page=100")
+        release["assets"] = assets
         for asset in release["assets"]:
             asset_id, count = asset.get("id"), asset.get("download_count")
             if (type(asset_id) is not int or asset_id <= 0 or asset_id in seen_assets
                     or type(count) is not int or count < 0):
                 raise ValueError("Invalid or duplicate download asset")
             seen_assets.add(asset_id)
+    actions.log(f"Download collection: 1 release enumeration, {len(releases)} asset enumerations "
+                f"in {time.monotonic() - started:.2f}s (each may include multiple pages)")
     return releases
 
 

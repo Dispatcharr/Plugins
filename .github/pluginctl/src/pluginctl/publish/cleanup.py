@@ -15,7 +15,7 @@ from ..core.version import versioned_tags
 from . import downloads
 
 
-def run(repository: str, max_versioned_zips: int = 10) -> int:
+def run(repository: str, max_versioned_zips: int = 10, download_context: dict | None = None) -> int:
     releases = gh.release_list(repository)
     all_tags = [str(release["tag"]) for release in releases]
     deletions = []
@@ -60,7 +60,9 @@ def run(repository: str, max_versioned_zips: int = 10) -> int:
         for old_tag in tags[max_versioned_zips:]:
             actions.log(f"  Pruning release {old_tag} (over limit of {max_versioned_zips})")
             deletions.append(old_tag)
-    if downloads.delete_releases(list(dict.fromkeys(deletions)), repository) != 0:
+    tags = list(dict.fromkeys(deletions))
+    if (downloads.delete_releases(tags, repository, download_context) if download_context is not None
+            else downloads.delete_releases(tags, repository)) != 0:
         return 1
     for release_dir in removed_metadata:
         shutil.rmtree(release_dir, ignore_errors=True)

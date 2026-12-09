@@ -28,6 +28,7 @@ on:
 concurrency:
   group: publish-plugins
   cancel-in-progress: false
+  queue: max
 
 jobs:
   yank:
