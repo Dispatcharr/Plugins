@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:33:10Z",
+  "generated_at": "2026-12-09T18:34:18Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -242,6 +242,29 @@
         "latest_url": "dispatcharr-ranked-matchups-2.0.2/dispatcharr-ranked-matchups-2.0.2.zip",
         "latest_size": 799,
         "min_dispatcharr_version": "0.34.0"
+      },
+      {
+        "slug": "dispatcharr2otel",
+        "name": "Dispatcharr2OTel",
+        "description": "Exports Dispatcharr metrics, logs and traces over OTLP/HTTP to any OpenTelemetry backend, with no extra dependencies.",
+        "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/dispatcharr2otel/manifest.json",
+        "author": "rknightion",
+        "license": "MIT",
+        "last_updated": "2026-12-09T13:31:54-05:00",
+        "download_count": 0,
+        "download_stats": {
+          "7d": null,
+          "30d": null,
+          "90d": null,
+          "1y": null
+        },
+        "latest_version": "0.1.0",
+        "latest_changelog": "686",
+        "latest_md5": "c7fa778753461d965cce20ef906801ea",
+        "latest_sha256": "419c447f00dfb661a952f46f2e2d23ff534e211b377812563b92f2644841cc1f",
+        "latest_url": "dispatcharr2otel-0.1.0/dispatcharr2otel-0.1.0.zip",
+        "latest_size": 61,
+        "min_dispatcharr_version": "v0.34.0"
       },
       {
         "slug": "dispatchwrapparr",
@@ -1016,5 +1039,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxme7gAKCRB+wDprTCI0\nzkulAQDE0WON2QiTAEy8GsXz1ujztk2cUENCWpciCxzqyII72QD/bdJozdM7prWt\nMIlY2maqaKP3wCzOFG1rgQjLzceNgAQ=\n=9Jdf\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmfLgAKCRB+wDprTCI0\nzoMDAP9kRiNOxTRZDf11Yuj3uRXaFqDsyUkBqdJVwqhUsPNGiwEA+wV0cJJ1748E\nPtvsqhT0zBP5u/+H8PFrV84ko0Sa5wQ=\n=X8Tk\n-----END PGP SIGNATURE-----"
 }

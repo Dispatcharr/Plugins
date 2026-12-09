@@ -21,6 +21,7 @@ This branch contains all published plugin releases.
 | [`Decypharr VOD`](#decypharr-vod) | `1.0.7` | Tw1zT3d2four7 | MIT | Native Dispatcharr VOD integration for Decypharr media, providing automatic scanning and organization of movies, series, seasons, and episodes. |
 | [`Dispatcharr Exporter`](#dispatcharr-exporter) | `3.4.0` | sethwv | MIT | Expose Dispatcharr metrics in Prometheus exporter-compatible format for monitoring |
 | [`Ranked Matchups (Top Games)`](#ranked-matchups-top-games-) | `2.0.2` | Jacob-Lasky | MIT | Never miss a good game. Scores every upcoming game across 39 leagues, tours and competitions (22 of them soccer, plus NFL, NBA, MLB, NHL, NCAA D1 football and basketball, UFC, boxing, tennis, golf and motorsport), then builds a Top Matchups group holding only the ones worth watching and shows why each game ranked where it did in its EPG description. Finished games can clear themselves out and be replaced from a bench of the next-best fixtures. |
+| [`Dispatcharr2OTel`](#dispatcharr2otel) | `0.1.0` | rknightion | MIT | Exports Dispatcharr metrics, logs and traces over OTLP/HTTP to any OpenTelemetry backend, with no extra dependencies. |
 | [`Dispatchwrapparr`](#dispatchwrapparr) | `1.7.8` | jordandalley | MIT | An intelligent DRM/Clearkey capable stream profile for Dispatcharr |
 | [`Dustarr`](#dustarr) | `1.26.3302105` | PiratesIRC | MIT | Records which channels are actually watched and reports the ones that are not, so you can turn off the dead weight in your lineup. Read only: it never changes a channel and never contacts your provider. |
 | [`EPG & Sports Editor`](#epg-sports-editor) | `0.6.07` | jstevenscl | MIT | Transform and clean your EPG data using regex and find/replace rules. Creates virtual copies of your sources — originals are never touched. Fills placeholder schedules for channels with no EPG, and includes a Sports Editor: automatically renames Auto Channel Sync-created sports channels, assigns matchup logos, and generates real Pregame/Live/Postgame EPG data by matching against a live public schedule (93 leagues — every major US team sport, 30+ soccer competitions, tennis, golf, NASCAR, F1, UFC/MMA/boxing/darts, and more). Renamed from EPGeditARR; existing installs carry their settings forward automatically. |
@@ -240,6 +241,25 @@ Never miss a good game. Scores every upcoming game across 39 leagues, tours and 
 - [All Versions (10 available)](./metadata/dispatcharr-ranked-matchups)
 
 **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr-ranked-matchups) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/dispatcharr-ranked-matchups/README.md) | **Last Change:** [`56f9fa53`](https://github.com/Dispatcharr/Plugins/commit/56f9fa53c013cb8b121114aac980da83bbf92c69)
+
+---
+
+
+### [Dispatcharr2OTel](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/dispatcharr2otel/README.md)
+
+**Version:** `0.1.0` | **Author:** rknightion | **Last Updated:** Dec 09 2026, 18:31 UTC
+
+Exports Dispatcharr metrics, logs and traces over OTLP/HTTP to any OpenTelemetry backend, with no extra dependencies.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/rknightion/dispatcharr2otel)
+
+![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
+
+**Downloads:**
+- [Latest Release (`0.1.0`)](https://github.com/Dispatcharr/Plugins/releases/download/dispatcharr2otel-0.1.0/dispatcharr2otel-0.1.0.zip)
+- [All Versions (1 available)](./metadata/dispatcharr2otel)
+
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr2otel) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/dispatcharr2otel/README.md) | **Last Change:** [`9959bdd5`](https://github.com/Dispatcharr/Plugins/commit/9959bdd5b30387463525b30606846e9419541abd)
 
 ---
 
@@ -881,4 +901,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 09 2026, 18:33 UTC*
+*Last updated: Dec 09 2026, 18:34 UTC*

@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-09T18:34:18Z",
+  "manifest": {
+    "slug": "dispatcharr2otel",
+    "name": "Dispatcharr2OTel",
+    "description": "Exports Dispatcharr metrics, logs and traces over OTLP/HTTP to any OpenTelemetry backend, with no extra dependencies.",
+    "author": "rknightion",
+    "license": "MIT",
+    "source_type": "external",
+    "source_url": "https://github.com/rknightion/dispatcharr2otel/releases/download/v{version}/dispatcharr2otel-{version}.zip",
+    "repo_url": "https://github.com/rknightion/dispatcharr2otel",
+    "registry_url": "https://github.com/Dispatcharr/Plugins",
+    "registry_name": "Dispatcharr/Plugins",
+    "last_updated": "2026-12-09T13:31:54-05:00",
+    "download_count": 0,
+    "download_stats": {
+      "7d": null,
+      "30d": null,
+      "90d": null,
+      "1y": null
+    },
+    "latest": {
+      "version": "0.1.0",
+      "commit_sha": "9959bdd5b30387463525b30606846e9419541abd",
+      "commit_sha_short": "9959bdd5",
+      "changelog": "686",
+      "build_timestamp": "2026-12-09T18:33:47Z",
+      "last_updated": "2026-12-09T13:31:54-05:00",
+      "checksum_md5": "c7fa778753461d965cce20ef906801ea",
+      "checksum_sha256": "419c447f00dfb661a952f46f2e2d23ff534e211b377812563b92f2644841cc1f",
+      "min_dispatcharr_version": "v0.34.0",
+      "max_dispatcharr_version": "",
+      "source_url": "https://github.com/rknightion/dispatcharr2otel/releases/download/v0.1.0/dispatcharr2otel-0.1.0.zip",
+      "latest_url": "dispatcharr2otel-0.1.0/dispatcharr2otel-0.1.0.zip",
+      "url": "dispatcharr2otel-0.1.0/dispatcharr2otel-0.1.0.zip",
+      "size": 61,
+      "download_count": 0
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "commit_sha": "9959bdd5b30387463525b30606846e9419541abd",
+        "commit_sha_short": "9959bdd5",
+        "changelog": "686",
+        "build_timestamp": "2026-12-09T18:33:47Z",
+        "last_updated": "2026-12-09T13:31:54-05:00",
+        "checksum_md5": "c7fa778753461d965cce20ef906801ea",
+        "checksum_sha256": "419c447f00dfb661a952f46f2e2d23ff534e211b377812563b92f2644841cc1f",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/rknightion/dispatcharr2otel/releases/download/v0.1.0/dispatcharr2otel-0.1.0.zip",
+        "url": "dispatcharr2otel-0.1.0/dispatcharr2otel-0.1.0.zip",
+        "size": 61,
+        "download_count": 0
+      }
+    ]
+  },
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmfKwAKCRB+wDprTCI0\nzs4BAPwPYtxe7/U22H4d6Rg3/0NHrYBP2FMUQhUewHXg1kRIYwEA0bz5KNKgRZCG\ni1jvwsdCzl4ONO6dhcSyipgIDB8cPwE=\n=sEL1\n-----END PGP SIGNATURE-----"
+}
