@@ -542,7 +542,7 @@ def test_generate_emits_and_removes_download_totals_with_feature_flag(tmp_path, 
     assert plugin["latest"]["download_count"] == 8
     assert [entry["download_count"] for entry in plugin["versions"]] == [8, 3]
     assert root["plugins"][0]["download_count"] == 11
-    assert plugin["download_stats"] == {"7d": None, "30d": None, "90d": None, "1y": None}
+    assert plugin["download_stats"] == {"7d": 0, "30d": 0, "90d": 0, "1y": 0}
     assert root["plugins"][0]["download_stats"] == plugin["download_stats"]
     assert "download_stats" not in plugin["latest"]
     assert all("download_stats" not in entry for entry in plugin["versions"])
@@ -588,7 +588,7 @@ def test_generate_lifetime_and_windows_survive_pruning(tmp_path, monkeypatch):
     root = json.loads((tmp_path / "manifest.json").read_text())["manifest"]["plugins"][0]
     assert plugin["download_count"] == root["download_count"] == 16
     assert plugin["download_stats"] == root["download_stats"] == {
-        "7d": None, "30d": 5, "90d": None, "1y": None,
+        "7d": 0, "30d": 5, "90d": 5, "1y": 5,
     }
     assert len(plugin["versions"]) == 1
     assert plugin["versions"][0]["download_count"] == 13

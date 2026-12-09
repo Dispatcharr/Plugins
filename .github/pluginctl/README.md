@@ -35,14 +35,16 @@ Both the root manifest's plugin entries and each per-plugin manifest expose:
 ```json
 {
   "download_count": 12500,
-  "download_stats": {"7d": 210, "30d": 840, "90d": null, "1y": null}
+  "download_stats": {"7d": 210, "30d": 840, "90d": 1200, "1y": 1200}
 }
 ```
 
 `download_count` is the lifetime total; latest/version counts describe only the
-current release. Window gains use daily observations (`1y` = 365 days): `null`
-means missing boundary coverage, while `0` means observed zero growth. Initial
-counts are a baseline, not new downloads. Same-day runs update that day's point.
+current release. Window gains use daily observations (`1y` = 365 days). During
+initial accumulation, they show downloads observed since collection began. If a
+window's boundary observation is missing, they use the earliest available
+observation within that window. Downloads from before collection began are not
+included in window gains. Same-day runs update that day's point.
 `MANIFEST_DOWNLOAD_TOTALS` controls both manifest fields, not collection.
 
 If the ledger is missing, the first collection scans releases-branch manifests
