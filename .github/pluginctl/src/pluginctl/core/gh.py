@@ -54,6 +54,56 @@ def has_write_access(owner: str, repo: str, user: str) -> bool:
     return collaborator_permission(owner, repo, user) in ("admin", "maintain", "write")
 
 
+def approval_permission(repository: str, user: str) -> bool | None:
+    """Tri-state access check. Unknown never authorizes destructive moderation."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+(?:\[bot\])?", user):
+        return None
+    data = loads(api(f"repos/{repository}/collaborators/{user}/permission"))
+    if not isinstance(data, dict) or not isinstance(data.get("permission"), str):
+        return None
+    return data["permission"] in ("admin", "maintain", "write")
+
+
+def strict_api(endpoint: str, *, method: str = "GET", payload: dict | None = None):
+    """JSON API for security decisions. Errors never become empty evidence."""
+    args = ["api", endpoint, "--method", method]
+    if payload is not None:
+        args += ["--input", "-"]
+    proc = _run(args, input_text=json.dumps(payload) if payload is not None else None)
+    if proc.returncode:
+        raise ValueError(f"GitHub {method} failed: {endpoint}")
+    try:
+        return json.loads(proc.stdout) if proc.stdout.strip() else None
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid GitHub JSON: {endpoint}") from exc
+
+
+def strict_pages(endpoint: str, field: str | None = None) -> list[dict]:
+    proc = _run(["api", endpoint, "--paginate", "--slurp"])
+    if proc.returncode:
+        raise ValueError(f"GitHub pagination failed: {endpoint}")
+    pages = loads(proc.stdout)
+    if not isinstance(pages, list) or not pages:
+        raise ValueError("Incomplete or malformed paginated GitHub response")
+    total = None
+    if field:
+        if not all(isinstance(page, dict) for page in pages):
+            raise ValueError("Malformed GitHub collection")
+        total = pages[0].get("total_count")
+        if type(total) is not int or any(page.get("total_count") != total for page in pages):
+            raise ValueError("GitHub collection changed during pagination; retry")
+        pages = [page.get(field) for page in pages]
+    if not all(isinstance(page, list) for page in pages):
+        raise ValueError("Malformed GitHub pages")
+    entries = [entry for page in pages for entry in page]
+    if not all(isinstance(entry, dict) for entry in entries):
+        raise ValueError("Malformed GitHub entry")
+    if field and (len(entries) != total or any(type(entry.get("id")) is not int for entry in entries)
+                  or len({entry["id"] for entry in entries}) != total):
+        raise ValueError("Incomplete or duplicate GitHub collection")
+    return entries
+
+
 def graphql(query: str, f_fields: Optional[dict[str, str]] = None,
             F_fields: Optional[dict[str, str]] = None, jq: Optional[str] = None) -> Optional[str]:
     args = ["api", "graphql", "-f", f"query={query}"]
@@ -176,16 +226,7 @@ def release_list(repo: str, limit: int = 500) -> list[dict[str, object]]:
 
 
 def _release_pages(endpoint: str) -> list[dict]:
-    proc = _run(["api", endpoint, "--paginate", "--slurp"])
-    if proc.returncode != 0:
-        raise ValueError(f"Could not collect releases from {endpoint}")
-    data = json.loads(proc.stdout)
-    if not isinstance(data, list) or not data or not all(isinstance(page, list) for page in data):
-        raise ValueError("Invalid paginated download response")
-    entries = [entry for page in data for entry in page]
-    if not all(isinstance(entry, dict) for entry in entries):
-        raise ValueError("Invalid download response entry")
-    return entries
+    return strict_pages(endpoint)
 
 
 def _release_inventory(repo: str) -> list[dict]:
@@ -330,8 +371,10 @@ def pr_files(pr_number: str, repo: str) -> Optional[list[str]]:
     return [entry["filename"] for entry in data if isinstance(entry, dict) and entry.get("filename")]
 
 
-def pr_merge_squash(pr: str, repo: str, delete_branch: bool = False) -> int:
+def pr_merge_squash(pr: str, repo: str, delete_branch: bool = False, *,
+                    expected_head_sha: str) -> int:
     return _run(["pr", "merge", str(pr), "--repo", repo, "--squash",
+                 "--match-head-commit", expected_head_sha,
                  f"--delete-branch={str(delete_branch).lower()}"]).returncode
 
 

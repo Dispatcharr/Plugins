@@ -66,9 +66,61 @@ def test_workflow_is_one_job_with_trusted_queries_and_policy():
     assert "steps.status.outputs.codeql_status != 'skipped'" in workflow
     for artifact in ("codeql-findings", "codeql-medium-findings", "codeql-low-findings",
                      "codeql-suppressed-findings", "codeql-sandbox-findings",
-                     "codeql-capability-contract-findings", "codeql-capability-info-findings"):
+                      "codeql-capability-contract-findings", "codeql-capability-info-findings",
+                      "codeql-inventory"):
         assert f"name: {artifact}\n" in workflow
     assert workflow.index("pluginctl sarif") < workflow.index("actions/upload-artifact@")
+    assert 'git -C _trusted rev-parse HEAD' in workflow
+    assert 'git rev-parse HEAD^2' in workflow
+    for output in ("codeql_review_detected", "codeql_review_approved", "codeql_review_pending"):
+        assert f"value: ${{{{ jobs.analyze.outputs.{output} }}}}" in workflow
+        assert f"{output}: ${{{{ steps.status.outputs.{output} }}}}" in workflow
+
+
+def test_discovery_inventory_summary_and_raw_detection_outputs(scan, monkeypatch, tmp_path):
+    results, run = scan
+    source = tmp_path / "plugins/demo"
+    source.mkdir(parents=True)
+    (source / "main.py").write_text("def run():\n    danger()\n")
+    (source / "plugin.json").write_text('{"manifest_version":2}')
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    monkeypatch.setenv("GITHUB_RUN_ID", "123")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "2")
+    monkeypatch.setenv("INVENTORY_HEAD_SHA", "head")
+    monkeypatch.setenv("INVENTORY_POLICY_SHA", "trusted")
+    finding = {
+        "ruleId": "py/test", "suppressions": [{"kind": "inSource"}],
+        "locations": [{"physicalLocation": {
+            "artifactLocation": {"uri": "plugins/demo/main.py"}, "region": {"startLine": 2},
+        }}],
+    }
+    (results / "python.sarif").write_text(json.dumps(document([finding])))
+    outputs = run()
+    obj = json.loads((tmp_path / "codeql-inventory.json").read_text())
+    assert obj["complete"] and obj["mode"] == "occurrence-inventory"
+    assert obj["provenance"]["head_sha"] == "head"
+    assert obj["provenance"]["policy_sha"] == "trusted"
+    assert obj["provenance"]["run_attempt"] == "2"
+    assert outputs["codeql_review_detected"] == outputs["codeql_review_pending"] == "1"
+    assert outputs["codeql_review_approved"] == "0"
+    assert outputs["codeql_suppressed"] == "1"
+    reference = obj["findings"][0]["finding_id"]
+    assert reference and reference in summary.read_text()
+    assert reference not in (tmp_path / "codeql-suppressed-findings.md").read_text()
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"analyze": "failure"},
+    {"unscanned": "shell"},
+    {"found": False, "languages": "", "init": "skipped", "analyze": "skipped"},
+    {"languages": "python,javascript"},
+])
+def test_incomplete_discovery_inventory(scan, tmp_path, kwargs):
+    results, run = scan
+    (results / "python.sarif").write_text(json.dumps(document()))
+    run(**kwargs)
+    assert not json.loads((tmp_path / "codeql-inventory.json").read_text())["complete"]
 
 
 def test_direct_config_preserves_full_suite_custom_pack_and_suppressions():

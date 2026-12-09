@@ -364,6 +364,11 @@ def cmd_messages(args) -> int:
     return messages.command(args)
 
 
+def cmd_security(args) -> int:
+    from .security import operations
+    return operations.command(args)
+
+
 # --------------------------------------------------------------------------- #
 # Parser
 # --------------------------------------------------------------------------- #
@@ -396,6 +401,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("gate", help="Evaluate the Plugin PR Check gate (env-driven)")
     p.set_defaults(func=cmd_gate)
+
+    p = sub.add_parser("security", help="Evaluate occurrence approvals from the ledger")
+    p.add_argument("--run-id", required=True)
+    p.add_argument("--pr", required=True)
+    p.set_defaults(func=cmd_security)
 
     p = sub.add_parser("sarif", help="Parse CodeQL SARIF: counts, tables, status")
     p.add_argument("--results-dir", default="sarif-results")

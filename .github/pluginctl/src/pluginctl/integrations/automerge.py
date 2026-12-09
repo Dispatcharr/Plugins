@@ -233,7 +233,13 @@ def run(head_sha: str, disabled_reason: str = "") -> int:
         _request_manual_review(pr_number, author=author, plugins=plugins, labels=labels,
                                reason="Could not ensure automation labels.", repo=repo)
         return 0
-    if gh.pr_merge_squash(pr_number, repo, delete_branch=False) != 0:
+    try:
+        evidence = verify_security(repo, pr_number, head_sha, author, plugins)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        # Security decisions are occurrence-level, not generic human label holds.
+        actions.notice(f"Security review pending: {exc}. Skipping automatic merge.")
+        return 0
+    if gh.pr_merge_squash(pr_number, repo, delete_branch=False, expected_head_sha=head_sha) != 0:
         state = gh.loads(gh.pr_view_json(pr_number, "state,mergedBy,headRefOid", repo=repo)) or {}
         if state.get("state") == "MERGED":
             bot = os.environ.get("BOT_LOGIN", "")
@@ -251,6 +257,14 @@ def run(head_sha: str, disabled_reason: str = "") -> int:
         actions.error(f"PR #{pr_number} merged but could not receive the Auto Merged label.")
         return 1
     actions.log(f"Auto-merged PR #{pr_number}")
+    try:
+        from ..security.operations import retire_accepted
+        merged = gh.strict_api(f"repos/{repo}/pulls/{pr_number}")
+        retire_accepted(repo, evidence, merged["merge_commit_sha"])
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        # The merge is complete. Cleanup failures cannot undo it or retire
+        # anything without complete accepted-source proof.
+        actions.warning(f"Accepted-source approval cleanup could not complete: {exc}")
     from . import webhooks
     payload = webhooks.pr_auto_merged(pr_number, plugins)
     payload.update({"author": author, "pr_url": f"https://github.com/{repo}/pull/{pr_number}"})
@@ -260,6 +274,56 @@ def run(head_sha: str, disabled_reason: str = "") -> int:
     webhooks.emit("pr.auto_merged", payload)
     webhooks.emit_discord("pr.auto_merged", payload, repository=repo)
     return 0
+
+
+def verify_security(repo: str, pr_number: str, head_sha: str, author: str,
+                    plugins: list[str]) -> dict:
+    """Recheck source, authorization, holds, expiry and ledger just before merge."""
+    from ..security import ledger, operations, trust
+    from ..validate.detect import author_has_plugin_permission
+
+    if not ledger.configured():
+        raise ValueError("No configured App identity")
+    document, decision = operations.live_evaluation(
+        repo, os.environ.get("SECURITY_VALIDATION_RUN_ID", ""), create=True,
+    )
+    if (document["provenance"]["head_sha"] != head_sha
+            or str(document["provenance"]["pr_number"]) != pr_number
+            or sorted(document["provenance"]["plugins"]) != sorted(plugins)):
+        raise ValueError("Scan does not cover this PR head and plugin set")
+    if document["hard_failures"] != 0:
+        # compute_status already fails these, but exemptions cannot waive them.
+        raise ValueError("Unsuppressed high/critical finding")
+    if decision["pending"]:
+        raise ValueError(f"{len(decision['pending'])} unapproved security occurrence(s)")
+    info = trust.current_pr(repo, document)
+    if info.get("user", {}).get("login") != author:
+        raise ValueError("PR author changed")
+    if not evaluate_labels([label["name"] for label in info["labels"]],
+                           "MERGEABLE" if info.get("mergeable") is True else "").ok:
+        raise ValueError("PR labels or mergeability changed")
+    if info.get("mergeable_state") != "clean":
+        raise ValueError("Required checks or merge state are not clean")
+    from ..validate.detect import check_blacklists
+    blocked = check_blacklists(author, plugins, os.environ.get("AUTHOR_BLACKLIST", ""),
+                               os.environ.get("PLUGIN_BLACKLIST", ""))
+    if blocked.matched:
+        raise ValueError("Current author/plugin blacklist blocks the PR")
+    permission = gh.approval_permission(repo, author)
+    if permission is None:
+        raise ValueError("Current author permission could not be verified")
+    for plugin in plugins:
+        base_json = _git("show", f"{info['base']['sha']}:plugins/{plugin}/plugin.json",
+                         check=False)
+        if base_json.returncode or (not permission and not author_has_plugin_permission(author, base_json.stdout)):
+            raise ValueError("Current plugin ownership does not authorize this update")
+    from ..security.entries import expiry
+    from ..security.records import now
+    if document.get("_approval_deadline") and expiry(document["_approval_deadline"]) <= now():
+        raise ValueError("Approval expired during merge evaluation")
+    # No claim of atomicity with GitHub's merge API: the shared workflow lock
+    # serializes bot lifecycle mutations; human edits can still race this read.
+    return document
 
 
 def _request_manual_review(pr_number: str, *, author: str, plugins: list[str], labels: list[str],

@@ -43,6 +43,12 @@ on:
         value: ${{ jobs.analyze.outputs.codeql_sandbox_bypass_review }}
       codeql_capability_contract_review:
         value: ${{ jobs.analyze.outputs.codeql_capability_contract_review }}
+      codeql_review_detected:
+        value: ${{ jobs.analyze.outputs.codeql_review_detected }}
+      codeql_review_approved:
+        value: ${{ jobs.analyze.outputs.codeql_review_approved }}
+      codeql_review_pending:
+        value: ${{ jobs.analyze.outputs.codeql_review_pending }}
 
 permissions:
   actions: read
@@ -75,11 +81,15 @@ jobs:
       codeql_capability_contract_info: ${{ steps.status.outputs.codeql_capability_contract_info }}
       codeql_sandbox_bypass_review: ${{ steps.status.outputs.codeql_sandbox_bypass_review }}
       codeql_capability_contract_review: ${{ steps.status.outputs.codeql_capability_contract_review }}
+      codeql_review_detected: ${{ steps.status.outputs.codeql_review_detected }}
+      codeql_review_approved: ${{ steps.status.outputs.codeql_review_approved }}
+      codeql_review_pending: ${{ steps.status.outputs.codeql_review_pending }}
     steps:
       - name: Checkout PR merge commit for analysis
         uses: actions/checkout@v6
         with:
           ref: refs/pull/${{ inputs.pr_number }}/merge
+          fetch-depth: 2
           sparse-checkout: .gitignore
           sparse-checkout-cone-mode: false
           allow-unsafe-pr-checkout: true
@@ -117,8 +127,9 @@ jobs:
             source_url_template=$(jq -r '.source_url // ""' "$plugin_json")
             source_url="${source_url_template//\{version\}/$version}"
             echo "Fetching release ZIP for CodeQL: $source_url"
-            curl -fsSL "$source_url" -o "$RUNNER_TEMP/${plugin_name}-release.zip"
-            python -m pluginctl.release_archive "$RUNNER_TEMP/${plugin_name}-release.zip" "plugins/$plugin_name"
+            curl -fsSL --max-filesize 33554432 --max-time 120 --url "$source_url" -o "$RUNNER_TEMP/${plugin_name}-release.zip"
+            python -m pluginctl.release_archive "$RUNNER_TEMP/${plugin_name}-release.zip" "plugins/$plugin_name" \
+              --provenance-out "$RUNNER_TEMP/security-archives/${plugin_name}.json" --source-url "$source_url"
             rm -f "$RUNNER_TEMP/${plugin_name}-release.zip"
           done < <(echo "$PLUGIN_MATRIX" | jq -r '.[]')
 
@@ -172,7 +183,13 @@ jobs:
           LANGUAGES_FOUND: ${{ steps.detect-langs.outputs.found }}
           LANGUAGES: ${{ steps.detect-langs.outputs.languages }}
           UNSCANNED_LANGS: ${{ steps.detect-langs.outputs.unscanned_langs }}
+          INVENTORY_PR_NUMBER: ${{ inputs.pr_number }}
+          INVENTORY_ARCHIVE_DIR: ${{ runner.temp }}/security-archives
         run: |
+          INVENTORY_POLICY_SHA="$(git -C _trusted rev-parse HEAD)"
+          INVENTORY_BASE_SHA="$(git rev-parse HEAD^1)"
+          INVENTORY_HEAD_SHA="$(git rev-parse HEAD^2)"
+          export INVENTORY_POLICY_SHA INVENTORY_BASE_SHA INVENTORY_HEAD_SHA
           python -m pluginctl sarif \
             --results-dir sarif-results \
             --repo "$GITHUB_REPOSITORY" \
@@ -184,6 +201,14 @@ jobs:
             --languages "$LANGUAGES" \
             --unscanned-langs "$UNSCANNED_LANGS" \
             --informational-rules _trusted/.github/codeql/informational-rules.json
+
+      - name: Upload occurrence finding inventory
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-inventory
+          path: codeql-inventory.json
+          if-no-files-found: ignore
 
       - name: Upload findings detail for PR comment
         if: always() && steps.status.outputs.codeql_status == 'failure'

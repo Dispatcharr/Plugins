@@ -141,6 +141,8 @@ def test_merge_command_failure_after_bot_merge_is_recorded(monkeypatch):
                            "mergeable": "MERGEABLE"})
     monkeypatch.setattr(automerge.gh, "pr_view_json", view)
     monkeypatch.setattr(automerge, "reverify_is_pure_update", lambda _: ["demo"])
+    monkeypatch.setattr(automerge, "verify_security", lambda *a: {})
+    monkeypatch.setattr(automerge.gh, "strict_api", lambda *a, **k: {})
     monkeypatch.setattr(automerge.label_catalog, "ensure", lambda _: True)
     monkeypatch.setattr(automerge.gh, "pr_merge_squash", lambda *a, **k: 1)
     labels = []

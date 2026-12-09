@@ -185,7 +185,7 @@ jobs:
     with:
       matrix: ${{ needs.detect-changes.outputs.matrix }}
       pr_number: ${{ github.event.pull_request.number }}
-      base_ref: ${{ github.event.pull_request.base.ref }}
+      base_ref: ${{ github.event.pull_request.base.sha }}
 
   # --------------------------------------------------------------------------
   # ClamAV antivirus scan (reusable workflow)
@@ -302,6 +302,9 @@ jobs:
     if: ${{ !cancelled() && needs.detect-changes.result == 'success' && needs.detect-changes.outputs.close_pr == 'false' && (needs.detect-changes.outputs.skip_validation != 'true' || needs.detect-changes.outputs.pub_key_changed == 'true' || needs.validate-title.outputs.title_valid == 'false' || needs.test-suite.result == 'failure') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    concurrency:
+      group: security-approvals-${{ github.repository }}
+      cancel-in-progress: false
     steps:
       - name: Checkout config
         uses: actions/checkout@v6
@@ -390,6 +393,17 @@ jobs:
           path: clamav-findings
         continue-on-error: true
 
+      - name: Evaluate occurrence approvals from the live ledger
+        id: security
+        if: needs.codeql-analyze.outputs.codeql_status == 'success'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          USE_APP: ${{ steps.token.outputs.use_app }}
+          BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          CODEQL_REVIEW_DETECTED: ${{ needs.codeql-analyze.outputs.codeql_review_detected }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: python -m pluginctl security --run-id "$GITHUB_RUN_ID" --pr "$PR_NUMBER"
+
       - name: Aggregate and post comment
         id: report
         env:
@@ -407,6 +421,8 @@ jobs:
           CODEQL_CAPABILITY_INFO: ${{ needs.codeql-analyze.outputs.codeql_capability_contract_info }}
           CODEQL_SANDBOX_REVIEW: ${{ needs.codeql-analyze.outputs.codeql_sandbox_bypass_review }}
           CODEQL_CAPABILITY_REVIEW: ${{ needs.codeql-analyze.outputs.codeql_capability_contract_review }}
+          CODEQL_REVIEW_PENDING: ${{ steps.security.outputs.codeql_review_pending }}
+          CODEQL_REVIEW_APPROVED: ${{ steps.security.outputs.codeql_review_approved }}
           HAS_NEW_PLUGIN: ${{ needs.detect-changes.outputs.has_new_plugin }}
           CODEQL_UNSCANNED_LANGS: ${{ needs.codeql-analyze.outputs.codeql_unscanned_langs }}
           CLAMAV_RESULT: ${{ needs.clamav-scan.outputs.clamav_status }}
@@ -533,8 +549,8 @@ jobs:
           TEST_RESULT: ${{ needs.test-suite.result }}
         run: python -m pluginctl gate
 
-      - name: Request maintainer review after successful validation
-        if: success() && (needs.detect-changes.outputs.has_new_plugin == 'true' || needs.codeql-analyze.outputs.codeql_suppressed > 0 || needs.codeql-analyze.outputs.codeql_sandbox_bypass_review > 0 || needs.codeql-analyze.outputs.codeql_capability_contract_review > 0)
+      - name: Request maintainer review for new plugins after successful validation
+        if: success() && needs.detect-changes.outputs.has_new_plugin == 'true'
         env:
           GH_TOKEN: ${{ steps.token.outputs.token || github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}

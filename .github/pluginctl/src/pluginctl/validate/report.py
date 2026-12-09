@@ -141,7 +141,13 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
                       prerelease_plugins: Optional[list[str]] = None,
                       has_new_plugin: bool = False, codeql_sandbox_detected: str = "",
                        codeql_capability_detected: str = "", codeql_capability_info: str = "",
-                       codeql_capability_info_findings: str = "") -> str:
+                        codeql_capability_info_findings: str = "",
+                        codeql_review_pending: str = "",
+                        codeql_review_approved: str = "") -> str:
+    if not (codeql_review_approved.isdigit() and int(codeql_review_approved) > 0):
+        codeql_review_pending = ""
+    review_note = ("Occurrences without a matching active ledger entry require maintainer review."
+                   if codeql_review_pending.isdigit() else "Maintainer review required.")
     L: list[str] = []
     overall_failed = fragment_failed
     if title_valid and title_valid != "true":
@@ -214,7 +220,10 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
         review_reasons = []
         if has_new_plugin:
             review_reasons.append("New plugins require maintainer review.")
-        if codeql_result != "skipped":
+        if codeql_review_pending.isdigit():
+            if int(codeql_review_pending):
+                review_reasons.append(f"{codeql_review_pending} security occurrence(s) have no active ledger approval.")
+        elif codeql_result != "skipped":
             if codeql_suppressed and codeql_suppressed != "0":
                 review_reasons.append("CodeQL reported suppressed findings.")
             if codeql_sandbox_detected and codeql_sandbox_detected != "0":
@@ -290,7 +299,7 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
                 and codeql_result != "skipped"):
             L.append("")
             L.append(f"**CodeQL found {codeql_sandbox_bypass} plugin sandbox-bypass finding(s)**")
-            L.append("Maintainer review required.")
+            L.append(review_note)
             L.append("")
             if codeql_sandbox_findings:
                 L.append(codeql_sandbox_findings.rstrip("\n"))
@@ -300,8 +309,7 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
             L.append("")
             L.append(f"**CodeQL found {codeql_capability_contract} undeclared capability finding(s)**")
             minimum = capabilities.first_enforcing_manifest_version()
-            L.append(f"Applies to runtime-enforcing manifests (version {minimum}+). "
-                     "Maintainer review required.")
+            L.append(f"Applies to runtime-enforcing manifests (version {minimum}+). {review_note}")
             L.append("")
             if codeql_capability_contract_findings:
                 L.append(codeql_capability_contract_findings.rstrip("\n"))
@@ -350,7 +358,7 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
         if codeql_suppressed and codeql_suppressed != "0" and codeql_result != "skipped":
             L.append("")
             L.append(f"**{codeql_suppressed} finding(s) suppressed via inline `codeql[...]` "
-                     "comment**. Maintainer review required.")
+                     f"comment**. {review_note}")
             L.append("")
             if codeql_suppressed_findings:
                 L.append(codeql_suppressed_findings.rstrip("\n"))
@@ -558,6 +566,8 @@ def run(pr_number: str, pr_author: str, plugin_count: str, close_pr: bool,
         codeql_sandbox_detected=os.environ.get("CODEQL_SANDBOX_REVIEW", ""),
         codeql_capability_detected=os.environ.get("CODEQL_CAPABILITY_REVIEW", ""),
         codeql_capability_info=os.environ.get("CODEQL_CAPABILITY_INFO", ""),
+        codeql_review_pending=os.environ.get("CODEQL_REVIEW_PENDING", ""),
+        codeql_review_approved=os.environ.get("CODEQL_REVIEW_APPROVED", ""),
         codeql_capability_info_findings=_read(
             "codeql-capability-info-findings/codeql-capability-info-findings.md"
         ),

@@ -61,6 +61,36 @@ def test_manual_review_summary_omits_skipped_codeql():
     assert "**Manual review required:**" not in c
 
 
+def test_approved_occurrences_remain_visible_without_manual_review_footer():
+    c = report.build_comment(**_base_kwargs(
+        codeql_result="success", codeql_suppressed="1", codeql_sandbox_bypass="1",
+        codeql_sandbox_detected="1", codeql_review_pending="0", codeql_review_approved="1",
+        codeql_suppressed_findings="raw suppression details",
+        codeql_sandbox_findings="raw sandbox details"))
+    assert "raw suppression details" in c and "raw sandbox details" in c
+    assert "**Manual review required:**" not in c
+    assert "Occurrences without a matching active ledger entry" in c
+
+
+def test_approved_security_occurrences_never_clear_new_plugin_review():
+    c = report.build_comment(**_base_kwargs(
+        codeql_result="success", codeql_suppressed="1", codeql_review_pending="0",
+        codeql_review_approved="1", has_new_plugin=True))
+    assert "**Manual review required:**" in c
+    assert "New plugins require maintainer review." in c
+
+
+def test_no_approval_preserves_report_output_exactly():
+    kwargs = _base_kwargs(
+        codeql_result="success", codeql_suppressed="2", codeql_sandbox_bypass="1",
+        codeql_sandbox_detected="1", codeql_capability_detected="1",
+        codeql_suppressed_findings="original suppression table",
+        codeql_sandbox_findings="original sandbox table")
+    original = report.build_comment(**kwargs)
+    assert report.build_comment(**kwargs, codeql_review_approved="0", codeql_review_pending="2") == original
+    assert report.build_comment(**kwargs, codeql_review_pending="2") == original
+
+
 def test_auto_merge_review_updates_latest_bot_report(monkeypatch):
     comments = [
         {"id": 1, "body": report.MARKER + "\nold", "user": {"login": "bot[bot]"}},

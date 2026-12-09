@@ -72,13 +72,38 @@ but are common in legitimate plugins, and the wrapper is not a security boundary
 The absence of a finding does not establish that filesystem access is confined.
 
 Both query families are informational to required validation. An enforcing-manifest
-contract finding, bypass finding, or applicable CodeQL suppression applies `Manual Review Required`, which
-blocks automatic merging until a maintainer reviews the PR. Removing the detected
-code clears the label on the next validation run.
+contract finding, bypass finding, or applicable CodeQL suppression blocks automatic
+merging unless its exact occurrence has an active maintainer entry in the security
+ledger. This does not add or clear labels. An existing `Manual Review Required`
+label remains a human hold even when all security occurrences are accepted.
 
 ## Suppressions
 
 Use an inline `codeql[rule-id]` suppression only for a justified exception. A
-suppressed result still applies `Manual Review Required` and blocks automatic
-merge, except for version 1 capability-contract findings, which remain informational
-even when suppressed.
+suppressed result still requires review unless the exact occurrence has an active
+ledger entry. Version 1 capability-contract findings remain informational even
+when suppressed.
+
+## Finding references and persistent approvals
+
+Validate publishes Finding IDs in its summary and a `codeql-inventory` artifact.
+An ID covers one occurrence, including its Python scope, syntax, relevant bindings,
+suppression state, manifest policy and reported flow context. Formatting, line
+shifts and unrelated function changes preserve it; reviewed code or policy changes
+do not. Ambiguous or unsupported occurrences remain pending.
+
+Maintainers can accept an occurrence in the bot-owned **Info: Security Finding
+Approvals** issue. Entries apply automatically on the next validation/auto-merge
+check. Without a configured App bot, ledger operations are skipped. See
+[ledger instructions](maintainer-operations.md#security-finding-ledger).
+
+Approvals never waive hard failures, malware, missing scan evidence or human holds.
+Raw findings remain visible; PR report wording changes only when an approval applies.
+Auto-merge checks current permissions, expiry, source/head and trusted scan evidence.
+External archives must match the actual scanned bytes, not just a release URL.
+Python is parsed, never executed; bounded syntax cannot prove unchanged behavior
+through arbitrary callers or dependencies.
+
+Expired entries are minimized on read. Missing occurrences are retired only after
+a complete scan's reviewed bytes match accepted source, never from candidate PR
+absence. Inactive entries cannot be reactivated by unminimizing them.

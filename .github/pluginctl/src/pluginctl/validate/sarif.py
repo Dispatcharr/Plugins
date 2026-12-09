@@ -79,16 +79,34 @@ _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?]) ")
 def load_sarif_dir(path: str) -> list[dict]:
     """Load every ``*.sarif`` / ``*.sarif.gz`` under ``path`` (sorted, like the shell glob)."""
     objs: list[dict] = []
+    total_bytes = 0
+    total_results = 0
     if not os.path.isdir(path):
         return objs
     for pattern in ("*.sarif", "*.sarif.gz"):
         for fn in sorted(glob.glob(os.path.join(path, pattern))):
+            if len(objs) >= 64:
+                raise ValueError("SARIF file count limit exceeded")
             if fn.endswith(".gz"):
-                with gzip.open(fn, "rt", encoding="utf-8") as fh:
-                    objs.append(json.load(fh))
+                opener = gzip.open
             else:
-                with open(fn, encoding="utf-8") as fh:
-                    objs.append(json.load(fh))
+                opener = open
+            with opener(fn, "rb") as fh:
+                data = fh.read(32 * 1024 * 1024 + 1)
+            if len(data) > 32 * 1024 * 1024:
+                raise ValueError("SARIF decompressed size limit exceeded")
+            total_bytes += len(data)
+            if total_bytes > 64 * 1024 * 1024:
+                raise ValueError("SARIF aggregate size limit exceeded")
+            obj = json.loads(data)
+            if isinstance(obj, dict) and isinstance(obj.get("runs"), list):
+                total_results += sum(
+                    len(run.get("results", [])) for run in obj["runs"]
+                    if isinstance(run, dict) and isinstance(run.get("results", []), list)
+                )
+            if total_results > 10_000:
+                raise ValueError("SARIF result count limit exceeded")
+            objs.append(obj)
     return objs
 
 
@@ -603,6 +621,49 @@ def run(results_dir: str, repo: str, sha: str, matrix: list[str],
     status = compute_status(counts.blocking, analyze_failed, languages_found, bool(config_error_langs))
     actions.set_output("codeql_status", status)
     actions.set_output("codeql_unscanned_langs", unscanned_langs)
+    from ..security import inventory
+
+    provenance = inventory.environment_provenance(
+        sha=sha, languages=languages, unscanned=unscanned_langs,
+        external_prefixes=external_prefixes,
+    )
+    provenance["matcher_policy_digest"] = inventory.policy_digest(policy_path)
+    provenance["init_outcome"] = init_outcome
+    provenance["analyze_outcome"] = analyze_outcome
+    provenance["plugins"] = matrix
+    from pathlib import Path
+    provenance["source_trees"] = {
+        plugin: inventory.source_tree(Path.cwd(), plugin, external=f"plugins/{plugin}/" in external_prefixes)
+        for plugin in matrix
+    }
+    provenance["archives"] = {}
+    archive_dir = os.environ.get("INVENTORY_ARCHIVE_DIR")
+    if archive_dir:
+        from pathlib import Path
+        for plugin in matrix:
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", plugin):
+                raise ValueError("Unsafe inventory plugin slug")
+            path = Path(archive_dir) / (plugin + ".json")
+            if path.is_file() and path.stat().st_size <= 1024 * 1024:
+                provenance["archives"][plugin] = json.loads(path.read_bytes())
+    complete = bool(
+        languages_found and init_outcome == "success" and analyze_outcome == "success"
+        and not analyze_failed and not config_error_langs and not unscanned_langs
+        and objs and has_language_results(results_dir, languages)
+    )
+    evidence = inventory.build(
+        objs, repository=repo, policy=policy, provenance=provenance, complete=complete,
+    )
+    from ..core.jsonio import dumps_formatted
+    _write("codeql-inventory.json", dumps_formatted(evidence))
+    actions.step_summary(inventory.summary(evidence))
+    actions.set_output("codeql_review_detected", str(sum(
+        bool(entry["review_reasons"]) for entry in evidence["findings"]
+    )))
+    actions.set_output("codeql_review_approved", "0")
+    actions.set_output("codeql_review_pending", str(sum(
+        bool(entry["review_reasons"]) for entry in evidence["findings"]
+    )))
     # Always exit 0: the workflow fails the job from a separate step keyed on
     # codeql_status, so the findings-artifact uploads always run first (as in V1).
     return 0

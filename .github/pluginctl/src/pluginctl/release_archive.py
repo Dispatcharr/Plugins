@@ -1,6 +1,7 @@
 """Inspect external releases using the same directory choice as Dispatcharr."""
 
 import argparse
+import hashlib
 import json
 import shutil
 import stat
@@ -8,11 +9,16 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
+from .core.hashing import file_digests
+from .core.jsonio import dumps_formatted
+
 
 def inspect_archive(archive):
     """Return the manifest entry, parsed manifest and selected directory prefix."""
     files = {}
     manifests = []
+    if len(archive.infolist()) > 2000 or sum(e.file_size for e in archive.infolist()) > 32 * 1024 * 1024:
+        raise ValueError("Release ZIP exceeds file count or expanded size limit")
     for entry in archive.infolist():
         name = entry.filename
         parts = name.rstrip("/").split("/")
@@ -52,8 +58,17 @@ def inspect_archive(archive):
     return manifest_entry, manifest, prefix
 
 
-def stage_release(artifact, plugin_dir):
+def stage_release(artifact, plugin_dir, *, provenance_out=None, source_url=""):
     """Replace catalog source with the selected release source for CodeQL."""
+    if hasattr(artifact, "read"):
+        position = artifact.tell()
+        artifact.seek(0, 2)
+        compressed_size = artifact.tell()
+        artifact.seek(position)
+    else:
+        compressed_size = Path(artifact).stat().st_size
+    if compressed_size > 32 * 1024 * 1024:
+        raise ValueError("Release ZIP exceeds compressed size limit")
     plugin_dir = Path(plugin_dir)
     if plugin_dir.is_symlink() or (plugin_dir / "plugin.json").is_symlink():
         raise ValueError("Catalog plugin directory and manifest must not be symlinks")
@@ -78,14 +93,33 @@ def stage_release(artifact, plugin_dir):
                 shutil.copyfileobj(source, dest)
         shutil.rmtree(plugin_dir)
         shutil.copytree(staged, plugin_dir)
+    if provenance_out:
+        if hasattr(artifact, "read"):
+            position = artifact.tell()
+            artifact.seek(0)
+            archive_bytes = artifact.read(32 * 1024 * 1024 + 1)
+            artifact.seek(position)
+            archive_digest = hashlib.sha256(archive_bytes).hexdigest()
+        else:
+            archive_digest = file_digests(artifact, "sha256")[0]
+        provenance = {
+            "url": source_url, "sha256": archive_digest,
+            "files": {p.relative_to(plugin_dir).as_posix(): file_digests(p, "sha256")[0]
+                      for p in sorted(plugin_dir.rglob("*")) if p.is_file()},
+        }
+        destination = Path(provenance_out)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(dumps_formatted(provenance), encoding="utf-8")
 
 
 def main():
     parser = argparse.ArgumentParser(description="Stage an external release for CodeQL")
     parser.add_argument("artifact")
     parser.add_argument("plugin_dir")
+    parser.add_argument("--provenance-out")
+    parser.add_argument("--source-url", default="")
     args = parser.parse_args()
-    stage_release(args.artifact, args.plugin_dir)
+    stage_release(args.artifact, args.plugin_dir, provenance_out=args.provenance_out, source_url=args.source_url)
 
 
 if __name__ == "__main__":

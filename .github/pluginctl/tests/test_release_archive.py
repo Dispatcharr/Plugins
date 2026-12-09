@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import zipfile
@@ -15,6 +16,24 @@ def archive(entries):
             z.writestr(name, value)
     data.seek(0)
     return data
+
+
+@pytest.mark.parametrize("file_backed", [False, True])
+def test_archive_provenance_records_actual_downloaded_bytes(tmp_path, file_backed):
+    plugin = tmp_path / "demo"
+    plugin.mkdir()
+    (plugin / "plugin.json").write_text('{"source_type":"external"}')
+    artifact = archive([("plugin.json", '{"manifest_version":2}'), ("plugin.py", "release source")])
+    raw = artifact.getvalue()
+    if file_backed:
+        artifact = tmp_path / "release.zip"
+        artifact.write_bytes(raw)
+    output = tmp_path / "trusted-provenance/demo.json"
+    stage_release(artifact, plugin, provenance_out=output, source_url="https://example.com/release.zip")
+    result = json.loads(output.read_text())
+    assert result["sha256"] == hashlib.sha256(raw).hexdigest()
+    assert result["files"]["plugin.py"] == hashlib.sha256(b"release source").hexdigest()
+    assert result["url"] == "https://example.com/release.zip"
 
 
 @pytest.mark.parametrize("prefix", ["", "wrapped/"])

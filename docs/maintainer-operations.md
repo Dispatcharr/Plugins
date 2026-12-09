@@ -11,7 +11,7 @@ This guide covers repository settings and workflows that maintainers operate. Co
 | `GPG_PRIVATE_KEY` | Secret | Armored private key used to sign published manifests. |
 | `GPG_PASSPHRASE` | Secret | Passphrase for `GPG_PRIVATE_KEY`. |
 
-The GitHub App must be installed on this repository with the permissions needed by the workflows, including repository contents, pull requests, and issues. The shared [GitHub App token action](../.github/actions/gh-app-token/action.yml) falls back to `GITHUB_TOKEN` when the App settings are absent. That fallback cannot auto-merge or reliably trigger downstream publishing, so configure the App for normal operations.
+The GitHub App must be installed on this repository with the permissions needed by the workflows, including repository contents, pull requests, issues, and Actions read access. Ledger operations also require issue pinning and comment minimization capability. Verify those GraphQL operations in the test repository; permission and pin-limit failures are visible and fail closed. The shared [GitHub App token action](../.github/actions/gh-app-token/action.yml) falls back to `GITHUB_TOKEN` when the App settings are absent. That fallback cannot auto-merge or reliably trigger downstream publishing, so configure the App for normal operations.
 
 Generate a new manifest-signing key with:
 
@@ -51,8 +51,43 @@ Webhook delivery is opt-in and best-effort. See [webhooks](webhooks.md) for even
 3. The pull request has the `Plugin Update` label, is cleanly mergeable, and has none of these labels: `New Plugin`, `Repo Update`, `Invalid`, `QUARANTINE`, or `Manual Review Required`.
 4. Its diff changes only existing plugins under `plugins/`.
 5. Its author is not in `AUTO_MERGE_BLACKLIST` and the author and plugin are within the configured rate limits.
+6. A complete trusted inventory covers the current head, merge source and plugin set, and all review occurrences have matching unexpired maintainer ledger entries. Unsuppressed high/critical findings, malware, failed checks and invalid submissions are never waived.
 
-Every skipped candidate is marked for manual review. Successful automatic merges receive the `Auto Merged` label. Configure the repository’s branch protection and GitHub App permissions so the App can squash-merge eligible pull requests and its resulting push can start publication.
+Nonsecurity rejection reasons can still apply `Manual Review Required`. Security eligibility is evaluated directly without adding labels. Successful automatic merges receive the `Auto Merged` label. Configure the repository’s branch protection and GitHub App permissions so the App can squash-merge eligible pull requests and its resulting push can start publication. GitHub receives the expected head SHA with the merge request.
+
+## Security finding ledger
+
+Validate creates a pinned, closed **Info: Security Finding Approvals** issue when
+an App bot is configured. Unconfigured forks skip all ledger operations. No new
+secrets, keys, workflows or labels are needed; #673 is untouched.
+
+Maintainers with current write, maintain or admin permission can post:
+```yaml
+finding: REPLACE_WITH_FINDING_ID
+expires: YYYY-MM-DD
+reason: "Explain why this specific usage is acceptable."
+```
+
+Copy the ID from the Validate summary. The entry applies at the next check;
+comments trigger no workflow. Rerun Validate to reevaluate an existing PR.
+
+Only the first valid top-level `yaml` block counts. Use exactly three single-line
+scalars: plain, JSON-style double-quoted, or YAML single-quoted. No aliases, nesting,
+multiline values, duplicate keys or extra fields. A selected expired/unknown ID
+does not fall through to a later block.
+
+Expiry is 00:00 UTC on the specified date. Revoke by setting a past expiry or
+removing the block. Expired/obsolete entries are preserved and minimized OUTDATED;
+returning retired code needs a new entry. Cleanup occurs during normal reads.
+
+Confirmed outsiders' comments are ignored and deleted; unknown permissions never
+authorize approval or deletion. Plugin ownership alone is insufficient.
+Deleted/replaced bot ledgers start empty; API errors do not create replacements.
+Duplicate ledgers or edited bot metadata require maintainer repair. Pin failures
+are visible and never unpin unrelated issues.
+
+Existing `Manual Review Required` labels must be reviewed and cleared explicitly.
+Bot mutations and merges are serialized, but human edits can still race a merge.
 
 ## Registry messages
 

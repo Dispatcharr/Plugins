@@ -25,8 +25,10 @@ on:
       - completed
 
 permissions:
+  actions: read
   contents: read
   pull-requests: write
+  issues: write
 
 jobs:
   auto-merge:
@@ -35,7 +37,7 @@ jobs:
     timeout-minutes: 5
     concurrency:
       # Serialize candidates so each rate-limit check sees earlier merges.
-      group: auto-merge-updates-${{ github.repository }}
+      group: security-approvals-${{ github.repository }}
       cancel-in-progress: false
     steps:
       - name: Checkout base branch (trusted)
@@ -58,16 +60,19 @@ jobs:
           GH_REPO: ${{ github.repository }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          SECURITY_VALIDATION_RUN_ID: ${{ github.event.workflow_run.id }}
           WEBHOOK_URL: ${{ vars.WEBHOOK_URL }}
           WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
           DISCORD_WEBHOOKS: ${{ secrets.DISCORD_WEBHOOKS }}
           AUTO_MERGE_BLACKLIST: ${{ vars.AUTO_MERGE_BLACKLIST || '' }}
+          AUTHOR_BLACKLIST: ${{ vars.AUTHOR_BLACKLIST || '' }}
+          PLUGIN_BLACKLIST: ${{ vars.PLUGIN_BLACKLIST || '' }}
           AUTO_MERGE_AUTHOR_LIMIT: ${{ vars.AUTO_MERGE_AUTHOR_LIMIT || '' }}
           AUTO_MERGE_PLUGIN_LIMIT: ${{ vars.AUTO_MERGE_PLUGIN_LIMIT || '' }}
           AUTO_MERGE_RATE_WINDOW_HOURS: ${{ vars.AUTO_MERGE_RATE_WINDOW_HOURS || '' }}
           AUTO_MERGE_ENABLED: ${{ vars.AUTO_MERGE_UPDATES == 'true' }}
           USE_APP: ${{ steps.token.outputs.use_app }}
-          BOT_LOGIN: ${{ steps.token.outputs.bot_login }}
+          BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
         run: |
           if [[ "$AUTO_MERGE_ENABLED" != "true" ]]; then
             python -m pluginctl automerge --head-sha "$HEAD_SHA" \

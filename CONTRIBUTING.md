@@ -135,7 +135,7 @@ Automated stable and prerelease submissions must be deliberate. Do not configure
 
 ### Automatic merging
 
-Automatic merging is not guaranteed. It only considers cleanly mergeable, non-draft updates to existing plugins that change files only under `plugins/` and pass validation. New plugins, repository changes, mixed changes, validation failures, security findings, and pull requests marked for manual review require maintainer review.
+Automatic merging is not guaranteed. It only considers cleanly mergeable, non-draft updates to existing plugins that change files only under `plugins/` and pass validation. New plugins, repository changes, mixed changes, validation failures, unapproved security occurrences, and pull requests marked for manual review require maintainer review. Specifically accepted, unchanged review occurrences need not block later updates; hard validation failures are never waived.
 
 By default, automatic merging is limited to four updates per author and four updates per plugin in a rolling 24-hour period. Maintainers may change these limits, exclude authors from automatic merging, or require review for any pull request. A successful automatic merge receives the `Auto Merged` label.
 
@@ -143,7 +143,7 @@ By default, automatic merging is limited to four updates per author and four upd
 
 The workflow verifies the folder name, `plugin.json` presence and syntax, required metadata, three-segment version format, author or maintainer permission, license, Dispatcharr version constraints, optional URL fields, and external-plugin requirements. It also verifies that an external ZIP can be reached.
 
-CodeQL scans submitted code for security findings. ClamAV scans submitted files and, for external plugins, the downloaded release ZIP. CodeQL capability and sandbox findings are reviewed by maintainers and prevent automatic merging. See [plugin security](docs/plugin-security.md) for checks and suppressions.
+CodeQL scans submitted code for security findings. ClamAV scans submitted files and, for external plugins, the downloaded release ZIP. CodeQL capability and sandbox findings prevent automatic merging unless a maintainer has accepted the specific unchanged occurrence in the security ledger. Plugin authors should discuss rationale in their submission PR, not the maintainer-only ledger. See [plugin security](docs/plugin-security.md) for checks and suppressions.
 
 Only repository maintainers may change `.github/`. Pull requests from blocked authors or for blocked plugins are closed automatically. A pull request whose author cannot modify any changed plugin is also closed automatically.
 
