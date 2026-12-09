@@ -269,15 +269,20 @@ def test_repeated_full_identity_ineligible(tmp_path):
     assert all(not f["eligible"] and f["finding_id"] is None for f in findings)
 
 
-def test_short_collision_expands_ids(tmp_path):
+def test_ids_use_rule_name_and_short_digest(tmp_path):
+    finding = build(tmp_path)["findings"][0]
+    assert finding["finding_id"] == f"test/{finding['digest'][:32]}"
+
+
+def test_short_collision_rejects_ambiguous_ids(tmp_path):
     finding = build(tmp_path)["findings"][0]
     entries = [copy.deepcopy(finding), copy.deepcopy(finding)]
     for i, entry in enumerate(entries):
-        entry["digest"] = "a" * 12 + str(i) * 52
+        entry["digest"] = "a" * 32 + str(i) * 32
         entry["finding_id"] = None
     inventory.assign_ids(entries)
-    assert len({entry["finding_id"] for entry in entries}) == 2
-    assert all(len(entry["finding_id"].split("/")[1]) == 64 for entry in entries)
+    assert all(entry["finding_id"] is None and not entry["eligible"] for entry in entries)
+    assert all("ambiguous short finding ID" in entry["limitations"] for entry in entries)
 
 
 def test_summary_escapes_untrusted_markdown(tmp_path):

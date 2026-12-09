@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from pluginctl.core import actions, gh
-from pluginctl.security import entries, ledger, operations, records
+from pluginctl.security import entries, inventory, ledger, operations, records
 
 FINDING = "demo/" + "a" * 64
 
@@ -82,7 +82,7 @@ def backend(monkeypatch):
     monkeypatch.setenv("USE_APP", "true")
     monkeypatch.setenv("BOT_LOGIN", "current[bot]")
     state = {"issues": [], "comments": [], "created": 0, "pinned": False,
-             "editor": 10, "deleted": [], "minimized": [], "permissions": {}}
+             "editor": 10, "deleted": [], "minimized": [], "permissions": {}, "locks": 0}
 
     def api(endpoint, *, method="GET", payload=None):
         if endpoint == "users/current[bot]":
@@ -96,6 +96,10 @@ def backend(monkeypatch):
         if endpoint == "repos/owner/repo/issues/42" and method == "PATCH":
             state["issues"][0].update(payload)
             return copy.deepcopy(state["issues"][0])
+        if endpoint == "repos/owner/repo/issues/42/lock" and method == "PUT":
+            state["issues"][0]["locked"] = True
+            state["locks"] += 1
+            return None
         raise AssertionError((endpoint, method, payload))
 
     def pages(endpoint):
@@ -158,8 +162,82 @@ def test_bootstrap_does_not_require_passing_codeql_or_apply_approvals(backend, m
 
     assert operations.command(SimpleNamespace(pr="1", run_id="200")) == 0
     assert backend["created"] == 1 and backend["pinned"]
+    assert backend["locks"] == 1
     assert backend["issues"][0]["state"] == "closed"
     assert outputs == {"codeql_review_approved": "0", "codeql_review_pending": "3"}
+
+
+def test_unlocking_ledger_is_repaired_without_creating_another(backend):
+    ledger.discover("owner/repo", create=True)
+    backend["issues"][0]["locked"] = False
+    assert ledger.discover("owner/repo").issue["locked"]
+    assert backend["created"] == 1 and backend["locks"] == 2
+
+
+def test_lock_failure_is_visible_and_partial_creation_is_repaired(backend, monkeypatch):
+    api = gh.strict_api
+
+    def fail_lock(endpoint, **kwargs):
+        if endpoint.endswith("/lock"):
+            raise ValueError("Cannot lock ledger")
+        return api(endpoint, **kwargs)
+
+    monkeypatch.setattr(gh, "strict_api", fail_lock)
+    with pytest.raises(ValueError, match="Cannot lock"):
+        ledger.discover("owner/repo", create=True)
+    monkeypatch.setattr(gh, "strict_api", api)
+    assert ledger.discover("owner/repo", create=True).issue["locked"]
+    assert backend["created"] == 1
+
+
+def finding(context="reviewed"):
+    identity = {
+        "repository": "owner/repo", "rule": "plugin/sandbox-bypass/requests-session-api",
+        "occurrence": {"plugin": "demo", "context": context},
+    }
+    result = {"identity": identity, "digest": records.digest(identity), "eligible": True,
+              "review_reasons": ["sandbox-bypass"]}
+    result["finding_id"] = inventory.references(result)[0]
+    return result
+
+
+def test_short_reference_is_bound_to_full_digest_and_survives_reads(backend):
+    target = finding()
+    backend["permissions"] = {"maintainer": True}
+    backend["comments"] = [comment(1, body=block(target["finding_id"]))]
+    active = ledger.discover("owner/repo", create=True)
+    assert active.approvals[0]["finding_digest"] is None
+    active.bind([target])
+    assert active.approvals[0]["finding_digest"] == target["digest"]
+    binding = active.metadata["bindings"][active.approvals[0]["entry_key"]]
+    assert binding == {"digest": target["digest"], "plugin": "demo"}
+    reopened = ledger.discover("owner/repo")
+    decision = records.evaluate({"findings": [target], "complete": True}, reopened.approvals,
+                                ledger_node="ISSUE", bot_id=10)
+    assert decision["approved"] == [target] and not decision["pending"]
+    reopened.retire(reopened.approvals, "requests-session-api", set(), {})
+    assert records.active(reopened.approvals[0])
+    reopened.retire(reopened.approvals, "demo", set(), {})
+    assert not records.active(ledger.discover("owner/repo").approvals[0])
+
+
+def test_short_hash_collision_cannot_transfer_an_existing_binding(backend, monkeypatch):
+    original, changed = finding(), finding("changed")
+    short = original["finding_id"]
+    backend["permissions"] = {"maintainer": True}
+    backend["comments"] = [comment(1, body=block(short))]
+    active = ledger.discover("owner/repo", create=True)
+    active.bind([original])
+    # Simulate a later full digest sharing the displayed prefix.
+    aliases = lambda f: (short, inventory.references(f)[1])
+    monkeypatch.setattr(ledger, "references", aliases)
+    monkeypatch.setattr(records, "references", aliases)
+    active.bind([changed])
+    decision = records.evaluate({"findings": [changed], "complete": True}, active.approvals,
+                                ledger_node="ISSUE", bot_id=10)
+    assert not decision["approved"] and decision["pending"] == [changed]
+    active.bind([original, changed])
+    assert active.approvals[0]["finding_digest"] is None
 
 
 def test_passing_scan_reuses_bootstrapped_ledger(backend, monkeypatch):
@@ -179,7 +257,7 @@ def test_passing_scan_reuses_bootstrapped_ledger(backend, monkeypatch):
 
 def test_discovery_creates_closed_pinned_single_issue_and_repairs_pin(backend):
     first = ledger.discover("owner/repo", create=True)
-    assert first.issue["state"] == "closed" and backend["pinned"]
+    assert first.issue["state"] == "closed" and first.issue["locked"] and backend["pinned"]
     assert "Info:" in ledger.TITLE
     assert "Only the first valid YAML block" in first.issue["body"]
     assert len(ledger.INTRO.splitlines()) <= 15

@@ -45,7 +45,7 @@ def parse_block(text: str) -> dict:
         fields[match[1]] = _scalar(match[2])
     if set(fields) != {"finding", "expires", "reason"}:
         raise ValueError("Missing request fields")
-    if not re.fullmatch(r"[A-Za-z0-9_-]+/[a-f0-9]{12,64}", fields["finding"]):
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[a-f0-9]{16,64}", fields["finding"]):
         raise ValueError("Invalid Finding ID or unchanged placeholder")
     expiry(fields["expires"])
     if "Explain why this specific usage is acceptable" in fields["reason"]:

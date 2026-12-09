@@ -87,6 +87,7 @@ when suppressed.
 ## Finding references and persistent approvals
 
 Validate publishes Finding IDs in its summary and a `codeql-inventory` artifact.
+IDs use a rule-name prefix and 32 hex digits; full hashes are retained internally.
 An ID covers one occurrence, including its Python scope, syntax, relevant bindings,
 suppression state, manifest policy and reported flow context. Formatting, line
 shifts and unrelated function changes preserve it; reviewed code or policy changes

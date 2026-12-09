@@ -50,11 +50,11 @@ def validate_document(data: dict):
         if finding["eligible"]:
             identity = finding.get("identity", {})
             full = digest(identity)
-            expected_id = f"{identity.get('occurrence', {}).get('plugin')}/{full}"
+            aliases = inventory.references(finding)
             if (finding.get("digest") != full or identity.get("repository") != data.get("repository")
-                    or finding.get("finding_id") != expected_id):
+                    or finding.get("finding_id") not in aliases):
                 raise ValueError("Finding identity mismatch")
-            ids.append(expected_id)
+            ids.append(aliases[0])
     if len(set(ids)) != len(ids):
         raise ValueError("Ambiguous inventory references")
 

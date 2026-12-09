@@ -207,8 +207,7 @@ def build(objs: list[dict], *, repository: str, policy: dict[str, str],
                 except (Ineligible, KeyError, TypeError, ValueError, RecursionError) as exc:
                     entry["limitations"].append(str(exc))
                 entries.append(entry)
-    # Direct ledger entries use full digests, with no artifact-dependent mapping
-    # from a short reference. Repeated full identities are still ambiguous.
+    # Display references are short; matching retains the full identity digest.
     assign_ids(entries)
     return {
         "schema_version": SCHEMA_VERSION, "mode": "occurrence-inventory",
@@ -218,17 +217,28 @@ def build(objs: list[dict], *, repository: str, policy: dict[str, str],
     }
 
 
+def references(finding: dict) -> tuple[str, str]:
+    identity, full = finding["identity"], finding["digest"]
+    return (
+        f"{identity['rule'].rsplit('/', 1)[-1]}/{full[:32]}",
+        f"{identity['occurrence']['plugin']}/{full}",
+    )
+
+
 def assign_ids(entries: list[dict]) -> None:
     identified = [e for e in entries if e["digest"] and e["eligible"]]
     counts = Counter(entry["digest"] for entry in identified)
+    short_counts = Counter(references(entry)[0] for entry in identified)
     for entry in identified:
         full = entry["digest"]
         if counts[full] > 1:
             entry["eligible"] = False
             entry["limitations"].append("duplicate full occurrence identity")
-            continue
-        plugin = entry["identity"]["occurrence"]["plugin"]
-        entry["finding_id"] = f"{plugin}/{full}"
+        elif short_counts[references(entry)[0]] > 1:
+            entry["eligible"] = False
+            entry["limitations"].append("ambiguous short finding ID")
+        else:
+            entry["finding_id"] = references(entry)[0]
 
 
 def summary(inventory: dict) -> str:

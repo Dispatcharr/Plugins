@@ -102,6 +102,12 @@ def test_ingestion_authenticates_trusted_reusable_revision_not_pr_head_policy(sc
     assert trust.current_pr("owner/repo", loaded)["head"]["sha"] == HEAD
 
 
+def test_ingestion_accepts_rule_prefixed_short_id(scan):
+    finding = scan["document"]["findings"][0]
+    finding["finding_id"] = inventory.references(finding)[0]
+    assert trust.load_scan("owner/repo", "200")["findings"][0]["finding_id"].startswith("test/")
+
+
 @pytest.mark.parametrize("field,value", [
     ("event", "pull_request"), ("path", ".github/workflows/untrusted.yml"),
     ("conclusion", "failure"), ("run_attempt", 3), ("head_sha", "f" * 40),

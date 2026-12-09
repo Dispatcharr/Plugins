@@ -11,17 +11,18 @@ from ..core import actions, gh
 from ..core.timeutil import now_iso
 from . import records
 from .entries import expiry, first_entry
+from .inventory import references
 
 PURPOSE = "<!-- security-approval-ledger:v1:"
 TITLE = "Info: Security Finding Approvals"
 INTRO = """To accept a specific finding, copy its ID from the Validate summary:
-
+~~~markdown
 ```yaml
 finding: REPLACE_WITH_FINDING_ID
 expires: YYYY-MM-DD
 reason: "Explain why this specific usage is acceptable."
 ```
-
+~~~
 Maintainers only; other comments are removed.
 Expires at 00:00 UTC on the given date. Only the first valid YAML block counts.
 Rerun Validate to recheck. Hard failures are never waived.
@@ -155,14 +156,15 @@ class Ledger:
             fields = first_entry(comment.get("body", ""))
             if fields is None:
                 continue
-            # Full digest IDs avoid durable reliance on a truncated reference or
-            # a temporary artifact when directly evaluating maintainer entries.
-            if len(fields["finding"].rsplit("/", 1)[1]) != 64:
-                continue
             entry_key = records.digest({"comment": comment["id"], "selected": records.digest(fields)})
             inactive = self.metadata["inactive"].get(entry_key)
+            prefix, suffix = fields["finding"].rsplit("/", 1)
+            binding = self.metadata.get("bindings", {}).get(entry_key, {})
+            if not isinstance(binding, dict):
+                raise ValueError("Invalid stored finding binding")
             record = {
-                **fields, "finding_digest": fields["finding"].rsplit("/", 1)[1],
+                **fields, "finding_digest": binding.get("digest", suffix if len(suffix) == 64 else None),
+                "plugin": binding.get("plugin", prefix if len(suffix) == 64 else None),
                 "ledger_node": self.issue["node_id"], "bot_id": self.bot["id"],
                 "state": "inactive" if inactive else "active",
                 "entry_key": entry_key, "_comment": comment,
@@ -174,9 +176,29 @@ class Ledger:
         self.refresh(approvals)
         return approvals
 
+    def bind(self, findings: list[dict]):
+        """Pin a maintainer's short reference to verified full scan evidence."""
+        changed = False
+        for record in self.approvals or []:
+            matches = [f for f in findings if f["eligible"] and record["finding"] in references(f)]
+            if not records.active(record) or len(matches) != 1:
+                record["finding_digest"] = None
+                continue
+            finding = matches[0]
+            bindings = self.metadata.setdefault("bindings", {})
+            if record["entry_key"] not in bindings:
+                bindings[record["entry_key"]] = {
+                    "digest": finding["digest"], "plugin": finding["identity"]["occurrence"]["plugin"],
+                }
+                changed = True
+            binding = bindings[record["entry_key"]]
+            record.update(finding_digest=binding["digest"], plugin=binding["plugin"])
+        if changed:
+            self.refresh(self.approvals)
+
     def retire(self, approvals: list[dict], plugin: str, present: set[str], evidence: dict):
         for record in approvals:
-            if (records.active(record) and record["finding"].split("/")[0] == plugin
+            if (records.active(record) and record["plugin"] == plugin
                     and record["finding_digest"] not in present):
                 self.deactivate(record, "retired", accepted_evidence=evidence)
         self.refresh(approvals)
@@ -200,6 +222,7 @@ def discover(repository: str, *, create: bool = False) -> Ledger | None:
             identity = unmark(issue["body"])
             if (identity.get("schema") != 1 or identity.get("repository") != repository
                     or identity.get("bot_id") != bot["id"] or not isinstance(identity.get("inactive"), dict)
+                    or not isinstance(identity.get("bindings", {}), dict)
                     or identity.get("ledger_node") not in ("", issue.get("node_id"))):
                 raise ValueError("Invalid current-bot ledger binding")
             # Reject replay of old lifecycle state by a human editor.
@@ -236,6 +259,9 @@ def discover(repository: str, *, create: bool = False) -> Ledger | None:
     issue, metadata = found[0]
     metadata["ledger_node"] = issue["node_id"]
     active = Ledger(repository, bot, issue, metadata)
+    if not issue.get("locked"):
+        gh.strict_api(f"repos/{repository}/issues/{issue['number']}/lock", method="PUT")
+        active.issue["locked"] = True
     active.read()
     pin = gh.loads(gh.graphql("""query($id:ID!) { node(id:$id) {
       ... on Issue { isPinned } } }""", f_fields={"id": issue["node_id"]}))

@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 from .fingerprints import digest
 from .entries import expiry
+from .inventory import references
 
 
 def now() -> datetime:
@@ -31,7 +32,7 @@ def evaluate(inventory: dict, records: list[dict], *, ledger_node: str, bot_id: 
             continue
         detected.append(finding)
         if (finding["eligible"] and inventory["complete"]
-                and approved_references.get(finding["finding_id"]) == finding["digest"]
+                and any(approved_references.get(alias) == finding["digest"] for alias in references(finding))
                 and finding["digest"] == digest(finding["identity"])):
             approved.append(finding)
         else:

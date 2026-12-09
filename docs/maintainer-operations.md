@@ -57,7 +57,7 @@ Nonsecurity rejection reasons can still apply `Manual Review Required`. Security
 
 ## Security finding ledger
 
-Validate creates a pinned, closed **Info: Security Finding Approvals** issue when
+Validate creates a pinned, closed, collaborator-locked **Info: Security Finding Approvals** issue when
 an App bot is configured. Unconfigured forks skip all ledger operations. No new
 secrets, keys, workflows or labels are needed; #673 is untouched.
 
