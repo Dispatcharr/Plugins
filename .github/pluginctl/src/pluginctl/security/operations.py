@@ -8,11 +8,11 @@ from . import ledger, records, trust
 
 
 def live_evaluation(repository: str, run_id: str, *, allow_pending: bool = False,
-                    create: bool = False) -> tuple[dict, dict]:
+                    create: bool = False, active: ledger.Ledger | None = None) -> tuple[dict, dict]:
     document = trust.load_scan(repository, run_id, allow_pending=allow_pending)
     trust.current_pr(repository, document)
     trust.check_external(document)
-    active = ledger.discover(repository, create=create)
+    active = active or ledger.discover(repository, create=create)
     approvals = (active.approvals or []) if active else []
     decision = records.evaluate(
         document, approvals, ledger_node=active.issue["node_id"] if active else "",
@@ -48,12 +48,15 @@ def retire_accepted(repository: str, document: dict, accepted_sha: str):
 
 def command(args) -> int:
     repository = os.environ.get("GH_REPO") or os.environ.get("GITHUB_REPOSITORY", "")
-    if not ledger.configured():
-        actions.notice("No configured App bot identity; skipping all ledger operations.")
+    configured = ledger.configured()
+    active = ledger.discover(repository, create=True) if configured else None
+    if not configured or os.environ.get("CODEQL_STATUS") != "success":
+        if not configured:
+            actions.notice("No configured App bot identity; skipping all ledger operations.")
         pending = int(os.environ.get("CODEQL_REVIEW_DETECTED") or "0")
         actions.set_outputs(codeql_review_approved="0", codeql_review_pending=str(pending))
         return 0
-    document, decision = live_evaluation(repository, args.run_id, allow_pending=True, create=True)
+    document, decision = live_evaluation(repository, args.run_id, allow_pending=True, active=active)
     if str(document["provenance"]["pr_number"]) != trust.number(args.pr):
         raise ValueError("Inventory belongs to a different PR")
     actions.set_outputs(

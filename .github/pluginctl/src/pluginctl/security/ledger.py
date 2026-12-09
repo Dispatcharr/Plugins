@@ -14,32 +14,17 @@ from .entries import expiry, first_entry
 
 PURPOSE = "<!-- security-approval-ledger:v1:"
 TITLE = "Info: Security Finding Approvals"
-INTRO = """This pinned, closed issue records specific usages maintainers have reviewed
-and accepted. It does not waive hard validation failures or approve entire plugins.
-Plugin authors should discuss findings in their submission PR.
+INTRO = """To accept a specific finding, copy its ID from the Validate summary:
 
-Copy the Finding ID from the Validate summary into a maintainer comment:
 ```yaml
 finding: REPLACE_WITH_FINDING_ID
 expires: YYYY-MM-DD
 reason: "Explain why this specific usage is acceptable."
 ```
 
-The entry applies at the next validation/auto-merge check, with no separate request
-or approval action. Comments do not trigger workflows; rerun Validate if needed.
-Only the first valid YAML approval block is considered; all other text is ignored.
-Use exactly three single-line scalar fields, quoting reasons containing `: `.
-
-Entries expire at **00:00:00 UTC on the specified date**. To revoke one, set a past
-expiry or remove its block. Expired/obsolete entries are preserved and minimized
-as OUTDATED; moving or unminimizing them does not reactivate them.
-
-Only current repository maintainers (write, maintain or admin) may comment here.
-Confirmed outsiders' comments are ignored and removed. Unknown permissions grant
-nothing and never authorize deletion. Existing manual-review holds remain intact.
-
-Matching is conservative, not a guarantee of safety. Changed or unresolved source
-still needs review.
+Maintainers only; other comments are removed.
+Expires at 00:00 UTC on the given date. Only the first valid YAML block counts.
+Rerun Validate to recheck. Hard failures are never waived.
 """
 
 

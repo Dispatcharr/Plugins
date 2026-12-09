@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from pluginctl.core import gh
+from pluginctl.core import actions, gh
 from pluginctl.security import entries, ledger, operations, records
 
 FINDING = "demo/" + "a" * 64
@@ -74,7 +74,7 @@ def test_no_bot_configuration_skips_all_ledger_api_calls(monkeypatch):
     monkeypatch.setattr(gh, "strict_pages", lambda *a: pytest.fail("unexpected discovery"))
     monkeypatch.setattr(gh, "graphql", lambda *a, **k: pytest.fail("unexpected GraphQL"))
     assert ledger.discover("owner/repo", create=True) is None
-    assert operations.command(SimpleNamespace(operation="evaluate", pr="1")) == 0
+    assert operations.command(SimpleNamespace(pr="1")) == 0
 
 
 @pytest.fixture
@@ -145,12 +145,44 @@ def comment(cid, login="maintainer", uid=20, body=None):
             "issue_url": "https://api.github.com/repos/owner/repo/issues/42"}
 
 
+@pytest.mark.parametrize("status", ["failure", "skipped", ""])
+def test_bootstrap_does_not_require_passing_codeql_or_apply_approvals(backend, monkeypatch, status):
+    monkeypatch.setenv("GH_REPO", "owner/repo")
+    monkeypatch.setenv("CODEQL_STATUS", status)
+    monkeypatch.setenv("CODEQL_REVIEW_DETECTED", "3")
+    backend["permissions"] = {"maintainer": True}
+    backend["comments"] = [comment(1)]
+    outputs = {}
+    monkeypatch.setattr(actions, "set_outputs", lambda **values: outputs.update(values))
+    monkeypatch.setattr(operations, "live_evaluation", lambda *a, **k: pytest.fail("unexpected approval evaluation"))
+
+    assert operations.command(SimpleNamespace(pr="1", run_id="200")) == 0
+    assert backend["created"] == 1 and backend["pinned"]
+    assert backend["issues"][0]["state"] == "closed"
+    assert outputs == {"codeql_review_approved": "0", "codeql_review_pending": "3"}
+
+
+def test_passing_scan_reuses_bootstrapped_ledger(backend, monkeypatch):
+    monkeypatch.setenv("GH_REPO", "owner/repo")
+    monkeypatch.setenv("CODEQL_STATUS", "success")
+    calls = []
+
+    def evaluate(repository, run_id, **kwargs):
+        calls.append(kwargs)
+        assert kwargs["active"].issue["node_id"] == "ISSUE"
+        return {"provenance": {"pr_number": "1"}}, {"detected": [], "approved": [], "pending": []}
+
+    monkeypatch.setattr(operations, "live_evaluation", evaluate)
+    assert operations.command(SimpleNamespace(pr="1", run_id="200")) == 0
+    assert len(calls) == backend["created"] == 1
+
+
 def test_discovery_creates_closed_pinned_single_issue_and_repairs_pin(backend):
     first = ledger.discover("owner/repo", create=True)
     assert first.issue["state"] == "closed" and backend["pinned"]
     assert "Info:" in ledger.TITLE
-    assert "no separate request" in first.issue["body"]
-    assert "Only the first valid YAML approval block" in first.issue["body"]
+    assert "Only the first valid YAML block" in first.issue["body"]
+    assert len(ledger.INTRO.splitlines()) <= 15
     backend["pinned"] = False
     second = ledger.discover("owner/repo", create=True)
     assert second.issue["node_id"] == first.issue["node_id"]

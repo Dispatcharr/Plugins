@@ -133,6 +133,15 @@ def test_direct_config_preserves_full_suite_custom_pack_and_suppressions():
     assert config["paths-ignore"] == [".github/codeql/**", "_trusted/**"]
 
 
+def test_ledger_bootstrap_step_is_not_gated_on_codeql_success():
+    workflow = read_repo_file(GITHUB / "workflows/validate-plugin.yml")
+    step = workflow.split("- name: Ensure ledger and evaluate occurrence approvals", 1)[1].split(
+        "\n      - name:", 1,
+    )[0]
+    assert "\n        if:" not in step
+    assert "CODEQL_STATUS: ${{ needs.codeql-analyze.outputs.codeql_status }}" in step
+
+
 def test_multi_language_scan(scan):
     results, run = scan
     (results / "python.sarif").write_text(json.dumps(document()))

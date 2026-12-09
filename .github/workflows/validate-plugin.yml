@@ -393,13 +393,13 @@ jobs:
           path: clamav-findings
         continue-on-error: true
 
-      - name: Evaluate occurrence approvals from the live ledger
+      - name: Ensure ledger and evaluate occurrence approvals
         id: security
-        if: needs.codeql-analyze.outputs.codeql_status == 'success'
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           USE_APP: ${{ steps.token.outputs.use_app }}
           BOT_LOGIN: ${{ steps.token.outputs.bot-login }}
+          CODEQL_STATUS: ${{ needs.codeql-analyze.outputs.codeql_status }}
           CODEQL_REVIEW_DETECTED: ${{ needs.codeql-analyze.outputs.codeql_review_detected }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: python -m pluginctl security --run-id "$GITHUB_RUN_ID" --pr "$PR_NUMBER"
