@@ -430,7 +430,7 @@ def generate(source_branch: str, releases_branch: str, repository: str,
         plugin_history = download_context["ledger"]["plugins"].get(plugin_name)
         plugin_download_count = downloads.total(plugin_history) if plugin_history else 0
         plugin_download_stats = (downloads.statistics(plugin_history) if plugin_history else
-                                 dict.fromkeys(downloads.WINDOWS))
+                                 dict.fromkeys(downloads.WINDOWS, 0))
         manifest_download_count = (plugin_download_count
                                    if feature_flags.MANIFEST_DOWNLOAD_TOTALS else None)
         manifest_download_stats = (plugin_download_stats

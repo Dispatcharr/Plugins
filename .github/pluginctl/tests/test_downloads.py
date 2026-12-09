@@ -44,21 +44,31 @@ def test_pruning_retry_and_recreated_tag_never_lose_or_duplicate_counts():
     assert d.total(data["plugins"]["demo"]) == 108
 
 
-def test_daily_windows_null_zero_baseline_and_missing_boundary():
+def test_daily_windows_baseline_and_missing_boundary():
     data = d.merge(empty(), [observation()], "2025-01-01T00:00:00Z", set())
-    assert d.statistics(data["plugins"]["demo"]) == dict.fromkeys(d.WINDOWS)
+    assert d.statistics(data["plugins"]["demo"]) == dict.fromkeys(d.WINDOWS, 0)
     data = d.merge(data, [observation(110)], "2025-01-01T12:00:00Z", set())
     assert data["plugins"]["demo"]["baseline"]["total"] == 100
     assert len(data["plugins"]["demo"]["daily"]) == 1
-    data = d.merge(data, [observation(110)], "2025-01-08T12:00:00Z", set())
-    assert d.statistics(data["plugins"]["demo"])["7d"] == 0
+    assert d.statistics(data["plugins"]["demo"]) == dict.fromkeys(d.WINDOWS, 10)
+    data = d.merge(data, [observation(115)], "2025-01-06T12:00:00Z", set())
+    assert d.statistics(data["plugins"]["demo"]) == dict.fromkeys(d.WINDOWS, 15)
+    data = d.merge(data, [observation(115)], "2025-01-08T12:00:00Z", set())
+    assert d.statistics(data["plugins"]["demo"])["7d"] == 5
     data = d.merge(data, [observation(125)], "2025-01-31T12:00:00Z", set())
     assert d.statistics(data["plugins"]["demo"]) == {
-        "7d": None, "30d": 15, "90d": None, "1y": None,
+        "7d": 0, "30d": 15, "90d": 25, "1y": 25,
     }
     # Internal missing days do not invalidate a difference with observed endpoints.
     data = d.merge(data, [observation(140)], "2026-01-01T12:00:00Z", set())
     assert d.statistics(data["plugins"]["demo"])["1y"] == 30
+
+
+def test_missing_boundary_uses_earliest_observation_inside_window():
+    data = d.merge(empty(), [observation(100)], "2025-01-01T00:00:00Z", set())
+    data = d.merge(data, [observation(110)], "2025-01-06T00:00:00Z", set())
+    data = d.merge(data, [observation(125)], "2025-01-10T00:00:00Z", set())
+    assert d.statistics(data["plugins"]["demo"])["7d"] == 15
 
 
 def test_all_window_boundaries():
@@ -84,7 +94,7 @@ def test_regression_removed_plugins_and_ambiguous_slugs(tmp_path, monkeypatch):
     d.save(data)
     assert d.load("org/repo") == data
     history = json.loads(d.LEDGER.read_text())["plugins"]["foo-bar"]
-    assert d.statistics(history)["30d"] is None
+    assert d.statistics(history)["30d"] == 0
 
 
 @pytest.mark.parametrize("mutate", [

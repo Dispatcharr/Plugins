@@ -84,11 +84,11 @@ def test_bootstrap_recovers_regular_manifest_totals_without_trend_spike(tmp_path
     context = d.collect("org/repo")
     plugin = context["ledger"]["plugins"]["demo"]
     assert d.total(plugin) == plugin["baseline"]["total"] == 130
-    assert d.statistics(plugin) == dict.fromkeys(d.WINDOWS)
+    assert d.statistics(plugin) == dict.fromkeys(d.WINDOWS, 0)
     root = json.loads((tmp_path / "manifest.json").read_text())["manifest"]["plugins"][0]
     per_plugin = json.loads((tmp_path / "metadata/demo/manifest.json").read_text())["manifest"]
     assert root["download_count"] == per_plugin["download_count"] == 130
-    assert root["download_stats"] == per_plugin["download_stats"] == dict.fromkeys(d.WINDOWS)
+    assert root["download_stats"] == per_plugin["download_stats"] == dict.fromkeys(d.WINDOWS, 0)
     assert per_plugin["versions"][0]["download_count"] == 10
     # Existing ledgers skip scanning completely and never re-add imported counts.
     monkeypatch.setattr(h, "snapshots", lambda: pytest.fail("Repeated backfill"))

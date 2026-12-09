@@ -96,14 +96,17 @@ def total(plugin: dict) -> int:
 
 
 def statistics(plugin: dict) -> dict:
-    """Daily-resolution windows; absent boundary coverage is null, never zero."""
+    """Show observed growth within each window, including partial history."""
     end = max(plugin["daily"].values(), key=lambda point: _time(point["observed_at"]))
     end_date = _time(end["observed_at"]).date()
     result = {}
     for key, days in WINDOWS.items():
         boundary = (end_date - dt.timedelta(days=days)).isoformat()
-        start = plugin["daily"].get(boundary)
-        result[key] = end["total"] - start["total"] if start else None
+        points = [point for day, point in plugin["daily"].items() if day >= boundary]
+        if _time(plugin["baseline"]["observed_at"]).date().isoformat() > boundary:
+            points.append(plugin["baseline"])
+        start = min(points, key=lambda point: _time(point["observed_at"]))
+        result[key] = end["total"] - start["total"]
     return result
 
 
