@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:14:52Z",
+  "generated_at": "2026-12-09T13:19:47Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -297,7 +297,7 @@
         "author": "jstevenscl",
         "license": "MIT",
         "last_updated": "2026-12-03T17:19:31Z",
-        "download_count": 2133,
+        "download_count": 2134,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -976,7 +976,7 @@
         "author": "R3XCHRIS",
         "license": "MIT",
         "last_updated": "2026-10-05T21:29:03Z",
-        "download_count": 3907,
+        "download_count": 3908,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -1016,5 +1016,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlUxQAKCRB+wDprTCI0\nzi56AP9p0Bq7MFej3YL21LM0pfajsUv6RTdLg7ZdXOwlMTWpTAEAokbyiHQlYT75\n/asmHvW6NSgTJs47SQ/ws3rh6sNa7A0=\n=bcwz\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlV6gAKCRB+wDprTCI0\nzkGVAQDPnCvbclj3mQVUktm9nrBXI64lZ4o+j5HNghHAlM2mpQEA/s2mM0qYSZ9p\ne74zuDKE8QURhlABhKCPnaQ7JYlY2A0=\n=wtsb\n-----END PGP SIGNATURE-----"
 }
