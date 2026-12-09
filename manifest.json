@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:19:47Z",
+  "generated_at": "2026-12-09T13:46:22Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -297,7 +297,7 @@
         "author": "jstevenscl",
         "license": "MIT",
         "last_updated": "2026-12-03T17:19:31Z",
-        "download_count": 2134,
+        "download_count": 2136,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -320,7 +320,7 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-11-28T21:25:38Z",
-        "download_count": 7832,
+        "download_count": 7833,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -411,7 +411,7 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-12-06T12:33:43Z",
-        "download_count": 9127,
+        "download_count": 9128,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -706,7 +706,7 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-11-29T14:45:26Z",
-        "download_count": 5839,
+        "download_count": 5840,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -842,7 +842,7 @@
         "author": "eliasbruno124-dev",
         "license": "MIT",
         "last_updated": "2026-12-09T13:09:56Z",
-        "download_count": 1369,
+        "download_count": 1370,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -954,7 +954,7 @@
         "author": "oxios0x00",
         "license": "MIT",
         "last_updated": "2026-10-24T07:02:13Z",
-        "download_count": 390,
+        "download_count": 391,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -1016,5 +1016,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlV6gAKCRB+wDprTCI0\nzkGVAQDPnCvbclj3mQVUktm9nrBXI64lZ4o+j5HNghHAlM2mpQEA/s2mM0qYSZ9p\ne74zuDKE8QURhlABhKCPnaQ7JYlY2A0=\n=wtsb\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlbswAKCRB+wDprTCI0\nztxPAQC/7CCE6e5DLYPO+DlLMZwwTob/tQjjPWzRB8Ads03lhwEA8GbkmU0jSM6y\ny83CLzLe3SAU7YeRiFA7dpEWbs7BPQo=\n=BS5I\n-----END PGP SIGNATURE-----"
 }
