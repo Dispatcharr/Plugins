@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:14:52Z",
+  "generated_at": "2026-12-09T15:17:26Z",
   "manifest": {
     "slug": "reservoarr",
     "name": "reservoarr",
@@ -14,8 +14,8 @@
     "repo_url": "https://github.com/brko7/reservoarr",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-08T11:06:37-05:00",
-    "download_count": 3038,
+    "last_updated": "2026-12-09T15:16:07Z",
+    "download_count": 3040,
     "download_stats": {
       "7d": null,
       "30d": null,
@@ -23,23 +23,38 @@
       "1y": null
     },
     "latest": {
-      "version": "6.11.0",
-      "commit_sha": "c264b7594e6b2b08c82f640fe518321c0e3ecd94",
-      "commit_sha_short": "c264b759",
-      "changelog": "678",
-      "build_timestamp": "2026-12-08T16:07:14Z",
-      "last_updated": "2026-12-08T11:06:37-05:00",
-      "checksum_md5": "5d709db0fcbcca90de4110ea69b6159f",
-      "checksum_sha256": "18f8d5d9ad091f21e0b03079eabe48b88f755d197bd94aa6d365bb49d2f77eb0",
+      "version": "6.12.0",
+      "commit_sha": "2865491fdee426209d426ddfa71692fa935b5c3f",
+      "commit_sha_short": "2865491f",
+      "changelog": "685",
+      "build_timestamp": "2026-12-09T15:16:25Z",
+      "last_updated": "2026-12-09T15:16:07Z",
+      "checksum_md5": "fd277859361cb4014e4e6df6187aa395",
+      "checksum_sha256": "e0578771641786bdcbea841be5e6d568a18fd872f5e986c6585c9c1c0161c9db",
       "min_dispatcharr_version": "v0.25.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.11.0/reservoarr-6.11.0.zip",
-      "latest_url": "reservoarr-6.11.0/reservoarr-6.11.0.zip",
-      "url": "reservoarr-6.11.0/reservoarr-6.11.0.zip",
-      "size": 62,
-      "download_count": 58
+      "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.12.0/reservoarr-6.12.0.zip",
+      "latest_url": "reservoarr-6.12.0/reservoarr-6.12.0.zip",
+      "url": "reservoarr-6.12.0/reservoarr-6.12.0.zip",
+      "size": 66,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "6.12.0",
+        "commit_sha": "2865491fdee426209d426ddfa71692fa935b5c3f",
+        "commit_sha_short": "2865491f",
+        "changelog": "685",
+        "build_timestamp": "2026-12-09T15:16:25Z",
+        "last_updated": "2026-12-09T15:16:07Z",
+        "checksum_md5": "fd277859361cb4014e4e6df6187aa395",
+        "checksum_sha256": "e0578771641786bdcbea841be5e6d568a18fd872f5e986c6585c9c1c0161c9db",
+        "min_dispatcharr_version": "v0.25.0",
+        "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.12.0/reservoarr-6.12.0.zip",
+        "url": "reservoarr-6.12.0/reservoarr-6.12.0.zip",
+        "size": 66,
+        "download_count": 0
+      },
       {
         "version": "6.11.0",
         "commit_sha": "c264b7594e6b2b08c82f640fe518321c0e3ecd94",
@@ -53,7 +68,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.11.0/reservoarr-6.11.0.zip",
         "url": "reservoarr-6.11.0/reservoarr-6.11.0.zip",
         "size": 62,
-        "download_count": 58
+        "download_count": 60
       },
       {
         "version": "6.10.3",
@@ -174,23 +189,8 @@
         "url": "reservoarr-6.5.0/reservoarr-6.5.0.zip",
         "size": 48,
         "download_count": 175
-      },
-      {
-        "version": "6.4.0",
-        "commit_sha": "c5aa56b2c0aa5634c1a9e84e335f9bd9adfd3ad6",
-        "commit_sha_short": "c5aa56b",
-        "changelog": "435",
-        "build_timestamp": "2026-10-14T14:48:55Z",
-        "last_updated": "2026-10-14T14:48:27Z",
-        "checksum_md5": "46d46419b3dc05bb88646de5e4bb1b0c",
-        "checksum_sha256": "9a60fed3c2fc6ee7f145433d628f98a83ddeb6dbf0401ee066fefbbae31801be",
-        "min_dispatcharr_version": "v0.25.0",
-        "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.4.0/reservoarr-6.4.0.zip",
-        "url": "reservoarr-6.4.0/reservoarr-6.4.0.zip",
-        "size": 46,
-        "download_count": 358
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHQEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlUwwAKCRB+wDprTCI0\nzs6tAP9Qa3rI7o4IclPRDfMjEv3yoA/kpbq1+0+vO1Lo461x4QD3UvP+fC3t1n+d\novitxrjvw7KJttAAfBiB8FrGBJjxDg==\n=1Dcd\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlxDAAKCRB+wDprTCI0\nzqxjAQDUmSQqrTpTHBtZL8Eni3hHl+ILA2mV8anul5pHc4onGQEAtFgeRoSkRXDZ\nkuMpHJ0Q4BOuj5flr4nZ0h755w23Ygs=\n=g0/+\n-----END PGP SIGNATURE-----"
 }
