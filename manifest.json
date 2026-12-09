@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:11:00Z",
+  "generated_at": "2026-12-09T10:41:57Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -68,7 +68,7 @@
         "author": "Megamannen",
         "license": "Artistic-2.0",
         "last_updated": "2026-11-01T16:20:51Z",
-        "download_count": 562,
+        "download_count": 563,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -297,7 +297,7 @@
         "author": "jstevenscl",
         "license": "MIT",
         "last_updated": "2026-12-03T17:19:31Z",
-        "download_count": 2132,
+        "download_count": 2133,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -320,7 +320,7 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-11-28T21:25:38Z",
-        "download_count": 7827,
+        "download_count": 7828,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -615,7 +615,7 @@
         "author": "brko7",
         "license": "MIT",
         "last_updated": "2026-12-08T11:06:37-05:00",
-        "download_count": 3033,
+        "download_count": 3034,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -638,7 +638,7 @@
         "author": "Tw1zT3d2four7",
         "license": "MIT",
         "last_updated": "2026-10-09T14:25:33Z",
-        "download_count": 345,
+        "download_count": 346,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -842,7 +842,7 @@
         "author": "eliasbruno124-dev",
         "license": "MIT",
         "last_updated": "2026-12-09T10:05:33Z",
-        "download_count": 1363,
+        "download_count": 1367,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -954,7 +954,7 @@
         "author": "oxios0x00",
         "license": "MIT",
         "last_updated": "2026-10-24T07:02:13Z",
-        "download_count": 389,
+        "download_count": 390,
         "download_stats": {
           "7d": null,
           "30d": null,
@@ -1016,5 +1016,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxkpxQAKCRB+wDprTCI0\nzlC5AQCfzNeHvNrerpNF8XAO/8ZbjacCLgsXbopb1WZDuuNQ+QEA/Qio61sL15cz\nhh1JzJGogJxKuaIY4qHGJI1PGuZhogw=\n=KyND\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxkw8QAKCRB+wDprTCI0\nziLVAPsEj4oq2H6rInYB/htpGG6+ZdU/fPlfRFFJ1q/blnE/1QD/aGygDBcPh/FQ\n/mXvKn9lHqdsYAa+GqzPhcv1HDccVgQ=\n=FAl0\n-----END PGP SIGNATURE-----"
 }
