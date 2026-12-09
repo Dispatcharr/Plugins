@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:33:10Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "multiview",
     "name": "Multiview",
@@ -15,10 +15,10 @@
     "last_updated": "2026-11-18T18:51:56Z",
     "download_count": 2022,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 41,
+      "30d": 41,
+      "90d": 41,
+      "1y": 41
     },
     "latest": {
       "version": "0.7.0",
@@ -182,5 +182,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxme7AAKCRB+wDprTCI0\nzuwjAP48wNszuaelIEi4Ew0UoXIz0AHVhZAo6JeFfqpJQ5iybgD8C+i7yGojECRt\nWy8w0ntDV4nlyULUdtXgMBL3NAV4qwY=\n=Cr4M\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmQAKCRB+wDprTCI0\nzuMxAP9bzJjviVyFISaqdcTgci/7xNe+iPQVcbMWtZWCsp8SggD/anQsWLUr3GKF\nJ7Dy6FIzZQJH5Nnia8SqIE3rOUBmjAM=\n=rRB2\n-----END PGP SIGNATURE-----"
 }

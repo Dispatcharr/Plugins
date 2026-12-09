@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T23:24:48Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "dispatchwrapparr",
     "name": "Dispatchwrapparr",
@@ -16,10 +16,10 @@
     "last_updated": "2026-09-16T09:25:12Z",
     "download_count": 1402,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 7,
+      "30d": 7,
+      "90d": 7,
+      "1y": 7
     },
     "latest": {
       "version": "1.7.8",
@@ -180,5 +180,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxiSJQAKCRB+wDprTCI0\nzrbhAQDldL4YexQoVj/4hMK3dB9Q6IV7EKIh1dwlcTgcgrw8ZQEAw59NK7E3wdK5\nae+nf3nR247z7zdouEkJUZjXQbSb4AM=\n=N+5U\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllgAKCRB+wDprTCI0\nzqACAQDb8jABkdM+dHPL7s4aaSF/eK5DiVIzn5Wqin/0zoqDbwEAvRmme/iY/UoI\njTOpi1+3zbv74QiiDsb9tJM+Qa0Fkg0=\n=bhWU\n-----END PGP SIGNATURE-----"
 }

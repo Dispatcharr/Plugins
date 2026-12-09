@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:14:52Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "vod-manager",
     "name": "VOD Manager",
@@ -14,10 +14,10 @@
     "last_updated": "2026-11-20T14:17:06Z",
     "download_count": 575,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 33,
+      "30d": 33,
+      "90d": 33,
+      "1y": 33
     },
     "latest": {
       "version": "2.6.5",
@@ -81,5 +81,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlUxAAKCRB+wDprTCI0\nzifMAQDDRiGJQzrD9pXOONU9FKMSH44cu1zBxR6tF1TXtrQyXAD7BCqxX5u4RLG9\nDSRqjjqmBHzNBI1g3HUZ3TjRfcFPMQ0=\n=L+1d\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlnQAKCRB+wDprTCI0\nznFcAQCir+IThI79q6mTwB0hw00idli9ZstnNlS82g56u7dPogEAzZtnBevg+Z75\nj2GUZPRgqixd6XwCNIwcnfWWUGfxeAM=\n=Jno7\n-----END PGP SIGNATURE-----"
 }

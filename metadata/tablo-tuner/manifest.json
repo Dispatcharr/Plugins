@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:11:00Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "tablo-tuner",
     "name": "Tablo Tuner",
@@ -14,10 +14,10 @@
     "last_updated": "2026-11-29T23:08:16Z",
     "download_count": 51,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 5,
+      "30d": 5,
+      "90d": 5,
+      "1y": 5
     },
     "latest": {
       "version": "0.1.2",
@@ -67,5 +67,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxkpwwAKCRB+wDprTCI0\nzgPeAP0UlCDdq3PVwqtXiNEzBAo1H8toTqPsHsB+2IMu6dcd4QD/Q2j6Xcpl+9/d\ndYN4FwLvHrriTM7wVOuvJzluvN88vAU=\n=2sOn\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmwAKCRB+wDprTCI0\nziJ3AQDh02HNmWOyGx4ChakHdjft75YmOHIXR5Kb8DSCR1StwwD/cBm6O9D2DYLI\nUEuRrQIqJmhqIOaLKMrpcJKZYF70FQA=\n=6zz3\n-----END PGP SIGNATURE-----"
 }

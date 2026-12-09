@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T15:17:26Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "channel-name-cleaner",
     "name": "Channel Name Cleaner",
@@ -17,10 +17,10 @@
     "last_updated": "2026-10-25T19:26:53-04:00",
     "download_count": 549,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 27,
+      "30d": 27,
+      "90d": 27,
+      "1y": 27
     },
     "latest": {
       "version": "0.2.0",
@@ -57,5 +57,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlxCQAKCRB+wDprTCI0\nzj3EAP9bDbngrRTcd9sIe8Zp0KRymXuwvQvZNjGnZT/Vz6duCgD9Edw31mt8wGUX\niOvE+BHNdXZkjl2sQPjkQ2zV+Ee6CQo=\n=ey/E\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllQAKCRB+wDprTCI0\nzqgMAQCg4SSyq73cptObEN8yPGCgrk87wf8liIKBh3VCDq7LlgD6Ax8wCpS6/kWZ\nVxgo1vsrHhuc8AcjlQDxcUy2JJ6x0ws=\n=5UIy\n-----END PGP SIGNATURE-----"
 }

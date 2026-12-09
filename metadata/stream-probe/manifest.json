@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:11:00Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "stream-probe",
     "name": "Stream Probe",
@@ -14,10 +14,10 @@
     "last_updated": "2026-11-21T12:40:21-05:00",
     "download_count": 172,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 31,
+      "30d": 31,
+      "90d": 31,
+      "1y": 31
     },
     "latest": {
       "version": "1.2.2",
@@ -69,5 +69,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxkpwgAKCRB+wDprTCI0\nzv5ZAQCNf0C5+I9hzvV2vdknls8SBjtfqgJqoGiSzw05q/c23wEArrRBHIynbU2h\n7Rkn8jEluCwdEPue7BNnV8OGkKsqjg4=\n=LF8q\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmwAKCRB+wDprTCI0\nznNFAP0Q2oo0OvKw0PV9OUxjE1iUhrQD2g0PHWQRusKVCg2BhgEAmAcJhPtgvu7U\n8T3uJpErFn9fGWiw73DW2kHFXDPNVgo=\n=eP7F\n-----END PGP SIGNATURE-----"
 }

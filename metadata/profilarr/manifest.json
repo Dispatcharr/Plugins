@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T14:03:40Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "profilarr",
     "name": "Profilarr",
@@ -17,10 +17,10 @@
     "last_updated": "2026-09-24T04:31:02Z",
     "download_count": 754,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 9,
+      "30d": 9,
+      "90d": 9,
+      "1y": 9
     },
     "latest": {
       "version": "2.1.6",
@@ -182,5 +182,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxgOnAAKCRB+wDprTCI0\nzshgAQCy50nbfJC3V7CzBJBlKK9L1p29cKyKZsy0qW1NcpE7bgEAqcQvnv4jfR3y\n6xTYqXjwp1MKEFrR7ULniADLOIIt7gI=\n=7zcS\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmgAKCRB+wDprTCI0\nzgLEAQCXUD6RyuTPHLSwiSFT3xlz9Pk7HhW938H2pvCzHzYUnQD/ZoNoeJ8XmzG7\nOKN4qMYmlWhpJvWYwAFvT4KUY1TRZw0=\n=X2Op\n-----END PGP SIGNATURE-----"
 }

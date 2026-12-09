@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:14:52Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "segmentarr",
     "name": "Segmentarr",
@@ -17,10 +17,10 @@
     "last_updated": "2026-10-09T14:25:33Z",
     "download_count": 347,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 14,
+      "30d": 14,
+      "90d": 14,
+      "1y": 14
     },
     "latest": {
       "version": "1.5.7",
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlUwwAKCRB+wDprTCI0\nzggpAQD3wRCoopjxwUeKEs0KDBojI/snNtesIVTfsUe8QwJB1AD+PElhsQNYmcWD\n32NwqqNLgTW5MLBfnV8wA9HY7UXFXQs=\n=Z+77\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmgAKCRB+wDprTCI0\nzrFNAQCqx+20oqWxgL1rluoZqETSYyrBH63UatAuKscu6PAhXAEAxZzbYQDT8Mcj\nGwPvTWs/9LzsDsqkSBluhzcztvl2Ugo=\n=6/Rj\n-----END PGP SIGNATURE-----"
 }

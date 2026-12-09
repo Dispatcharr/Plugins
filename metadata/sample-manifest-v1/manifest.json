@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:43:47Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "sample-manifest-v1",
     "name": "Manifest v1 Example",
@@ -14,10 +14,10 @@
     "last_updated": "2026-10-22T19:01:08-04:00",
     "download_count": 3,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 0,
+      "30d": 0,
+      "90d": 0,
+      "1y": 0
     },
     "latest": {
       "version": "1.0.0",
@@ -52,5 +52,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxhQAKCRB+wDprTCI0\nzvJ/AP4nOJjwfSxrvAttRzEE5AMQhZVVxhbd+zJIFt+lsFz4rQEAoaDnsD2jRWbe\nDNbLn7w1yotvdffGlqCgvScUEhDwwAA=\n=/vNM\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmgAKCRB+wDprTCI0\nzgYpAQDSPaYMleyP+3QkNvB/x/4X4EBUSrZWT10cp//UM7fU9gD9GJDh5MiTSuNh\ndwgCUNqtvrMJsw07cMapdw0hBjqetQg=\n=dXHy\n-----END PGP SIGNATURE-----"
 }

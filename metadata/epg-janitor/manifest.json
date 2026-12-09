@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:33:10Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "epg-janitor",
     "name": "EPG Janitor",
@@ -18,10 +18,10 @@
     "last_updated": "2026-11-28T21:25:38Z",
     "download_count": 7847,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 234,
+      "30d": 234,
+      "90d": 234,
+      "1y": 234
     },
     "latest": {
       "version": "1.26.3322055",
@@ -191,5 +191,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxme6gAKCRB+wDprTCI0\nzjouAPwKnIi2QaQHOA7/5cIMAtvG3uUDkn0t9ctzw3WIfccSigD/bDP1T2sqkDgG\n+oXvixPLgqyXyxBwRSfx9Zmy3JCOjgA=\n=/j2B\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllwAKCRB+wDprTCI0\nzrFEAP9Qcr9E91G/t3ikAyclUd7TNHrjBdPDnmbOgoQ49+i4hQEAoXPdgpbWJyFd\nwzat8lnfJVq44MpmSHYLuEf8//BkAgE=\n=9wB+\n-----END PGP SIGNATURE-----"
 }

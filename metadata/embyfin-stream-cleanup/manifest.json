@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:43:47Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "embyfin-stream-cleanup",
     "name": "Embyfin Stream Cleanup",
@@ -14,10 +14,10 @@
     "last_updated": "2026-07-17T17:38:58-04:00",
     "download_count": 863,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 0,
+      "30d": 0,
+      "90d": 0,
+      "1y": 0
     },
     "latest": {
       "version": "1.3.0",
@@ -136,5 +136,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxgQAKCRB+wDprTCI0\nztN3AQDCzzHTMjDEyBRhhYY7T+h7F34siemKZcoNqZj4NZOKXwEA22pZspVedSub\nQmem0Uz2YRpl+pnkWDMVMT/qbCvHuQE=\n=fAtp\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllgAKCRB+wDprTCI0\nzg8mAQD4mI6eltjcTWUGcvO04Qq0HgGjmO8MPQkZnJajIjVq/gD7BbEnHMpjfM1+\ngHmx+mzb4IRfH8HmfNhwtW74QDBNPg8=\n=th7D\n-----END PGP SIGNATURE-----"
 }

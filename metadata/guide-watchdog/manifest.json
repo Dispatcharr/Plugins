@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T14:03:40Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "guide-watchdog",
     "name": "Guide Watchdog",
@@ -14,10 +14,10 @@
     "last_updated": "2026-11-21T12:40:03-05:00",
     "download_count": 44,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 8,
+      "30d": 8,
+      "90d": 8,
+      "1y": 8
     },
     "latest": {
       "version": "1.2.2",
@@ -54,5 +54,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxgOmwAKCRB+wDprTCI0\nzqyKAP0YgMNcaZ+VjtlOquV/Rsm6Za+krDZR+Ud/tmnbhkBDUQEAh6Ws053JzB2h\nf9zjJ1+RodVWCcYaCBGuEksc6DCwWwk=\n=cWEh\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmAAKCRB+wDprTCI0\nzrmxAPsEKShNLxs73otXHKPti3u1ySh8+OQ+GtPLwe3BLHOXBwEA/Q/BciG2AJVM\nUmYBrV0zc7WFbAV9tVuZ8AF+vkO1dQE=\n=2/zx\n-----END PGP SIGNATURE-----"
 }

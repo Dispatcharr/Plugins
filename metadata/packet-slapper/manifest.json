@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:33:10Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "packet-slapper",
     "name": "Packet Slapper",
@@ -14,10 +14,10 @@
     "last_updated": "2026-12-01T21:03:02Z",
     "download_count": 605,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 22,
+      "30d": 22,
+      "90d": 22,
+      "1y": 22
     },
     "latest": {
       "version": "2.4.0",
@@ -186,5 +186,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxme7AAKCRB+wDprTCI0\nziVMAQDnz6sGAVJZelfkU5J9vRdTPj1i4gyKmvmT0kWQ6TKolwEAoo8Udq9qyzYD\nHT8/Azi7y98v/00DnmUW7RGuyRwDzwo=\n=L2fq\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmQAKCRB+wDprTCI0\nzrHDAP9EQmhyjlCAgWIV2p/S4lF+eKNSCanT6IRDKajegq9zTAD+LzfGoGILiBgp\n3h4oToho29fJ6ItlrfDXxdW+t4URMws=\n=IZVZ\n-----END PGP SIGNATURE-----"
 }

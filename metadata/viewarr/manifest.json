@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:33:10Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "viewarr",
     "name": "Viewarr",
@@ -14,10 +14,10 @@
     "last_updated": "2026-11-29T18:28:12-05:00",
     "download_count": 70,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 30,
+      "30d": 30,
+      "90d": 30,
+      "1y": 30
     },
     "latest": {
       "version": "0.6.14",
@@ -54,5 +54,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxme7gAKCRB+wDprTCI0\nzoHeAQCqTJejGwB8s9chIStl1GVMJIMENSe8TQbTNmWRDysTxAEAyumaQZqOgPLC\nY+YgYE5EcQVyULYv6nBhm9r3KE9NNQk=\n=347O\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlnQAKCRB+wDprTCI0\nzhYPAQDwL9NrT72HUEuWjtAcPDSTo4+M7k1GM+mQA64Sjpo1zQEAwaoaFbr0D0Sq\niu5FK6cgJXHNePfBdzNkM+pyDLGTcQM=\n=WdMV\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:33:10Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "automap-channelarr",
     "name": "Automap Channelarr",
@@ -12,10 +12,10 @@
     "last_updated": "2026-11-01T16:20:51Z",
     "download_count": 566,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 34,
+      "30d": 34,
+      "90d": 34,
+      "1y": 34
     },
     "latest": {
       "version": "0.4.2",
@@ -64,5 +64,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxme6AAKCRB+wDprTCI0\nzpp2AQDMA2i0O4I7de1zDypV4/nHHRAwqEtCvxU8RHJlso+H+gD/dLG6uOTeEpoc\nsU+MTntTv0TU1/1GQCUczky2yErQKQ0=\n=bRIg\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllAAKCRB+wDprTCI0\nzohAAQD7Tq4cPpPaFPpxTnYPA4LU7HXB4D9ButYLAY+nEi2+KQD+P12SEkLRCL53\no4EYIkpI59OcMXLtE7LSrT2GRUJbwA8=\n=PO5o\n-----END PGP SIGNATURE-----"
 }

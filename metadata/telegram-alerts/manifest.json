@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:43:47Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "telegram-alerts",
     "name": "Telegram Alerts",
@@ -14,10 +14,10 @@
     "last_updated": "2026-06-01T20:07:46Z",
     "download_count": 262,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 0,
+      "30d": 0,
+      "90d": 0,
+      "1y": 0
     },
     "latest": {
       "version": "0.4.5",
@@ -48,5 +48,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxQxhwAKCRB+wDprTCI0\nzj80AQD7+n7oAsOZopG/VznspngBoLZTqi8Ofq9HgJVwtF6CdAEAqg5FAWMPi3TR\nEGYQ7lLc8Ny5rcvRWF3Z95fKQywihgQ=\n=usD8\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlnAAKCRB+wDprTCI0\nzvXlAQDsa/47PxR3Hl9rFIGsUcgzdagegXUJtjVm0lFXW71K1QEAyM69D7V2PIQy\nPNQH+nqfglox8QCzByCyl3wld65NCQ0=\n=C6so\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:44:58Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "youtubearr",
     "name": "YouTubearr",
@@ -12,10 +12,10 @@
     "last_updated": "2026-09-16T12:55:53Z",
     "download_count": 2232,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 36,
+      "30d": 36,
+      "90d": 36,
+      "1y": 36
     },
     "latest": {
       "version": "1.40.1",
@@ -148,5 +148,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmFkQAKCRB+wDprTCI0\nzplcAQDo8qy2L3tkhl5X/Vr3hd8dS2Cnt4+gWoAj8vsrCouuEQEAlBC60lcHvxuf\noBgTsaSyH2kmrupwwCXp4d68EioAfQU=\n=vWe0\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlngAKCRB+wDprTCI0\nzvnmAQD5letJSx/yL0t10/Mw3JieXe/XZrSsfwoOwIrWF97DkAD9FPZ6Tc9Ixctb\nHuARfDWn5FisPsXnXHUZhKhbQsyeRAE=\n=MU0o\n-----END PGP SIGNATURE-----"
 }

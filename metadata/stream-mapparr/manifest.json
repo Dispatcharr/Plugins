@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:33:10Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "stream-mapparr",
     "name": "Stream-Mapparr",
@@ -14,10 +14,10 @@
     "last_updated": "2026-11-29T14:45:26Z",
     "download_count": 5854,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 226,
+      "30d": 226,
+      "90d": 226,
+      "1y": 226
     },
     "latest": {
       "version": "1.26.3331356",
@@ -189,5 +189,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxme7QAKCRB+wDprTCI0\nzl7NAP9jSkf4cW4pJm/Zys5jfZ3Y51bBsDgEtU5NAtie0iZIHgD+LQdQESeynbrr\n8AcrDKsahqJxesCwSbX8jGK7jl2PTwU=\n=vM3C\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmwAKCRB+wDprTCI0\nzmogAP40a872nt/L37HN3efKlOmwjLuYaLoLmkapWISS63PmOgEA/0FhmoZSkhrY\n8QqcVB1LMFZ8GVrd2ouFC6o0nqZsoAs=\n=gMLF\n-----END PGP SIGNATURE-----"
 }

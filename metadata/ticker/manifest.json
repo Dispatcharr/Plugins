@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T13:14:52Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "ticker",
     "name": "Ticker",
@@ -14,10 +14,10 @@
     "last_updated": "2026-11-22T07:26:47Z",
     "download_count": 622,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 18,
+      "30d": 18,
+      "90d": 18,
+      "1y": 18
     },
     "latest": {
       "version": "0.6.01",
@@ -166,5 +166,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxlUxAAKCRB+wDprTCI0\nzg7PAP4iy4CLdoXIJV57u9eKsFc/xDjTrmF4XAdUOg3bEQ20zQD8CAMAYGWbzB5f\nroiueABdxy6O57vbOU71KIU6RXPJ0AQ=\n=7vve\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlnAAKCRB+wDprTCI0\nzqm3AP4pZ9Dduv0z4VD5/y4kJFpo5+syP51Vxsaw9gnHqFkdggEAr75I5RiHE+Zk\nEP0Sp7knMpbi7AbAHfZqztgTEAJxIAs=\n=U+kA\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:33:10Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "twitcharr",
     "name": "Twitcharr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-09T13:31:37-05:00",
-    "download_count": 1377,
+    "download_count": 1379,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 78,
+      "30d": 78,
+      "90d": 78,
+      "1y": 78
     },
     "latest": {
       "version": "1.4.4",
@@ -37,7 +37,7 @@
       "latest_url": "twitcharr-1.4.4/twitcharr-1.4.4.zip",
       "url": "twitcharr-1.4.4/twitcharr-1.4.4.zip",
       "size": 628,
-      "download_count": 0
+      "download_count": 1
     },
     "versions": [
       {
@@ -52,7 +52,7 @@
         "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.4.4/twitcharr.zip",
         "url": "twitcharr-1.4.4/twitcharr-1.4.4.zip",
         "size": 628,
-        "download_count": 0
+        "download_count": 1
       },
       {
         "version": "1.4.3",
@@ -66,7 +66,7 @@
         "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.4.3/twitcharr.zip",
         "url": "twitcharr-1.4.3/twitcharr-1.4.3.zip",
         "size": 616,
-        "download_count": 8
+        "download_count": 9
       },
       {
         "version": "1.4.2",
@@ -182,5 +182,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxme7QAKCRB+wDprTCI0\nzt4OAQDjnbnQ/WBNy5O7sBVBUDiEOX2CIoCfpFQLXTPn0Ccq2AD9FSYTARRimSxQ\n977u+wBrEEWXLLfhwJrjP+o6KJe6SAU=\n=71vI\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlnAAKCRB+wDprTCI0\nzgKOAQD26MssQ6pHIAFwgaJ68dEHKH23wU0Xe2xHpX7nFEIwCAEA4MXgQmIvbq0c\n6Y4LJ53+Es8DjQ56inO33OspsYYcigc=\n=zQK+\n-----END PGP SIGNATURE-----"
 }

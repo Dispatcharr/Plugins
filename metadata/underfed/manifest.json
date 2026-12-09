@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:44:58Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "underfed",
     "name": "Underfed",
@@ -14,10 +14,10 @@
     "last_updated": "2026-11-17T19:51:52Z",
     "download_count": 1103,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 38,
+      "30d": 38,
+      "90d": 38,
+      "1y": 38
     },
     "latest": {
       "version": "0.10.0",
@@ -166,5 +166,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmFkAAKCRB+wDprTCI0\nzurPAP9RaFxEMakx6MwLtMvL569n1cHVjrPCyIBpNdYbDOISsAEA5H/llTJ/ym4Q\nNE7RkM+dnzuzq5RMpLPEyGQ+gPcnywo=\n=PxSH\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlnQAKCRB+wDprTCI0\nzqrMAQDrDcD15e+WhTIMyFtRjrx70QWXNX6T/EThA9C9OeExvwEAl3ibiiEd73+O\nxvYNlM1LYvdHfAOVuytlMs6Q5V1+bAk=\n=UV99\n-----END PGP SIGNATURE-----"
 }

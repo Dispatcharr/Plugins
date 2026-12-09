@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:33:10Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "channel-mapparr",
     "name": "Channel Mapparr",
@@ -18,10 +18,10 @@
     "last_updated": "2026-11-26T18:26:09-05:00",
     "download_count": 5351,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 115,
+      "30d": 115,
+      "90d": 115,
+      "1y": 115
     },
     "latest": {
       "version": "1.26.3302105",
@@ -193,5 +193,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxme6QAKCRB+wDprTCI0\nznUEAQCjavEkWn+m+eVy85S+Rd6QyksnIsy4+PdUBgpzC4vgRgEAjCfPieNT+Bbj\nHD5iuTiiHouJgrx+DJ6ewR0w2WTndgY=\n=Glvw\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllQAKCRB+wDprTCI0\nzouyAP4+b01/tKnBsc0KQDZQWlqVzgxGWA7yzm/W3aP33c5zzgD+J+v4iPgUgEao\n0YvZd9yNHRI4IJdWiI+g4ds0twAx6A0=\n=FS6A\n-----END PGP SIGNATURE-----"
 }

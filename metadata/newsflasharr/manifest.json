@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T19:01:51Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "newsflasharr",
     "name": "Newsflasharr",
@@ -15,10 +15,10 @@
     "last_updated": "2026-10-10T21:19:00Z",
     "download_count": 624,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 13,
+      "30d": 13,
+      "90d": 13,
+      "1y": 13
     },
     "latest": {
       "version": "1.26.2832058",
@@ -145,5 +145,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxhUfgAKCRB+wDprTCI0\nzvj4AQDpYFUzhADooXHnhTdA8iL4dAbwoecJReOGGkKfzASPWQEAmHE2IH50Swn8\nTGsGB2dHHYy/FPHrFl044rqxr3+PPgI=\n=TN4D\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmQAKCRB+wDprTCI0\nzkDzAP4pY2b7FcLrupy8mvKx81257OU3E0BJS0L25EBNxwET9QEA3/tWqmCOpjRV\nZ72w1Pe3jD+JbkoLw+7bdXsz9Wjs7wk=\n=NNBS\n-----END PGP SIGNATURE-----"
 }

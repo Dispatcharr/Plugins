@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:44:58Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "dispatcharr-ranked-matchups",
     "name": "Ranked Matchups (Top Games)",
@@ -15,10 +15,10 @@
     "last_updated": "2026-11-26T15:15:23Z",
     "download_count": 1378,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 45,
+      "30d": 45,
+      "90d": 45,
+      "1y": 45
     },
     "latest": {
       "version": "2.0.2",
@@ -183,5 +183,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmFjQAKCRB+wDprTCI0\nzow8AP9VtlU501Ropx5+gR7Ag2OfkX78WIykE/09nsNtgwoXAwD/Wa11iMFevMSl\nI4MbnprIhDXPSc772/ROPtzbl0wNjgg=\n=5Cyt\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllgAKCRB+wDprTCI0\nzmoEAP9aeXqJupu5mIQhM1ZxcI1J76vvy0d5hqpoZBQEkJW1WgEAjLUPz/NsFG8f\n0RJcYkYUCSftYY8WnFKzNWiz6vLFhQI=\n=7sT8\n-----END PGP SIGNATURE-----"
 }

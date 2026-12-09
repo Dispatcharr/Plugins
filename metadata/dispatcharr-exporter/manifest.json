@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T23:24:48Z",
+  "generated_at": "2026-12-09T19:01:38Z",
   "manifest": {
     "slug": "dispatcharr-exporter",
     "name": "Dispatcharr Exporter",
@@ -15,10 +15,10 @@
     "last_updated": "2026-11-18T20:00:19Z",
     "download_count": 754,
     "download_stats": {
-      "7d": null,
-      "30d": null,
-      "90d": null,
-      "1y": null
+      "7d": 26,
+      "30d": 26,
+      "90d": 26,
+      "1y": 26
     },
     "latest": {
       "version": "3.4.0",
@@ -141,5 +141,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxiSJAAKCRB+wDprTCI0\nzqKXAQDQH4qacigzESfZchfSg8eektjaosdqRTMmX+YvtHYNIAEA87/dJX9/xOW6\n3enRqYl7L+5MbNZJ/WdBsKIecy1mnA8=\n=h5rM\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllQAKCRB+wDprTCI0\nzvg7AQCLsNSGteLMfBX1C1uTQODEwllHC4ibzfCGCl6JMRvJPQD/dh7ZhnyBnSNG\nP/w8z6wrzMp69DKhlksCcA2bRldAUQw=\n=LdQf\n-----END PGP SIGNATURE-----"
 }
