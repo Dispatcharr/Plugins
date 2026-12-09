@@ -1,0 +1,12 @@
+{
+  "name": "Dispatcharr2OTel",
+  "version": "0.1.0",
+  "manifest_version": 2,
+  "description": "Exports Dispatcharr metrics, logs and traces over OTLP/HTTP to any OpenTelemetry backend, with no extra dependencies.",
+  "author": "rknightion",
+  "license": "MIT",
+  "min_dispatcharr_version": "v0.34.0",
+  "repo_url": "https://github.com/rknightion/dispatcharr2otel",
+  "source_type": "external",
+  "source_url": "https://github.com/rknightion/dispatcharr2otel/releases/download/v{version}/dispatcharr2otel-{version}.zip"
+}
