@@ -1,0 +1,797 @@
+{
+  "manifest_version": 2,
+  "name": "NHL Tonight",
+  "version": "1.0.3",
+  "description": "Companion for the NHL Tonight info channel: creates the channel, guide and stream, and keeps the container's settings and channel numbers in sync.",
+  "author": "mstanka11",
+  "license": "MIT",
+  "min_dispatcharr_version": "0.34.0",
+  "repo_url": "https://github.com/mstanka11/nhl-tonight",
+  "source_type": "external",
+  "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v{version}/nhl-tonight-plugin.zip",
+  "capabilities": [
+    "outbound_network",
+    "persistent_service"
+  ],
+  "fields": [
+    {
+      "id": "intro",
+      "type": "info",
+      "label": "NHL Tonight",
+      "description": "Settings here are the source of truth for the NHL Tonight container. Changes are pushed within about a minute (or use Push settings now). Run 'Set up / repair channel' once after entering the container address."
+    },
+    {
+      "id": "sec_container",
+      "type": "section",
+      "label": "Container"
+    },
+    {
+      "id": "container_url",
+      "label": "NHL Tonight container address",
+      "type": "string",
+      "default": "",
+      "placeholder": "http://192.168.1.50:8095",
+      "section": "sec_container",
+      "help_text": "Base URL of the nhl-tonight container, reachable from Dispatcharr."
+    },
+    {
+      "id": "auto_sync",
+      "label": "Keep the container in sync automatically",
+      "type": "boolean",
+      "default": true,
+      "section": "sec_container"
+    },
+    {
+      "id": "sec_channel",
+      "type": "section",
+      "label": "Channel"
+    },
+    {
+      "id": "channel_number",
+      "label": "Channel number",
+      "type": "number",
+      "default": 1001,
+      "section": "sec_channel"
+    },
+    {
+      "id": "channel_name",
+      "label": "Channel name",
+      "type": "string",
+      "default": "NHL Tonight",
+      "section": "sec_channel"
+    },
+    {
+      "id": "channel_group",
+      "label": "Channel group",
+      "type": "select",
+      "default": "__default__",
+      "options": [
+        {
+          "value": "__default__",
+          "label": "Default Group"
+        }
+      ],
+      "section": "sec_channel"
+    },
+    {
+      "id": "channel_profiles",
+      "label": "Channel profiles (new channel only)",
+      "type": "multiselect",
+      "default": [],
+      "options": [],
+      "section": "sec_channel",
+      "help_text": "Leave empty to add the channel to all profiles."
+    },
+    {
+      "id": "sec_data",
+      "type": "section",
+      "label": "Game data"
+    },
+    {
+      "id": "teamarr_epg_source",
+      "label": "Teamarr guide (EPG source)",
+      "type": "select",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "(none)"
+        }
+      ],
+      "section": "sec_data",
+      "help_text": "The container reads today's games from this XMLTV source. Its channels also provide the channel numbers."
+    },
+    {
+      "id": "teamarr_url_override",
+      "label": "Teamarr XMLTV URL override",
+      "type": "string",
+      "default": "",
+      "placeholder": "optional, e.g. http://192.168.1.50:9195/api/v1/epg/xmltv",
+      "section": "sec_data"
+    },
+    {
+      "id": "favorite_team",
+      "label": "Favorite team",
+      "type": "select",
+      "default": "COL",
+      "options": [
+        {
+          "value": "ANA",
+          "label": "Anaheim Ducks (ANA)"
+        },
+        {
+          "value": "BOS",
+          "label": "Boston Bruins (BOS)"
+        },
+        {
+          "value": "BUF",
+          "label": "Buffalo Sabres (BUF)"
+        },
+        {
+          "value": "CGY",
+          "label": "Calgary Flames (CGY)"
+        },
+        {
+          "value": "CAR",
+          "label": "Carolina Hurricanes (CAR)"
+        },
+        {
+          "value": "CHI",
+          "label": "Chicago Blackhawks (CHI)"
+        },
+        {
+          "value": "COL",
+          "label": "Colorado Avalanche (COL)"
+        },
+        {
+          "value": "CBJ",
+          "label": "Columbus Blue Jackets (CBJ)"
+        },
+        {
+          "value": "DAL",
+          "label": "Dallas Stars (DAL)"
+        },
+        {
+          "value": "DET",
+          "label": "Detroit Red Wings (DET)"
+        },
+        {
+          "value": "EDM",
+          "label": "Edmonton Oilers (EDM)"
+        },
+        {
+          "value": "FLA",
+          "label": "Florida Panthers (FLA)"
+        },
+        {
+          "value": "LA",
+          "label": "Los Angeles Kings (LA)"
+        },
+        {
+          "value": "MIN",
+          "label": "Minnesota Wild (MIN)"
+        },
+        {
+          "value": "MTL",
+          "label": "Montreal Canadiens (MTL)"
+        },
+        {
+          "value": "NSH",
+          "label": "Nashville Predators (NSH)"
+        },
+        {
+          "value": "NJ",
+          "label": "New Jersey Devils (NJ)"
+        },
+        {
+          "value": "NYI",
+          "label": "New York Islanders (NYI)"
+        },
+        {
+          "value": "NYR",
+          "label": "New York Rangers (NYR)"
+        },
+        {
+          "value": "OTT",
+          "label": "Ottawa Senators (OTT)"
+        },
+        {
+          "value": "PHI",
+          "label": "Philadelphia Flyers (PHI)"
+        },
+        {
+          "value": "PIT",
+          "label": "Pittsburgh Penguins (PIT)"
+        },
+        {
+          "value": "SJ",
+          "label": "San Jose Sharks (SJ)"
+        },
+        {
+          "value": "SEA",
+          "label": "Seattle Kraken (SEA)"
+        },
+        {
+          "value": "STL",
+          "label": "St. Louis Blues (STL)"
+        },
+        {
+          "value": "TB",
+          "label": "Tampa Bay Lightning (TB)"
+        },
+        {
+          "value": "TOR",
+          "label": "Toronto Maple Leafs (TOR)"
+        },
+        {
+          "value": "UTA",
+          "label": "Utah Mammoth (UTA)"
+        },
+        {
+          "value": "VAN",
+          "label": "Vancouver Canucks (VAN)"
+        },
+        {
+          "value": "VGK",
+          "label": "Vegas Golden Knights (VGK)"
+        },
+        {
+          "value": "WSH",
+          "label": "Washington Capitals (WSH)"
+        },
+        {
+          "value": "WPG",
+          "label": "Winnipeg Jets (WPG)"
+        }
+      ],
+      "section": "sec_data"
+    },
+    {
+      "id": "favorite_extra_channels",
+      "label": "Extra channels for favorite-team games",
+      "type": "table",
+      "default": [],
+      "columns": [
+        {
+          "id": "name",
+          "label": "Name",
+          "type": "string"
+        },
+        {
+          "id": "chno",
+          "label": "Channel #",
+          "type": "string"
+        }
+      ],
+      "section": "sec_data",
+      "help_text": "Example: Altitude / 1000"
+    },
+    {
+      "id": "show_live_scores",
+      "label": "Show live scores",
+      "type": "boolean",
+      "default": true,
+      "section": "sec_data",
+      "help_text": "Off = spoiler mode (also disables goal alerts)."
+    },
+    {
+      "id": "sec_look",
+      "type": "section",
+      "label": "Look & rotation"
+    },
+    {
+      "id": "theme",
+      "label": "Theme",
+      "type": "select",
+      "default": "dark-ice",
+      "section": "sec_look",
+      "options": [
+        {
+          "value": "dark-ice",
+          "label": "Dark Ice"
+        },
+        {
+          "value": "team-colors",
+          "label": "Team Colors"
+        },
+        {
+          "value": "broadcast",
+          "label": "Broadcast Classic"
+        },
+        {
+          "value": "neon",
+          "label": "Neon Arena"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        }
+      ]
+    },
+    {
+      "id": "indicator",
+      "label": "Rotation indicator",
+      "type": "select",
+      "default": "dots",
+      "section": "sec_look",
+      "options": [
+        {
+          "value": "dots",
+          "label": "Dots"
+        },
+        {
+          "value": "segments",
+          "label": "Segments"
+        },
+        {
+          "value": "counter",
+          "label": "Counter (4 / 18)"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "id": "progress_bar",
+      "label": "Timer bar under the header",
+      "type": "select",
+      "default": "full",
+      "section": "sec_look",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full"
+        },
+        {
+          "value": "subtle",
+          "label": "Subtle (thin, faint)"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    },
+    {
+      "id": "screen_seconds",
+      "label": "Seconds per screen",
+      "type": "number",
+      "default": 12,
+      "section": "sec_look"
+    },
+    {
+      "id": "screens",
+      "label": "Screens in rotation",
+      "type": "multiselect",
+      "default": [
+        "slate",
+        "spotlight",
+        "matchups",
+        "goalies",
+        "finals",
+        "standings",
+        "leaders",
+        "history",
+        "ticker"
+      ],
+      "options": [
+        {
+          "value": "slate",
+          "label": "Tonight's slate"
+        },
+        {
+          "value": "spotlight",
+          "label": "Favorite spotlight"
+        },
+        {
+          "value": "matchups",
+          "label": "Matchups"
+        },
+        {
+          "value": "goalies",
+          "label": "Tonight's goalies"
+        },
+        {
+          "value": "finals",
+          "label": "Finals"
+        },
+        {
+          "value": "standings",
+          "label": "Standings"
+        },
+        {
+          "value": "leaders",
+          "label": "League leaders"
+        },
+        {
+          "value": "history",
+          "label": "Franchise history"
+        },
+        {
+          "value": "ticker",
+          "label": "Score ticker"
+        }
+      ],
+      "section": "sec_look"
+    },
+    {
+      "id": "sec_game",
+      "type": "section",
+      "label": "Game night"
+    },
+    {
+      "id": "goal_alerts",
+      "label": "GOAL! banner",
+      "type": "boolean",
+      "default": true,
+      "section": "sec_game"
+    },
+    {
+      "id": "goal_sound",
+      "label": "Goal horn",
+      "type": "select",
+      "default": "favorite",
+      "section": "sec_game",
+      "options": [
+        {
+          "value": "favorite",
+          "label": "Favorite team goals"
+        },
+        {
+          "value": "all",
+          "label": "Every goal"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    },
+    {
+      "id": "fav_score_bug",
+      "label": "Favorite live score in the corner",
+      "type": "boolean",
+      "default": true,
+      "section": "sec_game"
+    },
+    {
+      "id": "sec_music",
+      "type": "section",
+      "label": "Music"
+    },
+    {
+      "id": "music_source",
+      "label": "Music source",
+      "type": "select",
+      "default": "folder",
+      "section": "sec_music",
+      "options": [
+        {
+          "value": "folder",
+          "label": "Music folder (stream URL if empty)"
+        },
+        {
+          "value": "url",
+          "label": "Stream URL"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    },
+    {
+      "id": "music_url",
+      "label": "Music stream URL",
+      "type": "string",
+      "default": "https://streams.radiomast.io/ref-128k-mp3-stereo",
+      "section": "sec_music"
+    },
+    {
+      "id": "music_volume",
+      "label": "Music volume (0-100)",
+      "type": "number",
+      "default": 35,
+      "section": "sec_music"
+    },
+    {
+      "id": "off_air_music",
+      "label": "Keep music playing on the off-air (That's a wrap) screen",
+      "type": "boolean",
+      "default": false,
+      "section": "sec_music"
+    },
+    {
+      "id": "sec_schedule",
+      "type": "section",
+      "label": "Schedule",
+      "collapsed": true
+    },
+    {
+      "id": "time_zone",
+      "label": "Time zone",
+      "type": "select",
+      "default": "container",
+      "section": "sec_schedule",
+      "options": [
+        {
+          "value": "container",
+          "label": "Container setting (TZ variable)"
+        },
+        {
+          "value": "America/St_Johns",
+          "label": "Newfoundland"
+        },
+        {
+          "value": "America/Halifax",
+          "label": "Atlantic (Halifax)"
+        },
+        {
+          "value": "America/New_York",
+          "label": "Eastern (New York, Toronto)"
+        },
+        {
+          "value": "America/Chicago",
+          "label": "Central (Chicago, Dallas)"
+        },
+        {
+          "value": "America/Winnipeg",
+          "label": "Central (Winnipeg)"
+        },
+        {
+          "value": "America/Denver",
+          "label": "Mountain (Denver)"
+        },
+        {
+          "value": "America/Edmonton",
+          "label": "Mountain (Calgary, Edmonton)"
+        },
+        {
+          "value": "America/Phoenix",
+          "label": "Arizona (no DST)"
+        },
+        {
+          "value": "America/Los_Angeles",
+          "label": "Pacific (Los Angeles, Seattle)"
+        },
+        {
+          "value": "America/Vancouver",
+          "label": "Pacific (Vancouver)"
+        },
+        {
+          "value": "America/Anchorage",
+          "label": "Alaska"
+        },
+        {
+          "value": "Pacific/Honolulu",
+          "label": "Hawaii"
+        },
+        {
+          "value": "Europe/London",
+          "label": "UK (London)"
+        },
+        {
+          "value": "Europe/Berlin",
+          "label": "Central Europe (Berlin, Prague)"
+        },
+        {
+          "value": "Europe/Stockholm",
+          "label": "Sweden (Stockholm)"
+        },
+        {
+          "value": "Europe/Helsinki",
+          "label": "Finland (Helsinki)"
+        },
+        {
+          "value": "Australia/Sydney",
+          "label": "Australia (Sydney)"
+        },
+        {
+          "value": "UTC",
+          "label": "UTC"
+        }
+      ],
+      "help_text": "Times on screen and in the guide, and when the day starts. 'Container setting' keeps the TZ variable of the container."
+    },
+    {
+      "id": "time_zone_other",
+      "label": "Other time zone (optional)",
+      "type": "string",
+      "default": "",
+      "section": "sec_schedule",
+      "placeholder": "e.g. America/Regina",
+      "help_text": "Any IANA time zone name; overrides the list above when filled in."
+    },
+    {
+      "id": "time_format",
+      "label": "Clock",
+      "type": "select",
+      "default": "12h",
+      "section": "sec_schedule",
+      "options": [
+        {
+          "value": "12h",
+          "label": "12-hour (7:05 PM)"
+        },
+        {
+          "value": "24h",
+          "label": "24-hour (19:05)"
+        }
+      ]
+    },
+    {
+      "id": "off_air_delay_min",
+      "label": "Final scores stay on for (minutes)",
+      "type": "number",
+      "default": 60,
+      "section": "sec_schedule"
+    },
+    {
+      "id": "day_start_hour",
+      "label": "Day starts at (hour, 0-23)",
+      "type": "number",
+      "default": 7,
+      "section": "sec_schedule"
+    },
+    {
+      "id": "no_games_offair_hour",
+      "label": "No-games day: off-air at (hour)",
+      "type": "number",
+      "default": 23,
+      "section": "sec_schedule"
+    },
+    {
+      "id": "force_mode",
+      "label": "Force mode (testing)",
+      "type": "select",
+      "default": "auto",
+      "section": "sec_schedule",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic (normal)"
+        },
+        {
+          "value": "pregame",
+          "label": "Pregame"
+        },
+        {
+          "value": "live",
+          "label": "Live"
+        },
+        {
+          "value": "mixed",
+          "label": "Mixed"
+        },
+        {
+          "value": "results",
+          "label": "Results"
+        },
+        {
+          "value": "nogames",
+          "label": "No games"
+        },
+        {
+          "value": "offair",
+          "label": "Off-air"
+        }
+      ]
+    },
+    {
+      "id": "sec_stream",
+      "type": "section",
+      "label": "Video stream",
+      "collapsed": true
+    },
+    {
+      "id": "stream_mode",
+      "label": "When to run",
+      "type": "select",
+      "default": "on-demand",
+      "section": "sec_stream",
+      "options": [
+        {
+          "value": "on-demand",
+          "label": "On demand (saves CPU)"
+        },
+        {
+          "value": "always",
+          "label": "Always on"
+        }
+      ]
+    },
+    {
+      "id": "idle_stop_min",
+      "label": "On demand: stop after (minutes idle)",
+      "type": "number",
+      "default": 3,
+      "section": "sec_stream"
+    },
+    {
+      "id": "video_encoder",
+      "label": "Encoder",
+      "type": "select",
+      "default": "auto",
+      "section": "sec_stream",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto (NVIDIA GPU, CPU fallback)"
+        },
+        {
+          "value": "h264_nvenc",
+          "label": "NVIDIA GPU only"
+        },
+        {
+          "value": "libx264",
+          "label": "CPU (libx264)"
+        }
+      ]
+    },
+    {
+      "id": "video_bitrate_k",
+      "label": "Video bitrate (kbps)",
+      "type": "number",
+      "default": 4000,
+      "section": "sec_stream",
+      "help_text": "Encoder/bitrate changes apply after 'Restart stream'."
+    }
+  ],
+  "actions": [
+    {
+      "id": "setup_channel",
+      "label": "Set up / repair channel",
+      "description": "Creates or adopts the custom stream, the channel, the XMLTV guide source and links the guide to the channel. Safe to run again.",
+      "button_label": "Set up",
+      "button_variant": "filled",
+      "button_color": "blue",
+      "confirm": {
+        "required": true,
+        "title": "Set up NHL Tonight?",
+        "message": "This creates or updates the NHL Tonight stream, channel and EPG source in Dispatcharr."
+      }
+    },
+    {
+      "id": "push_now",
+      "label": "Push settings now",
+      "description": "Send the current settings and channel numbers to the container immediately.",
+      "button_label": "Push",
+      "button_variant": "outline"
+    },
+    {
+      "id": "status",
+      "label": "Container status",
+      "description": "Show the stream, mode and data-source status.",
+      "button_label": "Check",
+      "button_variant": "outline"
+    },
+    {
+      "id": "refresh_data",
+      "label": "Refresh game data",
+      "description": "Re-read the Teamarr guide and ESPN now.",
+      "button_label": "Refresh",
+      "button_variant": "outline"
+    },
+    {
+      "id": "skip_track",
+      "label": "Skip music track",
+      "button_label": "Skip",
+      "button_variant": "outline"
+    },
+    {
+      "id": "restart_stream",
+      "label": "Restart video stream",
+      "description": "Needed after changing the encoder or bitrate. Viewers see a short interruption.",
+      "button_label": "Restart",
+      "button_variant": "outline",
+      "button_color": "orange",
+      "confirm": {
+        "required": true,
+        "title": "Restart the stream?",
+        "message": "Viewers will see a short interruption."
+      }
+    }
+  ]
+}
