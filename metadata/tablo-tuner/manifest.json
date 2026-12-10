@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:01:38Z",
+  "generated_at": "2026-12-10T02:43:51Z",
   "manifest": {
     "slug": "tablo-tuner",
     "name": "Tablo Tuner",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-29T23:08:16Z",
-    "download_count": 51,
+    "download_count": 53,
     "download_stats": {
-      "7d": 5,
-      "30d": 5,
-      "90d": 5,
-      "1y": 5
+      "7d": 7,
+      "30d": 7,
+      "90d": 7,
+      "1y": 7
     },
     "latest": {
       "version": "0.1.2",
@@ -34,7 +34,7 @@
       "latest_url": "tablo-tuner-0.1.2/tablo-tuner-0.1.2.zip",
       "url": "tablo-tuner-0.1.2/tablo-tuner-0.1.2.zip",
       "size": 8,
-      "download_count": 18
+      "download_count": 20
     },
     "versions": [
       {
@@ -49,7 +49,7 @@
         "source_url": "https://github.com/jkoehler11/tablo-dispatcharr-plugin/releases/download/v0.1.2/tablo-tuner-0.1.2.zip",
         "url": "tablo-tuner-0.1.2/tablo-tuner-0.1.2.zip",
         "size": 8,
-        "download_count": 18
+        "download_count": 20
       },
       {
         "version": "0.1.0",
@@ -67,5 +67,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmlmwAKCRB+wDprTCI0\nziJ3AQDh02HNmWOyGx4ChakHdjft75YmOHIXR5Kb8DSCR1StwwD/cBm6O9D2DYLI\nUEuRrQIqJmhqIOaLKMrpcJKZYF70FQA=\n=6zz3\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxoR8AAKCRB+wDprTCI0\nzkLmAP41FxwJ+jG7u+juXgeEH2zjnFnMUepTb31vrXkXNXvRugEAjrr/LDwgW3iY\nu58s8PM8I1CUd6e8a/6dX2vXFo+/vQU=\n=l2+V\n-----END PGP SIGNATURE-----"
 }

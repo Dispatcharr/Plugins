@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:01:38Z",
+  "generated_at": "2026-12-10T02:43:51Z",
   "manifest": {
     "slug": "dispatcharr2otel",
     "name": "Dispatcharr2OTel",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-09T13:31:54-05:00",
-    "download_count": 1,
+    "download_count": 3,
     "download_stats": {
-      "7d": 1,
-      "30d": 1,
-      "90d": 1,
-      "1y": 1
+      "7d": 3,
+      "30d": 3,
+      "90d": 3,
+      "1y": 3
     },
     "latest": {
       "version": "0.1.0",
@@ -34,7 +34,7 @@
       "latest_url": "dispatcharr2otel-0.1.0/dispatcharr2otel-0.1.0.zip",
       "url": "dispatcharr2otel-0.1.0/dispatcharr2otel-0.1.0.zip",
       "size": 61,
-      "download_count": 1
+      "download_count": 3
     },
     "versions": [
       {
@@ -50,9 +50,9 @@
         "source_url": "https://github.com/rknightion/dispatcharr2otel/releases/download/v0.1.0/dispatcharr2otel-0.1.0.zip",
         "url": "dispatcharr2otel-0.1.0/dispatcharr2otel-0.1.0.zip",
         "size": 61,
-        "download_count": 1
+        "download_count": 3
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllgAKCRB+wDprTCI0\nzid9AQDH2BxkjDDmue8LqQqF79OyF3g3sCUmOFUKd569/5kWbQEAjRo/5WT2+Ih5\nR9O31yRqsl2rGPmGdhaPJjggWo5y7Qg=\n=EFnz\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxoR6wAKCRB+wDprTCI0\nzov0APwPrgNSAv8V9Ogbg1/vik+8BhLyN6ZW1+rWvb4Ep5e/TwEAiw5YYl09nDb2\nkAyRbD0xI7M7sau1iluLcWr59EqLAww=\n=na4z\n-----END PGP SIGNATURE-----"
 }

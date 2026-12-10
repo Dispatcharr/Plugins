@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:01:38Z",
+  "generated_at": "2026-12-10T02:43:51Z",
   "manifest": {
     "slug": "dustarr",
     "name": "Dustarr",
@@ -16,12 +16,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-26T18:25:48-05:00",
-    "download_count": 1158,
+    "download_count": 1163,
     "download_stats": {
-      "7d": 44,
-      "30d": 44,
-      "90d": 44,
-      "1y": 44
+      "7d": 49,
+      "30d": 49,
+      "90d": 49,
+      "1y": 49
     },
     "latest": {
       "version": "1.26.3302105",
@@ -38,7 +38,7 @@
       "latest_url": "dustarr-1.26.3302105/dustarr-1.26.3302105.zip",
       "url": "dustarr-1.26.3302105/dustarr-1.26.3302105.zip",
       "size": 151,
-      "download_count": 147
+      "download_count": 151
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Dustarr-Plugin/releases/download/1.26.3302105/Dustarr-1.26.3302105.zip",
         "url": "dustarr-1.26.3302105/dustarr-1.26.3302105.zip",
         "size": 151,
-        "download_count": 147
+        "download_count": 151
       },
       {
         "version": "1.26.3301548",
@@ -99,7 +99,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Dustarr-Plugin/releases/download/1.26.2901903/Dustarr-1.26.2901903.zip",
         "url": "dustarr-1.26.2901903/dustarr-1.26.2901903.zip",
         "size": 132,
-        "download_count": 345
+        "download_count": 346
       },
       {
         "version": "1.26.2832018",
@@ -163,5 +163,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxmllgAKCRB+wDprTCI0\nzqCxAP9XfujjSO2pezjVvalfv3nLshxumVxncinqY4jo5GEe2AEAlj3RJkw7jzky\nPx94bi5kmh7hXaFISbvoEX7WZI7lTwY=\n=HNIE\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxoR6wAKCRB+wDprTCI0\nzsBsAQCtrozSW3xwhbzw74FdoU+g0XpGdVHovEiH3D564dZAjwD/b4KTA5pt/2yc\nN6a7ikrbGMIcTT/ym4U/2DJl1tdftA0=\n=stbW\n-----END PGP SIGNATURE-----"
 }

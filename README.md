@@ -901,4 +901,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 09 2026, 20:37 UTC*
+*Last updated: Dec 10 2026, 02:44 UTC*

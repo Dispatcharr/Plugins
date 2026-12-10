@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:37:09Z",
+  "generated_at": "2026-12-10T02:43:51Z",
   "manifest": {
     "slug": "reservoarr",
     "name": "reservoarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-09T20:35:36Z",
-    "download_count": 3073,
+    "download_count": 3100,
     "download_stats": {
-      "7d": 293,
-      "30d": 293,
-      "90d": 293,
-      "1y": 293
+      "7d": 320,
+      "30d": 320,
+      "90d": 320,
+      "1y": 320
     },
     "latest": {
       "version": "6.12.2",
@@ -37,7 +37,7 @@
       "latest_url": "reservoarr-6.12.2/reservoarr-6.12.2.zip",
       "url": "reservoarr-6.12.2/reservoarr-6.12.2.zip",
       "size": 68,
-      "download_count": 0
+      "download_count": 21
     },
     "versions": [
       {
@@ -53,7 +53,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.12.2/reservoarr-6.12.2.zip",
         "url": "reservoarr-6.12.2/reservoarr-6.12.2.zip",
         "size": 68,
-        "download_count": 0
+        "download_count": 21
       },
       {
         "version": "6.12.1",
@@ -68,7 +68,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.12.1/reservoarr-6.12.1.zip",
         "url": "reservoarr-6.12.1/reservoarr-6.12.1.zip",
         "size": 66,
-        "download_count": 23
+        "download_count": 27
       },
       {
         "version": "6.12.0",
@@ -98,7 +98,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.11.0/reservoarr-6.11.0.zip",
         "url": "reservoarr-6.11.0/reservoarr-6.11.0.zip",
         "size": 62,
-        "download_count": 61
+        "download_count": 63
       },
       {
         "version": "6.10.3",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxm7+gAKCRB+wDprTCI0\nzvUsAP0crCQWoM1P62z7p1qnt7Jv/oj9aSx5P0o+QOwzVSU76wEAnmkQZm0tRFfL\n9J6teh5+TTOtYGxzWUdjs8JY9RLMUQA=\n=/MUc\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxoR7gAKCRB+wDprTCI0\nzszrAP9mmCDVxERdTaLLZb7GcDqiCPebdXu6qL6lkksqQBlSKwD/Z5k0/1Wv2ou3\nm7No/ESEH0oZtjrc7PJPllNXbfkYYAA=\n=lfpW\n-----END PGP SIGNATURE-----"
 }
