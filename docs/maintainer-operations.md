@@ -61,6 +61,9 @@ Validate creates a pinned, closed, collaborator-locked **Info: Security Finding 
 an App bot is configured. Unconfigured forks skip all ledger operations. No new
 secrets, keys, workflows or labels are needed; #673 is untouched.
 
+Entries waive only sandbox/capability review findings and CodeQL-recognized
+suppressions, never unsuppressed high/critical findings.
+
 Maintainers with current write, maintain or admin permission can post:
 ```yaml
 finding: REPLACE_WITH_FINDING_ID

@@ -15,7 +15,7 @@ from .inventory import references
 
 PURPOSE = "<!-- security-approval-ledger:v1:"
 TITLE = "Info: Security Finding Approvals"
-INTRO = """To accept a specific finding, copy its ID from the Validate summary:
+INTRO = """Approvals cover sandbox/capability review findings and CodeQL suppressions.
 ~~~markdown
 ```yaml
 finding: REPLACE_WITH_FINDING_ID
@@ -23,9 +23,6 @@ expires: YYYY-MM-DD
 reason: "Explain why this specific usage is acceptable."
 ```
 ~~~
-Maintainers only; other comments are removed.
-Expires at 00:00 UTC on the given date. Only the first valid YAML block counts.
-Rerun Validate to recheck. Hard failures are never waived.
 """
 
 

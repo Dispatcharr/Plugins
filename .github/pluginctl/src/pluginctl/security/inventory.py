@@ -247,22 +247,20 @@ def summary(inventory: dict) -> str:
         return "".join(c if c.isalnum() or c in " /._:-" else f"&#{ord(c)};"
                        for c in str(value)[:512])
 
-    lines = [
-        "## Finding references", "",
-        "| Finding ID | Rule | Location | Status |",
-        "|---|---|---|---|",
+    findings = [
+        finding for finding in inventory["findings"]
+        if inventory["complete"] and finding["eligible"] and finding["review_reasons"] and finding["finding_id"]
     ]
-    # Prioritize every generated ID (syntax work is separately capped at 256)
-    # while bounding summaries of noisy, ineligible detections.
-    ordered = sorted(inventory["findings"], key=lambda f: not bool(f["finding_id"]))
-    for entry in ordered[:512]:
-        reference = entry["finding_id"] or "Unavailable"
+    lines = ["## Finding references", ""]
+    if findings:
+        lines.extend(["| Finding ID | Rule | Location |", "|---|---|---|"])
+    elif inventory["complete"]:
+        lines.append("No findings eligible for ledger approval.")
+    for entry in findings:
         location = entry["location"]
         lines.append("| " + " | ".join(escape(v) for v in (
-            reference, entry["rule"], f'{location["uri"]}:{location["line"]}', entry["status"],
+            entry["finding_id"], entry["rule"], f'{location["uri"]}:{location["line"]}',
         )) + " |")
-    if len(ordered) > 512:
-        lines.extend(["", f"{len(ordered) - 512} additional detections are in the JSON inventory."])
     if not inventory["complete"]:
         lines.extend(["", "**Incomplete scan; cannot authorize approval.**"])
     return "\n".join(lines) + "\n"

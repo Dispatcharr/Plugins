@@ -259,7 +259,8 @@ def test_discovery_creates_closed_pinned_single_issue_and_repairs_pin(backend):
     first = ledger.discover("owner/repo", create=True)
     assert first.issue["state"] == "closed" and first.issue["locked"] and backend["pinned"]
     assert "Info:" in ledger.TITLE
-    assert "Only the first valid YAML block" in first.issue["body"]
+    assert "sandbox/capability review findings and CodeQL suppressions" in first.issue["body"]
+    assert "finding: REPLACE_WITH_FINDING_ID" in first.issue["body"]
     assert len(ledger.INTRO.splitlines()) <= 15
     backend["pinned"] = False
     second = ledger.discover("owner/repo", create=True)

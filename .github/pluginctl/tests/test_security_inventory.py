@@ -294,7 +294,38 @@ def test_summary_escapes_untrusted_markdown(tmp_path):
     assert obj["findings"][0]["identity"]["occurrence"]["syntax"] not in output
 
 
+def test_summary_only_lists_waivable_occurrences(tmp_path):
+    obj = build(tmp_path)
+    waivable = obj["findings"][0]
+    for rule, severity in (
+        ("py/code-injection", 9.3), ("py/sql-injection", 8.8),
+        ("py/http-response-splitting", 6.1), ("py/overly-permissive-file", 7.8),
+    ):
+        detection = copy.deepcopy(waivable)
+        detection.update(rule=rule, severity=severity, review_reasons=[],
+                         finding_id=rule + "/not-waivable")
+        obj["findings"].append(detection)
+    unresolved = copy.deepcopy(waivable)
+    unresolved.update(rule="plugin/sandbox-bypass/unresolved", eligible=False, finding_id=None)
+    obj["findings"].append(unresolved)
+    before = copy.deepcopy(obj)
+    output = inventory.summary(obj)
+    assert waivable["finding_id"] in output
+    assert all(f["rule"] not in output for f in obj["findings"][1:])
+    assert "Unavailable" not in output and "Status" not in output
+    assert obj == before
+
+
+def test_summary_does_not_offer_ids_when_no_occurrences_are_waivable(tmp_path):
+    obj = build(tmp_path)
+    obj["findings"][0]["review_reasons"] = []
+    assert obj["findings"][0]["finding_id"] not in inventory.summary(obj)
+    assert "No findings eligible for ledger approval." in inventory.summary(obj)
+
+
 def test_incomplete_summary_cannot_authorize(tmp_path):
     obj = build(tmp_path)
     obj["complete"] = False
-    assert "cannot authorize" in inventory.summary(obj)
+    output = inventory.summary(obj)
+    assert "cannot authorize" in output
+    assert obj["findings"][0]["finding_id"] not in output

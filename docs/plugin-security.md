@@ -86,7 +86,8 @@ when suppressed.
 
 ## Finding references and persistent approvals
 
-Validate publishes Finding IDs in its summary and a `codeql-inventory` artifact.
+Validate publishes summary IDs only for occurrences eligible for ledger approval.
+The `codeql-inventory` artifact retains all raw findings.
 IDs use a rule-name prefix and 32 hex digits; full hashes are retained internally.
 An ID covers one occurrence, including its Python scope, syntax, relevant bindings,
 suppression state, manifest policy and reported flow context. Formatting, line
@@ -98,7 +99,8 @@ Approvals** issue. Entries apply automatically on the next validation/auto-merge
 check. Without a configured App bot, ledger operations are skipped. See
 [ledger instructions](maintainer-operations.md#security-finding-ledger).
 
-Approvals never waive hard failures, malware, missing scan evidence or human holds.
+Approvals never waive hard failures, including unsuppressed high/critical findings.
+Malware, missing scan evidence and human holds also remain blocking.
 Raw findings remain visible; PR report wording changes only when an approval applies.
 Auto-merge checks current permissions, expiry, source/head and trusted scan evidence.
 External archives must match the actual scanned bytes, not just a release URL.
