@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-10T13:23:14Z",
+  "manifest": {
+    "slug": "nhl-tonight",
+    "name": "NHL Tonight",
+    "description": "Companion for the NHL Tonight info channel: creates the channel, guide and stream, and keeps the container's settings and channel numbers in sync.",
+    "author": "mstanka11",
+    "license": "MIT",
+    "source_type": "external",
+    "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v{version}/nhl-tonight-plugin.zip",
+    "repo_url": "https://github.com/mstanka11/nhl-tonight",
+    "registry_url": "https://github.com/Dispatcharr/Plugins",
+    "registry_name": "Dispatcharr/Plugins",
+    "last_updated": "2026-12-10T08:22:30-05:00",
+    "download_count": 0,
+    "download_stats": {
+      "7d": 0,
+      "30d": 0,
+      "90d": 0,
+      "1y": 0
+    },
+    "latest": {
+      "version": "1.0.3",
+      "commit_sha": "70bcaa4eb3ad1e668db3f6cf288519dc36db84f9",
+      "commit_sha_short": "70bcaa4e",
+      "changelog": "691",
+      "build_timestamp": "2026-12-10T13:22:46Z",
+      "last_updated": "2026-12-10T08:22:30-05:00",
+      "checksum_md5": "6aed6c15d5dcae60ae85f3f7b5c4daa2",
+      "checksum_sha256": "2ce6d0fff86650fec765fa8398cdff19d13f3f3d00415f53ab11c47ecba668dc",
+      "min_dispatcharr_version": "0.34.0",
+      "max_dispatcharr_version": "",
+      "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v1.0.3/nhl-tonight-plugin.zip",
+      "latest_url": "nhl-tonight-1.0.3/nhl-tonight-1.0.3.zip",
+      "url": "nhl-tonight-1.0.3/nhl-tonight-1.0.3.zip",
+      "size": 57,
+      "download_count": 0
+    },
+    "versions": [
+      {
+        "version": "1.0.3",
+        "commit_sha": "70bcaa4eb3ad1e668db3f6cf288519dc36db84f9",
+        "commit_sha_short": "70bcaa4e",
+        "changelog": "691",
+        "build_timestamp": "2026-12-10T13:22:46Z",
+        "last_updated": "2026-12-10T08:22:30-05:00",
+        "checksum_md5": "6aed6c15d5dcae60ae85f3f7b5c4daa2",
+        "checksum_sha256": "2ce6d0fff86650fec765fa8398cdff19d13f3f3d00415f53ab11c47ecba668dc",
+        "min_dispatcharr_version": "0.34.0",
+        "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v1.0.3/nhl-tonight-plugin.zip",
+        "url": "nhl-tonight-1.0.3/nhl-tonight-1.0.3.zip",
+        "size": 57,
+        "download_count": 0
+      }
+    ]
+  },
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxqnyAAKCRB+wDprTCI0\nzuz1AQCyvKj6Kwy20u4fMZihHBlcuR14A14STODzwNWVB2YttQD8CYT5IZrheku3\n0vB8qyrShMWl8SxTDIv2o2X9e2efRwM=\n=4OY/\n-----END PGP SIGNATURE-----"
+}
