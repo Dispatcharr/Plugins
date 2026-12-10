@@ -27,7 +27,7 @@ This branch contains all published plugin releases.
 | [`EPG & Sports Editor`](#epg-sports-editor) | `0.6.07` | jstevenscl | MIT | Transform and clean your EPG data using regex and find/replace rules. Creates virtual copies of your sources — originals are never touched. Fills placeholder schedules for channels with no EPG, and includes a Sports Editor: automatically renames Auto Channel Sync-created sports channels, assigns matchup logos, and generates real Pregame/Live/Postgame EPG data by matching against a live public schedule (93 leagues — every major US team sport, 30+ soccer competitions, tennis, golf, NASCAR, F1, UFC/MMA/boxing/darts, and more). Renamed from EPGeditARR; existing installs carry their settings forward automatically. |
 | [`EPG Janitor`](#epg-janitor) | `1.26.3322055` | PiratesIRC | MIT | Scans for channels with EPG assignments but no program data. Auto-matches EPG to channels using intelligent fuzzy matching with aliases, removes EPG from hidden channels, and manages EPG assignments. |
 | [`Event Channel Managarr`](#event-channel-managarr) | `1.26.3321948` | PiratesIRC | MIT | Automates channel visibility by hiding channels without events and showing those with events, based on EPG data and channel names. Optionally manages dummy EPG for channels without real EPG. |
-| [`Gluetun Rotate`](#gluetun-rotate) | `0.6.0` | PilaScat | MIT | Moves Gluetun to another VPN server when the IPTV provider refuses the current exit address. |
+| [`Gluetun Rotate`](#gluetun-rotate) | `0.7.0` | PilaScat | MIT | Moves Gluetun to another VPN server when the IPTV provider refuses the current exit address. |
 | [`Guide Watchdog`](#guide-watchdog) | `1.2.2` | funkasaur | MIT | Alerts by Telegram/email when an EPG source errors, stops refreshing or is about to run out of listings, or guide coverage drops; one alert when it starts, one when it clears. |
 | [`IPTV Checker`](#iptv-checker) | `1.26.3401200` | PiratesIRC | MIT | A Dispatcharr Plugin that goes through a playlist to check IPTV channels |
 | [`Lineuparr`](#lineuparr) | `1.26.3302148` | PiratesIRC | MIT | Mirror real-world provider channel lineups by creating channel groups, channels, and fuzzy-matching IPTV streams to them. |
@@ -362,17 +362,17 @@ Automates channel visibility by hiding channels without events and showing those
 
 ### [Gluetun Rotate](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/gluetun-rotate/README.md)
 
-**Version:** `0.6.0` | **Author:** PilaScat | **Last Updated:** Nov 17 2026, 20:01 UTC
+**Version:** `0.7.0` | **Author:** PilaScat | **Last Updated:** Dec 10 2026, 19:06 UTC
 
 Moves Gluetun to another VPN server when the IPTV provider refuses the current exit address.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/PilaScat/gluetun-rotate)
 
 **Downloads:**
-- [Latest Release (`0.6.0`)](https://github.com/Dispatcharr/Plugins/releases/download/gluetun-rotate-0.6.0/gluetun-rotate-0.6.0.zip)
-- [All Versions (6 available)](./metadata/gluetun-rotate)
+- [Latest Release (`0.7.0`)](https://github.com/Dispatcharr/Plugins/releases/download/gluetun-rotate-0.7.0/gluetun-rotate-0.7.0.zip)
+- [All Versions (7 available)](./metadata/gluetun-rotate)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/gluetun-rotate) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/gluetun-rotate/README.md) | **Last Change:** [`09c9303d`](https://github.com/Dispatcharr/Plugins/commit/09c9303d5caea451d515a0af4af18b6f136b819d)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/gluetun-rotate) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/gluetun-rotate/README.md) | **Last Change:** [`41a2b81d`](https://github.com/Dispatcharr/Plugins/commit/41a2b81de0faa2118f21a67e7222c843e91647ec)
 
 ---
 
@@ -921,4 +921,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 10 2026, 16:02 UTC*
+*Last updated: Dec 10 2026, 19:07 UTC*

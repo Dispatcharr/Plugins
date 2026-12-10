@@ -2,7 +2,7 @@
 
 # Gluetun Rotate
 
-**Version:** `0.6.0` | **Author:** PilaScat | **Last Updated:** Nov 17 2026, 20:01 UTC
+**Version:** `0.7.0` | **Author:** PilaScat | **Last Updated:** Dec 10 2026, 19:06 UTC
 
 Moves Gluetun to another VPN server when the IPTV provider refuses the current exit address.
 
@@ -12,20 +12,21 @@ Moves Gluetun to another VPN server when the IPTV provider refuses the current e
 
 ### Latest Release
 
-- **Download:** [`gluetun-rotate-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/gluetun-rotate-0.6.0/gluetun-rotate-0.6.0.zip)
-- **Built:** Nov 17 2026, 20:02 UTC
-- **Source Commit:** [`09c9303`](https://github.com/Dispatcharr/Plugins/commit/09c9303d5caea451d515a0af4af18b6f136b819d)
+- **Download:** [`gluetun-rotate-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/gluetun-rotate-0.7.0/gluetun-rotate-0.7.0.zip)
+- **Built:** Dec 10 2026, 19:06 UTC
+- **Source Commit:** [`41a2b81d`](https://github.com/Dispatcharr/Plugins/commit/41a2b81de0faa2118f21a67e7222c843e91647ec)
 
 **Checksums:**
 ```
-MD5:    b62a686d41b3ae3f0d397274901f1cd8
-SHA256: 8f2521bf4f1a82765f33e84e210fdf454ff606dbfad73cd0e399e2509a7c1472
+MD5:    8706cc16d6c3b7be55c5f904a31a7e37
+SHA256: f6f5f7365f10a3094824661f57384ecd9b516d658a20d31876a12aa80dd8ee4f
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `0.7.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/gluetun-rotate-0.7.0/gluetun-rotate-0.7.0.zip) | Dec 10 2026, 19:06 UTC | [`41a2b81d`](https://github.com/Dispatcharr/Plugins/commit/41a2b81de0faa2118f21a67e7222c843e91647ec) | 8706cc16d6c3b7be55c5f904a31a7e37 | f6f5f7365f10a3094824661f57384ecd9b516d658a20d31876a12aa80dd8ee4f |
 | `0.6.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/gluetun-rotate-0.6.0/gluetun-rotate-0.6.0.zip) | Nov 17 2026, 20:02 UTC | [`09c9303`](https://github.com/Dispatcharr/Plugins/commit/09c9303d5caea451d515a0af4af18b6f136b819d) | b62a686d41b3ae3f0d397274901f1cd8 | 8f2521bf4f1a82765f33e84e210fdf454ff606dbfad73cd0e399e2509a7c1472 |
 | `0.5.2` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/gluetun-rotate-0.5.2/gluetun-rotate-0.5.2.zip) | Nov 09 2026, 13:06 UTC | [`8b44e7e`](https://github.com/Dispatcharr/Plugins/commit/8b44e7ecbb56d5d0a5385079b3f709574dddbca2) | ecccd1eea5e94bf4229c1f702ad331a3 | e81fca8da03d66d61db70e82daa7a53325244522cd438732039e26921395e7ef |
 | `0.5.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/gluetun-rotate-0.5.0/gluetun-rotate-0.5.0.zip) | Nov 06 2026, 17:15 UTC | [`6d521ed`](https://github.com/Dispatcharr/Plugins/commit/6d521eda9f2ec507ecc158b27fd70a6a49cdc807) | a167b6c09e608c2cdbd59b14f0dbe70e | 931bc3be1a782ef7ba72d8400fdc6dde37027cf8a6c182fcf1283673017ba636 |
@@ -95,6 +96,8 @@ Dispatcharr does: it comes back by itself within about half a minute of a restar
 | Gluetun key | The `apikey` of the role above |
 | Gluetun URL | Gluetun's control server as Dispatcharr sees it. The default fits a shared network namespace |
 | Count a reset connection as a refusal | Off by default. On, a `player_api.php` that resets or refuses the connection counts as a refused round, like a 520. For a provider that is not behind Cloudflare and blocks an exit address that way |
+| Count a plain 403 as a refusal | Off by default. On, a `player_api.php` that answers 403 counts as a refused round, like a 520. For a provider that is not behind Cloudflare and blocks an exit address that way |
+| Rotate only when every account refuses | Off by default. On, with more than one Xtream Codes account, a round counts as refused only when all of them refuse, and a source behind the block page no longer rotates on its own. For channels that can fall back to a stream of another account |
 
 ## Actions
 
@@ -134,6 +137,20 @@ refusal** on, a `player_api.php` probe that is reset or refused counts as a refu
 the same two rounds in a row, cooldown, hourly limit and wait for viewers apply. It is off by
 default, because a reset can also be a provider failing for everyone.
 
+**A plain 403 can count as a refusal** (opt-in). Some providers not behind Cloudflare refuse an
+exit address with HTTP 403 on `player_api.php`, even for a valid account. With **Count a plain
+403 as a refusal** on, that answer counts as a refused round, under the same rules as a reset.
+Only the probe is read this way: a 403 on a stream is still only recorded. It is off by default,
+because an expired or banned account can answer 403 too, and the tunnel would then rotate up to
+the hourly limit for nothing.
+
+**A rotation can wait for every account** (opt-in). A channel with streams from more than one
+account falls back to an account that still answers, and a rotation would drop it. With
+**Rotate only when every account refuses** on, a round counts as refused only when every account
+refuses, and a source behind the block page is recorded but no longer rotates on its own. While
+only some accounts refuse, the journal records `refused` with `partial: true`, once each time
+the set of refusing accounts changes. With one account it changes nothing.
+
 Gluetun picks a server at random among those its filters allow each time the tunnel
 starts, which is what makes this work. A filter narrowed to one server leaves nowhere to go.
 
@@ -160,8 +177,9 @@ it again. A tunnel stopped by hand is left alone.
 A provider that is failing on its own. A 403, 507 or 509 means the provider is answering
 and saying no, to everyone; a new address would not change that, so those answers never
 trigger a rotation. Neither does a timeout: a tunnel that is down is Gluetun's own
-healthcheck to restart. A reset or refused connection rotates only when you turn it on, and
-then a provider that resets everyone is rotated against too, up to the hourly limit.
+healthcheck to restart. A reset or refused connection, or a 403 on `player_api.php`, rotates
+only when you turn it on, and then a provider that answers everyone that way is rotated
+against too, up to the hourly limit.
 
 A 403 from an edge that is not Cloudflare's block page. From Dispatcharr 0.31.0, which writes
 its log to `/data/logs/dispatcharr.log`, the watcher counts the `HTTP 403` lines there every
