@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T05:37:46Z",
+  "generated_at": "2026-12-11T15:40:59Z",
   "manifest": {
     "slug": "logo-library",
     "name": "Logo Library",
@@ -12,32 +12,47 @@
     "discord_thread": "https://discord.com/channels/1340492560220684331/1570480168391282718",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-11-17T01:31:49Z",
-    "download_count": 302,
+    "last_updated": "2026-12-11T15:40:10Z",
+    "download_count": 306,
     "download_stats": {
-      "7d": 46,
-      "30d": 46,
-      "90d": 46,
-      "1y": 46
+      "7d": 50,
+      "30d": 50,
+      "90d": 50,
+      "1y": 50
     },
     "latest": {
-      "version": "0.2.0",
-      "commit_sha": "27483a186b0fe69b33b582ec369dc3aca3bbaf8b",
-      "commit_sha_short": "27483a1",
-      "changelog": "565",
-      "build_timestamp": "2026-11-17T01:32:09Z",
-      "last_updated": "2026-11-17T01:31:49Z",
-      "checksum_md5": "9d647d1f0480219375c133d8935a3b9f",
-      "checksum_sha256": "a38db8ae192b4bac35145a65889602ca559625b9428a447a83409fc892e61788",
+      "version": "0.2.1",
+      "commit_sha": "8f51712efe3cfefa4db993f24ec925e6902bfceb",
+      "commit_sha_short": "8f51712e",
+      "changelog": "695",
+      "build_timestamp": "2026-12-11T15:40:27Z",
+      "last_updated": "2026-12-11T15:40:10Z",
+      "checksum_md5": "4c5be085d5408250d7cf00d86f5ed34f",
+      "checksum_sha256": "56f27076400b051f209b501b3dc8d2ce0f55cc9b54cc41486b5aa304eaa091e5",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/swvn-dispatch/logo-library/releases/download/v0.2.0/logo-library-0.2.0.zip",
-      "latest_url": "logo-library-0.2.0/logo-library-0.2.0.zip",
-      "url": "logo-library-0.2.0/logo-library-0.2.0.zip",
+      "source_url": "https://github.com/swvn-dispatch/logo-library/releases/download/v0.2.1/logo-library-0.2.1.zip",
+      "latest_url": "logo-library-0.2.1/logo-library-0.2.1.zip",
+      "url": "logo-library-0.2.1/logo-library-0.2.1.zip",
       "size": 70,
-      "download_count": 278
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "0.2.1",
+        "commit_sha": "8f51712efe3cfefa4db993f24ec925e6902bfceb",
+        "commit_sha_short": "8f51712e",
+        "changelog": "695",
+        "build_timestamp": "2026-12-11T15:40:27Z",
+        "last_updated": "2026-12-11T15:40:10Z",
+        "checksum_md5": "4c5be085d5408250d7cf00d86f5ed34f",
+        "checksum_sha256": "56f27076400b051f209b501b3dc8d2ce0f55cc9b54cc41486b5aa304eaa091e5",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/swvn-dispatch/logo-library/releases/download/v0.2.1/logo-library-0.2.1.zip",
+        "url": "logo-library-0.2.1/logo-library-0.2.1.zip",
+        "size": 70,
+        "download_count": 0
+      },
       {
         "version": "0.2.0",
         "commit_sha": "27483a186b0fe69b33b582ec369dc3aca3bbaf8b",
@@ -51,7 +66,7 @@
         "source_url": "https://github.com/swvn-dispatch/logo-library/releases/download/v0.2.0/logo-library-0.2.0.zip",
         "url": "logo-library-0.2.0/logo-library-0.2.0.zip",
         "size": 70,
-        "download_count": 278
+        "download_count": 282
       },
       {
         "version": "0.1.2",
@@ -100,5 +115,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxuMMAAKCRB+wDprTCI0\nzoYMAQCoikKCM/6aAqPg/dgCbihvxT67BY5ndDCHRjeH94Au+gD/Ufg9scdNUzJU\nfWKjKfTFlskXaQB2u2jLO0pusJaG/go=\n=2zbK\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxwZkQAKCRB+wDprTCI0\nzs83AP416n4xpNkLzj6ie6guQbVnOaAi291SJMBMrEwO1Wh8dAD+PxxCFcOOUa17\nnfjBvPdIZxb81ti11NCVlQgfYid8TgI=\n=2tdX\n-----END PGP SIGNATURE-----"
 }
