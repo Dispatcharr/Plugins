@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:40:59Z",
+  "generated_at": "2026-12-11T20:48:06Z",
   "manifest": {
     "slug": "packet-slapper",
     "name": "Packet Slapper",
@@ -11,32 +11,47 @@
     "repo_url": "https://github.com/write-erase/packet-slapper",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-01T21:03:02Z",
-    "download_count": 615,
+    "last_updated": "2026-12-11T20:46:45Z",
+    "download_count": 616,
     "download_stats": {
-      "7d": 32,
-      "30d": 32,
-      "90d": 32,
-      "1y": 32
+      "7d": 33,
+      "30d": 33,
+      "90d": 33,
+      "1y": 33
     },
     "latest": {
-      "version": "2.4.0",
-      "commit_sha": "3eedb1ad54a487ab7dc8e422791354d5135800c0",
-      "commit_sha_short": "3eedb1a",
-      "changelog": "664",
-      "build_timestamp": "2026-12-01T21:03:36Z",
-      "last_updated": "2026-12-01T21:03:02Z",
-      "checksum_md5": "a060da45e81d2c8b6d219bcc7c23dfe6",
-      "checksum_sha256": "cac7305e832a73dcb5bacf31021a6311a5a9a98e6f72fd1d0375ff0f234d47ae",
+      "version": "2.5.0",
+      "commit_sha": "761530ee77912b9eeefe3b0357b0ba42b87fed7b",
+      "commit_sha_short": "761530ee",
+      "changelog": "697",
+      "build_timestamp": "2026-12-11T20:47:05Z",
+      "last_updated": "2026-12-11T20:46:45Z",
+      "checksum_md5": "e2c0afcd4a04f0fa988c93c02a23a1e7",
+      "checksum_sha256": "4bab1b5fdceaa2b34a35c268c62c0d4144116bf20ca09405f45c0fa4e95ddd90",
       "min_dispatcharr_version": "0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.4.0/packet-slapper.zip",
-      "latest_url": "packet-slapper-2.4.0/packet-slapper-2.4.0.zip",
-      "url": "packet-slapper-2.4.0/packet-slapper-2.4.0.zip",
-      "size": 78,
-      "download_count": 70
+      "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.5.0/packet-slapper.zip",
+      "latest_url": "packet-slapper-2.5.0/packet-slapper-2.5.0.zip",
+      "url": "packet-slapper-2.5.0/packet-slapper-2.5.0.zip",
+      "size": 87,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "2.5.0",
+        "commit_sha": "761530ee77912b9eeefe3b0357b0ba42b87fed7b",
+        "commit_sha_short": "761530ee",
+        "changelog": "697",
+        "build_timestamp": "2026-12-11T20:47:05Z",
+        "last_updated": "2026-12-11T20:46:45Z",
+        "checksum_md5": "e2c0afcd4a04f0fa988c93c02a23a1e7",
+        "checksum_sha256": "4bab1b5fdceaa2b34a35c268c62c0d4144116bf20ca09405f45c0fa4e95ddd90",
+        "min_dispatcharr_version": "0.34.0",
+        "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.5.0/packet-slapper.zip",
+        "url": "packet-slapper-2.5.0/packet-slapper-2.5.0.zip",
+        "size": 87,
+        "download_count": 0
+      },
       {
         "version": "2.4.0",
         "commit_sha": "3eedb1ad54a487ab7dc8e422791354d5135800c0",
@@ -50,7 +65,7 @@
         "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.4.0/packet-slapper.zip",
         "url": "packet-slapper-2.4.0/packet-slapper-2.4.0.zip",
         "size": 78,
-        "download_count": 70
+        "download_count": 71
       },
       {
         "version": "2.3.0",
@@ -169,22 +184,8 @@
         "url": "packet-slapper-1.2.0/packet-slapper-1.2.0.zip",
         "size": 52,
         "download_count": 18
-      },
-      {
-        "version": "1.1.0",
-        "commit_sha": "74d1275ed7cc80b37e8cbf6152d4563789007108",
-        "commit_sha_short": "74d1275",
-        "changelog": "492",
-        "build_timestamp": "2026-10-28T01:36:24Z",
-        "last_updated": "2026-10-28T01:36:04Z",
-        "checksum_md5": "97b7f1293f574e5b6db622fd5f74d5cb",
-        "checksum_sha256": "0464043954e3a51f4ea34c4bdf66b7983d34cbee0da7dffbc128eab3df9ce410",
-        "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v1.1.0/packet-slapper.zip",
-        "url": "packet-slapper-1.1.0/packet-slapper-1.1.0.zip",
-        "size": 43,
-        "download_count": 96
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxwZkQAKCRB+wDprTCI0\nzgsTAP0dDZ4k69u7y+f9P+m6ufL/88xhfWHiuem6BIuwlm964QEA5JpRHnH5KO42\n27m70GuPKK2PZJOYfbXwVdVNiBMIJws=\n=xFnC\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxxhjAAKCRB+wDprTCI0\nzsGYAP4wNEVieBGqY1rh9wXkWzG+wTduSRsUbm0pdrUoNZEqewD/VuFzivRWSWYn\nMjf3TQwYQCwFXCGetzGp6qe4yDDrSAQ=\n=qtpV\n-----END PGP SIGNATURE-----"
 }
