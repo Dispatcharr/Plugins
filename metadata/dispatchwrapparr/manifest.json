@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:40:59Z",
+  "generated_at": "2026-12-12T05:35:23Z",
   "manifest": {
     "slug": "dispatchwrapparr",
     "name": "Dispatchwrapparr",
@@ -14,12 +14,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-09-16T09:25:12Z",
-    "download_count": 1409,
+    "download_count": 1410,
     "download_stats": {
-      "7d": 14,
-      "30d": 14,
-      "90d": 14,
-      "1y": 14
+      "7d": 15,
+      "30d": 15,
+      "90d": 15,
+      "1y": 15
     },
     "latest": {
       "version": "1.7.8",
@@ -35,7 +35,7 @@
       "latest_url": "dispatchwrapparr-1.7.8/dispatchwrapparr-1.7.8.zip",
       "url": "dispatchwrapparr-1.7.8/dispatchwrapparr-1.7.8.zip",
       "size": 47,
-      "download_count": 408
+      "download_count": 409
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "min_dispatcharr_version": "v0.31.0",
         "url": "dispatchwrapparr-1.7.8/dispatchwrapparr-1.7.8.zip",
         "size": 47,
-        "download_count": 408
+        "download_count": 409
       },
       {
         "version": "1.7.7",
@@ -180,5 +180,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxwZjwAKCRB+wDprTCI0\nzs88AQCeuhgH4YuRFbwDoaXGIRyIdzhS9NjAKGFusysaHkx9UwEA32oragXKu8g1\nIqGLI40p1sVKPiZNsyepEbS3VwlUmAg=\n=u59L\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxzdHgAKCRB+wDprTCI0\nzgnGAQDIas7yjlQXoq/t78fTPaFEoXuWFV56m1OFYV8A041frAEA4/kN6UwNu93r\n0Qf2aqOQ92qH/66lKqratamA/jY1kQs=\n=r+kn\n-----END PGP SIGNATURE-----"
 }
