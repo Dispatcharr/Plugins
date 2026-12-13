@@ -42,7 +42,7 @@ This branch contains all published plugin releases.
 | [`reservoarr`](#reservoarr) | `6.12.2` | brko7 | MIT | Delay-buffer stream profile that absorbs IPTV CDN gaps so Plex Live TV stops dying |
 | [`Segmentarr`](#segmentarr) | `1.5.7` | Tw1zT3d2four7 | MIT | HLS-segmenting stream profile for Dispatcharr: splits XC/URL provider streams into segments, repairs timestamp breaks, and delivers clean MPEG-TS through cvlc to a matching Output Profile. |
 | [`Stream Dripper`](#stream-dripper) | `2.0.0` | Megamannen | Artistic-2.0 | Automatically drops all active streams once per day at a configured time, with a manual drop-now button. |
-| [`Stream Guard`](#stream-guard) | `1.2.3` | funkasaur | MIT | Alerts when channels silently start playing a different stream (hash-key changes, provider renumbering) and can put the old streams back. |
+| [`Stream Guard`](#stream-guard) | `1.2.4` | funkasaur | MIT | Alerts when channels silently start playing a different stream (hash-key changes, provider renumbering) and can put the old streams back. |
 | [`Stream-Mapparr`](#stream-mapparr) | `1.26.3331356` | PiratesIRC | MIT | Automatically add matching streams to channels based on name similarity and quality precedence. Supports unlimited stream matching, channel visibility management, and CSV export cleanup. |
 | [`Stream Probe`](#stream-probe) | `1.2.2` | funkasaur | MIT | Plays each channel for a few seconds through Dispatcharr's own proxy, one at a time, and records resolution, codec, frame rate and bitrate on the stream that served it. Connection limits are respected, so a busy account is skipped, never kicked. Report-only. |
 | [`Stream Usage`](#stream-usage) | `0.2.2` | funkasaur | MIT | Track sampled streaming traffic by user and channel. |
@@ -637,7 +637,7 @@ Automatically drops all active streams once per day at a configured time, with a
 
 ### [Stream Guard](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/stream-guard/README.md)
 
-**Version:** `1.2.3` | **Author:** funkasaur | **Last Updated:** Nov 21 2026, 17:40 UTC
+**Version:** `1.2.4` | **Author:** funkasaur | **Last Updated:** Dec 13 2026, 12:57 UTC
 
 Alerts when channels silently start playing a different stream (hash-key changes, provider renumbering) and can put the old streams back.
 
@@ -646,10 +646,10 @@ Alerts when channels silently start playing a different stream (hash-key changes
 ![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
 
 **Downloads:**
-- [Latest Release (`1.2.3`)](https://github.com/Dispatcharr/Plugins/releases/download/stream-guard-1.2.3/stream-guard-1.2.3.zip)
-- [All Versions (1 available)](./metadata/stream-guard)
+- [Latest Release (`1.2.4`)](https://github.com/Dispatcharr/Plugins/releases/download/stream-guard-1.2.4/stream-guard-1.2.4.zip)
+- [All Versions (2 available)](./metadata/stream-guard)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-guard) | **Last Change:** [`270e74cc`](https://github.com/Dispatcharr/Plugins/commit/270e74cc3e8ac5d0ed26f25ee882b3e0a00735e3)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-guard) | **Last Change:** [`1773589c`](https://github.com/Dispatcharr/Plugins/commit/1773589c416223fc6a28e6e2671a1e30b8818dfc)
 
 ---
 

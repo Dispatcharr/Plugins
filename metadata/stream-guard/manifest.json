@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T04:09:44Z",
+  "generated_at": "2026-12-13T12:58:47Z",
   "manifest": {
     "slug": "stream-guard",
     "name": "Stream Guard",
@@ -11,7 +11,7 @@
     "repo_url": "https://github.com/funkasaur/dispatcharr-stream-guard",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-11-21T12:40:07-05:00",
+    "last_updated": "2026-12-13T12:57:28Z",
     "download_count": 76,
     "download_stats": {
       "7d": 17,
@@ -20,23 +20,38 @@
       "1y": 22
     },
     "latest": {
-      "version": "1.2.3",
-      "commit_sha": "270e74cc3e8ac5d0ed26f25ee882b3e0a00735e3",
-      "commit_sha_short": "270e74c",
-      "changelog": "586",
-      "build_timestamp": "2026-11-21T17:40:34Z",
-      "last_updated": "2026-11-21T12:40:07-05:00",
-      "checksum_md5": "d0d46ef4b8763452f5b15ea1e713642d",
-      "checksum_sha256": "5343c5da02c28422c10fd30a4189e04c31ae2afcd9a23018d0ccf8c41831ea3a",
+      "version": "1.2.4",
+      "commit_sha": "1773589c416223fc6a28e6e2671a1e30b8818dfc",
+      "commit_sha_short": "1773589c",
+      "changelog": "700",
+      "build_timestamp": "2026-12-13T12:58:25Z",
+      "last_updated": "2026-12-13T12:57:28Z",
+      "checksum_md5": "440197e54ef19a1b5c5baf63c045763d",
+      "checksum_sha256": "ef39187ce18e0adc623c60ef2cf1fec92f45212133a07d1aca110106b2df1f45",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/funkasaur/dispatcharr-stream-guard/releases/download/v1.2.3/stream_guard-1.2.3.zip",
-      "latest_url": "stream-guard-1.2.3/stream-guard-1.2.3.zip",
-      "url": "stream-guard-1.2.3/stream-guard-1.2.3.zip",
+      "source_url": "https://github.com/funkasaur/dispatcharr-stream-guard/releases/download/v1.2.4/stream_guard-1.2.4.zip",
+      "latest_url": "stream-guard-1.2.4/stream-guard-1.2.4.zip",
+      "url": "stream-guard-1.2.4/stream-guard-1.2.4.zip",
       "size": 185,
-      "download_count": 76
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "1.2.4",
+        "commit_sha": "1773589c416223fc6a28e6e2671a1e30b8818dfc",
+        "commit_sha_short": "1773589c",
+        "changelog": "700",
+        "build_timestamp": "2026-12-13T12:58:25Z",
+        "last_updated": "2026-12-13T12:57:28Z",
+        "checksum_md5": "440197e54ef19a1b5c5baf63c045763d",
+        "checksum_sha256": "ef39187ce18e0adc623c60ef2cf1fec92f45212133a07d1aca110106b2df1f45",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/funkasaur/dispatcharr-stream-guard/releases/download/v1.2.4/stream_guard-1.2.4.zip",
+        "url": "stream-guard-1.2.4/stream-guard-1.2.4.zip",
+        "size": 185,
+        "download_count": 0
+      },
       {
         "version": "1.2.3",
         "commit_sha": "270e74cc3e8ac5d0ed26f25ee882b3e0a00735e3",
@@ -54,5 +69,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax4akAAKCRB+wDprTCI0\nzuUZAP0TfpYWBsIo45iJThI/G9/718ABQELNpxv4CIm8hqC+YwD8DGm0/I6qErkE\nru9BDFtULR0T/5X+4qEJb82P43OQUAs=\n=UtE+\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax6WiAAKCRB+wDprTCI0\nziHYAP9Ze/jRyZ4kL+1iw3gwPexy4sYWYIphLjpKhtQ0KFQu6AD/fSPYjIpZe5fv\ntkQ9qb+TDIxY27KfuZ2+BcQkqmLTTQ0=\n=Baqf\n-----END PGP SIGNATURE-----"
 }
