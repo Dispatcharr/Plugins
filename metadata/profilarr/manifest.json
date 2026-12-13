@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T20:48:06Z",
+  "generated_at": "2026-12-13T04:09:44Z",
   "manifest": {
     "slug": "profilarr",
     "name": "Profilarr",
@@ -17,7 +17,7 @@
     "last_updated": "2026-09-24T04:31:02Z",
     "download_count": 763,
     "download_stats": {
-      "7d": 18,
+      "7d": 14,
       "30d": 18,
       "90d": 18,
       "1y": 18
@@ -182,5 +182,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxxhjQAKCRB+wDprTCI0\nztE0APwJPxISGzxtfqG4Sc4rn4r7+kG0dPaEC6uTdZpnAQRcBwEAstT8yGz8Sxf0\nhTVBmJO32cMFbbqrHm+JoNwbkolBDw0=\n=UTkR\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax4akAAKCRB+wDprTCI0\nzmb9AQDpSUUmNjeSE7DRE361cprOAUjmiouG25P6hlVFdpg1zgD+Lp6UiHR6kdOA\nA/t/sK0Re85FQcXikOrxwLYTtcH71AY=\n=Vd/+\n-----END PGP SIGNATURE-----"
 }

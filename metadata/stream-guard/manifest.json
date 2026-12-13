@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T20:48:06Z",
+  "generated_at": "2026-12-13T04:09:44Z",
   "manifest": {
     "slug": "stream-guard",
     "name": "Stream Guard",
@@ -14,7 +14,7 @@
     "last_updated": "2026-11-21T12:40:07-05:00",
     "download_count": 76,
     "download_stats": {
-      "7d": 22,
+      "7d": 17,
       "30d": 22,
       "90d": 22,
       "1y": 22
@@ -54,5 +54,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaxxhjQAKCRB+wDprTCI0\nzp2eAP4x1Fl3gaRqr4nk8ywkqPQl7WoxTAacf4UPLax7vpvd3QEAq9TpUFiOcNlW\nIfPkGmK5ocaCTh1UA66M0Nd9q0upJg8=\n=huFP\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax4akAAKCRB+wDprTCI0\nzuUZAP0TfpYWBsIo45iJThI/G9/718ABQELNpxv4CIm8hqC+YwD8DGm0/I6qErkE\nru9BDFtULR0T/5X+4qEJb82P43OQUAs=\n=UtE+\n-----END PGP SIGNATURE-----"
 }
