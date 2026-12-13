@@ -1,8 +1,8 @@
 {
   "name": "Stream Usage",
-  "version": "0.2.2",
+  "version": "0.3.1",
   "manifest_version": 2,
-  "description": "Track sampled streaming traffic by user and channel.",
+  "description": "Track sampled streaming traffic and watch time by user and channel.",
   "author": "funkasaur",
   "license": "MIT",
   "min_dispatcharr_version": "v0.34.0",
@@ -10,8 +10,8 @@
     "background_tasks",
     "proxy_internals",
     "user_data",
-    "filesystem_write",
-    "subprocess"
+    "subprocess",
+    "outbound_network"
   ],
   "repo_url": "https://github.com/funkasaur/dispatcharr-stream-usage",
   "source_type": "external",
