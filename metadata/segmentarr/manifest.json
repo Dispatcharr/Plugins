@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T04:09:44Z",
+  "generated_at": "2026-12-13T12:57:52Z",
   "manifest": {
     "slug": "segmentarr",
     "name": "Segmentarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-10-09T14:25:33Z",
-    "download_count": 356,
+    "download_count": 357,
     "download_stats": {
-      "7d": 19,
-      "30d": 23,
-      "90d": 23,
-      "1y": 23
+      "7d": 20,
+      "30d": 24,
+      "90d": 24,
+      "1y": 24
     },
     "latest": {
       "version": "1.5.7",
@@ -37,7 +37,7 @@
       "latest_url": "segmentarr-1.5.7/segmentarr-1.5.7.zip",
       "url": "segmentarr-1.5.7/segmentarr-1.5.7.zip",
       "size": 272,
-      "download_count": 339
+      "download_count": 340
     },
     "versions": [
       {
@@ -52,7 +52,7 @@
         "source_url": "https://github.com/Tw1zT3d2four7/Segmentarr/releases/download/v1.5.7/segmentarr.zip",
         "url": "segmentarr-1.5.7/segmentarr-1.5.7.zip",
         "size": 272,
-        "download_count": 339
+        "download_count": 340
       },
       {
         "version": "1.5.6",
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax4akAAKCRB+wDprTCI0\nzmT6AP4sLS/ClDrBpu0hG59oyJPK/ZKm3Powi9SMuRbTbYBsUwD+JwJvjSOgguMl\nJ+qh7C0vkEfZunysAnG/a6gAz1SJjgw=\n=2Oao\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax6WWAAKCRB+wDprTCI0\nznZgAQC9MV1/pHNoz7geUbycgPx6vvGb8W09nDJ4E920/ONTgAEA7K4Fn3rf/CAT\nxXV+adOjp/p/gENoDDg6KTEZ2NurpwU=\n=NAzn\n-----END PGP SIGNATURE-----"
 }
