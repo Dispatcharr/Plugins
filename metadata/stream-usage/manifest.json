@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-14T01:40:58Z",
+  "generated_at": "2026-12-14T13:17:38Z",
   "manifest": {
     "slug": "stream-usage",
     "name": "Stream Usage",
-    "description": "Track sampled streaming traffic by user and channel.",
+    "description": "Track sampled streaming traffic and watch time by user and channel.",
     "author": "funkasaur",
     "license": "MIT",
     "source_type": "external",
@@ -11,7 +11,7 @@
     "repo_url": "https://github.com/funkasaur/dispatcharr-stream-usage",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-11-18T18:20:28-05:00",
+    "last_updated": "2026-12-14T13:16:54Z",
     "download_count": 69,
     "download_stats": {
       "7d": 12,
@@ -20,23 +20,38 @@
       "1y": 16
     },
     "latest": {
-      "version": "0.2.2",
-      "commit_sha": "9875ca9b3c0d3e81885d74361ca84c913bc1de29",
-      "commit_sha_short": "9875ca9",
-      "changelog": "580",
-      "build_timestamp": "2026-11-18T23:20:58Z",
-      "last_updated": "2026-11-18T18:20:28-05:00",
-      "checksum_md5": "8afc2bae6c24696c558dd75d5174030e",
-      "checksum_sha256": "522dd9474dca6713bcb7c34d77e5a7dedc2e9b478f9d726e4ab66af3dc0b41df",
+      "version": "0.3.1",
+      "commit_sha": "f1cae31446fab92cae5d978fdd0cd16e6fd5613e",
+      "commit_sha_short": "f1cae314",
+      "changelog": "698",
+      "build_timestamp": "2026-12-14T13:17:09Z",
+      "last_updated": "2026-12-14T13:16:54Z",
+      "checksum_md5": "7a4f71561fceaf91de04adb81ffc1eef",
+      "checksum_sha256": "adcadf3c0164363b6013e8a539537332dcc62429caf80e00c86edb3922ff319b",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/funkasaur/dispatcharr-stream-usage/releases/download/v0.2.2/stream_usage-0.2.2.zip",
-      "latest_url": "stream-usage-0.2.2/stream-usage-0.2.2.zip",
-      "url": "stream-usage-0.2.2/stream-usage-0.2.2.zip",
-      "size": 167,
-      "download_count": 69
+      "source_url": "https://github.com/funkasaur/dispatcharr-stream-usage/releases/download/v0.3.1/stream_usage-0.3.1.zip",
+      "latest_url": "stream-usage-0.3.1/stream-usage-0.3.1.zip",
+      "url": "stream-usage-0.3.1/stream-usage-0.3.1.zip",
+      "size": 173,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "0.3.1",
+        "commit_sha": "f1cae31446fab92cae5d978fdd0cd16e6fd5613e",
+        "commit_sha_short": "f1cae314",
+        "changelog": "698",
+        "build_timestamp": "2026-12-14T13:17:09Z",
+        "last_updated": "2026-12-14T13:16:54Z",
+        "checksum_md5": "7a4f71561fceaf91de04adb81ffc1eef",
+        "checksum_sha256": "adcadf3c0164363b6013e8a539537332dcc62429caf80e00c86edb3922ff319b",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/funkasaur/dispatcharr-stream-usage/releases/download/v0.3.1/stream_usage-0.3.1.zip",
+        "url": "stream-usage-0.3.1/stream-usage-0.3.1.zip",
+        "size": 173,
+        "download_count": 0
+      },
       {
         "version": "0.2.2",
         "commit_sha": "9875ca9b3c0d3e81885d74361ca84c913bc1de29",
@@ -54,5 +69,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax9JMgAKCRB+wDprTCI0\nzgAnAP9/IiKjkjiODCXszfIcrdiTuQQ0nc8r9T2wpZ61HfxxqgD/Z4wQI+aD9dwL\n0DvwRNZvtTHlq6NcWEy8sH4UHDwEHQQ=\n=ExAa\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax/seQAKCRB+wDprTCI0\nzpg3AQCI6DMXlX8vnYhEQ4QkbvF8yCtko3ww9AF8dP2q+3ziMgEA/WXS23yywkgG\nd1oY8TgZhnxrJ4Nuo1+Uj+XEAcLAggw=\n=SVi3\n-----END PGP SIGNATURE-----"
 }
