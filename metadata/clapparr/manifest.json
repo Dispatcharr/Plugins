@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T04:09:44Z",
+  "generated_at": "2026-12-14T01:40:58Z",
   "manifest": {
     "slug": "clapparr",
     "name": "Clapparr",
@@ -14,7 +14,7 @@
     "last_updated": "2026-08-22T18:50:11-04:00",
     "download_count": 449,
     "download_stats": {
-      "7d": 10,
+      "7d": 9,
       "30d": 14,
       "90d": 14,
       "1y": 14
@@ -54,5 +54,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax4aiwAKCRB+wDprTCI0\nzvQ2AP4ujvVDEzYgD9IWdTedYYqrHgEooF71MpuEyufrCH5IogEAvzO3fTdHhqMW\nPGuJg7fFCOSdBVrSpKng8MVcExW0pQU=\n=LaPF\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax9JLQAKCRB+wDprTCI0\nzrvSAP42KBmB6nqnUr5+JvRVKTMGGvHAp9mEmHZTXxLrD9BM2gEA06M5QmRby4on\nztJATAiTQ26YySiO2XAjUCscJoMw7wI=\n=Q4br\n-----END PGP SIGNATURE-----"
 }

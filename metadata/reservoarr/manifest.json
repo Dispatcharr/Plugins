@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T12:57:52Z",
+  "generated_at": "2026-12-14T01:40:58Z",
   "manifest": {
     "slug": "reservoarr",
     "name": "reservoarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-09T20:35:36Z",
-    "download_count": 3246,
+    "download_count": 3286,
     "download_stats": {
-      "7d": 391,
-      "30d": 466,
-      "90d": 466,
-      "1y": 466
+      "7d": 387,
+      "30d": 506,
+      "90d": 506,
+      "1y": 506
     },
     "latest": {
       "version": "6.12.2",
@@ -37,7 +37,7 @@
       "latest_url": "reservoarr-6.12.2/reservoarr-6.12.2.zip",
       "url": "reservoarr-6.12.2/reservoarr-6.12.2.zip",
       "size": 68,
-      "download_count": 166
+      "download_count": 204
     },
     "versions": [
       {
@@ -53,7 +53,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.12.2/reservoarr-6.12.2.zip",
         "url": "reservoarr-6.12.2/reservoarr-6.12.2.zip",
         "size": 68,
-        "download_count": 166
+        "download_count": 204
       },
       {
         "version": "6.12.1",
@@ -158,7 +158,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.9.0/reservoarr-6.9.0.zip",
         "url": "reservoarr-6.9.0/reservoarr-6.9.0.zip",
         "size": 56,
-        "download_count": 154
+        "download_count": 156
       },
       {
         "version": "6.8.0",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax6WWAAKCRB+wDprTCI0\nzukBAP4/9+YGgAYc+sVU5ECda2PHmPyzQAU0Tu6QPQCJOGVEvQEAkR5KtG5atjmy\nePQGlRFS9EpkAqBhdiiXPo6XlUFr+AQ=\n=pMaz\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax9JMQAKCRB+wDprTCI0\nzocLAP4iFYcUlp3FbevRL85ANoogau6X22QBPBQFSHnT17666wD8CsfOoNtwFbX7\nb9XrM+Uqqts0CZq7gd4JX4XbPR+yTQA=\n=Vhcp\n-----END PGP SIGNATURE-----"
 }
