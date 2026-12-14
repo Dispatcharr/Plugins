@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T01:40:58Z",
+  "generated_at": "2026-12-14T14:32:19Z",
   "manifest": {
     "slug": "dispatcharr-exporter",
     "name": "Dispatcharr Exporter",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-18T20:00:19Z",
-    "download_count": 763,
+    "download_count": 764,
     "download_stats": {
-      "7d": 18,
-      "30d": 35,
-      "90d": 35,
-      "1y": 35
+      "7d": 19,
+      "30d": 36,
+      "90d": 36,
+      "1y": 36
     },
     "latest": {
       "version": "3.4.0",
@@ -35,7 +35,7 @@
       "latest_url": "dispatcharr-exporter-3.4.0/dispatcharr-exporter-3.4.0.zip",
       "url": "dispatcharr-exporter-3.4.0/dispatcharr-exporter-3.4.0.zip",
       "size": 149,
-      "download_count": 152
+      "download_count": 153
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/swvn-dispatch/dispatcharr-exporter/releases/download/v3.4.0/dispatcharr-exporter-3.4.0.zip",
         "url": "dispatcharr-exporter-3.4.0/dispatcharr-exporter-3.4.0.zip",
         "size": 149,
-        "download_count": 152
+        "download_count": 153
       },
       {
         "version": "3.3.0",
@@ -138,8 +138,24 @@
         "url": "dispatcharr-exporter-2.4.2/dispatcharr-exporter-2.4.2.zip",
         "size": 142,
         "download_count": 5
+      },
+      {
+        "version": "3.4.0-dev-e4c2ad15",
+        "prerelease": true,
+        "commit_sha": "d9df6d5d72c6a5488054ff58f958fac6851fd308",
+        "commit_sha_short": "d9df6d5d",
+        "changelog": "703",
+        "build_timestamp": "2026-12-14T14:31:49Z",
+        "last_updated": "2026-12-14T14:31:21Z",
+        "checksum_md5": "aa71e66110bda67c79543e6175776d70",
+        "checksum_sha256": "e60ff791c6d8042e9d5781554c7f3fd49e7a8711e9dc679a383b3a70b14ff621",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/swvn-dispatch/dispatcharr-exporter/releases/download/v3.4.0-dev-e4c2ad15/dispatcharr-exporter-3.4.0-dev-e4c2ad15.zip",
+        "url": "dispatcharr-exporter-3.4.0-dev-e4c2ad15/dispatcharr-exporter-3.4.0-dev-e4c2ad15.zip",
+        "size": 149,
+        "download_count": 0
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax9JLQAKCRB+wDprTCI0\nzjQeAQCeU70YuUrGnJbubZ5WUMMG/3dWYT2BYTYmdpuT+Gk67AD+L+3i+9WW7MQ9\nqW9SQYS67PqN9VD+0GYw+qR762IMpgI=\n=BWWD\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax/99wAKCRB+wDprTCI0\nzruIAQCSqJ5LuVfIt28WEyW1KxTu6wTnWJ1Qt4TznpOxZEp+WwEAwxPjlrAbI9Mv\nvwn6QGhGSBV17HBa5XWeESnbXGLRqQw=\n=8lNJ\n-----END PGP SIGNATURE-----"
 }

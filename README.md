@@ -220,9 +220,9 @@ Expose Dispatcharr metrics in Prometheus exporter-compatible format for monitori
 
 **Downloads:**
 - [Latest Release (`3.4.0`)](https://github.com/Dispatcharr/Plugins/releases/download/dispatcharr-exporter-3.4.0/dispatcharr-exporter-3.4.0.zip)
-- [All Versions (7 available)](./metadata/dispatcharr-exporter)
+- [All Versions (8 available)](./metadata/dispatcharr-exporter)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr-exporter) | **Last Change:** [`c3d4ed9e`](https://github.com/Dispatcharr/Plugins/commit/c3d4ed9e9bf785af4032a09c00768b23061c4d43)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr-exporter) | **Last Change:** [`d9df6d5d`](https://github.com/Dispatcharr/Plugins/commit/d9df6d5d72c6a5488054ff58f958fac6851fd308)
 
 ---
 
@@ -921,4 +921,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 14 2026, 13:18 UTC*
+*Last updated: Dec 14 2026, 14:32 UTC*

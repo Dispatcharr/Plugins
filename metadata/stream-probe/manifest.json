@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:18:41Z",
+  "generated_at": "2026-12-14T14:32:19Z",
   "manifest": {
     "slug": "stream-probe",
     "name": "Stream Probe",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-14T13:17:18Z",
-    "download_count": 201,
+    "download_count": 206,
     "download_stats": {
-      "7d": 43,
-      "30d": 60,
-      "90d": 60,
-      "1y": 60
+      "7d": 48,
+      "30d": 65,
+      "90d": 65,
+      "1y": 65
     },
     "latest": {
       "version": "1.2.3",
@@ -34,7 +34,7 @@
       "latest_url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
       "url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
       "size": 198,
-      "download_count": 0
+      "download_count": 3
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-stream-probe/releases/download/v1.2.3/stream_probe-1.2.3.zip",
         "url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
         "size": 198,
-        "download_count": 0
+        "download_count": 3
       },
       {
         "version": "1.2.2",
@@ -65,7 +65,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-stream-probe/releases/download/v1.2.2/stream_probe-1.2.2.zip",
         "url": "stream-probe-1.2.2/stream-probe-1.2.2.zip",
         "size": 198,
-        "download_count": 185
+        "download_count": 187
       },
       {
         "version": "1.2.0",
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax/sswAKCRB+wDprTCI0\nznN/AP95jN39Pc14YcB9jK/5zs1OWrd5OZO7eMquM6J/CmW93wD8Cz09T1LRnwpt\nwIdVH8V5IRzLDdAF9hJMZQqQN8fkDwo=\n=7l8V\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHQEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax/9/AAKCRB+wDprTCI0\nzpY3AQCSptQkIciI4+g/I7f+nCxXzTV+LtzL+/UqApgPz0CbawD4nOaShGxCp4yO\nxb0X4i4hhxjF2UqpSdPT28BJQzrkCw==\n=SRDF\n-----END PGP SIGNATURE-----"
 }
