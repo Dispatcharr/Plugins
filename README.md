@@ -44,7 +44,7 @@ This branch contains all published plugin releases.
 | [`Stream Dripper`](#stream-dripper) | `2.0.0` | Megamannen | Artistic-2.0 | Automatically drops all active streams once per day at a configured time, with a manual drop-now button. |
 | [`Stream Guard`](#stream-guard) | `1.2.4` | funkasaur | MIT | Alerts when channels silently start playing a different stream (hash-key changes, provider renumbering) and can put the old streams back. |
 | [`Stream-Mapparr`](#stream-mapparr) | `1.26.3331356` | PiratesIRC | MIT | Automatically add matching streams to channels based on name similarity and quality precedence. Supports unlimited stream matching, channel visibility management, and CSV export cleanup. |
-| [`Stream Probe`](#stream-probe) | `1.2.2` | funkasaur | MIT | Plays each channel for a few seconds through Dispatcharr's own proxy, one at a time, and records resolution, codec, frame rate and bitrate on the stream that served it. Connection limits are respected, so a busy account is skipped, never kicked. Report-only. |
+| [`Stream Probe`](#stream-probe) | `1.2.3` | funkasaur | MIT | Plays each channel for a few seconds through Dispatcharr's own proxy, one at a time, and records resolution, codec, frame rate and bitrate on the stream that served it. Connection limits are respected, so a busy account is skipped, never kicked. Report-only. |
 | [`Stream Usage`](#stream-usage) | `0.3.1` | funkasaur | MIT | Track sampled streaming traffic and watch time by user and channel. |
 | [`Tablo Tuner`](#tablo-tuner) | `0.1.2` | jkoehler11 | MIT | Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV source, channels and EPG mapping, and keeps them in sync. |
 | [`Telegram Alerts`](#telegram-alerts) | `0.4.5` | R3XCHRIS | MIT | Push Dispatcharr channel/stream/VOD events to a Telegram chat via a bot. Includes a manual test action, per-event toggles, and an optional cron-driven daily report (public IP + geo + speedtest + activity + source health). |
@@ -675,7 +675,7 @@ Automatically add matching streams to channels based on name similarity and qual
 
 ### [Stream Probe](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/stream-probe/README.md)
 
-**Version:** `1.2.2` | **Author:** funkasaur | **Last Updated:** Nov 21 2026, 17:40 UTC
+**Version:** `1.2.3` | **Author:** funkasaur | **Last Updated:** Dec 14 2026, 13:17 UTC
 
 Plays each channel for a few seconds through Dispatcharr's own proxy, one at a time, and records resolution, codec, frame rate and bitrate on the stream that served it. Connection limits are respected, so a busy account is skipped, never kicked. Report-only.
 
@@ -684,10 +684,10 @@ Plays each channel for a few seconds through Dispatcharr's own proxy, one at a t
 ![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
 
 **Downloads:**
-- [Latest Release (`1.2.2`)](https://github.com/Dispatcharr/Plugins/releases/download/stream-probe-1.2.2/stream-probe-1.2.2.zip)
-- [All Versions (2 available)](./metadata/stream-probe)
+- [Latest Release (`1.2.3`)](https://github.com/Dispatcharr/Plugins/releases/download/stream-probe-1.2.3/stream-probe-1.2.3.zip)
+- [All Versions (3 available)](./metadata/stream-probe)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-probe) | **Last Change:** [`24ddc0e1`](https://github.com/Dispatcharr/Plugins/commit/24ddc0e14ab2f36b26a7577252a4488a7ff92adf)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/stream-probe) | **Last Change:** [`352287fd`](https://github.com/Dispatcharr/Plugins/commit/352287fd4569f437541349debc0eadd6205e6510)
 
 ---
 
@@ -921,4 +921,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 14 2026, 13:17 UTC*
+*Last updated: Dec 14 2026, 13:18 UTC*
