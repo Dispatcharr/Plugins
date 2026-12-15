@@ -20,6 +20,26 @@ Dispatcharr welcomes contributions that help people manage content they are auth
 
 These rules may change at any time without notice, at the discretion of the Dispatcharr team.
 
+## Plugin audits and prohibited practices
+
+Maintainers audit plugin submissions and published plugins for compliance with
+the repository rules. Audits may examine licensing, maintenance, consent for
+external communications, capability declarations, sandbox circumvention,
+security findings, and use of Dispatcharr APIs and storage. Automated checks
+support review but do not cover every possible violation. See
+[plugin security checks](docs/plugin-security.md) for details.
+
+Plugins must not modify Dispatcharr's internal Django URL routes or resolver.
+These are not supported plugin APIs. From January 1, 2027, new plugins that
+modify internal routes are not allowed. Existing listed plugins have through
+January 31, 2027 to remove such modifications before unlisting. Automated
+validation reports detected route modifications as informational through
+January 31, then blocks them from February 1, 2027 at 00:00 UTC, including
+updates to existing plugins, regardless of manifest version.
+
+For background work or a separate listener, consider a
+[managed persistent service](https://dispatcharr.github.io/Dispatcharr-Docs/plugins/development/persistent-services/).
+
 ## Disclaimer
 
 - All external tools, integrations, and services are **used at your own risk**.

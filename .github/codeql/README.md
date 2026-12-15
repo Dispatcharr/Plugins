@@ -24,6 +24,13 @@ included in `codeql_lows` and `codeql-low-findings`, without blocking or
 requiring review. Inline suppressions retain their existing review behavior.
 Detected custom-query telemetry is retained separately from review counts.
 
+`plugin/unsupported-api/django-route-registration` is informational through
+January 31, 2027 and blocks from February 1 at 00:00 UTC, for all manifest
+versions. The date is controlled by the `DJANGO_ROUTE_BLOCKING` feature flag,
+which also accepts a boolean for an explicit override. Informational policy
+entries and SARIF inline suppressions cannot change its classification. This is
+a registry policy classification, not a security-severity score.
+
 CodeQL runs in one job for all detected languages, with `security-extended`
 and the complete trusted custom Python pack. There are no language matrices,
 query shards, preparation jobs, or inter-job SARIF aggregation.

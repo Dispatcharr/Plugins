@@ -7,6 +7,51 @@ from pluginctl.validate import sarif
 FIX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fixtures")
 
 
+@pytest.mark.parametrize("manifest", [
+    {"manifest_version": 0}, {"manifest_version": 1}, {"manifest_version": 2},
+    {}, {"manifest_version": "invalid"}, None,
+])
+@pytest.mark.parametrize("suppressed", [False, True])
+def test_route_policy_always_blocks(tmp_path, monkeypatch, manifest, suppressed):
+    monkeypatch.setattr(sarif.feature_flags, "DJANGO_ROUTE_BLOCKING", True)
+    if manifest is not None:
+        _write_runtime_manifest(tmp_path, manifest)
+    monkeypatch.chdir(tmp_path)
+    rid = "plugin/unsupported-api/django-route-registration"
+    result = {
+        "ruleId": rid,
+        "locations": [{"physicalLocation": {
+            "artifactLocation": {"uri": "plugins/demo/plugin.py"},
+            "region": {"startLine": 1},
+        }}],
+        "message": {"text": "Unsupported route modification"},
+    }
+    if suppressed:
+        result["suppressions"] = [{"kind": "inSource"}]
+    objs = [{"runs": [{"tool": {"driver": {}}, "results": [result]}]}]
+    policy = {rid: "Attempted downgrade"}
+    counts = sarif.classify(objs, policy)
+    assert (counts.blocking, counts.low, counts.informational, counts.suppressed) == (1, 0, 0, 0)
+    assert sarif.compute_status(counts.blocking, False, True, False) == "failure"
+    assert rid in sarif.findings_table(objs, sarif.is_blocking, "org/repo", "sha", [], policy=policy)
+    assert rid not in sarif.findings_table(objs, sarif.is_low, "org/repo", "sha", [], policy=policy)
+    assert rid not in sarif.suppressed_findings_table(objs, "org/repo", "sha", [])
+
+
+@pytest.mark.parametrize("suppressed", [False, True])
+def test_route_policy_grace_period_is_informational(monkeypatch, suppressed):
+    monkeypatch.setattr(sarif.feature_flags, "DJANGO_ROUTE_BLOCKING", False)
+    rid = sarif.DJANGO_ROUTE_RULE
+    result = {"ruleId": rid, "message": {"text": "Route modification"}}
+    if suppressed:
+        result["suppressions"] = [{"kind": "inSource"}]
+    objs = [{"runs": [{"tool": {"driver": {}}, "results": [result]}]}]
+    counts = sarif.classify(objs)
+    assert (counts.blocking, counts.informational, counts.suppressed) == (0, 1, 0)
+    assert rid in sarif.findings_table(objs, lambda sev: True, "org/repo", "sha", [],
+                                       informational=True)
+
+
 def _load():
     import json
     with open(os.path.join(FIX, "sample.sarif"), encoding="utf-8") as fh:

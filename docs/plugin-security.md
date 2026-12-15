@@ -81,4 +81,9 @@ code clears the label on the next validation run.
 Use an inline `codeql[rule-id]` suppression only for a justified exception. A
 suppressed result still applies `Manual Review Required` and blocks automatic
 merge, except for version 1 capability-contract findings, which remain informational
-even when suppressed.
+even when suppressed. The `plugin/unsupported-api/django-route-registration`
+policy rule reports findings as informational through January 31, 2027 and
+blocks them from February 1 at 00:00 UTC, regardless of manifest version,
+inline suppression, or informational policy. See the
+[Code of Conduct](../CODE_OF_CONDUCT.md#plugin-audits-and-prohibited-practices)
+for the route policy and rollout.
