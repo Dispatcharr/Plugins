@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:32:52Z",
+  "generated_at": "2026-12-15T17:14:29Z",
   "manifest": {
     "slug": "vod2mlib",
     "name": "VOD to Media Library",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-10-05T21:29:03Z",
-    "download_count": 3993,
+    "download_count": 3994,
     "download_stats": {
-      "7d": 96,
-      "30d": 151,
-      "90d": 151,
-      "1y": 151
+      "7d": 97,
+      "30d": 152,
+      "90d": 152,
+      "1y": 152
     },
     "latest": {
       "version": "1.18.1",
@@ -35,7 +35,7 @@
       "latest_url": "vod2mlib-1.18.1/vod2mlib-1.18.1.zip",
       "url": "vod2mlib-1.18.1/vod2mlib-1.18.1.zip",
       "size": 168,
-      "download_count": 1305
+      "download_count": 1306
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/R3XCHRIS/VOD2MLIB/releases/download/v1.18.1/plugin-vod2mlib-v1.18.1.zip",
         "url": "vod2mlib-1.18.1/vod2mlib-1.18.1.zip",
         "size": 168,
-        "download_count": 1305
+        "download_count": 1306
       },
       {
         "version": "1.18.0",
@@ -163,5 +163,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayFPnwAKCRB+wDprTCI0\nzg4SAQD0xJLv0lEfkjYTwcc3Mgh/wD7iQHzi7cGDYEg3+UozTgD7BENAVp6QIfsf\nohAafjs3lN3cuRzHdlXY8PLCCkIpbQY=\n=Ee0+\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayF1fQAKCRB+wDprTCI0\nzltPAQCsNfbNvyDyts0SI6YSMt6m3+RNDH4xsbN3S6wJ2UtJAwEArHbeLZGut9Ck\nE9Vq7x0SPhnbxV67n+00+NXlVTPRhAQ=\n=yCmU\n-----END PGP SIGNATURE-----"
 }

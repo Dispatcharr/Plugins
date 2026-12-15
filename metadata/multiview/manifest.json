@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:32:52Z",
+  "generated_at": "2026-12-15T17:14:29Z",
   "manifest": {
     "slug": "multiview",
     "name": "Multiview",
@@ -12,32 +12,47 @@
     "discord_thread": "https://discord.com/channels/1340492560220684331/1509200002407465001",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-11-18T18:51:56Z",
-    "download_count": 2046,
+    "last_updated": "2026-12-15T17:13:02Z",
+    "download_count": 2048,
     "download_stats": {
-      "7d": 30,
-      "30d": 65,
-      "90d": 65,
-      "1y": 65
+      "7d": 32,
+      "30d": 67,
+      "90d": 67,
+      "1y": 67
     },
     "latest": {
-      "version": "0.7.0",
-      "commit_sha": "eab5162c0f4ef513dcc73b1cd6d5932504274722",
-      "commit_sha_short": "eab5162",
-      "changelog": "578",
-      "build_timestamp": "2026-11-18T18:52:17Z",
-      "last_updated": "2026-11-18T18:51:56Z",
-      "checksum_md5": "ebf847101b980be8bc5f0a6260ebc01c",
-      "checksum_sha256": "8051c153f64140717629a00148a02705d4b8a843dd1ed8b57f68537c8374fe01",
+      "version": "0.7.1",
+      "commit_sha": "aa8b89995766ff303507f1fb8ab72f74aaf02ae6",
+      "commit_sha_short": "aa8b8999",
+      "changelog": "709",
+      "build_timestamp": "2026-12-15T17:13:30Z",
+      "last_updated": "2026-12-15T17:13:02Z",
+      "checksum_md5": "bfb5a62ccccf6cdd6506aeaab1f5ca76",
+      "checksum_sha256": "cf6c9365197f6484dac4814b49194c4e76b9221ea016fe32ed993139e94b00d3",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/swvn-dispatch/dispatcharr-multiview/releases/download/v0.7.0/multiview-0.7.0.zip",
-      "latest_url": "multiview-0.7.0/multiview-0.7.0.zip",
-      "url": "multiview-0.7.0/multiview-0.7.0.zip",
-      "size": 395,
-      "download_count": 264
+      "source_url": "https://github.com/swvn-dispatch/dispatcharr-multiview/releases/download/v0.7.1/multiview-0.7.1.zip",
+      "latest_url": "multiview-0.7.1/multiview-0.7.1.zip",
+      "url": "multiview-0.7.1/multiview-0.7.1.zip",
+      "size": 400,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "0.7.1",
+        "commit_sha": "aa8b89995766ff303507f1fb8ab72f74aaf02ae6",
+        "commit_sha_short": "aa8b8999",
+        "changelog": "709",
+        "build_timestamp": "2026-12-15T17:13:30Z",
+        "last_updated": "2026-12-15T17:13:02Z",
+        "checksum_md5": "bfb5a62ccccf6cdd6506aeaab1f5ca76",
+        "checksum_sha256": "cf6c9365197f6484dac4814b49194c4e76b9221ea016fe32ed993139e94b00d3",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/swvn-dispatch/dispatcharr-multiview/releases/download/v0.7.1/multiview-0.7.1.zip",
+        "url": "multiview-0.7.1/multiview-0.7.1.zip",
+        "size": 400,
+        "download_count": 0
+      },
       {
         "version": "0.7.0",
         "commit_sha": "eab5162c0f4ef513dcc73b1cd6d5932504274722",
@@ -51,7 +66,7 @@
         "source_url": "https://github.com/swvn-dispatch/dispatcharr-multiview/releases/download/v0.7.0/multiview-0.7.0.zip",
         "url": "multiview-0.7.0/multiview-0.7.0.zip",
         "size": 395,
-        "download_count": 264
+        "download_count": 266
       },
       {
         "version": "0.6.0",
@@ -165,22 +180,8 @@
         "url": "multiview-0.3.0/multiview-0.3.0.zip",
         "size": 288,
         "download_count": 98
-      },
-      {
-        "version": "0.2.3",
-        "commit_sha": "e2ce714328e250fd26c76225f3fcb19c11fbcd91",
-        "commit_sha_short": "e2ce714",
-        "changelog": "153",
-        "build_timestamp": "2026-06-25T19:54:35Z",
-        "last_updated": "2026-06-25T15:54:13-04:00",
-        "checksum_md5": "e018214696d2384ee83c0e4a477fa397",
-        "checksum_sha256": "b839189c95f337f46e53dbf264e190f15cea3fa6ba1b154d231e10c54d69c726",
-        "min_dispatcharr_version": "v0.27.0",
-        "url": "multiview-0.2.3/multiview-0.2.3.zip",
-        "size": 60,
-        "download_count": 107
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayFPmgAKCRB+wDprTCI0\nzqXZAQCn3b0Mt6/u21gkmeCmVTrjOGLOE9SwCcpoeaF5NsNtbwEAqXH6epXK7gzn\nivYX18NJFq6YYB0QU41xdHgiIC/HGgg=\n=7WuB\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayF1egAKCRB+wDprTCI0\nztsEAQDxzXlcnQEeISg0vI0hAXzNRe8l4NUTYCgqyWhJe8gUPQD+P/FOmwgpGG7Y\nb3qAR7PYkBTt/NuRhgMjzcrl5/w0Pww=\n=ymZJ\n-----END PGP SIGNATURE-----"
 }
