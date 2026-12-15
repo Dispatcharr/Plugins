@@ -319,7 +319,7 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
             L.append("")
             overall_failed = True
             if codeql_errors.isdigit() and int(codeql_errors) > 0:
-                L.append(f"❌ **CodeQL found {codeql_errors} high or critical issue(s)** - these must be "
+                L.append(f"❌ **CodeQL found {codeql_errors} blocking issue(s)** - these must be "
                          "fixed before merging.")
             else:
                 status = "was cancelled" if codeql_result == "cancelled" else "did not complete successfully"

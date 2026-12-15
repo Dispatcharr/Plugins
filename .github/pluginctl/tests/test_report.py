@@ -118,7 +118,7 @@ def test_codeql_high_block_and_separator():
     c = report.build_comment(**_base_kwargs(
         codeql_result="failure", codeql_errors="2",
         codeql_findings="| Rule | Location | Description |\n"))
-    assert "❌ **CodeQL found 2 high or critical issue(s)**" in c
+    assert "❌ **CodeQL found 2 blocking issue(s)**" in c
     assert "\n---\n" in c
     assert "## ❌ Validation failed" in c
 

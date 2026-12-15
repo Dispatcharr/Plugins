@@ -1,0 +1,13 @@
+| bad.py:7:1:7:41 | Attribute() | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:8:1:8:37 | Attribute() | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:9:1:9:11 | Subscript | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:12:9:12:22 | Attribute | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:14:1:14:62 | Attribute() | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:15:1:15:64 | Attribute() | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:16:1:16:49 | Attribute() | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:17:1:17:21 | Attribute | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:18:1:18:27 | Attribute | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:19:1:19:73 | Attribute() | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:20:1:20:8 | patterns | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:22:1:22:52 | Attribute() | Modifying Django's active URL resolver is not a supported plugin API. |
+| bad.py:23:1:23:20 | Attribute | Modifying Django's active URL resolver is not a supported plugin API. |
