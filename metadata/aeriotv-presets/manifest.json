@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T14:32:19Z",
+  "generated_at": "2026-12-15T01:40:03Z",
   "manifest": {
     "slug": "aeriotv-presets",
     "name": "AerioTV Presets",
@@ -14,7 +14,7 @@
     "last_updated": "2026-11-13T20:03:24Z",
     "download_count": 115,
     "download_stats": {
-      "7d": 12,
+      "7d": 11,
       "30d": 14,
       "90d": 14,
       "1y": 14
@@ -144,5 +144,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax/99AAKCRB+wDprTCI0\nzv86AQDeg5XvwYbn/r6HexizNAzVx3Iker5cUovqFexcqsb2OQEA6PKXNa7AYoNg\nDA96mvfk2GTuRmn86BrVD9i8k4a23Ac=\n=m15W\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayCadQAKCRB+wDprTCI0\nzoiJAP0aWrVJv7GCJ6Q2UVDhcuBCU2DDQQ/wMbz+X5mxHUfRHwD/YgYmY882rYbq\nwSWGF8rE+mgoeSVQSBtEgCxBN8vPbw4=\n=Yd7S\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T14:32:19Z",
+  "generated_at": "2026-12-15T01:40:03Z",
   "manifest": {
     "slug": "vod-probe",
     "name": "VOD Probe",
@@ -14,7 +14,7 @@
     "last_updated": "2026-10-24T07:02:13Z",
     "download_count": 404,
     "download_stats": {
-      "7d": 19,
+      "7d": 15,
       "30d": 30,
       "90d": 30,
       "1y": 30
@@ -81,5 +81,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCax/9/gAKCRB+wDprTCI0\nzuGPAP99XScj4o8KAo27FcUZSZtX+jXiMC0FVJKfHMqd0r6zpQEAwPaxx2f9N9E8\n0kVdLdb7GcqMnSERHvVAD/QEek37QAU=\n=8LbF\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayCafwAKCRB+wDprTCI0\nzllEAQD4tPlbzh2lbHaFfa26qzGLZS0ZPvx0R4j0FvLiKY+3bAD+I4WjS70AbPaX\n87csdeQToJo979KdhAo4QF1IS+EkGgY=\n=3ld5\n-----END PGP SIGNATURE-----"
 }
