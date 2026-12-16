@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:21:01Z",
+  "generated_at": "2026-12-16T05:46:07Z",
   "manifest": {
     "slug": "profilarr",
     "name": "Profilarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-09-24T04:31:02Z",
-    "download_count": 775,
+    "download_count": 777,
     "download_stats": {
-      "7d": 20,
-      "30d": 30,
-      "90d": 30,
-      "1y": 30
+      "7d": 22,
+      "30d": 32,
+      "90d": 32,
+      "1y": 32
     },
     "latest": {
       "version": "2.1.6",
@@ -37,7 +37,7 @@
       "latest_url": "profilarr-2.1.6/profilarr-2.1.6.zip",
       "url": "profilarr-2.1.6/profilarr-2.1.6.zip",
       "size": 471,
-      "download_count": 566
+      "download_count": 568
     },
     "versions": [
       {
@@ -52,7 +52,7 @@
         "source_url": "https://github.com/Tw1zT3d2four7/Profilarr/releases/download/v2.1.6/Profilarr.zip",
         "url": "profilarr-2.1.6/profilarr-2.1.6.zip",
         "size": 471,
-        "download_count": 566
+        "download_count": 568
       },
       {
         "version": "2.1.5",
@@ -182,5 +182,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayHnhQAKCRB+wDprTCI0\nzgn1AQDZm0FBzveZwhECsvZWaTtthOwb5ncMwz84CRNq2wWTNAD/ehG5YCsS7ZYn\nKNYT0ZSNp7zqDMWrL79aQuTzBGu9PAA=\n=Rel/\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayIlpAAKCRB+wDprTCI0\nzglbAQCGUFwEPct+zKKPU4ptTaNmHj1RS70c6XJpYlPuZiZxUQD/ZhXUbKV/3t2K\nKJ8BPhnudnT4jXXWzmC02OHV2RH1uwM=\n=8m6r\n-----END PGP SIGNATURE-----"
 }
