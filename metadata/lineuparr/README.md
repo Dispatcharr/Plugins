@@ -2,7 +2,7 @@
 
 # Lineuparr
 
-**Version:** `1.26.3302148` | **Author:** PiratesIRC | **Last Updated:** Nov 26 2026, 23:25 UTC
+**Version:** `1.26.3500141` | **Author:** PiratesIRC | **Last Updated:** Dec 16 2026, 01:54 UTC
 
 Mirror real-world provider channel lineups by creating channel groups, channels, and fuzzy-matching IPTV streams to them.
 
@@ -14,20 +14,21 @@ Mirror real-world provider channel lineups by creating channel groups, channels,
 
 ### Latest Release
 
-- **Download:** [`lineuparr-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.3302148/lineuparr-1.26.3302148.zip)
-- **Built:** Nov 26 2026, 23:25 UTC
-- **Source Commit:** [`462c5c7`](https://github.com/Dispatcharr/Plugins/commit/462c5c71fffe53b36b5f6260586eaea46d2d3ce6)
+- **Download:** [`lineuparr-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.3500141/lineuparr-1.26.3500141.zip)
+- **Built:** Dec 16 2026, 01:54 UTC
+- **Source Commit:** [`280e2292`](https://github.com/Dispatcharr/Plugins/commit/280e229260808e65b0162f0d3e95d02cfcc48ed2)
 
 **Checksums:**
 ```
-MD5:    2c7ed52af2eb7a09fbfa205727565845
-SHA256: 9ebf7a2b0d6cd5bfa5020059bc0f0642e578256ad6a895daa4bef73313c13dea
+MD5:    0d3b70a882ae9e30e22b1d363ec44f7a
+SHA256: e2cf175b82e594639e4a8975d7e5e4a61c683429cd8ecfd27ceca29279061fed
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `1.26.3500141` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.3500141/lineuparr-1.26.3500141.zip) | Dec 16 2026, 01:54 UTC | [`280e2292`](https://github.com/Dispatcharr/Plugins/commit/280e229260808e65b0162f0d3e95d02cfcc48ed2) | 0d3b70a882ae9e30e22b1d363ec44f7a | e2cf175b82e594639e4a8975d7e5e4a61c683429cd8ecfd27ceca29279061fed |
 | `1.26.3302148` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.3302148/lineuparr-1.26.3302148.zip) | Nov 26 2026, 23:25 UTC | [`462c5c7`](https://github.com/Dispatcharr/Plugins/commit/462c5c71fffe53b36b5f6260586eaea46d2d3ce6) | 2c7ed52af2eb7a09fbfa205727565845 | 9ebf7a2b0d6cd5bfa5020059bc0f0642e578256ad6a895daa4bef73313c13dea |
 | `1.26.3301641` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.3301641/lineuparr-1.26.3301641.zip) | Nov 26 2026, 16:51 UTC | [`5dbdc61`](https://github.com/Dispatcharr/Plugins/commit/5dbdc61614e675eb6290b16cb53ce4c0f42a14d2) | 9a0e7fed2a8b6beff24027f89c6ff35b | 90ebc69298e4134d9e9313b5d122346cfebc32ae0c20538d19ef1f800b34353f |
 | `1.26.3301606` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.3301606/lineuparr-1.26.3301606.zip) | Nov 26 2026, 16:20 UTC | [`753bfd2`](https://github.com/Dispatcharr/Plugins/commit/753bfd25c337e0cd30e5e3fc16424acc4041e60b) | 2d474fc964a6f5814f4e978473cc36bd | 1899bedcb0dac529b700ce0b7dfedeb738dd00514de62fbde338b014701e6c54 |
@@ -37,7 +38,6 @@ SHA256: 9ebf7a2b0d6cd5bfa5020059bc0f0642e578256ad6a895daa4bef73313c13dea
 | `1.26.2901915` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.2901915/lineuparr-1.26.2901915.zip) | Oct 17 2026, 21:58 UTC | [`0d24250`](https://github.com/Dispatcharr/Plugins/commit/0d24250ed3d41c58f7901674909f2b88042e892e) | aefc7a6f74fe96bb8f5ace95a562bc7a | cdf7c4c633184d102a56d00492f56db9baf520eb8a5fd40dd12cfa70a6fbc710 |
 | `1.26.2881058` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.2881058/lineuparr-1.26.2881058.zip) | Oct 15 2026, 11:03 UTC | [`b119e7e`](https://github.com/Dispatcharr/Plugins/commit/b119e7ea6cb2726098fa4da7adfd94b9d1fc0543) | 113800ec1a7977440f1afc369c87c6e9 | 39aed56384f4ed9066c25bffee8b817043faeec2c07f29393be6d7e73f54d38c |
 | `1.26.2880000` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.2880000/lineuparr-1.26.2880000.zip) | Oct 15 2026, 00:05 UTC | [`c759363`](https://github.com/Dispatcharr/Plugins/commit/c759363f16cff78055ed5b078de27dabb0aad047) | 7b364e8569368a89e8e08ac9f1807c7a | aabf797562a6abaf14108d4fb4cd54a4dc01928f2050bd1d36b0cc441bc58082 |
-| `1.26.2831530` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/lineuparr-1.26.2831530/lineuparr-1.26.2831530.zip) | Oct 10 2026, 15:35 UTC | [`f27d830`](https://github.com/Dispatcharr/Plugins/commit/f27d830c44766d513a3443abf50f7092762208e8) | a9fe3029612716ab733bad530b0c1d84 | b815f05d269679e95d31c6f9570a91bdc91503a6887d05365e2f33e272df4d04 |
 
 ---
 
@@ -104,6 +104,7 @@ Over 200 built-in channel aliases, plus your own in JSON. Every setting and acti
 | `FR_CanalPlus_TNT_lineup.json` | Canal+ (with TNT) | FR | ~275 |
 | `AU_Foxtel_lineup.json` | Foxtel Platinum Plus | AU | ~140 |
 | `CA_Telus-Optik_lineup.json` | Telus Optik | CA | ~130 |
+| `CH_Init7-TV7_lineup.json` | Init7 TV7, plus free Swiss HLS channels | CH | ~267 |
 | `NL_ODIDO_lineup.json` | ODIDO | NL | ~155 |
 | `NL_KPN_lineup.json` | KPN Interactive TV, television and radio | NL | ~290 |
 | `QA_beIN-MENA_lineup.json` | beIN MENA (Middle East and North Africa) | QA | ~168 |
