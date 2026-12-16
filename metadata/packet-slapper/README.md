@@ -2,7 +2,7 @@
 
 # Packet Slapper
 
-**Version:** `2.5.0` | **Author:** write-erase | **Last Updated:** Dec 11 2026, 20:46 UTC
+**Version:** `2.6.1` | **Author:** write-erase | **Last Updated:** Dec 16 2026, 01:19 UTC
 
 Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network connection, with alerts and optional Discord posts and Prometheus metrics.
 
@@ -14,20 +14,21 @@ Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network c
 
 ### Latest Release
 
-- **Download:** [`packet-slapper-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.5.0/packet-slapper-2.5.0.zip)
-- **Built:** Dec 11 2026, 20:47 UTC
-- **Source Commit:** [`761530ee`](https://github.com/Dispatcharr/Plugins/commit/761530ee77912b9eeefe3b0357b0ba42b87fed7b)
+- **Download:** [`packet-slapper-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.6.1/packet-slapper-2.6.1.zip)
+- **Built:** Dec 16 2026, 01:20 UTC
+- **Source Commit:** [`57c8ea4e`](https://github.com/Dispatcharr/Plugins/commit/57c8ea4e410072c104d90aa594b7f6323da99c78)
 
 **Checksums:**
 ```
-MD5:    e2c0afcd4a04f0fa988c93c02a23a1e7
-SHA256: 4bab1b5fdceaa2b34a35c268c62c0d4144116bf20ca09405f45c0fa4e95ddd90
+MD5:    7fde155796b0080ac8e9db22c8068322
+SHA256: cea8111c68a275866d3b033426363d97b1e2b970083cccc1e07146215d12c9f3
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `2.6.1` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.6.1/packet-slapper-2.6.1.zip) | Dec 16 2026, 01:20 UTC | [`57c8ea4e`](https://github.com/Dispatcharr/Plugins/commit/57c8ea4e410072c104d90aa594b7f6323da99c78) | 7fde155796b0080ac8e9db22c8068322 | cea8111c68a275866d3b033426363d97b1e2b970083cccc1e07146215d12c9f3 |
 | `2.5.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.5.0/packet-slapper-2.5.0.zip) | Dec 11 2026, 20:47 UTC | [`761530ee`](https://github.com/Dispatcharr/Plugins/commit/761530ee77912b9eeefe3b0357b0ba42b87fed7b) | e2c0afcd4a04f0fa988c93c02a23a1e7 | 4bab1b5fdceaa2b34a35c268c62c0d4144116bf20ca09405f45c0fa4e95ddd90 |
 | `2.4.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.4.0/packet-slapper-2.4.0.zip) | Dec 01 2026, 21:03 UTC | [`3eedb1a`](https://github.com/Dispatcharr/Plugins/commit/3eedb1ad54a487ab7dc8e422791354d5135800c0) | a060da45e81d2c8b6d219bcc7c23dfe6 | cac7305e832a73dcb5bacf31021a6311a5a9a98e6f72fd1d0375ff0f234d47ae |
 | `2.3.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.3.0/packet-slapper-2.3.0.zip) | Nov 28 2026, 21:17 UTC | [`5b18dc0`](https://github.com/Dispatcharr/Plugins/commit/5b18dc02f328fa328b10751d351d5f11bfe2b817) | 866fb32e6b2409f41f4662481c8d07c2 | 3211f0259a9a2c36152f52500545d0eee03365422953e6779624ac3f16a80834 |
@@ -37,7 +38,6 @@ SHA256: 4bab1b5fdceaa2b34a35c268c62c0d4144116bf20ca09405f45c0fa4e95ddd90
 | `2.0.1` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.0.1/packet-slapper-2.0.1.zip) | Nov 23 2026, 19:29 UTC | [`deb55fe`](https://github.com/Dispatcharr/Plugins/commit/deb55fe5dc29c6c4b61e1d050a5cb8886a536f43) | d26c24a250f9466231f8d182412707f3 | 74a7108b0f887d2ef3e0b11823c696a71a176620bff298f130d745999aa58d76 |
 | `2.0.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.0.0/packet-slapper-2.0.0.zip) | Nov 18 2026, 17:02 UTC | [`b119dd7`](https://github.com/Dispatcharr/Plugins/commit/b119dd78f14d4c96893473adc8d7b9dbf4e616d2) | 4033e9d3e23e7c46fc3f81e4bcfb0e95 | 2879bae319423fffb596d9cbc9514d88455ac4461411e5206fdce05aebb7a5ad |
 | `1.3.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-1.3.0/packet-slapper-1.3.0.zip) | Nov 14 2026, 21:10 UTC | [`df29445`](https://github.com/Dispatcharr/Plugins/commit/df29445f1f4d13be10c82d62d942a885c6421456) | 375776049f0fe8b893eaf581796b94cf | a026df44c50a39e5e0bb188e4834d09cdb06612729e40077886f8ad2fb2c88cb |
-| `1.2.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-1.2.0/packet-slapper-1.2.0.zip) | Nov 13 2026, 14:49 UTC | [`74cebcf`](https://github.com/Dispatcharr/Plugins/commit/74cebcfcf41fecbb96e868d6a04c59f3ca4a8854) | ff8b1efa420d093505e0e571174b1aad | 44599e6c6448e50e325cb6874b771eddd23b0d2dec3ba9596b7ddadbef068b44 |
 
 ---
 
