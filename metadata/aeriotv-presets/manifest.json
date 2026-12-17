@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:20:41Z",
+  "generated_at": "2026-12-17T17:50:10Z",
   "manifest": {
     "slug": "aeriotv-presets",
     "name": "AerioTV Presets",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-13T20:03:24Z",
-    "download_count": 117,
+    "download_count": 119,
     "download_stats": {
-      "7d": 11,
-      "30d": 16,
-      "90d": 16,
-      "1y": 16
+      "7d": 13,
+      "30d": 18,
+      "90d": 18,
+      "1y": 18
     },
     "latest": {
       "version": "0.0.8",
@@ -34,7 +34,7 @@
       "latest_url": "aeriotv-presets-0.0.8/aeriotv-presets-0.0.8.zip",
       "url": "aeriotv-presets-0.0.8/aeriotv-presets-0.0.8.zip",
       "size": 71,
-      "download_count": 94
+      "download_count": 96
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/jonzey231/AerioTVPresets/releases/download/v0.0.8/aeriotv-presets-plugin-0.0.8.zip",
         "url": "aeriotv-presets-0.0.8/aeriotv-presets-0.0.8.zip",
         "size": 71,
-        "download_count": 94
+        "download_count": 96
       },
       {
         "version": "0.0.7",
@@ -144,5 +144,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayNxKgAKCRB+wDprTCI0\nzrdvAP94ZAL8wXY0YCoQ+qih3M3MPGr7g5mqyrtgLv+pXA0A/QEAlq9hqGpPRzaa\nWXjJedJxHCglBiwBEHV+vFCPixxJyAU=\n=9fcN\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayQg1AAKCRB+wDprTCI0\nzniQAQDp3Ji/WDZW4NYPGdKotRm+tukV39iR+PHkMmxjcSxRBgEA3e5damYvTOp8\njd+NVPzfwnPrmrnjlBLju9Ueq6xUSgM=\n=fs7M\n-----END PGP SIGNATURE-----"
 }

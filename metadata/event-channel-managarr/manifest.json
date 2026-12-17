@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:20:41Z",
+  "generated_at": "2026-12-17T17:50:10Z",
   "manifest": {
     "slug": "event-channel-managarr",
     "name": "Event Channel Managarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-28T20:18:38Z",
-    "download_count": 3443,
+    "download_count": 3453,
     "download_stats": {
-      "7d": 145,
-      "30d": 269,
-      "90d": 269,
-      "1y": 269
+      "7d": 155,
+      "30d": 279,
+      "90d": 279,
+      "1y": 279
     },
     "latest": {
       "version": "1.26.3321948",
@@ -37,7 +37,7 @@
       "latest_url": "event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip",
       "url": "event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip",
       "size": 292,
-      "download_count": 523
+      "download_count": 532
     },
     "versions": [
       {
@@ -53,7 +53,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3321948/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip",
         "size": 292,
-        "download_count": 523
+        "download_count": 532
       },
       {
         "version": "1.26.3302104",
@@ -173,7 +173,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.2832019/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.2832019/event-channel-managarr-1.26.2832019.zip",
         "size": 258,
-        "download_count": 505
+        "download_count": 506
       },
       {
         "version": "1.26.2831317",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayNxLwAKCRB+wDprTCI0\nzpAaAP9kq1h1P7niJi3Wia0gEmfcg+O9fNsZ2XXUxnBnK0xDowEAkre+14XW2QSV\nasaqnNs5BDdm2aWi6PBrIdcbeW6/HQs=\n=7RoP\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayQg1wAKCRB+wDprTCI0\nztk9AQCHu++SvU8aD+tpTQSUYZSHU5KlKf59cwMFhpTWLoO0PQD+OTSd7sVgS7T1\nS80Osf9BOA4zWeoQa2P4/CYjqEfl0g0=\n=Sj7h\n-----END PGP SIGNATURE-----"
 }

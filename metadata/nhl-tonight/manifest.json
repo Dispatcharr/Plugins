@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:20:41Z",
+  "generated_at": "2026-12-17T17:50:10Z",
   "manifest": {
     "slug": "nhl-tonight",
     "name": "NHL Tonight",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-10T08:22:30-05:00",
-    "download_count": 17,
+    "download_count": 19,
     "download_stats": {
-      "7d": 16,
-      "30d": 17,
-      "90d": 17,
-      "1y": 17
+      "7d": 18,
+      "30d": 19,
+      "90d": 19,
+      "1y": 19
     },
     "latest": {
       "version": "1.0.3",
@@ -34,7 +34,7 @@
       "latest_url": "nhl-tonight-1.0.3/nhl-tonight-1.0.3.zip",
       "url": "nhl-tonight-1.0.3/nhl-tonight-1.0.3.zip",
       "size": 57,
-      "download_count": 17
+      "download_count": 19
     },
     "versions": [
       {
@@ -50,9 +50,9 @@
         "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v1.0.3/nhl-tonight-plugin.zip",
         "url": "nhl-tonight-1.0.3/nhl-tonight-1.0.3.zip",
         "size": 57,
-        "download_count": 17
+        "download_count": 19
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayNxMQAKCRB+wDprTCI0\nzrZOAQCa3hC2dQW3/REKydwEs5R9Poqa4Mq8VuTBz8cgcDNZJQD+LmT+8/P/qATs\nQn9GvKQA8PxqWLSLR1VFTRQx6bumIgU=\n=I51Z\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayQg2QAKCRB+wDprTCI0\nzmgUAQD/Vd49UAqaKsiHEaIcEPQHv/CFY2gKAkBsqkbiiNabWQD/X2gnSVBJgIxu\njAHBb+d+jhF4RtQ5RjN4nwmPH0qCxAM=\n=apRb\n-----END PGP SIGNATURE-----"
 }
