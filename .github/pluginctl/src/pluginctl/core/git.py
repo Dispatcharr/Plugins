@@ -16,6 +16,33 @@ def run(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     )
 
 
+def read_blobs(object_ids: list[str]) -> list[bytes]:
+    """Read a bounded batch of historical blobs without spawning git per file."""
+    if not object_ids:
+        return []
+    proc = subprocess.run(
+        ["git", "cat-file", "--batch"], input=("\n".join(object_ids) + "\n").encode(),
+        capture_output=True, check=True,
+    )
+    output = proc.stdout
+    offset = 0
+    blobs = []
+    for object_id in object_ids:
+        end = output.find(b"\n", offset)
+        fields = output[offset:end].split()
+        if end < 0 or len(fields) != 3 or fields[:2] != [object_id.encode(), b"blob"]:
+            raise ValueError("Invalid historical Git blob response")
+        size = int(fields[2])
+        offset = end + 1
+        if size < 0 or output[offset + size:offset + size + 1] != b"\n":
+            raise ValueError("Truncated historical Git blob")
+        blobs.append(output[offset:offset + size])
+        offset += size + 1
+    if offset != len(output):
+        raise ValueError("Unexpected historical Git blob data")
+    return blobs
+
+
 def configure_identity(app_slug: str) -> None:
     """Set the committer identity to the GitHub App bot, else github-actions[bot]."""
     if not app_slug:

@@ -23,6 +23,78 @@ def test_pass_comment_has_marker_and_success():
     assert "This PR modifies **1** plugin(s) and all checks have passed." in c
 
 
+def test_policy_results_use_low_block_without_manual_review():
+    c = report.build_comment(**_base_kwargs(
+        codeql_result="success", codeql_lows="1",
+        codeql_low_findings="| `py/overly-permissive-file` | file.py:1 | Informational policy: accepted |"))
+    assert "1 low severity or informational result(s)" in c
+    assert "Informational policy: accepted" in c
+    assert "All validation checks passed" in c
+    assert "**Manual review required:**" not in c
+
+
+def test_policy_results_remain_visible_when_other_findings_fail():
+    c = report.build_comment(**_base_kwargs(
+        codeql_result="failure", codeql_errors="1", codeql_lows="1",
+        codeql_low_findings="Informational policy: accepted"))
+    assert "Validation failed" in c
+    assert "Informational policy: accepted" in c
+
+
+def test_manual_review_summary_includes_validation_reasons():
+    c = report.build_comment(**_base_kwargs(
+        has_new_plugin=True, codeql_result="success", codeql_suppressed="1",
+        codeql_sandbox_detected="2", codeql_capability_detected="1"))
+    assert "**Manual review required:**" in c
+    assert c.index("All validation checks passed") < c.index("**Manual review required:**")
+    assert "<sub>" not in c
+    assert "New plugins require maintainer review." in c
+    assert "suppressed findings" in c
+    assert "sandbox-bypass findings" in c
+    assert "capability-contract findings" in c
+    assert "All validation checks passed" in c
+
+
+def test_manual_review_summary_omits_skipped_codeql():
+    c = report.build_comment(**_base_kwargs(
+        codeql_result="skipped", codeql_sandbox_detected="1"))
+    assert "**Manual review required:**" not in c
+
+
+def test_auto_merge_review_updates_latest_bot_report(monkeypatch):
+    comments = [
+        {"id": 1, "body": report.MARKER + "\nold", "user": {"login": "bot[bot]"}},
+        {"id": 2, "body": report.MARKER + "\nforged", "user": {"login": "attacker"}},
+        {"id": 3, "body": (report.MARKER + "\nreport\n" + report.REVIEW_FOOTER_MARKER
+                            + "\n<sub>Manual review required:<br>\n• New plugin<br>\n"
+                            + report.AUTO_MERGE_MARKER + "• stale</sub>\n" + report.REVIEW_FOOTER_END),
+         "user": {"login": "bot[bot]"}},
+    ]
+    monkeypatch.setattr(report.gh, "issue_comments", lambda *a: comments)
+    updates = []
+    monkeypatch.setattr(report.gh, "update_issue_comment", lambda *a: updates.append(a) or True)
+    assert report.append_auto_merge_reason("573", "org/repo", "bot[bot]", "Author reached the limit")
+    assert updates[0][1] == "3"
+    assert "Author reached the limit" in updates[0][2]
+    assert "- New plugin" in updates[0][2]
+    assert "- Author reached the limit" in updates[0][2]
+    assert "<sub>" not in updates[0][2]
+    assert "stale" not in updates[0][2]
+    assert not report.append_auto_merge_reason("573", "org/repo", "", "reason")
+
+
+def test_auto_merge_reason_stays_under_validation_before_other_plugins(monkeypatch):
+    body = report.build_comment(**_base_kwargs(other_plugins_section="Other plugins"))
+    comments = [{"id": 1, "body": body, "user": {"login": "bot"}}]
+    monkeypatch.setattr(report.gh, "issue_comments", lambda *a: comments)
+    updates = []
+    monkeypatch.setattr(report.gh, "update_issue_comment", lambda *a: updates.append(a) or True)
+    assert report.append_auto_merge_reason("1", "org/repo", "bot", "Needs <review>")
+    updated = updates[0][2]
+    assert updated.index("All validation checks passed") < updated.index("**Manual review required:**")
+    assert updated.index("- Needs &lt;review&gt;") < updated.index("Other plugins")
+
+
 def test_fragment_failure_shows_failed():
     c = report.build_comment(**_base_kwargs(fragment_failed=True))
     assert "## ❌ Validation failed" in c
@@ -46,9 +118,18 @@ def test_codeql_high_block_and_separator():
     c = report.build_comment(**_base_kwargs(
         codeql_result="failure", codeql_errors="2",
         codeql_findings="| Rule | Location | Description |\n"))
-    assert "❌ **CodeQL found 2 high or critical issue(s)**" in c
+    assert "❌ **CodeQL found 2 blocking issue(s)**" in c
     assert "\n---\n" in c
     assert "## ❌ Validation failed" in c
+
+
+def test_codeql_scan_failure_without_findings_is_not_reported_as_findings():
+    for result in ("failure", "cancelled"):
+        c = report.build_comment(**_base_kwargs(codeql_result=result, codeql_errors="0"))
+        assert "CodeQL analysis" in c
+        assert "CodeQL found 0" not in c
+        assert "## ❌ Validation failed" in c
+    assert "was cancelled" in report.build_comment(**_base_kwargs(codeql_result="cancelled"))
 
 
 def test_clamav_failure_block():
@@ -134,6 +215,16 @@ def test_capability_contract_is_informational_and_review_gated():
     assert "undeclared capability finding" in c
     assert "Maintainer review required." in c
     assert "contract findings" in c
+    assert "## 🎉 All validation checks passed!" in c
+
+
+def test_v1_capability_findings_are_shown_without_review():
+    c = report.build_comment(**_base_kwargs(
+        codeql_result="success", codeql_capability_info="1",
+        codeql_capability_info_findings="v1 finding"))
+    assert "v1 finding" in c
+    assert "do not require review or block automatic merging" in c
+    assert "**Manual review required:**" not in c
     assert "## 🎉 All validation checks passed!" in c
 
 

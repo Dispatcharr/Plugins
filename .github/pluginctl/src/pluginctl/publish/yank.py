@@ -19,7 +19,7 @@ from .. import label_catalog
 from ..core import actions, gh
 from ..core.git import configure_identity, push_branch_with_lease, run as _git
 from ..core.version import sort_versions_desc
-from . import manifest, readmes
+from . import downloads, manifest, readmes
 
 RELEASES_BRANCH = "releases"
 
@@ -97,7 +97,7 @@ def run() -> int:
             actions.error("Releases branch does not exist.")
             return 1
         _git("checkout", RELEASES_BRANCH)
-        _git("pull", "origin", RELEASES_BRANCH, check=False)
+        _git("pull", "--ff-only", "origin", RELEASES_BRANCH)
 
         release_tag = f"{plugin}-{version}"
         plugin_manifest = f"metadata/{plugin}/manifest.json"
@@ -123,7 +123,7 @@ def run() -> int:
 
         prefix = f"{plugin}-"
         remaining = [t for t in gh.release_list_tags(repository)
-                     if t.startswith(prefix) and t != f"{plugin}-latest" and t != release_tag]
+                     if downloads.plugin_for_tag(t) == plugin and t != release_tag]
         is_last_version = len(remaining) == 0
 
         current_latest = ""
@@ -160,11 +160,15 @@ def run() -> int:
         if is_last_version:
             if release_exists:
                 actions.log(f"Last version - deleting all GitHub Releases for {plugin}.")
-                gh.release_delete(release_tag, repository)
+                if downloads.delete_release(release_tag, repository) != 0:
+                    actions.error(f"Could not delete release {release_tag}")
+                    return 1
             subprocess.run(["rm", "-rf", f"metadata/{plugin}"], check=False)
         elif release_exists:
             actions.log(f"Deleting GitHub Release {release_tag}")
-            gh.release_delete(release_tag, repository)
+            if downloads.delete_release(release_tag, repository) != 0:
+                actions.error(f"Could not delete release {release_tag}")
+                return 1
         if not is_last_version and needs_rollback:
             if is_latest or not release_exists:
                 bare = [t[len(prefix):] for t in remaining]
@@ -179,7 +183,9 @@ def run() -> int:
             if os.path.exists(f):
                 os.remove(f)
         actions.log("\n=== Regenerating manifests ===")
-        manifest.generate(source_branch, RELEASES_BRANCH, repository, build_meta_dir)
+        rc = manifest.generate(source_branch, RELEASES_BRANCH, repository, build_meta_dir)
+        if rc != 0:
+            return rc
         actions.log("\n=== Regenerating per-plugin READMEs ===")
         readmes.generate_plugin_readmes(source_branch, repository)
         actions.log("\n=== Regenerating releases README ===")

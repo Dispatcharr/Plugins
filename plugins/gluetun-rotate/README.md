@@ -15,8 +15,8 @@ either container.
 
 ## Requirements
 
-- Dispatcharr with the plugin system (the Plugins page), sharing Gluetun's network
-  (`network_mode: container:gluetun` or `service:gluetun`)
+- Dispatcharr 0.34.0 or later. On older versions the Plugin Hub keeps offering 0.5.2
+- Dispatcharr sharing Gluetun's network (`network_mode: container:gluetun` or `service:gluetun`)
 - At least one active Xtream Codes account in Dispatcharr, which is what the plugin asks
 - Gluetun's control server, with a role for this plugin (below)
 - A Dispatcharr API key
@@ -38,6 +38,9 @@ Then install the plugin from the Plugin Hub, or by unzipping the release into
 `/data/plugins`, which creates the `gluetun-rotate` folder, and pressing refresh on the
 Plugins page. Enable it, fill in
 both keys, press **Apply**, and press **Ask** to see what the provider answers right now.
+Dispatcharr first asks you to approve what the plugin does: a background service, a process of
+its own and HTTP calls. Declining disables it. Once applied, the watcher runs whenever
+Dispatcharr does: it comes back by itself within about half a minute of a restart or an update.
 
 ## Settings
 
@@ -47,6 +50,8 @@ both keys, press **Apply**, and press **Ask** to see what the provider answers r
 | Gluetun key | The `apikey` of the role above |
 | Gluetun URL | Gluetun's control server as Dispatcharr sees it. The default fits a shared network namespace |
 | Count a reset connection as a refusal | Off by default. On, a `player_api.php` that resets or refuses the connection counts as a refused round, like a 520. For a provider that is not behind Cloudflare and blocks an exit address that way |
+| Count a plain 403 as a refusal | Off by default. On, a `player_api.php` that answers 403 counts as a refused round, like a 520. For a provider that is not behind Cloudflare and blocks an exit address that way |
+| Rotate only when every account refuses | Off by default. On, with more than one Xtream Codes account, a round counts as refused only when all of them refuse, and a source behind the block page no longer rotates on its own. For channels that can fall back to a stream of another account |
 
 ## Actions
 
@@ -55,7 +60,6 @@ both keys, press **Apply**, and press **Ask** to see what the provider answers r
 | Apply settings | Starts the watcher, or restarts it with the new settings |
 | Check status | The current exit address, the last rotation, and the journal |
 | Ask the provider | Asks every account now and reports what each answered. Nothing is moved |
-| Restart watcher | Starts it again if it is down. Also runs by itself when a channel starts, at most once a minute |
 | Stop watcher | Stops it. The tunnel stays on whatever server it is on |
 
 ## How it works
@@ -87,6 +91,20 @@ refusal** on, a `player_api.php` probe that is reset or refused counts as a refu
 the same two rounds in a row, cooldown, hourly limit and wait for viewers apply. It is off by
 default, because a reset can also be a provider failing for everyone.
 
+**A plain 403 can count as a refusal** (opt-in). Some providers not behind Cloudflare refuse an
+exit address with HTTP 403 on `player_api.php`, even for a valid account. With **Count a plain
+403 as a refusal** on, that answer counts as a refused round, under the same rules as a reset.
+Only the probe is read this way: a 403 on a stream is still only recorded. It is off by default,
+because an expired or banned account can answer 403 too, and the tunnel would then rotate up to
+the hourly limit for nothing.
+
+**A rotation can wait for every account** (opt-in). A channel with streams from more than one
+account falls back to an account that still answers, and a rotation would drop it. With
+**Rotate only when every account refuses** on, a round counts as refused only when every account
+refuses, and a source behind the block page is recorded but no longer rotates on its own. While
+only some accounts refuse, the journal records `refused` with `partial: true`, once each time
+the set of refusing accounts changes. With one account it changes nothing.
+
 Gluetun picks a server at random among those its filters allow each time the tunnel
 starts, which is what makes this work. A filter narrowed to one server leaves nowhere to go.
 
@@ -113,8 +131,9 @@ it again. A tunnel stopped by hand is left alone.
 A provider that is failing on its own. A 403, 507 or 509 means the provider is answering
 and saying no, to everyone; a new address would not change that, so those answers never
 trigger a rotation. Neither does a timeout: a tunnel that is down is Gluetun's own
-healthcheck to restart. A reset or refused connection rotates only when you turn it on, and
-then a provider that resets everyone is rotated against too, up to the hourly limit.
+healthcheck to restart. A reset or refused connection, or a 403 on `player_api.php`, rotates
+only when you turn it on, and then a provider that answers everyone that way is rotated
+against too, up to the hourly limit.
 
 A 403 from an edge that is not Cloudflare's block page. From Dispatcharr 0.31.0, which writes
 its log to `/data/logs/dispatcharr.log`, the watcher counts the `HTTP 403` lines there every

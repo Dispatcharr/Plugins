@@ -18,6 +18,11 @@ CAPABILITY_GROUPS: dict[str, dict[str, Any]] = {
     "other": {"label": "Other", "order": 99},
 }
 
+# Registry compatibility floors, independent of manifest schema versions.
+CAPABILITY_MIN_APP_VERSIONS: dict[str, str] = {
+    # "plugin_frontend": "v0.XX.0",
+}
+
 KNOWN_CAPABILITIES: dict[str, dict[str, Any]] = {
     "background_tasks": {
         "group": "system",
@@ -97,7 +102,7 @@ KNOWN_CAPABILITIES: dict[str, dict[str, Any]] = {
         "min_manifest_version": 1,
         "max_manifest_version": None,
         "runtime_enforced": False,
-        "codeql_rules": [],
+        "codeql_rules": ["plugin/capability-contract/proxy-internals"],
     },
     "user_data": {
         "group": "data",
@@ -257,7 +262,7 @@ def capability_contract_rule_applies(rule_id: str, manifest_version: int) -> boo
     for policy in KNOWN_CAPABILITIES.values():
         if rule_id in policy.get("codeql_rules", []):
             return (
-                manifest_version_enforces_sandbox(manifest_version)
+                manifest_version_parses_capabilities(manifest_version)
                 and rule_applies_to_manifest_version(policy, manifest_version)
             )
     return False
@@ -290,4 +295,7 @@ def effective_capabilities(manifest: dict[str, Any]) -> set[str]:
         isinstance(action, dict) and action.get("async") for action in actions
     ) and capability_supported_by_manifest_version("background_tasks", version):
         declared.add("background_tasks")
+    # Enable when the frontend contract and its supported schema versions are defined.
+    # if isinstance(manifest.get("frontend"), dict) and frontend_contract_for_manifest_version(version) is not None:
+    #     declared.add("plugin_frontend")
     return declared

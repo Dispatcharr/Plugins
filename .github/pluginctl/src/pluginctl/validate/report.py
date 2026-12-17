@@ -10,6 +10,7 @@ text is unit-testable; ``run`` performs the IO around it.
 from __future__ import annotations
 
 import glob
+import html
 import os
 from dataclasses import dataclass, field
 from typing import Optional
@@ -18,6 +19,40 @@ from .. import capabilities
 from ..core import actions, gh, git
 
 MARKER = "<!--PLUGIN_VALIDATION_COMMENT-->"
+AUTO_MERGE_MARKER = "<!--PLUGIN_AUTO_MERGE_REVIEW-->"
+REVIEW_FOOTER_MARKER = "<!--PLUGIN_REVIEW_FOOTER-->"
+REVIEW_FOOTER_END = "<!--PLUGIN_REVIEW_FOOTER_END-->"
+
+
+def append_auto_merge_reason(pr_number: str, repository: str, bot_login: str, reason: str) -> bool:
+    """Update the latest bot-authored validation report with a later decision."""
+    if not bot_login:
+        return False
+    comments = gh.issue_comments(repository, pr_number)
+    if comments is None:
+        return False
+    for comment in reversed(comments):
+        body = comment.get("body") or ""
+        user = comment.get("user") or {}
+        if MARKER not in body or user.get("login", "").lower() != bot_login.lower():
+            continue
+        if REVIEW_FOOTER_MARKER in body and REVIEW_FOOTER_END in body:
+            prefix, footer = body.split(REVIEW_FOOTER_MARKER, 1)
+            content, suffix = footer.split(REVIEW_FOOTER_END, 1)
+            content = content.split(AUTO_MERGE_MARKER, 1)[0].strip()
+            # Reports posted before the formatting change used HTML footer text.
+            content = content.replace("<sub>", "").replace("</sub>", "")
+            content = content.replace("<br>", "").replace("• ", "- ").strip()
+        else:
+            prefix, content, suffix = body.rstrip() + "\n\n", "", "\n"
+        if not content:
+            content = "**Manual review required:**\n"
+        elif content.startswith("Manual review required:"):
+            content = content.replace("Manual review required:\n", "**Manual review required:**\n\n", 1)
+        body = (f"{prefix}{REVIEW_FOOTER_MARKER}\n{content}\n"
+                f"{AUTO_MERGE_MARKER}- {html.escape(reason)}\n{REVIEW_FOOTER_END}{suffix}")
+        return gh.update_issue_comment(repository, str(comment["id"]), body)
+    return False
 
 # close_reason values for which the PR itself is closed (vs. merely reported on).
 CLOSING_REASONS = ("unauthorized", "author-blacklisted", "plugin-blacklisted")
@@ -103,7 +138,10 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
                      codeql_suppressed_findings: str = "", codeql_sandbox_bypass: str = "",
                      codeql_sandbox_findings: str = "", codeql_capability_contract: str = "",
                      codeql_capability_contract_findings: str = "",
-                     prerelease_plugins: Optional[list[str]] = None) -> str:
+                      prerelease_plugins: Optional[list[str]] = None,
+                      has_new_plugin: bool = False, codeql_sandbox_detected: str = "",
+                       codeql_capability_detected: str = "", codeql_capability_info: str = "",
+                       codeql_capability_info_findings: str = "") -> str:
     L: list[str] = []
     overall_failed = fragment_failed
     if title_valid and title_valid != "true":
@@ -173,6 +211,17 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
     else:
         L.append(combined_body)
 
+        review_reasons = []
+        if has_new_plugin:
+            review_reasons.append("New plugins require maintainer review.")
+        if codeql_result != "skipped":
+            if codeql_suppressed and codeql_suppressed != "0":
+                review_reasons.append("CodeQL reported suppressed findings.")
+            if codeql_sandbox_detected and codeql_sandbox_detected != "0":
+                review_reasons.append("CodeQL detected sandbox-bypass findings.")
+            if codeql_capability_detected and codeql_capability_detected != "0":
+                review_reasons.append("CodeQL detected capability-contract findings.")
+
         if prerelease_plugins:
             L.append("")
             L.append("### Prerelease submission")
@@ -222,7 +271,8 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
 
         if _needs_separator(codeql_result, codeql_mediums, codeql_lows,
                               codeql_unscanned_langs, clamav_result, codeql_suppressed,
-                              codeql_sandbox_bypass, codeql_capability_contract):
+                              codeql_sandbox_bypass, codeql_capability_contract,
+                              codeql_capability_info):
             L.append("")
             L.append("---")
             L.append("")
@@ -256,12 +306,24 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
             if codeql_capability_contract_findings:
                 L.append(codeql_capability_contract_findings.rstrip("\n"))
 
+        if codeql_capability_info and codeql_capability_info != "0" and codeql_result != "skipped":
+            L.append("")
+            L.append(f"**CodeQL found {codeql_capability_info} potential undeclared capability finding(s) "
+                     "in non-enforcing manifests**")
+            L.append("Informational only. These findings do not require review or block automatic merging.")
+            L.append("")
+            if codeql_capability_info_findings:
+                L.append(codeql_capability_info_findings.rstrip("\n"))
+
         if codeql_result and codeql_result not in ("skipped", "success"):
             L.append("")
             overall_failed = True
-            errors = codeql_errors or "unknown"
-            L.append(f"❌ **CodeQL found {errors} high or critical issue(s)** - these must be "
-                     "fixed before merging.")
+            if codeql_errors.isdigit() and int(codeql_errors) > 0:
+                L.append(f"❌ **CodeQL found {codeql_errors} blocking issue(s)** - these must be "
+                         "fixed before merging.")
+            else:
+                status = "was cancelled" if codeql_result == "cancelled" else "did not complete successfully"
+                L.append(f"❌ **CodeQL analysis {status}.** Check the CodeQL job logs and rerun validation.")
             L.append("")
             if codeql_findings:
                 L.append(codeql_findings.rstrip("\n"))
@@ -296,14 +358,13 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
         if codeql_result == "skipped" and codeql_unscanned_langs:
             display = codeql_unscanned_langs.replace(",", " ")
             L.append("")
-            L.append("**CodeQL analysis was skipped** - no supported source files were found. "
-                     f"The following bundled file type(s) are not covered by CodeQL: `{display}`.")
+            L.append("**CodeQL analysis was skipped or incomplete.** "
+                     f"Unscanned languages or configuration errors: `{display}`.")
             L.append("")
         elif codeql_unscanned_langs and codeql_result != "skipped" and codeql_result:
             display = codeql_unscanned_langs.replace(",", " ")
             L.append("")
-            L.append(f"**Note:** The following bundled file type(s) were not scanned by CodeQL "
-                     f"(unsupported language): `{display}`.")
+            L.append(f"**Note:** Unscanned languages or CodeQL configuration errors: `{display}`.")
             L.append("")
 
         if title_valid and title_valid != "true":
@@ -340,6 +401,12 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
             L.append("")
             L.append("Some checks failed. Please review the errors above and update your PR.")
 
+        L.extend(["", REVIEW_FOOTER_MARKER])
+        if review_reasons:
+            L.extend(["**Manual review required:**", ""])
+            L.extend(f"- {reason}" for reason in review_reasons)
+        L.append(REVIEW_FOOTER_END)
+
         if other_plugins_section:
             L.append("")
             L.append("---")
@@ -351,7 +418,10 @@ def build_comment(*, plugin_count: str, close_pr: bool, close_reason: str,
 
 def _needs_separator(codeql_result, codeql_mediums, codeql_lows,
                      codeql_unscanned_langs, clamav_result, codeql_suppressed="",
-                      codeql_sandbox_bypass="", codeql_capability_contract="") -> bool:
+                     codeql_sandbox_bypass="", codeql_capability_contract="",
+                     codeql_capability_info="") -> bool:
+    if codeql_capability_info and codeql_capability_info != "0" and codeql_result != "skipped":
+        return True
     if codeql_result and codeql_result != "skipped" and codeql_result != "success":
         return True
     if codeql_mediums and codeql_mediums != "0" and codeql_result != "skipped":
@@ -484,6 +554,13 @@ def run(pr_number: str, pr_author: str, plugin_count: str, close_pr: bool,
             "codeql-capability-contract-findings/codeql-capability-contract-findings.md"
         ),
         prerelease_plugins=parsed.prerelease_plugins,
+        has_new_plugin=os.environ.get("HAS_NEW_PLUGIN") == "true",
+        codeql_sandbox_detected=os.environ.get("CODEQL_SANDBOX_REVIEW", ""),
+        codeql_capability_detected=os.environ.get("CODEQL_CAPABILITY_REVIEW", ""),
+        codeql_capability_info=os.environ.get("CODEQL_CAPABILITY_INFO", ""),
+        codeql_capability_info_findings=_read(
+            "codeql-capability-info-findings/codeql-capability-info-findings.md"
+        ),
     )
 
     with open("pr_comment.txt", "w", encoding="utf-8") as fh:

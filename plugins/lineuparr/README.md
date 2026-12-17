@@ -53,6 +53,7 @@ Over 200 built-in channel aliases, plus your own in JSON. Every setting and acti
 | `FR_CanalPlus_TNT_lineup.json` | Canal+ (with TNT) | FR | ~275 |
 | `AU_Foxtel_lineup.json` | Foxtel Platinum Plus | AU | ~140 |
 | `CA_Telus-Optik_lineup.json` | Telus Optik | CA | ~130 |
+| `CH_Init7-TV7_lineup.json` | Init7 TV7, plus free Swiss HLS channels | CH | ~267 |
 | `NL_ODIDO_lineup.json` | ODIDO | NL | ~155 |
 | `NL_KPN_lineup.json` | KPN Interactive TV, television and radio | NL | ~290 |
 | `QA_beIN-MENA_lineup.json` | beIN MENA (Middle East and North Africa) | QA | ~168 |
@@ -72,7 +73,8 @@ The Verizon FiOS ZIP 11743 lineup is the one to look at if you are writing your 
 
 ## Requirements
 
-- Dispatcharr v0.20.0 or newer
+- Dispatcharr v0.34.0 or newer. The Plugin Hub does not offer this version to
+  Dispatcharr v0.33.0 or older.
 - At least one M3U source configured with streams
 - EPG sources configured, optional, for EPG matching
 
@@ -154,6 +156,29 @@ settings are sent. The figures are self-reported by installs and capped by the
 server, not verified. Untick the setting to stop sending; this install's figures
 are deleted from the server the next time an action or sync finishes after you
 untick.
+
+## Where Lineuparr keeps its files
+
+Lineuparr keeps its private files in its data folder. Dispatcharr creates that folder under `/data/plugins/_data/`, named for the plugin's key (`lineuparr` for a folder install). On the first start after an upgrade the plugin copies the files it used to keep under `/data` into that folder. The copy never deletes, renames or edits an old file, and a file already in the data folder is left as it is. The copy is recorded in `migrated.json` in the data folder.
+
+Inside the data folder:
+
+- `lineuparr_state.json`: the saved plugin state.
+- `lineuparr_progress.json`: the progress of the running or last action, read by Show Status.
+- `lineuparr_channel_counts.jsonl`: the Channels Created tally, one line per finished sync. It is append only. Its offsets file and lock are kept beside it in the same folder.
+- `usage/lineuparr/`: the usage reporter's install id and send record.
+
+Beside the data folder, in `/data/plugins/_data/`:
+
+- `lineuparr.operation.lock`: the lock that stops two operations running at once. Every worker has to see the same file, so it is never copied into the data folder. While the rollout lasts, the plugin also takes the previous version's lock at `/data/lineuparr_operation.lock` first, so an old worker and a new one cannot run an operation together. The plugin removes both locks when an operation ends.
+
+Outside the data folder:
+
+- `/data/plugins/_shared/newsflasharr/lineuparr/`: the emailed reports that Newsflasharr attaches. Newsflasharr reads them from there.
+- `/data/exports/`: the CSV exports. Seven plugins share this folder, and Lineuparr deletes only its own `lineuparr_*.csv` files from it.
+- `/data/lineuparr/report_count.json`: the count of reports built. Newsflasharr reads it at this fixed path, so it stays there.
+
+Delete data on uninstall removes the data folder, with the tally and the install id in it. It does not remove the shared reports folder, `/data/exports` or the lock beside the data folder. Once `migrated.json` shows no failed copy, the old `/data` files can be removed by hand, provided no old file has changed since the time recorded in `migrated.json`, because a process still running the previous version keeps writing them.
 
 ## License
 

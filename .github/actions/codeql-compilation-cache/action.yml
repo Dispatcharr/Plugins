@@ -1,0 +1,66 @@
+name: Prepare CodeQL compilation cache
+description: Restore trusted native query plans or compile locally without publishing.
+inputs:
+  codeql:
+    description: Already installed CodeQL executable
+    required: true
+  version:
+    description: Installed CLI version
+    required: true
+  trusted-pack:
+    description: Trusted source pack used for identity
+    required: true
+outputs:
+  key:
+    description: Exact trusted compilation identity
+    value: ${{ steps.identity.outputs.key }}
+  path:
+    description: Dedicated native compilation cache directory
+    value: ${{ steps.identity.outputs.path }}
+  exact-hit:
+    description: Whether a valid exact cache was restored
+    value: ${{ steps.prepare.outputs.exact-hit }}
+  publishable:
+    description: Whether the complete payload fits the publication limit
+    value: ${{ steps.prepare.outputs.publishable }}
+  size-bytes:
+    description: Publishable payload size
+    value: ${{ steps.prepare.outputs.size-bytes }}
+  analysis-options:
+    description: Extra CodeQL database run-queries options
+    value: ${{ steps.prepare.outputs.analysis-options }}
+runs:
+  using: composite
+  steps:
+    - name: Identify trusted compiled queries
+      id: identity
+      shell: bash
+      env:
+        CODEQL: ${{ inputs.codeql }}
+        CODEQL_VERSION: ${{ inputs.version }}
+        TRUSTED_PACK: ${{ inputs.trusted-pack }}
+      run: |
+        python -m pluginctl.codeql_cache identify \
+          --codeql "$CODEQL" --version "$CODEQL_VERSION" --trusted-pack "$TRUSTED_PACK"
+
+    - name: Restore native query plans
+      id: restore
+      uses: actions/cache/restore@v5
+      with:
+        key: ${{ steps.identity.outputs.key }}
+        path: ${{ steps.identity.outputs.path }}
+      continue-on-error: true
+
+    - name: Verify restored plans or build locally
+      id: prepare
+      shell: bash
+      env:
+        CODEQL: ${{ inputs.codeql }}
+        TRUSTED_PACK: ${{ inputs.trusted-pack }}
+        CACHE_KEY: ${{ steps.identity.outputs.key }}
+        MATCHED_KEY: ${{ steps.restore.outputs.cache-matched-key }}
+        RESTORE_OUTCOME: ${{ steps.restore.outcome }}
+      run: |
+        python -m pluginctl.codeql_cache prepare \
+          --codeql "$CODEQL" --trusted-pack "$TRUSTED_PACK" --key "$CACHE_KEY" \
+          --matched-key "$MATCHED_KEY" --restore-outcome "$RESTORE_OUTCOME"

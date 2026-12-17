@@ -1,9 +1,55 @@
 import json
 import os
+import pytest
 
 from pluginctl.validate import sarif
 
 FIX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fixtures")
+
+
+@pytest.mark.parametrize("manifest", [
+    {"manifest_version": 0}, {"manifest_version": 1}, {"manifest_version": 2},
+    {}, {"manifest_version": "invalid"}, None,
+])
+@pytest.mark.parametrize("suppressed", [False, True])
+def test_route_policy_always_blocks(tmp_path, monkeypatch, manifest, suppressed):
+    monkeypatch.setattr(sarif.feature_flags, "DJANGO_ROUTE_BLOCKING", True)
+    if manifest is not None:
+        _write_runtime_manifest(tmp_path, manifest)
+    monkeypatch.chdir(tmp_path)
+    rid = "plugin/unsupported-api/django-route-registration"
+    result = {
+        "ruleId": rid,
+        "locations": [{"physicalLocation": {
+            "artifactLocation": {"uri": "plugins/demo/plugin.py"},
+            "region": {"startLine": 1},
+        }}],
+        "message": {"text": "Unsupported route modification"},
+    }
+    if suppressed:
+        result["suppressions"] = [{"kind": "inSource"}]
+    objs = [{"runs": [{"tool": {"driver": {}}, "results": [result]}]}]
+    policy = {rid: "Attempted downgrade"}
+    counts = sarif.classify(objs, policy)
+    assert (counts.blocking, counts.low, counts.informational, counts.suppressed) == (1, 0, 0, 0)
+    assert sarif.compute_status(counts.blocking, False, True, False) == "failure"
+    assert rid in sarif.findings_table(objs, sarif.is_blocking, "org/repo", "sha", [], policy=policy)
+    assert rid not in sarif.findings_table(objs, sarif.is_low, "org/repo", "sha", [], policy=policy)
+    assert rid not in sarif.suppressed_findings_table(objs, "org/repo", "sha", [])
+
+
+@pytest.mark.parametrize("suppressed", [False, True])
+def test_route_policy_grace_period_is_informational(monkeypatch, suppressed):
+    monkeypatch.setattr(sarif.feature_flags, "DJANGO_ROUTE_BLOCKING", False)
+    rid = sarif.DJANGO_ROUTE_RULE
+    result = {"ruleId": rid, "message": {"text": "Route modification"}}
+    if suppressed:
+        result["suppressions"] = [{"kind": "inSource"}]
+    objs = [{"runs": [{"tool": {"driver": {}}, "results": [result]}]}]
+    counts = sarif.classify(objs)
+    assert (counts.blocking, counts.informational, counts.suppressed) == (0, 1, 0)
+    assert rid in sarif.findings_table(objs, lambda sev: True, "org/repo", "sha", [],
+                                       informational=True)
 
 
 def _load():
@@ -158,6 +204,57 @@ def test_capability_contract_requires_an_enforcing_manifest(tmp_path, monkeypatc
     assert sarif.contract_result_requires_review(result)
     monkeypatch.setattr(sarif.feature_flags, "CAPABILITY_CONTRACT_DETECTION", True)
     assert sarif.classify([{"runs": [{"results": [result]}]}]).capability_contract == 1
+
+
+def test_v1_capability_findings_are_visible_without_review(tmp_path, monkeypatch):
+    _write_runtime_manifest(tmp_path, {"manifest_version": 1, "capabilities": []})
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sarif.feature_flags, "CAPABILITY_CONTRACT_DETECTION", True)
+    result = {
+        "ruleId": "plugin/capability-contract/subprocess",
+        "message": {"text": "Declare subprocess."},
+        "locations": [{"physicalLocation": {"artifactLocation": {
+            "uri": "plugins/demo/plugin.py"}, "region": {"startLine": 1}}}],
+    }
+    objs = [{"runs": [{"results": [result, {**result, "suppressions": [{"kind": "inSource"}]}]}]}]
+    counts = sarif.classify(objs)
+    assert counts.capability_contract_info == 2
+    assert counts.capability_contract_detected == counts.capability_contract == counts.suppressed == 0
+    table = sarif.capability_contract_findings_table(objs, "org/repo", "abc", [], informational=True)
+    assert table.count("Declare subprocess.") == 2
+    assert "(suppressed)" in table
+    assert "Declare subprocess." not in sarif.capability_contract_findings_table(objs, "org/repo", "abc", [])
+
+    (tmp_path / "plugins/demo/plugin.json").write_text(json.dumps({
+        "manifest_version": 1, "capabilities": ["subprocess"],
+    }), encoding="utf-8")
+    assert sarif.classify(objs).capability_contract_info == 0
+
+
+def test_v1_async_action_capability_is_inferred(tmp_path, monkeypatch):
+    _write_runtime_manifest(tmp_path, {"manifest_version": 1, "actions": [{"async": True}]})
+    monkeypatch.chdir(tmp_path)
+    result = {"ruleId": "plugin/capability-contract/background-tasks", "locations": [
+        {"physicalLocation": {"artifactLocation": {"uri": "plugins/demo/plugin.py"}}}
+    ]}
+    assert not sarif.contract_result_is_finding(result)
+
+
+def test_proxy_internals_disclosure_respects_manifest_version_and_declaration(tmp_path, monkeypatch):
+    _write_runtime_manifest(tmp_path, {"manifest_version": 1})
+    monkeypatch.chdir(tmp_path)
+    result = {"ruleId": "plugin/capability-contract/proxy-internals", "locations": [
+        {"physicalLocation": {"artifactLocation": {"uri": "plugins/demo/plugin.py"}}}
+    ]}
+    assert sarif.contract_result_is_finding(result)
+    assert not sarif.contract_result_requires_review(result)
+    manifest = tmp_path / "plugins/demo/plugin.json"
+    manifest.write_text(json.dumps({"manifest_version": 2}), encoding="utf-8")
+    assert sarif.contract_result_requires_review(result)
+    manifest.write_text(json.dumps({
+        "manifest_version": 2, "capabilities": ["proxy_internals"],
+    }), encoding="utf-8")
+    assert not sarif.contract_result_is_finding(result)
 
 
 def test_sandbox_bypass_requires_an_enforcing_manifest(tmp_path, monkeypatch):
@@ -390,3 +487,118 @@ def test_compute_status():
     assert sarif.compute_status(0, False, False, False) == "skipped"
     assert sarif.compute_status(0, False, True, True) == "skipped"
     assert sarif.compute_status(0, False, True, False) == "success"
+
+
+@pytest.mark.parametrize("content", [
+    "{}", "null", '[{"rule_id":"py/test"}]',
+    '[{"rule_id":"py/*","reason":"broad"}]',
+    '[{"rule_id":"py/test","reason":""}]',
+    '[{"rule_id":"py/test","rule_id":"py/other","reason":"duplicate key"}]',
+    '[{"rule_id":"py/test","reason":"a"},{"rule_id":"py/test","reason":"b"}]',
+    "not json",
+])
+def test_informational_policy_rejects_invalid_entries(tmp_path, content):
+    path = tmp_path / "policy.json"
+    path.write_text(content)
+    with pytest.raises(ValueError):
+        sarif.load_informational_rules(str(path))
+
+
+def test_informational_policy_is_mandatory_and_exact(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        sarif.load_informational_rules(str(tmp_path / "missing.json"))
+    path = tmp_path / "policy.json"
+    path.write_text('[{"rule_id":"py/overly-permissive-file","reason":"Registry policy"}]')
+    policy = sarif.load_informational_rules(str(path))
+    assert sarif.is_informational({"ruleId": "py/overly-permissive-file"}, policy)
+    assert not sarif.is_informational({"ruleId": "py/overly-permissive-file-extra"}, policy)
+    assert not sarif.is_informational({"ruleId": "PY/overly-permissive-file"}, policy)
+
+
+def test_repository_policy_downgrades_overly_permissive_file():
+    from pathlib import Path
+    policy_path = Path(__file__).resolve().parents[2] / "codeql/informational-rules.json"
+    policy = sarif.load_informational_rules(str(policy_path))
+    assert sarif.is_informational({"ruleId": "py/overly-permissive-file"}, policy)
+
+
+@pytest.mark.parametrize("severity", [9.8, 6.5, 2.0])
+def test_policy_changes_counts_and_tables_consistently(severity):
+    rule = "py/overly-permissive-file"
+    objs = [{"runs": [{"tool": {"driver": {"rules": [
+        {"id": rule, "properties": {"security-severity": severity}},
+        {"id": "py/unlisted", "properties": {"security-severity": 9.0}},
+    ]}}, "results": [
+        {"ruleId": rule, "message": {"text": "File permissions"}},
+        {"ruleId": "py/unlisted"},
+        {"ruleId": rule, "suppressions": [{"kind": "inSource"}]},
+    ]}]}]
+    policy = {rule: "Accepted for registry"}
+    counts = sarif.classify(objs, policy)
+    assert counts.informational == counts.blocking == counts.suppressed == 1
+    assert counts.medium == counts.low == counts.warnings == 0
+    blocking = sarif.findings_table(objs, sarif.is_blocking, "org/repo", "sha", [], policy=policy)
+    info = sarif.findings_table(objs, lambda sev: True, "org/repo", "sha", [],
+                                policy=policy, informational=True)
+    assert rule not in blocking and "py/unlisted" in blocking
+    assert rule in info and "Accepted for registry" in info and "py/unlisted" not in info
+    assert sarif.suppressed_findings_table(objs, "", "", []).count(f"`{rule}`") == 1
+
+
+def test_policy_custom_detection_is_retained_without_review(tmp_path, monkeypatch):
+    _write_runtime_manifest(tmp_path, {"manifest_version": 2, "capabilities": []})
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sarif.feature_flags, "SANDBOX_BYPASS_DETECTION", True)
+    monkeypatch.setattr(sarif.feature_flags, "CAPABILITY_CONTRACT_DETECTION", True)
+    objs = _load()
+    rules = {result["ruleId"]: "Informational" for result in objs[0]["runs"][0]["results"]
+             if result["ruleId"].startswith("plugin/")}
+    counts = sarif.classify(objs, rules)
+    assert counts.sandbox_bypass_detected == 2
+    assert counts.sandbox_bypass_review == 1  # inline suppression still requires review
+    assert counts.sandbox_bypass == 0
+    assert counts.informational >= 1
+    assert "ctypes-usage" not in sarif.sandbox_findings_table(objs, "", "", [], rules)
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_policy_capability_findings_are_not_reviewed_or_double_reported(tmp_path, monkeypatch, version):
+    _write_runtime_manifest(tmp_path, {"manifest_version": version, "capabilities": []})
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sarif.feature_flags, "CAPABILITY_CONTRACT_DETECTION", True)
+    rule = "plugin/capability-contract/subprocess"
+    result = {"ruleId": rule, "locations": [{"physicalLocation": {
+        "artifactLocation": {"uri": "plugins/demo/plugin.py"}, "region": {"startLine": 1}}}]}
+    objs = [{"runs": [{"results": [result]}]}]
+    policy = {rule: "Registry exception"}
+    counts = sarif.classify(objs, policy)
+    assert counts.informational == counts.capability_contract_detected == 1
+    assert counts.capability_contract_review == counts.capability_contract == counts.capability_contract_info == 0
+    assert rule not in sarif.capability_contract_findings_table(objs, "", "", [], policy=policy)
+    assert rule not in sarif.capability_contract_findings_table(
+        objs, "", "", [], policy=policy, informational=True)
+    assert rule in sarif.findings_table(
+        objs, lambda sev: True, "", "", [], policy=policy, informational=True)
+
+
+def test_policy_results_join_existing_low_output_and_artifact(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    policy = tmp_path / "policy.json"
+    policy.write_text('[{"rule_id":"py/sql-injection","reason":"Accepted example"}]')
+    outputs = {}
+    from pluginctl.core import actions
+    monkeypatch.setattr(actions, "set_output", lambda key, value: outputs.update({key: value}))
+    results = tmp_path / "sarif-results"
+    results.mkdir()
+    (results / "python.sarif").write_text(json.dumps(_load()[0]))
+    sarif.run(str(results), "org/repo", "sha", [], "success", True, "python", "", "",
+              policy_path=str(policy), init_outcome="success")
+    counts = sarif.classify(_load(), {"py/sql-injection": "Accepted example"})
+    assert outputs["codeql_lows"] == str(counts.low + counts.informational)
+    assert outputs["codeql_errors"] == "0"
+    assert outputs["codeql_status"] == "success"
+    assert "codeql_informational" not in outputs
+    low = (tmp_path / "codeql-low-findings.md").read_text()
+    assert "py/sql-injection" in low and "Accepted example" in low
+    assert low.count("| Rule |") == 1
+    assert not (tmp_path / "codeql-informational-findings.md").exists()

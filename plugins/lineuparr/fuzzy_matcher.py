@@ -56,6 +56,40 @@ def has_upgrade_quality(name: str) -> bool:
     return bool(_UPGRADE_QUALITY_RE.search(name))
 
 
+# US broadcast network labels. Many stations carry a second network on a
+# subchannel under the same call letters (WEVV is CBS on its main channel and
+# FOX on DT2), so a callsign match alone can put another network's stream on a
+# channel. A label may be followed directly by a channel number ("FOX2",
+# "ABC7"); a letter after the label ends the match, so CNBC names no network.
+# MY, MYTV and MYNETWORK are one network.
+_NETWORK_LABEL_RE = re.compile(
+    r'\b(ABC|NBC|CBS|FOX|CW|PBS|MYTV|MYNETWORK|MY)(?=\d|\b)', re.IGNORECASE)
+
+
+def networks_named(name):
+    """The set of US broadcast networks a channel or stream name names."""
+    found = set()
+    for m in _NETWORK_LABEL_RE.finditer(name or ""):
+        label = m.group(1).upper()
+        found.add("MY" if label.startswith("MY") else label)
+    return found
+
+
+def network_conflicts(channel_name, stream_name):
+    """True when the stream names another network and not the channel's own.
+
+    The channel must name exactly one network; with none or several the answer
+    is False, because there is nothing to compare. A stream that names no
+    network, or that names the channel's network among others, does not
+    conflict.
+    """
+    channel_nets = networks_named(channel_name)
+    if len(channel_nets) != 1:
+        return False
+    stream_nets = networks_named(stream_name)
+    return bool(stream_nets) and not (channel_nets & stream_nets)
+
+
 # Country tokens for the delimited provider-prefix patterns below; curated so a
 # bare delimited word ("(SPORTS)") isn't misread as a country. Keep in sync with
 # detect_stream_country().
@@ -132,6 +166,31 @@ _PLUTO_COUNTRY_MAP = {
     # "LATIN"/"EUROPE" etc. intentionally omitted - ambiguous region.
 }
 
+# Full English country names, as public iptv-org playlists write them in
+# parentheses anywhere in a stream name ("TNT (Russia) HD (1080p)", issue #38).
+# Only names whose code is in _KNOWN_COUNTRY_CODES, and only the WHOLE bracket
+# content counts, so "(New York)", "(East)" or "(Qatar Edition)" stay untagged.
+# "KOREA" alone is left out (North or South), and Georgia is not a lineup code,
+# so "(Georgia)", usually the US state, stays untagged too.
+_COUNTRY_NAME_TO_CODE = {
+    "UNITED STATES": "US", "USA": "US", "UNITED KINGDOM": "UK", "GREAT BRITAIN": "UK",
+    "CANADA": "CA", "AUSTRALIA": "AU", "GERMANY": "DE", "FRANCE": "FR", "ITALY": "IT",
+    "SPAIN": "ES", "NETHERLANDS": "NL", "BRAZIL": "BR", "MEXICO": "MX", "INDIA": "IN",
+    "IRELAND": "IE", "SWEDEN": "SE", "NORWAY": "NO", "DENMARK": "DK", "PORTUGAL": "PT",
+    "POLAND": "PL", "AUSTRIA": "AT", "SWITZERLAND": "CH", "BELGIUM": "BE",
+    "FINLAND": "FI", "TURKEY": "TR", "TURKIYE": "TR", "GREECE": "GR", "IRAN": "IR",
+    "ALBANIA": "AL", "BULGARIA": "BG", "ROMANIA": "RO", "RUSSIA": "RU",
+    "AZERBAIJAN": "AZ", "CROATIA": "HR", "THAILAND": "TH", "SERBIA": "RS",
+    "NORTH MACEDONIA": "MK", "MACEDONIA": "MK", "ISRAEL": "IL", "COLOMBIA": "CO",
+    "COSTA RICA": "CR", "CYPRUS": "CY", "JAPAN": "JP", "SOUTH KOREA": "KR",
+    "CZECH REPUBLIC": "CZ", "CZECHIA": "CZ", "HUNGARY": "HU", "NEW ZEALAND": "NZ",
+    "PHILIPPINES": "PH", "VIETNAM": "VN", "VIET NAM": "VN", "PAKISTAN": "PK",
+    "SLOVENIA": "SI", "ETHIOPIA": "ET", "QATAR": "QA",
+}
+
+# One parenthesized run of letters, spaces, dots, apostrophes and hyphens.
+_PAREN_WORDS_RE = re.compile(r"\(\s*([A-Za-z][A-Za-z .'-]*?)\s*\)")
+
 # Cross-border country matching is STRICT by default: a lineup accepts only
 # streams tagged with its own country (plus untagged streams, which can't be
 # proven wrong). Blanket compatibility was removed - it wrongly merged
@@ -177,17 +236,29 @@ def _normalize_country_token(tok):
     return mapped if mapped in _KNOWN_COUNTRY_CODES else None
 
 
+# "AT&T: ESPN", "AT&T | ESPN", "AT&T - ESPN": the provider, then the channel
+# (issue #41). A separator is required, and a hyphen needs a space on at least
+# one side, so "AT&T SportsNet Pittsburgh" keeps its name.
+_ATT_PREFIX_RE = re.compile(
+    r'^\s*AT\s?&\s?T(?:\s*[:|┃│]\s*|\s+-\s*|-\s+)(?=\S)', re.IGNORECASE)
+
+
 def detect_stream_country(name):
     """Detect ISO-2 country code from a stream name's leading prefix marker.
 
     Recognizes: `(US) ...`, `(USA) ...`, `US: ...`, `MEX: ...`, `(PLUTO UK) ...`
-    (case-insensitive).
+    (case-insensitive). `AT&T: ...` is US, because AT&T sells television only
+    there, unless a country marker follows it.
     Returns None when no recognized marker is present (so callers can accept
     unlabeled streams). Also returns None for look-alike prefixes like `NBC`
     or `FOX` that match the shape but aren't in the country whitelist.
     """
     if not name:
         return None
+
+    m = _ATT_PREFIX_RE.match(name)
+    if m:
+        return detect_stream_country(name[m.end():]) or "US"
 
     # Pluto path uses its own full-country-name map rather than _normalize_country_token
     # (which reads _ISO3_TO_ISO2). The whitelist intersection is still enforced here.
@@ -233,6 +304,14 @@ def detect_stream_country(name):
     m = re.match(r'^\s*USA\s+(?!NETWORK\b)', name, re.IGNORECASE)
     if m:
         return "US"
+
+    # Last: a full country name in parentheses anywhere in the name, the
+    # iptv-org form ("Cinemax (Czech Republic)", issue #38). Checked after every
+    # prefix form, so a leading tag still decides.
+    for m in _PAREN_WORDS_RE.finditer(name):
+        code = _COUNTRY_NAME_TO_CODE.get(re.sub(r'\s+', ' ', m.group(1)).upper())
+        if code in _KNOWN_COUNTRY_CODES:
+            return code
 
     return None
 
@@ -335,6 +414,30 @@ def country_codes_in_text(text):
     return codes
 
 
+# A leading country tag followed by a bar, or by a hyphen with a space on at
+# least one side ("CH| SRF 1", "CH - SRF 1"). The core strips these forms only for its
+# own 13 country tokens, while detect_stream_country() reads them for every
+# known code, so a Swiss or Turkish stream was accepted as right-country and
+# then matched nothing. A hyphen without spaces stays, because it can be part of
+# a name ("hr-fernsehen").
+_LEADING_COUNTRY_TAG_RE = re.compile(r'^\s*([A-Za-z]{2,3})(?:\s*\|\s*|\s+-\s*|-\s+)(?=\S)')
+
+# "n-tv", "K-TV": the core removes a trailing TV, which leaves one letter.
+_ONE_LETTER_TV_RE = re.compile(r'\b([A-Za-z])[\s\-]+TV\b', re.IGNORECASE)
+
+# "ONE": the core turns a number word into a digit, which leaves one character.
+_DIGIT_TO_WORD = {
+    "1": "one", "2": "two", "3": "three", "4": "four", "5": "five",
+    "6": "six", "7": "seven", "8": "eight", "9": "nine",
+}
+
+# A bare trailing USA, with or without quality tags after it ("TBS USA",
+# "FX USA HD"), issue #39.
+_TRAILING_USA_RE = re.compile(
+    r'^(?P<base>.*\S)\s+USA(?P<tail>(?:\s*[\[(]?\b(?:4K|8K|UHD|FHD|HD|HDR|HEVC|SD|FD|\d{3,4}[pi])\b[\])]?)*)\s*$',
+    re.IGNORECASE)
+
+
 # Names between yields in precompute_normalizations. Dispatcharr runs plugins
 # under gevent with early monkey-patching, where time.sleep(0) is gevent.sleep(0)
 # and hands the worker back; on this installation 23,240 EPG names held it for 1.5 s with no yield
@@ -364,6 +467,46 @@ class FuzzyMatcher(FuzzyMatcherCore):
         # re-tested against every stream for every lineup channel, so compiling
         # once per callsign matters.
         self._alias_callsign_patterns = {}
+        # Stream name -> its "US: ..." form, or None (see _usa_tagged_form).
+        self._usa_form_cache = {}
+
+    def normalize_name(self, name, *args, **kwargs):
+        """The core normalization, plus the AT&T prefix, the country tags and the
+        one-character names it does not cover. A result of two or more characters
+        differs from the core only where a leading tag was removed."""
+        name = _ATT_PREFIX_RE.sub('', name)
+        m = _LEADING_COUNTRY_TAG_RE.match(name)
+        if m and _normalize_country_token(m.group(1)):
+            name = name[m.end():]
+        norm = super().normalize_name(name, *args, **kwargs)
+        if len(norm) != 1:
+            return norm
+        # One character never matches anything, so keep what the core removed.
+        word = _DIGIT_TO_WORD.get(norm)
+        if word:
+            # "One TV" keeps its TV, so it stays apart from a channel named "ONE".
+            m = re.search(r'\b' + word + r'\b([\s\-]+TV\b)?', name, re.IGNORECASE)
+            return (word + (" tv" if m.group(1) else "")) if m else norm
+        joined = _ONE_LETTER_TV_RE.sub(r'\1TV', name)
+        return super().normalize_name(joined, *args, **kwargs) if joined != name else norm
+
+    def _usa_tagged_form(self, name):
+        """"TBS USA HD" -> "US: TBS HD", or None when the name has no bare
+        trailing USA that can be read as a country tag.
+
+        Nothing is read when the name already carries a country tag, or when
+        fewer than two letters would be left ("5 USA", "USA").
+        """
+        if name in self._usa_form_cache:
+            return self._usa_form_cache[name]
+        form = None
+        m = _TRAILING_USA_RE.match(name or "")
+        if m and detect_stream_country(name) is None:
+            base = m.group('base')
+            if len(re.findall(r'[^\W\d_]', self.normalize_name(base))) >= 2:
+                form = "US: " + base + m.group('tail')
+        self._usa_form_cache[name] = form
+        return form
 
     def precompute_normalizations(self, names, user_ignored_tags=None):
         """
@@ -375,10 +518,17 @@ class FuzzyMatcher(FuzzyMatcherCore):
         self._norm_nospace_cache.clear()
         self._processed_cache.clear()
         self._callsign_cache.clear()
+        self._usa_form_cache.clear()
 
+        names = list(names)
         for index, name in enumerate(names):
             if index and index % PRECOMPUTE_YIELD_EVERY == 0:
                 time.sleep(0)
+            # Appended here, not built before the loop, so the yield above also
+            # covers this work. A "US: ..." form has no form of its own.
+            form = self._usa_tagged_form(name)
+            if form:
+                names.append(form)
             if self._is_group_header(name):
                 continue
             norm = self.normalize_name(name, user_ignored_tags)
@@ -528,7 +678,8 @@ class FuzzyMatcher(FuzzyMatcherCore):
         # Stage 0b: alias-anchored callsign rescue.
         matches.extend(
             self._alias_callsign_matches(aliases, candidate_names,
-                                         already_matched={m[0] for m in matches})
+                                         already_matched={m[0] for m in matches},
+                                         channel_name=lineup_name)
         )
 
         # Sort by score descending
@@ -592,7 +743,7 @@ class FuzzyMatcher(FuzzyMatcherCore):
             self._alias_callsign_patterns[callsign] = pattern
         return pattern
 
-    def _alias_callsign_matches(self, aliases, candidate_names, already_matched):
+    def _alias_callsign_matches(self, aliases, candidate_names, already_matched, channel_name=None):
         """Match streams that carry a callsign this channel's aliases declare.
 
         The core callsign anchor in match_all_streams only fires when the LINEUP
@@ -604,6 +755,11 @@ class FuzzyMatcher(FuzzyMatcherCore):
         exact alias match, and returned with its own match type so a report can
         tell the two apart. These matches stay subject to the country and region
         filters in match_all_streams.
+
+        When channel_name names one network (CBS in "CBS - IN Evansville (WEVV)"),
+        a candidate that names a different network is not rescued: WEVV's FOX
+        subchannel ("US FOX 44 (WEVV DT2)") carries the same callsign. A channel
+        that names no network, or several, is not checked.
         """
         callsigns = {cs for cs in (self._alias_callsign(a) for a in aliases) if cs}
         if not callsigns:
@@ -615,6 +771,8 @@ class FuzzyMatcher(FuzzyMatcherCore):
                 continue
             for callsign in callsigns:
                 if self._alias_callsign_pattern(callsign).search(candidate):
+                    if channel_name is not None and network_conflicts(channel_name, candidate):
+                        break
                     rescued.append((candidate, 95, "alias-callsign"))
                     break
         return rescued
@@ -719,6 +877,42 @@ class FuzzyMatcher(FuzzyMatcherCore):
     def match_all_streams(self, lineup_name, candidate_names, alias_map, channel_number=None,
                           user_ignored_tags=None, lineup_country=None, quality_aware=False,
                           candidate_countries=None):
+        """Match one lineup channel; see _match_all_streams for the arguments.
+
+        A stream with a bare trailing USA ("TBS USA") is matched as "US: TBS",
+        so the prefix stripping and the country filter both apply to it. As with
+        a leading tag, the name then outranks the provider group's country. It
+        keeps its own form when that is exactly the channel's name or one of its
+        aliases ("Faith TV USA"), and when there is no lineup country: the guide
+        pass that ignores country must not gain United States guides this way.
+        """
+        tagged = {}
+        if lineup_country:
+            tagged = {c: form for c in candidate_names or []
+                      if (form := self._usa_tagged_form(c))}
+        if tagged:
+            own = {self._get_cached_norm(n, user_ignored_tags)[1]
+                   for n in [lineup_name, *(alias_map or {}).get(lineup_name, [])]}
+            tagged = {c: form for c, form in tagged.items()
+                      if self._get_cached_norm(c, user_ignored_tags)[1] not in own}
+        if not tagged:
+            return self._match_all_streams(
+                lineup_name, candidate_names, alias_map, channel_number, user_ignored_tags,
+                lineup_country, quality_aware, candidate_countries)
+
+        # A form can equal another stream's real name, so one form maps back to
+        # every stream it stands for.
+        originals = {}
+        for c in dict.fromkeys(candidate_names):
+            originals.setdefault(tagged.get(c, c), []).append(c)
+        results = self._match_all_streams(
+            lineup_name, list(originals), alias_map, channel_number, user_ignored_tags,
+            lineup_country, quality_aware, candidate_countries)
+        return [(c, score, mtype) for form, score, mtype in results for c in originals[form]]
+
+    def _match_all_streams(self, lineup_name, candidate_names, alias_map, channel_number=None,
+                           user_ignored_tags=None, lineup_country=None, quality_aware=False,
+                           candidate_countries=None):
         """
         Full matching pipeline for Lineuparr: alias → exact → substring → fuzzy, with number boost.
         Returns ALL matching streams sorted by score.

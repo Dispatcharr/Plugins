@@ -9,7 +9,10 @@ did in Bash, so callers keep the same permissive behavior.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
+import time
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Optional
 
 
@@ -90,6 +93,42 @@ def label_create(name: str, color: str, description: str, repo: str) -> int:
                  "--description", description, "--force", "--repo", repo]).returncode
 
 
+def repository_labels(repo: str) -> Optional[list[dict]]:
+    """Read the complete label catalog, never confusing an error with no labels."""
+    proc = _run(["api", f"repos/{repo}/labels?per_page=100", "--paginate", "--slurp"])
+    if proc.returncode != 0:
+        return None
+    try:
+        pages = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(pages, list) or not pages or not all(isinstance(page, list) for page in pages):
+        return None
+    labels = []
+    seen = set()
+    for page in pages:
+        for label in page:
+            if (not isinstance(label, dict)
+                    or not {"name", "color", "description"} <= label.keys()
+                    or not isinstance(label["name"], str) or not label["name"]
+                    or not isinstance(label["color"], str)
+                    or not re.fullmatch(r"[0-9a-fA-F]{6}", label["color"])
+                    or not (label["description"] is None or isinstance(label["description"], str))):
+                return None
+            key = label["name"].casefold()
+            if key in seen:
+                return None
+            seen.add(key)
+            labels.append(label)
+    return labels
+
+
+def label_edit(name: str, new_name: str, color: str, description: str, repo: str) -> int:
+    """Update only a managed label whose name, color, or description differs."""
+    return _run(["label", "edit", name, "--name", new_name, "--color", color,
+                 "--description", description, "--repo", repo]).returncode
+
+
 def pr_view_json(pr_number: str, fields: str, jq: Optional[str] = None,
                  repo: Optional[str] = None) -> Optional[str]:
     args = ["pr", "view", str(pr_number), "--json", fields]
@@ -134,6 +173,75 @@ def release_list(repo: str, limit: int = 500) -> list[dict[str, object]]:
         {"tag": entry["tagName"], "prerelease": bool(entry.get("isPrerelease"))}
         for entry in data if isinstance(entry, dict) and entry.get("tagName")
     ]
+
+
+def _release_pages(endpoint: str) -> list[dict]:
+    proc = _run(["api", endpoint, "--paginate", "--slurp"])
+    if proc.returncode != 0:
+        raise ValueError(f"Could not collect releases from {endpoint}")
+    data = json.loads(proc.stdout)
+    if not isinstance(data, list) or not data or not all(isinstance(page, list) for page in data):
+        raise ValueError("Invalid paginated download response")
+    entries = [entry for page in data for entry in page]
+    if not all(isinstance(entry, dict) for entry in entries):
+        raise ValueError("Invalid download response entry")
+    return entries
+
+
+def _release_inventory(repo: str) -> list[dict]:
+    releases = _release_pages(f"repos/{repo}/releases?per_page=100")
+    seen_releases: set[int] = set()
+    seen_tags: set[str] = set()
+    for release in releases:
+        release_id = release.get("id")
+        if type(release_id) is not int or release_id <= 0 or release_id in seen_releases:
+            raise ValueError("Invalid or duplicate release ID")
+        seen_releases.add(release_id)
+        if (not isinstance(release.get("tag_name"), str) or not release["tag_name"]
+                or release["tag_name"] in seen_tags):
+            raise ValueError("Missing release tag")
+        seen_tags.add(release["tag_name"])
+    return releases
+
+
+def release_inventory(repo: str) -> list[dict]:
+    """Return a complete, validated inventory without fetching assets."""
+    releases = _release_inventory(repo)
+    if any(type(release.get("prerelease")) is not bool for release in releases):
+        raise ValueError("Invalid release prerelease flag")
+    return [{"tag": release["tag_name"], "prerelease": release["prerelease"]}
+            for release in releases]
+
+
+def release_download_observations(repo: str) -> list[dict]:
+    """Fetch complete accounting data, raising instead of treating failures as zero."""
+    from . import actions
+
+    started = time.monotonic()
+    releases = _release_inventory(repo)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(_release_pages,
+                   f"repos/{repo}/releases/{release['id']}/assets?per_page=100")
+                   for release in releases]
+        try:
+            assets_by_release = [future.result() for future in futures]
+        except BaseException:
+            for future in futures:
+                future.cancel()
+            raise
+    seen_assets: set[int] = set()
+    for release, assets in zip(releases, assets_by_release):
+        # The embedded assets array has no pagination contract. Enumerate it explicitly.
+        release["assets"] = assets
+        for asset in release["assets"]:
+            asset_id, count = asset.get("id"), asset.get("download_count")
+            if (type(asset_id) is not int or asset_id <= 0 or asset_id in seen_assets
+                    or type(count) is not int or count < 0):
+                raise ValueError("Invalid or duplicate download asset")
+            seen_assets.add(asset_id)
+    actions.log(f"Download collection: 1 release enumeration, {len(releases)} asset enumerations "
+                f"in {time.monotonic() - started:.2f}s (each may include multiple pages)")
+    return releases
 
 
 def release_download_counts(repo: str) -> dict[str, int]:
@@ -225,6 +333,21 @@ def pr_files(pr_number: str, repo: str) -> Optional[list[str]]:
 def pr_merge_squash(pr: str, repo: str, delete_branch: bool = False) -> int:
     return _run(["pr", "merge", str(pr), "--repo", repo, "--squash",
                  f"--delete-branch={str(delete_branch).lower()}"]).returncode
+
+
+def issue_comments(repo: str, number: str) -> Optional[list[dict]]:
+    proc = _run(["api", "--paginate", "--slurp", f"repos/{repo}/issues/{number}/comments?per_page=100"])
+    if proc.returncode != 0:
+        return None
+    pages = loads(proc.stdout)
+    if not isinstance(pages, list) or not all(isinstance(page, list) for page in pages):
+        return None
+    return [comment for page in pages for comment in page if isinstance(comment, dict)]
+
+
+def update_issue_comment(repo: str, comment_id: str, body: str) -> bool:
+    return _run(["api", "--method", "PATCH", f"repos/{repo}/issues/comments/{comment_id}",
+                 "-f", f"body={body}"]).returncode == 0
 
 
 def issue_comment(issue: str, repo: str, body: str) -> int:
