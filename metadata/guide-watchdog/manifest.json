@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:56:01Z",
+  "generated_at": "2026-12-17T05:20:41Z",
   "manifest": {
     "slug": "guide-watchdog",
     "name": "Guide Watchdog",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-13T12:57:08Z",
-    "download_count": 88,
+    "download_count": 91,
     "download_stats": {
-      "7d": 43,
-      "30d": 52,
-      "90d": 52,
-      "1y": 52
+      "7d": 44,
+      "30d": 55,
+      "90d": 55,
+      "1y": 55
     },
     "latest": {
       "version": "1.3.0",
@@ -34,7 +34,7 @@
       "latest_url": "guide-watchdog-1.3.0/guide-watchdog-1.3.0.zip",
       "url": "guide-watchdog-1.3.0/guide-watchdog-1.3.0.zip",
       "size": 236,
-      "download_count": 37
+      "download_count": 39
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-guide-watchdog/releases/download/v1.3.0/guide_watchdog-1.3.0.zip",
         "url": "guide-watchdog-1.3.0/guide-watchdog-1.3.0.zip",
         "size": 236,
-        "download_count": 37
+        "download_count": 39
       },
       {
         "version": "1.2.2",
@@ -65,9 +65,9 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-guide-watchdog/releases/download/v1.2.2/guide_watchdog-1.2.2.zip",
         "url": "guide-watchdog-1.2.2/guide-watchdog-1.2.2.zip",
         "size": 231,
-        "download_count": 51
+        "download_count": 52
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayL65gAKCRB+wDprTCI0\nzimSAP912pvBVsQ2RdoI1uVVfsZ/zzi3Z0HiqgszjbpxW5xg4AD+LvpisMVvBN6Q\nJabJhb5PX06coNkT6F0RoO0QjzaVswM=\n=TW37\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayNxLwAKCRB+wDprTCI0\nzsPWAP95iVaeBmnqe3k9EOFbSObDqCHfjIdqXkt6jyNiCSfP3AEAqNtCXeYD/lA0\nnMMRTezlzd7AkNKcizjnU3EshQ441AE=\n=0fNS\n-----END PGP SIGNATURE-----"
 }

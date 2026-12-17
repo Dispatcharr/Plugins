@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:56:01Z",
+  "generated_at": "2026-12-17T05:20:41Z",
   "manifest": {
     "slug": "pirate-weatharr-station",
     "name": "PWS - Pirate Weatharr Station",
@@ -14,7 +14,7 @@
     "last_updated": "2026-10-06T08:09:42Z",
     "download_count": 1373,
     "download_stats": {
-      "7d": 30,
+      "7d": 29,
       "30d": 51,
       "90d": 51,
       "1y": 51
@@ -109,5 +109,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayL66AAKCRB+wDprTCI0\nztnHAQCyDUHzqNzJYRmedYYYMvzMoXsPEHMupnsOUjwv3HrG/QEA6avjhKv0fom4\nz+XdJrrU0CeTvJQ46QhsdQu037v/dAs=\n=F+vG\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayNxMgAKCRB+wDprTCI0\nzv/DAP4uLv2n/+HEbfPsq5jgfBGPGDXcV9NY50bHvQ0yIhdwVgEAloYjWKMpbzNQ\nkIBpU5+iO3Z7CHUAwDG78J4fz6bxRAo=\n=IWgc\n-----END PGP SIGNATURE-----"
 }

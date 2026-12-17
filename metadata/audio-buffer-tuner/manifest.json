@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:21:01Z",
+  "generated_at": "2026-12-17T05:20:41Z",
   "manifest": {
     "slug": "audio-buffer-tuner",
     "name": "Audio Buffer Tuner",
@@ -16,12 +16,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-17T17:06:36Z",
-    "download_count": 249,
+    "download_count": 250,
     "download_stats": {
-      "7d": 19,
-      "30d": 26,
-      "90d": 26,
-      "1y": 26
+      "7d": 17,
+      "30d": 27,
+      "90d": 27,
+      "1y": 27
     },
     "latest": {
       "version": "0.4.2",
@@ -38,7 +38,7 @@
       "latest_url": "audio-buffer-tuner-0.4.2/audio-buffer-tuner-0.4.2.zip",
       "url": "audio-buffer-tuner-0.4.2/audio-buffer-tuner-0.4.2.zip",
       "size": 98,
-      "download_count": 85
+      "download_count": 86
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/CtznSniiips/audio-buffer-tuner/releases/download/v0.4.2/audio-buffer-tuner.zip",
         "url": "audio-buffer-tuner-0.4.2/audio-buffer-tuner-0.4.2.zip",
         "size": 98,
-        "download_count": 85
+        "download_count": 86
       },
       {
         "version": "0.4.1",
@@ -103,5 +103,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayHnfgAKCRB+wDprTCI0\nzqYzAQCZGuhQ+mX+BJWVOguUOl6SjWkZ78KSfQkAqa7R+FpFTwD/XnaVLcPY+ZHQ\n2Gbdon8gBby9+ic7/6ddtFrPwPc/lg8=\n=9i8z\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayNxLAAKCRB+wDprTCI0\nzoXJAP4nt2dmuSO3dhbWNdrZqHIO4PUHsIp3/0zW55v6RbgUPQD/ZC0zvDHiHyXx\n4HK8+hXsK0J2UP1Oi+rzOZ/5Bh43Uw4=\n=fBmS\n-----END PGP SIGNATURE-----"
 }

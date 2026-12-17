@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:56:01Z",
+  "generated_at": "2026-12-17T05:20:41Z",
   "manifest": {
     "slug": "stream-usage",
     "name": "Stream Usage",
@@ -14,7 +14,7 @@
     "last_updated": "2026-12-14T13:16:54Z",
     "download_count": 90,
     "download_stats": {
-      "7d": 30,
+      "7d": 28,
       "30d": 37,
       "90d": 37,
       "1y": 37
@@ -69,5 +69,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayL66QAKCRB+wDprTCI0\nzgtiAQCIRpmmvDifHY9GIM5tTRZCZtA5+787cnYR6Hbf3Q7xxwD/adhZM0jdu18g\nggPVy+eoFQsUK33rvcaE2fw5IK/TcQ8=\n=QOpr\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayNxMwAKCRB+wDprTCI0\nzjs7AP9QQw+jkBL0X7TBtYI7/Z8YusAtWFIQg3Sgjbm9I8CDMgEAnWddWNEgL0sv\n6pVPf3wfwFBiyubwboS3hNmzAQgZTQc=\n=a/YR\n-----END PGP SIGNATURE-----"
 }

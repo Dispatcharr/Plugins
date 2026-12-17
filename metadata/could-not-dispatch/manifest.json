@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:56:01Z",
+  "generated_at": "2026-12-17T05:20:41Z",
   "manifest": {
     "slug": "could-not-dispatch",
     "name": "Could Not Dispatch",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-17T19:41:30Z",
-    "download_count": 2521,
+    "download_count": 2525,
     "download_stats": {
-      "7d": 81,
-      "30d": 157,
-      "90d": 157,
-      "1y": 157
+      "7d": 78,
+      "30d": 161,
+      "90d": 161,
+      "1y": 161
     },
     "latest": {
       "version": "0.8.0",
@@ -34,7 +34,7 @@
       "latest_url": "could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip",
       "url": "could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip",
       "size": 71,
-      "download_count": 490
+      "download_count": 493
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PilaScat/could-not-dispatch/releases/download/v0.8.0/could-not-dispatch-0.8.0.zip",
         "url": "could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip",
         "size": 71,
-        "download_count": 490
+        "download_count": 493
       },
       {
         "version": "0.7.5",
@@ -64,7 +64,7 @@
         "source_url": "https://github.com/PilaScat/could-not-dispatch/releases/download/v0.7.5/could-not-dispatch-0.7.5.zip",
         "url": "could-not-dispatch-0.7.5/could-not-dispatch-0.7.5.zip",
         "size": 70,
-        "download_count": 237
+        "download_count": 238
       },
       {
         "version": "0.7.4",
@@ -180,5 +180,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayL65AAKCRB+wDprTCI0\nzsUxAP9O9+qwbWs2avy7rIWV3EADpgTqM4LqBpzGujd9rNr4XQD/dqc5pL2pLSaO\nSZP89Ke8MBpgvPKSOmjQZTM/CFieDQU=\n=H92b\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayNxLQAKCRB+wDprTCI0\nzm+SAP4i6r57rT7o96JbWi6A1PbVGKPKzssNqIlt2zNjwBiGBwEAjRTcVUFsJ4t9\nfJw5gHKRmpyzj+dPPbpCBJbDEJQgXQM=\n=xCf8\n-----END PGP SIGNATURE-----"
 }

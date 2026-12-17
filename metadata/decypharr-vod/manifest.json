@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:21:01Z",
+  "generated_at": "2026-12-17T05:20:41Z",
   "manifest": {
     "slug": "decypharr-vod",
     "name": "Decypharr VOD",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-10-02T18:22:22Z",
-    "download_count": 379,
+    "download_count": 381,
     "download_stats": {
       "7d": 12,
-      "30d": 27,
-      "90d": 27,
-      "1y": 27
+      "30d": 29,
+      "90d": 29,
+      "1y": 29
     },
     "latest": {
       "version": "1.0.7",
@@ -37,7 +37,7 @@
       "latest_url": "decypharr-vod-1.0.7/decypharr-vod-1.0.7.zip",
       "url": "decypharr-vod-1.0.7/decypharr-vod-1.0.7.zip",
       "size": 1459,
-      "download_count": 215
+      "download_count": 217
     },
     "versions": [
       {
@@ -52,7 +52,7 @@
         "source_url": "https://github.com/Tw1zT3d2four7/Decypharr_vod/releases/download/v1.0.7/decypharr_vod.zip",
         "url": "decypharr-vod-1.0.7/decypharr-vod-1.0.7.zip",
         "size": 1459,
-        "download_count": 215
+        "download_count": 217
       },
       {
         "version": "1.0.1",
@@ -168,5 +168,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayHngAAKCRB+wDprTCI0\nzp+vAP9cH8yBzxLgIQW4X35VSvdPZ8hJaPvdIeS7lOXsl8n6oQEAgin8HmdwwS3x\neAGD9OWnQ4GuQiUDvEwJQT6V9qZhCgA=\n=GVrU\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayNxLQAKCRB+wDprTCI0\nzkjSAP9HQdk46/TlQlZ8msvokd7APgiyysrhKgQ57hStMNvK0wD+KfoXxUzNdFdo\nX6BjCdkZj0Z6nDVJYf6RFn/1rV/9eAQ=\n=Ry5S\n-----END PGP SIGNATURE-----"
 }
