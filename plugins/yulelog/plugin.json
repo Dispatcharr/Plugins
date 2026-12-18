@@ -1,0 +1,17 @@
+{
+  "name": "YuleLog",
+  "version": "0.2.1",
+  "manifest_version": 2,
+  "description": "A Dispatcharr plugin for homemade Yule Log channels: a crackling fireplace (or any video or channel) with your own music on top, and a now-playing card with album art.",
+  "author": "CtznSniiips",
+  "maintainers": [
+    "CtznSniiips"
+  ],
+  "license": "MIT",
+  "source_type": "external",
+  "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v{version}/yulelog-{version}.zip",
+  "repo_url": "https://github.com/CtznSniiips/YuleLog",
+  "help_url": "https://github.com/CtznSniiips/YuleLog",
+  "min_dispatcharr_version": "v0.34.0",
+  "discord_thread": "https://discord.com/channels/1340492560220684331/1583498556940091422"
+}
