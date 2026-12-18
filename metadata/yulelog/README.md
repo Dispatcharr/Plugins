@@ -1,0 +1,37 @@
+[Back to All Plugins](../../README.md)
+
+# YuleLog
+
+**Version:** `0.2.1` | **Author:** CtznSniiips | **Last Updated:** Dec 18 2026, 16:13 UTC
+
+A Dispatcharr plugin for homemade Yule Log channels: a crackling fireplace (or any video or channel) with your own music on top, and a now-playing card with album art.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Discord](https://img.shields.io/badge/Discord-Discussion-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com/channels/1340492560220684331/1583498556940091422) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/CtznSniiips/YuleLog)
+
+![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
+
+## Downloads
+
+### Latest Release
+
+- **Download:** [`yulelog-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.1/yulelog-0.2.1.zip)
+- **Built:** Dec 18 2026, 16:13 UTC
+- **Source Commit:** [`e84f0fc8`](https://github.com/Dispatcharr/Plugins/commit/e84f0fc843f75e4f75386b4736655ea9d2b0999d)
+
+**Checksums:**
+```
+MD5:    4a644e19b7e691cdfb9372be1f467e3c
+SHA256: e1307adebaa96236d4e3d3e882e51dd82235df49cdf82e54982c7b3e9f7c9ecc
+```
+
+### All Versions
+
+| Version | Download | Built | Commit | MD5 | SHA256 |
+|---------|----------|-------|--------|-----|--------|
+| `0.2.1` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.1/yulelog-0.2.1.zip) | Dec 18 2026, 16:13 UTC | [`e84f0fc8`](https://github.com/Dispatcharr/Plugins/commit/e84f0fc843f75e4f75386b4736655ea9d2b0999d) | 4a644e19b7e691cdfb9372be1f467e3c | e1307adebaa96236d4e3d3e882e51dd82235df49cdf82e54982c7b3e9f7c9ecc |
+
+---
+
+**Maintainers:** CtznSniiips | **Source:** [Browse Plugin](https://github.com/Dispatcharr/Plugins/tree/main/plugins/yulelog)
+
+**Metadata:** [View full manifest](./manifest.json)
