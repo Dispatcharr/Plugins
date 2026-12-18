@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:50:10Z",
+  "generated_at": "2026-12-18T04:46:38Z",
   "manifest": {
     "slug": "nhl-tonight",
     "name": "NHL Tonight",
@@ -14,7 +14,7 @@
     "last_updated": "2026-12-10T08:22:30-05:00",
     "download_count": 19,
     "download_stats": {
-      "7d": 18,
+      "7d": 12,
       "30d": 19,
       "90d": 19,
       "1y": 19
@@ -54,5 +54,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayQg2QAKCRB+wDprTCI0\nzmgUAQD/Vd49UAqaKsiHEaIcEPQHv/CFY2gKAkBsqkbiiNabWQD/X2gnSVBJgIxu\njAHBb+d+jhF4RtQ5RjN4nwmPH0qCxAM=\n=apRb\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayS6tQAKCRB+wDprTCI0\nzotFAP9/TM7a2mm49tVhVfOWMArXELzegxkKGZskNbvjSJeyygD+PQ/8XAKUmy8Q\nFjB6xfFCZBopa8jn6OVlgeRUmJ56aAg=\n=IZEo\n-----END PGP SIGNATURE-----"
 }

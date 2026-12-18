@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:50:10Z",
+  "generated_at": "2026-12-18T04:46:38Z",
   "manifest": {
     "slug": "underfed",
     "name": "Underfed",
@@ -14,7 +14,7 @@
     "last_updated": "2026-11-17T19:51:52Z",
     "download_count": 1160,
     "download_stats": {
-      "7d": 55,
+      "7d": 49,
       "30d": 95,
       "90d": 95,
       "1y": 95
@@ -166,5 +166,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayQg3AAKCRB+wDprTCI0\nzrIDAP9qILC2nCDIImLE7uoYPrBGc3D3gaKyAidC/DsFfkhgawEA3M8ZWZI+VN6U\nmvyXeDoSjJMyoxuxbXgr9RqbjyDVMgY=\n=eM2K\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayS6uAAKCRB+wDprTCI0\nzmZiAQCAoPdwntUE34A+wveV/dby1pLRlFm33n3vv72Ow9TwMgD7BQ6wfaBXwim2\nACe/2yELdrs9GlbzcFDwLEDKyxNWBQc=\n=Il4a\n-----END PGP SIGNATURE-----"
 }
