@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:33:26Z",
+  "generated_at": "2026-12-18T17:34:22Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -1054,5 +1054,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayVubQAKCRB+wDprTCI0\nzoyZAQDr0yyqDk2FFCtaRRdHVGQIi2rjoT4sKs63fVH0d0PnfwEA+lD53I4ceePW\nhzspuQ5lL8ZhNxfW6nvuLFmgAT8nVwk=\n=DFDe\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayVuoAAKCRB+wDprTCI0\nzg/5AQD5JyQfso70ry6sYJ6jNyAPRTnshrcJMk23qRaZHHIl0QD/WXaOEA4uv36u\nFQmctfuHeTL6BfRH6Q04t3PMeNArJgo=\n=B73t\n-----END PGP SIGNATURE-----"
 }
