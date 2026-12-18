@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:14:30Z",
+  "generated_at": "2026-12-18T17:33:26Z",
   "manifest": {
     "slug": "dispatcharr-exporter",
     "name": "Dispatcharr Exporter",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-18T20:00:19Z",
-    "download_count": 779,
+    "download_count": 780,
     "download_stats": {
-      "7d": 19,
-      "30d": 51,
-      "90d": 51,
-      "1y": 51
+      "7d": 20,
+      "30d": 52,
+      "90d": 52,
+      "1y": 52
     },
     "latest": {
       "version": "3.4.0",
@@ -35,7 +35,7 @@
       "latest_url": "dispatcharr-exporter-3.4.0/dispatcharr-exporter-3.4.0.zip",
       "url": "dispatcharr-exporter-3.4.0/dispatcharr-exporter-3.4.0.zip",
       "size": 149,
-      "download_count": 167
+      "download_count": 168
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/swvn-dispatch/dispatcharr-exporter/releases/download/v3.4.0/dispatcharr-exporter-3.4.0.zip",
         "url": "dispatcharr-exporter-3.4.0/dispatcharr-exporter-3.4.0.zip",
         "size": 149,
-        "download_count": 167
+        "download_count": 168
       },
       {
         "version": "3.3.0",
@@ -157,5 +157,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayVb6QAKCRB+wDprTCI0\nzmAVAQDQFRvecA9tp44kmok4/eSgmmXGartoEu5O+hGBuS20IQEA4cyp/7ZlOBZR\nnwHTeQ3/0v3yaGt1jly7jTf5Kq/6WQM=\n=NFEb\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayVuaAAKCRB+wDprTCI0\nznorAQCR8pr3s8VtbTHkT2LDf7rutRxP/g+U2GzNltkR+nMipAEAoRpnKPjEi7u5\nqUAm/H6Ws3gL0SF60tP0CpVSmpsjOAA=\n=s3XG\n-----END PGP SIGNATURE-----"
 }
