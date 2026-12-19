@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:46:38Z",
+  "generated_at": "2026-12-19T04:38:44Z",
   "manifest": {
     "slug": "dispatcharr-ranked-matchups",
     "name": "Ranked Matchups (Top Games)",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-26T15:15:23Z",
-    "download_count": 1442,
+    "download_count": 1445,
     "download_stats": {
-      "7d": 50,
-      "30d": 109,
-      "90d": 109,
-      "1y": 109
+      "7d": 48,
+      "30d": 112,
+      "90d": 112,
+      "1y": 112
     },
     "latest": {
       "version": "2.0.2",
@@ -35,7 +35,7 @@
       "latest_url": "dispatcharr-ranked-matchups-2.0.2/dispatcharr-ranked-matchups-2.0.2.zip",
       "url": "dispatcharr-ranked-matchups-2.0.2/dispatcharr-ranked-matchups-2.0.2.zip",
       "size": 799,
-      "download_count": 242
+      "download_count": 245
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/Jacob-Lasky/dispatcharr_ranked_matchups/releases/download/v2.0.2/dispatcharr_ranked_matchups-v2.0.2.zip",
         "url": "dispatcharr-ranked-matchups-2.0.2/dispatcharr-ranked-matchups-2.0.2.zip",
         "size": 799,
-        "download_count": 242
+        "download_count": 245
       },
       {
         "version": "2.0.1",
@@ -183,5 +183,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayS6sgAKCRB+wDprTCI0\nzizBAP4xHPUKd03amjusBMzVP85dpnKoqFnfuD4gpxU7ySxG0gD+IJw8s47ZpmYk\n2lTZOCwPLPe1dD5bWk2PChWJZu60AQ0=\n=ks2N\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayYKVwAKCRB+wDprTCI0\nzqdhAP4je8aMispnK+NBp7+7Enh6P0A6erMMCwEYMnBM5v9YZAEAx3cu/VmDx+7f\ngpEEYpQIAu2IIjfMYqFUOrP73Ryjlwc=\n=zPf4\n-----END PGP SIGNATURE-----"
 }
