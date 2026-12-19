@@ -3,7 +3,12 @@
   "name": "NHL Tonight",
   "version": "1.1.0",
   "description": "Companion for the NHL Tonight info channel: creates the channel, guide and stream, and keeps the container's settings and channel numbers in sync.",
-  "author": "NHL Tonight",
+  "author": "mstanka11",
+  "license": "MIT",
+  "min_dispatcharr_version": "0.34.0",
+  "repo_url": "https://github.com/mstanka11/nhl-tonight",
+  "source_type": "external",
+  "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v{version}/nhl-tonight-plugin.zip",
   "capabilities": [
     "outbound_network",
     "persistent_service"
