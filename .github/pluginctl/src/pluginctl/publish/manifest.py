@@ -18,7 +18,7 @@ import subprocess
 import tempfile
 from typing import Optional
 
-from .. import feature_flags, messages, runtime_manifest
+from .. import feature_flags, messages, runtime_manifest, utils
 from ..core import jsonio
 from ..core.jsonio import drop_none
 from ..core.timeutil import now_iso
@@ -355,7 +355,7 @@ def generate(source_branch: str, releases_branch: str, repository: str,
     download_base_url = f"https://github.com/{repository}/releases/download"
     raw_releases_url = f"https://raw.githubusercontent.com/{repository}/{releases_branch}"
     metadata_base_url = ""
-    if feature_flags.SPLIT_MANIFEST_BASE_URLS:
+    if utils.feature_enabled(feature_flags.SPLIT_MANIFEST_BASE_URLS):
         metadata_base_url = gh.pages_url(repository).rstrip("/") or raw_releases_url
 
     key_id, signing_failed = import_gpg_key(os.environ.get("GPG_PRIVATE_KEY", ""))
@@ -395,7 +395,7 @@ def generate(source_branch: str, releases_branch: str, repository: str,
         max_da = str(raw.get("max_dispatcharr_version") or "")
         unlisted = raw.get("unlisted") is True
         ai_assisted_disclosed = (
-            feature_flags.AI_ASSISTED_MANIFEST_DISCLOSURE and
+            utils.feature_enabled(feature_flags.AI_ASSISTED_MANIFEST_DISCLOSURE) and
             (raw.get("ai_assisted") is True or
              ai_assisted.has_attribution(source_branch, plugin_name))
         )
@@ -403,7 +403,7 @@ def generate(source_branch: str, releases_branch: str, repository: str,
 
         existing_manifest_file = f"metadata/{plugin_name}/manifest.json"
         os.makedirs(f"metadata/{plugin_name}", exist_ok=True)
-        if feature_flags.SPLIT_MANIFEST_BASE_URLS:
+        if utils.feature_enabled(feature_flags.SPLIT_MANIFEST_BASE_URLS):
             _sync_icon(plugin_dir, plugin_name)
         existing_manifest = None
         if os.path.isfile(existing_manifest_file):
@@ -432,9 +432,9 @@ def generate(source_branch: str, releases_branch: str, repository: str,
         plugin_download_stats = (downloads.statistics(plugin_history) if plugin_history else
                                  dict.fromkeys(downloads.WINDOWS, 0))
         manifest_download_count = (plugin_download_count
-                                   if feature_flags.MANIFEST_DOWNLOAD_TOTALS else None)
+                                   if utils.feature_enabled(feature_flags.MANIFEST_DOWNLOAD_TOTALS) else None)
         manifest_download_stats = (plugin_download_stats
-                                   if feature_flags.MANIFEST_DOWNLOAD_TOTALS else None)
+                                   if utils.feature_enabled(feature_flags.MANIFEST_DOWNLOAD_TOTALS) else None)
         latest_download_count = None
 
         for release_tag in tags:
@@ -443,7 +443,7 @@ def generate(source_branch: str, releases_branch: str, repository: str,
             canonical_version = _canonical(zip_version)
             download_count = (
                 release_download_counts.get(release_tag, 0)
-                if feature_flags.MANIFEST_DOWNLOAD_TOTALS else None
+                if utils.feature_enabled(feature_flags.MANIFEST_DOWNLOAD_TOTALS) else None
             )
 
             metadata: dict = {}
@@ -500,7 +500,7 @@ def generate(source_branch: str, releases_branch: str, repository: str,
             continue
 
         manifest_url = (f"metadata/{plugin_name}/manifest.json"
-                        if feature_flags.SPLIT_MANIFEST_BASE_URLS
+                        if utils.feature_enabled(feature_flags.SPLIT_MANIFEST_BASE_URLS)
                         else f"{raw_releases_url}/metadata/{plugin_name}/manifest.json")
         root_entries.append(build_root_entry(
             raw, plugin_name, latest_metadata, latest_size_kb, min_da, max_da,
@@ -516,7 +516,7 @@ def generate(source_branch: str, releases_branch: str, repository: str,
 
     inner_root = build_root_manifest(
         registry_url, registry_name, download_base_url, root_entries,
-        metadata_base_url if feature_flags.SPLIT_MANIFEST_BASE_URLS else None,
+        metadata_base_url if utils.feature_enabled(feature_flags.SPLIT_MANIFEST_BASE_URLS) else None,
         registry_messages)
     written = write_manifest_if_changed("manifest.json", inner_root, generated_at)
     sign_if_needed("manifest.json", written)

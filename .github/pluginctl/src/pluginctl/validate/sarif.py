@@ -5,7 +5,7 @@ Replaces the three near-identical ~130-line inline jq programs in
 
 Severity model (unchanged): a result's severity is the ``security-severity``
 property of its rule (looked up by ``ruleId``), defaulting to 0. Buckets:
-  blocking : sev >= 7.0   (HIGH/CRITICAL, fails the PR)
+  blocking : sev >= 7.0 or an explicitly blocking policy rule
   medium   : 6.0 <= sev < 7.0
   low      : sev < 6.0
 """
@@ -19,12 +19,14 @@ import os
 import re
 from dataclasses import dataclass
 
-from .. import capabilities, feature_flags
+from .. import capabilities, feature_flags, utils
 from .. import runtime_manifest
 
 ZWSP = "​"
 CAPABILITY_CONTRACT_PREFIX = "plugin/capability-contract/"
 SANDBOX_BYPASS_PREFIX = "plugin/sandbox-bypass/"
+DJANGO_ROUTE_RULE = "plugin/unsupported-api/django-route-registration"
+BLOCKING_POLICY_RULES = frozenset({DJANGO_ROUTE_RULE})
 
 
 def load_informational_rules(path: str) -> dict[str, str]:
@@ -56,15 +58,18 @@ def load_informational_rules(path: str) -> dict[str, str]:
 
 
 def is_informational(result: dict, policy: dict[str, str] | None) -> bool:
-    return bool(policy and _rule_id(result) in policy and not is_suppressed(result))
+    if _rule_id(result) == DJANGO_ROUTE_RULE:
+        return not utils.feature_enabled(feature_flags.DJANGO_ROUTE_BLOCKING)
+    return bool(policy and _rule_id(result) not in BLOCKING_POLICY_RULES
+                and _rule_id(result) in policy and not is_suppressed(result))
 
 
 def applicable(result: dict) -> bool:
     rid = _rule_id(result)
     if is_sandbox_bypass_rule(rid):
-        return feature_flags.SANDBOX_BYPASS_DETECTION and sandbox_result_requires_review(result)
+        return utils.feature_enabled(feature_flags.SANDBOX_BYPASS_DETECTION) and sandbox_result_requires_review(result)
     if is_capability_contract_rule(rid):
-        return feature_flags.CAPABILITY_CONTRACT_DETECTION and contract_result_is_finding(result)
+        return utils.feature_enabled(feature_flags.CAPABILITY_CONTRACT_DETECTION) and contract_result_is_finding(result)
     return True
 
 
@@ -160,12 +165,8 @@ def severity_of(result: dict, secmap: dict[str, float]) -> float:
 
 
 def is_suppressed(result: dict) -> bool:
-    """True when CodeQL's own engine recognized and applied a suppression
-
-    (e.g. a correctly-placed inline ``codeql[...]`` comment) - trust that
-    signal and never let the result count as blocking/medium/low.
-    """
-    return len(result.get("suppressions") or []) > 0
+    """Honor CodeQL suppressions except for unconditional policy rules."""
+    return _rule_id(result) not in BLOCKING_POLICY_RULES and bool(result.get("suppressions"))
 
 
 def is_sandbox_bypass_rule(rule_id: str) -> bool:
@@ -297,7 +298,7 @@ def classify(sarif_objs: list[dict], policy: dict[str, str] | None = None) -> Co
                     continue
                 counts.total += 1
                 sev = severity_of(result, secmap)
-                if is_blocking(sev):
+                if _rule_id(result) in BLOCKING_POLICY_RULES or is_blocking(sev):
                     counts.blocking += 1
                 elif is_medium(sev):
                     counts.medium += 1
@@ -359,23 +360,28 @@ def findings_table(sarif_objs: list[dict], predicate, repo: str, sha: str,
                     continue
                 if not informational and is_sandbox_bypass_rule(rid):
                     if (
-                        not feature_flags.SANDBOX_BYPASS_DETECTION
+                        not utils.feature_enabled(feature_flags.SANDBOX_BYPASS_DETECTION)
                         or exclude_sandbox_bypass
                         or not sandbox_result_requires_review(result)
                     ):
                         continue
                 if not informational and is_capability_contract_rule(rid) and (
-                    not feature_flags.CAPABILITY_CONTRACT_DETECTION
+                    not utils.feature_enabled(feature_flags.CAPABILITY_CONTRACT_DETECTION)
                     or not contract_result_requires_review(result)
                 ):
                     continue
                 sev = severity_of(result, secmap)
-                if not predicate(sev):
+                if rid in BLOCKING_POLICY_RULES and not informational:
+                    if predicate is not is_blocking:
+                        continue
+                elif not predicate(sev):
                     continue
                 uri, line = _location(result)
                 msg = process_message((result.get("message") or {}).get("text"))
                 if informational:
-                    msg += " (Informational policy: " + process_message(policy[rid]) + ")"
+                    reason = ("Route policy grace period" if rid == DJANGO_ROUTE_RULE
+                              else policy[rid])
+                    msg += " (Informational policy: " + process_message(reason) + ")"
                     msg = msg.replace("|", "&#124;")
                 is_external = any(uri.startswith(p) for p in external_prefixes)
                 if uri != "?" and line != "?" and not is_external:
@@ -390,7 +396,7 @@ def sandbox_findings_table(sarif_objs: list[dict], repo: str, sha: str,
                            external_prefixes: list[str], policy: dict[str, str] | None = None) -> str:
     """Render unsuppressed custom sandbox-bypass findings only."""
     lines = ["| Rule | Location | Description |", "|------|----------|-------------|"]
-    if not feature_flags.SANDBOX_BYPASS_DETECTION:
+    if not utils.feature_enabled(feature_flags.SANDBOX_BYPASS_DETECTION):
         return "\n".join(lines) + "\n"
     for obj in sarif_objs:
         for run in obj.get("runs", []):
@@ -419,7 +425,7 @@ def capability_contract_findings_table(sarif_objs: list[dict], repo: str, sha: s
                                        policy: dict[str, str] | None = None) -> str:
     """Render unsuppressed undeclared-capability findings only."""
     lines = ["| Rule | Location | Description |", "|------|----------|-------------|"]
-    if not feature_flags.CAPABILITY_CONTRACT_DETECTION:
+    if not utils.feature_enabled(feature_flags.CAPABILITY_CONTRACT_DETECTION):
         return "\n".join(lines) + "\n"
     for obj in sarif_objs:
         for run in obj.get("runs", []):
@@ -461,12 +467,12 @@ def suppressed_findings_table(sarif_objs: list[dict], repo: str, sha: str,
                     continue
                 rid = _rule_id(result)
                 if is_sandbox_bypass_rule(rid) and (
-                    not feature_flags.SANDBOX_BYPASS_DETECTION
+                    not utils.feature_enabled(feature_flags.SANDBOX_BYPASS_DETECTION)
                     or not sandbox_result_requires_review(result)
                 ):
                     continue
                 if is_capability_contract_rule(rid) and (
-                    not feature_flags.CAPABILITY_CONTRACT_DETECTION
+                    not utils.feature_enabled(feature_flags.CAPABILITY_CONTRACT_DETECTION)
                     or not contract_result_requires_review(result)
                 ):
                     continue
@@ -536,7 +542,7 @@ def run(results_dir: str, repo: str, sha: str, matrix: list[str],
     external_prefixes = external_prefixes_for(matrix)
 
     actions.log(
-        f"Found {counts.blocking} high/critical, {counts.medium} medium, "
+        f"Found {counts.blocking} blocking, {counts.medium} medium, "
         f"{counts.low} low, {counts.suppressed} suppressed, "
         f"{counts.informational} informational policy, "
         f"{counts.sandbox_bypass} sandbox-bypass, {counts.capability_contract} capability-contract, and "

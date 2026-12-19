@@ -111,6 +111,7 @@ CHANNEL_ALIASES = {
     "AMC": ["AMC", "AMC US"],
     "BBC America": ["BBC America", "BBCA"],
     "CleoTV": ["Cleo TV", "CleoTV"],
+    "WE tv": ["WE tv", "WE TV", "WETV"],
     "BET": ["BET", "Black Entertainment Television"],
     "E!": ["E!", "E Entertainment", "E! Entertainment", "E! Entertainment Television"],
     "Freeform": ["Freeform", "ABC Family"],
@@ -273,9 +274,17 @@ CHANNEL_ALIASES = {
     "Sky Showcase": ["NEW UKHD Sky Showcase", "UKSD: Sky Showcase +1"],
     "U&Dave": ["HEVC HD U&Dave", "U and Dave HD", "UK: Dave", "Dave"],
     "U&GOLD": ["HEVC HD U&GOLD", "U and GOLD HD", "UK: Gold", "Gold"],
+    # Alias keys are matched case-sensitively: UK_Combined and UK_SkyTV_ENG spell these
+    # three in mixed case, so each needs its own key. U&Alibi leaves out alibi+1:
+    # UK_Combined carries U&Alibi +1 as its own channel.
+    "U&Gold": ["HEVC HD U&GOLD", "U and GOLD HD", "UK: Gold", "Gold"],
     "U&W": ["U and W HD", "U and W+1", "UK: U&W (Watch)"],
     "U&YESTERDAY": ["U and YESTERDAY", "UK FHD YESTERDAY", "Yesterday"],
+    "U&Yesterday": ["U and YESTERDAY", "UK FHD YESTERDAY", "Yesterday"],
     "U&alibi": ["U and alibi HD", "alibi+1", "UK: alibi", "Alibi"],
+    "U&Alibi": ["U and alibi HD", "UK: alibi", "Alibi"],
+    "U&Gold +1": ["U&GOLD +1", "U&Gold+1", "Gold +1", "Gold+1"],
+    "U&Alibi +1": ["U&alibi +1", "U&Alibi+1", "Alibi +1", "alibi+1"],
     "U&Drama": ["U and Drama", "U and Drama HD", "U and Drama +1"],
     # Reverse aliases - lineup uses pre-rebrand short name, EPG has U& prefix.
     "Dave": ["U&Dave", "U&Dave HD", "Dave"],

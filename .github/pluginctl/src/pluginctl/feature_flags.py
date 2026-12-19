@@ -1,5 +1,6 @@
 """Hardcoded rollout switches for trusted pluginctl automation."""
 
+DJANGO_ROUTE_BLOCKING = "2027-02-01"
 CAPABILITY_CONTRACT_DETECTION = True
 SANDBOX_BYPASS_DETECTION = True
 SPLIT_MANIFEST_BASE_URLS = False
