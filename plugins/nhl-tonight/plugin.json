@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "NHL Tonight",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Companion for the NHL Tonight info channel: creates the channel, guide and stream, and keeps the container's settings and channel numbers in sync.",
   "author": "mstanka11",
   "license": "MIT",
@@ -415,6 +415,72 @@
         }
       ],
       "section": "sec_look"
+    },
+    {
+      "id": "sec_playoffs",
+      "type": "section",
+      "label": "Playoffs",
+      "collapsed": true
+    },
+    {
+      "id": "playoff_mode",
+      "label": "Playoff mode",
+      "type": "select",
+      "default": "auto",
+      "section": "sec_playoffs",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic (follows ESPN's season)"
+        },
+        {
+          "value": "on",
+          "label": "Always on"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ],
+      "help_text": "Automatic turns on the bracket, series screens and playoff leaders when the postseason starts."
+    },
+    {
+      "id": "race_start",
+      "label": "Show the playoff race from (MM-DD)",
+      "type": "string",
+      "default": "03-01",
+      "section": "sec_playoffs",
+      "help_text": "Wild-card race screens run from this date until the playoffs begin."
+    },
+    {
+      "id": "playoff_screens",
+      "label": "Playoff screens",
+      "type": "multiselect",
+      "default": [
+        "bracket",
+        "playoffSeries",
+        "clinched",
+        "race"
+      ],
+      "options": [
+        {
+          "value": "bracket",
+          "label": "Playoff bracket"
+        },
+        {
+          "value": "playoffSeries",
+          "label": "Favorite team's series"
+        },
+        {
+          "value": "clinched",
+          "label": "Series decided (advanced / eliminated)"
+        },
+        {
+          "value": "race",
+          "label": "Playoff race (regular season)"
+        }
+      ],
+      "section": "sec_playoffs"
     },
     {
       "id": "sec_game",
