@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T04:27:09Z",
+  "generated_at": "2026-12-20T17:04:18Z",
   "manifest": {
     "slug": "channel-name-cleaner",
     "name": "Channel Name Cleaner",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-10-25T19:26:53-04:00",
-    "download_count": 624,
+    "download_count": 626,
     "download_stats": {
-      "7d": 51,
-      "30d": 102,
-      "90d": 102,
-      "1y": 102
+      "7d": 53,
+      "30d": 104,
+      "90d": 104,
+      "1y": 104
     },
     "latest": {
       "version": "0.2.0",
@@ -37,7 +37,7 @@
       "latest_url": "channel-name-cleaner-0.2.0/channel-name-cleaner-0.2.0.zip",
       "url": "channel-name-cleaner-0.2.0/channel-name-cleaner-0.2.0.zip",
       "size": 10,
-      "download_count": 624
+      "download_count": 626
     },
     "versions": [
       {
@@ -53,9 +53,9 @@
         "source_url": "https://github.com/noodlemctwoodle/dispatcharr-channel-name-cleaner/releases/download/v0.2.0/channel-name-cleaner.zip",
         "url": "channel-name-cleaner-0.2.0/channel-name-cleaner-0.2.0.zip",
         "size": 10,
-        "download_count": 624
+        "download_count": 626
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaydZHwAKCRB+wDprTCI0\nzhlhAQDdp3acinJ8oPPm6l3bOWNqfm3kaHzXZt01z1quMpp/PAEAtamxrMOnd5ht\nqHjj2JDLBatIz7MPaOmX4lMtoa1bVgk=\n=6lhj\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaygKlQAKCRB+wDprTCI0\nzhYwAP4lM6YfMLvPmdIsMLLnofWNUx5G0Q44//Ol7PiCXmzCMgEAsX+9uaRzzwYD\nOIqKYp3qj9u6ernM1ATlsabmdqoYZg4=\n=sNCJ\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:35:56Z",
+  "generated_at": "2026-12-20T17:04:18Z",
   "manifest": {
     "slug": "stream-mapparr",
     "name": "Stream-Mapparr",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-29T14:45:26Z",
-    "download_count": 6304,
+    "download_count": 6310,
     "download_stats": {
-      "7d": 281,
-      "30d": 676,
-      "90d": 676,
-      "1y": 676
+      "7d": 287,
+      "30d": 682,
+      "90d": 682,
+      "1y": 682
     },
     "latest": {
       "version": "1.26.3331356",
@@ -34,7 +34,7 @@
       "latest_url": "stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip",
       "url": "stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip",
       "size": 645,
-      "download_count": 1154
+      "download_count": 1160
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PiratesIRC/Stream-Mapparr/releases/download/1.26.3331356/Stream-Mapparr.zip",
         "url": "stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip",
         "size": 645,
-        "download_count": 1154
+        "download_count": 1160
       },
       {
         "version": "1.26.3302105",
@@ -189,5 +189,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayfZxAAKCRB+wDprTCI0\nzhYZAQC1fxWIoIQiyRudOfP9P5U5a8oUE0aefaKKTQ5oeWeamQD/cQWJ4ejRG7Dc\n3aBMCLbDacXQCu2/cXxAUnzRHVGvVwU=\n=2GEM\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaygKmQAKCRB+wDprTCI0\nzvZuAQCPA2XE+fKY/YsrahXaOO0YbKPD8YOXecx3yzjnYuZblgEAlT8Cb4J8PzrO\nZcyuq1qzsNbWyQNsxziEz1nejwy/bAY=\n=FWis\n-----END PGP SIGNATURE-----"
 }
