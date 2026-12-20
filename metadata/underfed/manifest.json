@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T04:27:09Z",
+  "generated_at": "2026-12-20T13:35:56Z",
   "manifest": {
     "slug": "underfed",
     "name": "Underfed",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-17T19:51:52Z",
-    "download_count": 1174,
+    "download_count": 1175,
     "download_stats": {
-      "7d": 55,
-      "30d": 109,
-      "90d": 109,
-      "1y": 109
+      "7d": 56,
+      "30d": 110,
+      "90d": 110,
+      "1y": 110
     },
     "latest": {
       "version": "0.10.0",
@@ -34,7 +34,7 @@
       "latest_url": "underfed-0.10.0/underfed-0.10.0.zip",
       "url": "underfed-0.10.0/underfed-0.10.0.zip",
       "size": 57,
-      "download_count": 306
+      "download_count": 307
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PilaScat/underfed/releases/download/v0.10.0/underfed-0.10.0.zip",
         "url": "underfed-0.10.0/underfed-0.10.0.zip",
         "size": 57,
-        "download_count": 306
+        "download_count": 307
       },
       {
         "version": "0.9.2",
@@ -166,5 +166,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaydZJQAKCRB+wDprTCI0\nzveGAP9XjICALN2FF+mMdMwIdGkyDPYvX6a9XpBGuyEWylCfhgD/dXRxCxFkF3Q2\nDeQR3TdtVzwpu1GZJ/84bQMLVFfk0AQ=\n=6r/Z\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayfZxQAKCRB+wDprTCI0\nzuOnAP99CtWlR5M74MGgykDf1p19IJhrHRQ/9ZhGHPBoSCEK9wD/f1NmwiNQk5PB\n7oyAhuoacMV2URBrg3S6/F7f20p4jQg=\n=W2s1\n-----END PGP SIGNATURE-----"
 }
