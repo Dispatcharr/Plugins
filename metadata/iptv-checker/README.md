@@ -2,7 +2,7 @@
 
 # IPTV Checker
 
-**Version:** `1.26.3480123` | **Author:** PiratesIRC | **Last Updated:** Dec 14 2026, 01:39 UTC
+**Version:** `1.26.3521301` | **Author:** PiratesIRC | **Last Updated:** Dec 20 2026, 18:35 UTC
 
 A Dispatcharr Plugin that goes through a playlist to check IPTV channels
 
@@ -14,20 +14,21 @@ A Dispatcharr Plugin that goes through a playlist to check IPTV channels
 
 ### Latest Release
 
-- **Download:** [`iptv-checker-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3480123/iptv-checker-1.26.3480123.zip)
-- **Built:** Dec 14 2026, 01:40 UTC
-- **Source Commit:** [`8df4120c`](https://github.com/Dispatcharr/Plugins/commit/8df4120c096526a89ca5cbc0b6a0d3289e5e3a89)
+- **Download:** [`iptv-checker-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip)
+- **Built:** Dec 20 2026, 18:35 UTC
+- **Source Commit:** [`3286586c`](https://github.com/Dispatcharr/Plugins/commit/3286586cc8ec02bf364811d55ab4ec9bc5751745)
 
 **Checksums:**
 ```
-MD5:    6b45952163efa14b6c7dcdf1b71b3fb8
-SHA256: 5faf0761ec2a6097588a891530428cffaa209f8c3e1cb2b7d914e4158e883f7a
+MD5:    aea50ded7bb0a3c7a6b33e25530e1725
+SHA256: 9015027c7eab88b564d261976d4f79127136e7432e47e6b56ba3d99d37f8caa4
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `1.26.3521301` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip) | Dec 20 2026, 18:35 UTC | [`3286586c`](https://github.com/Dispatcharr/Plugins/commit/3286586cc8ec02bf364811d55ab4ec9bc5751745) | aea50ded7bb0a3c7a6b33e25530e1725 | 9015027c7eab88b564d261976d4f79127136e7432e47e6b56ba3d99d37f8caa4 |
 | `1.26.3480123` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3480123/iptv-checker-1.26.3480123.zip) | Dec 14 2026, 01:40 UTC | [`8df4120c`](https://github.com/Dispatcharr/Plugins/commit/8df4120c096526a89ca5cbc0b6a0d3289e5e3a89) | 6b45952163efa14b6c7dcdf1b71b3fb8 | 5faf0761ec2a6097588a891530428cffaa209f8c3e1cb2b7d914e4158e883f7a |
 | `1.26.3401200` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3401200/iptv-checker-1.26.3401200.zip) | Dec 06 2026, 12:34 UTC | [`dc92307`](https://github.com/Dispatcharr/Plugins/commit/dc9230749c6a699aaf1b78608aa81adfcac8fd08) | dfb01cfe12d96d9e25dd013fe289d4e0 | f1cec7e72b4ea782e1fe4bcd39f66504961eab17fa31d3db4dbea524dfdf6620 |
 | `1.26.3391240` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3391240/iptv-checker-1.26.3391240.zip) | Dec 05 2026, 13:05 UTC | [`ab815f2`](https://github.com/Dispatcharr/Plugins/commit/ab815f2d31b72bacb6e25c1a63197e1c1657039d) | 81fd89eceade47b5c38473c238b0e4a7 | 589054aea4474f9ef8340b8ca4c7b31040c9d7890e92cb1568a85263b32d24a9 |
@@ -37,7 +38,6 @@ SHA256: 5faf0761ec2a6097588a891530428cffaa209f8c3e1cb2b7d914e4158e883f7a
 | `1.26.3262133` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3262133/iptv-checker-1.26.3262133.zip) | Nov 22 2026, 21:49 UTC | [`94a0f44`](https://github.com/Dispatcharr/Plugins/commit/94a0f446dd708f749444c8523d2afd1cee714333) | bb8982de6f848f6d5166ca9bac756eeb | 6f9074357bbeab17e9ca40c0324e9ac262a8c4f46a26db3f0eb62962c7628aa6 |
 | `1.26.3251946` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3251946/iptv-checker-1.26.3251946.zip) | Nov 21 2026, 20:02 UTC | [`5316ae2`](https://github.com/Dispatcharr/Plugins/commit/5316ae23f523ec9d84dc7d7e9f94a96c59886f82) | bd2453a07c84bed239c5d710a41bc109 | aa1f6ca3a75d909cc84a31692e464966f894a0b2ee8c4905a36d05e461c79677 |
 | `1.26.3121307` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3121307/iptv-checker-1.26.3121307.zip) | Nov 08 2026, 13:18 UTC | [`d28367c`](https://github.com/Dispatcharr/Plugins/commit/d28367c11c81c1972e20db28f0aa9ec371f00945) | 4c78b0cb51428d968ca74dd84eaa3e9a | c0e1752e3cc31ad862bbd50be95c2af169f89cd93c1d6bd06fbd1b5b9f4e96ed |
-| `1.26.3052213` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/iptv-checker-1.26.3052213/iptv-checker-1.26.3052213.zip) | Nov 01 2026, 22:25 UTC | [`2d96b87`](https://github.com/Dispatcharr/Plugins/commit/2d96b87590ac06589f5a8dd0968132fa80ce8908) | 13890039175a7fbf13a9930d6dfcb380 | 29d2b7cbbab7986cbb8ca3b8911147ee3612715f4e2dd806cbe564cdddb90f0f |
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:04:18Z",
+  "generated_at": "2026-12-20T18:36:27Z",
   "manifest": {
     "slug": "packet-slapper",
     "name": "Packet Slapper",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-20T13:34:50Z",
-    "download_count": 707,
+    "download_count": 713,
     "download_stats": {
-      "7d": 66,
-      "30d": 124,
-      "90d": 124,
-      "1y": 124
+      "7d": 72,
+      "30d": 130,
+      "90d": 130,
+      "1y": 130
     },
     "latest": {
       "version": "2.6.3",
@@ -35,7 +35,7 @@
       "latest_url": "packet-slapper-2.6.3/packet-slapper-2.6.3.zip",
       "url": "packet-slapper-2.6.3/packet-slapper-2.6.3.zip",
       "size": 101,
-      "download_count": 4
+      "download_count": 9
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.6.3/packet-slapper.zip",
         "url": "packet-slapper-2.6.3/packet-slapper-2.6.3.zip",
         "size": 101,
-        "download_count": 4
+        "download_count": 9
       },
       {
         "version": "2.6.2",
@@ -66,7 +66,7 @@
         "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.6.2/packet-slapper.zip",
         "url": "packet-slapper-2.6.2/packet-slapper-2.6.2.zip",
         "size": 101,
-        "download_count": 36
+        "download_count": 37
       },
       {
         "version": "2.6.1",
@@ -190,5 +190,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaygKmAAKCRB+wDprTCI0\nzqNIAP4+9tcDDDfXVKnCVHn7lteEHrFAqYBlNcM90dp+egjzDgEAhiwhKeoE7dsW\nN7wogOnMNgOV163fhiogPzowZ/BN3A4=\n=LRCd\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayggMAAKCRB+wDprTCI0\nzqhBAP4yBkHSH6evVy0yibNoVi9nDC6pWqBP8r5s766yex1wSAD/dstHJ2UEscfO\n9x8ge9SZJyPC77V7RmBoMurGOA22tAA=\n=uRps\n-----END PGP SIGNATURE-----"
 }
