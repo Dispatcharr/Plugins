@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:56:09Z",
+  "generated_at": "2026-12-20T01:57:30Z",
   "manifest": {
     "slug": "ticker",
     "name": "Ticker",
@@ -14,7 +14,7 @@
     "last_updated": "2026-11-22T07:26:47Z",
     "download_count": 642,
     "download_stats": {
-      "7d": 16,
+      "7d": 15,
       "30d": 38,
       "90d": 38,
       "1y": 38
@@ -166,5 +166,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayb9gAAKCRB+wDprTCI0\nzjhEAP9KezzGUq8u8BPc2qQsD674JPBpI6Jnlxo4M617QA6FUwEAjuyphLqYvwxt\nGHR5v/fhqQ/vyw/+sdL5fJ0D/NFKgwE=\n=oZqg\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayc2FAAKCRB+wDprTCI0\nzu26AP9zIS4DWZeo/pcOPBgvoTwx3F14WRVIhYmUd9CKuDbe7AEAhoI61QGF72zL\nOGZAvvlMypLGTSTwjZH1c9F3GITTGQE=\n=iT5I\n-----END PGP SIGNATURE-----"
 }

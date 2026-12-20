@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T22:38:57Z",
+  "generated_at": "2026-12-20T01:57:30Z",
   "manifest": {
     "slug": "yulelog",
     "name": "YuleLog",
@@ -16,12 +16,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-19T17:07:11Z",
-    "download_count": 15,
+    "download_count": 21,
     "download_stats": {
-      "7d": 15,
-      "30d": 15,
-      "90d": 15,
-      "1y": 15
+      "7d": 21,
+      "30d": 21,
+      "90d": 21,
+      "1y": 21
     },
     "latest": {
       "version": "0.2.4",
@@ -38,7 +38,7 @@
       "latest_url": "yulelog-0.2.4/yulelog-0.2.4.zip",
       "url": "yulelog-0.2.4/yulelog-0.2.4.zip",
       "size": 11698,
-      "download_count": 4
+      "download_count": 8
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v0.2.4/yulelog-0.2.4.zip",
         "url": "yulelog-0.2.4/yulelog-0.2.4.zip",
         "size": 11698,
-        "download_count": 4
+        "download_count": 8
       },
       {
         "version": "0.2.2",
@@ -69,7 +69,7 @@
         "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v0.2.2/yulelog-0.2.2.zip",
         "url": "yulelog-0.2.2/yulelog-0.2.2.zip",
         "size": 11697,
-        "download_count": 7
+        "download_count": 8
       },
       {
         "version": "0.2.1",
@@ -84,9 +84,9 @@
         "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v0.2.1/yulelog-0.2.1.zip",
         "url": "yulelog-0.2.1/yulelog-0.2.1.zip",
         "size": 11696,
-        "download_count": 4
+        "download_count": 5
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaycHiAAKCRB+wDprTCI0\nziKfAQC63F4MOJcbFIqJLB4twK1eyNveqM8udCKPqq0RpreT2gEA/JsytHeSOtR4\nE3LPPUAu6wYRZXdrNRl9b1Z7FHG0nAs=\n=LlFJ\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayc2FgAKCRB+wDprTCI0\nzoIeAQD7SdBybl1ho79cRqfg2n/rbnIduiU7kHYuucf71lfz2AEAodOsAii3f7oQ\nrTqKfqKhybhglqtA03kLamQgSXehbwQ=\n=cv/b\n-----END PGP SIGNATURE-----"
 }

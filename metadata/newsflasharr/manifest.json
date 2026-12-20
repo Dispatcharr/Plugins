@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:56:09Z",
+  "generated_at": "2026-12-20T01:57:30Z",
   "manifest": {
     "slug": "newsflasharr",
     "name": "Newsflasharr",
@@ -15,7 +15,7 @@
     "last_updated": "2026-10-10T21:19:00Z",
     "download_count": 646,
     "download_stats": {
-      "7d": 18,
+      "7d": 17,
       "30d": 35,
       "90d": 35,
       "1y": 35
@@ -145,5 +145,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayb9fwAKCRB+wDprTCI0\nzpyaAQCsjra6vX8mhK/ZJmChlWbHHsrsOeOdCFV0qWyuaU6X/AD/UkPTLLfqPLA6\nA2rpVyvGOmYZvKWxSo97PNeP1au9EwQ=\n=fkra\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayc2EQAKCRB+wDprTCI0\nzik7AQCbg1+lL3epdPDPIxrcCSYEU/m6gDUlV52FJiTdirJl7wEAhdwHU1pR1ejU\ntWgjVE7QBYjo17ufVSoD1h+qENdOPAQ=\n=HWmz\n-----END PGP SIGNATURE-----"
 }

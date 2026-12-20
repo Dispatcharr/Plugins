@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:56:09Z",
+  "generated_at": "2026-12-20T01:57:30Z",
   "manifest": {
     "slug": "twitcharr",
     "name": "Twitcharr",
@@ -17,7 +17,7 @@
     "last_updated": "2026-12-09T13:31:37-05:00",
     "download_count": 1585,
     "download_stats": {
-      "7d": 124,
+      "7d": 60,
       "30d": 284,
       "90d": 284,
       "1y": 284
@@ -182,5 +182,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayb9gAAKCRB+wDprTCI0\nzqEKAP46CtTVUN4tHb1A3IP+nXt1fNKbvVt1cEkaIvcPPed01QEAsPk8HNrt57Uq\n9vUkCQV72r8YuEBXqY66gN5fdMjihQ8=\n=ZSTE\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayc2FAAKCRB+wDprTCI0\nzmQPAP96Z4mr5T29t2EgYBpuaB2a20eUZrkwXMIYqvOEWsdnvQEA6/c8GSu0bd3n\nEirKarxf1OEmnr8Ew7bjNgZKzbsZDwk=\n=2u3e\n-----END PGP SIGNATURE-----"
 }

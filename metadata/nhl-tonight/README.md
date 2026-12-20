@@ -2,7 +2,7 @@
 
 # NHL Tonight
 
-**Version:** `1.1.0` | **Author:** mstanka11 | **Last Updated:** Dec 19 2026, 22:37 UTC
+**Version:** `1.2.0` | **Author:** mstanka11 | **Last Updated:** Dec 20 2026, 01:56 UTC
 
 Companion for the NHL Tonight info channel: creates the channel, guide and stream, and keeps the container's settings and channel numbers in sync.
 
@@ -14,20 +14,21 @@ Companion for the NHL Tonight info channel: creates the channel, guide and strea
 
 ### Latest Release
 
-- **Download:** [`nhl-tonight-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/nhl-tonight-1.1.0/nhl-tonight-1.1.0.zip)
-- **Built:** Dec 19 2026, 22:38 UTC
-- **Source Commit:** [`40c31b2f`](https://github.com/Dispatcharr/Plugins/commit/40c31b2f4833ccab21baa1e09b7bef3546b7e499)
+- **Download:** [`nhl-tonight-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/nhl-tonight-1.2.0/nhl-tonight-1.2.0.zip)
+- **Built:** Dec 20 2026, 01:57 UTC
+- **Source Commit:** [`3028121f`](https://github.com/Dispatcharr/Plugins/commit/3028121f68f13988794e7050e72361f2d43c9fee)
 
 **Checksums:**
 ```
-MD5:    987db4a0e58073d50c1aa5dbc19a40cd
-SHA256: df76e0cbf5d6558c6be7e213d8f38bc534e1eea2397aa3b048b1c18eb7301ad7
+MD5:    a65925d5470bf6c942bb574124730629
+SHA256: 4b0c83259bf1523da03b47308dfef20ea7433c66de204f3ed0b66c795dd06fcb
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `1.2.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/nhl-tonight-1.2.0/nhl-tonight-1.2.0.zip) | Dec 20 2026, 01:57 UTC | [`3028121f`](https://github.com/Dispatcharr/Plugins/commit/3028121f68f13988794e7050e72361f2d43c9fee) | a65925d5470bf6c942bb574124730629 | 4b0c83259bf1523da03b47308dfef20ea7433c66de204f3ed0b66c795dd06fcb |
 | `1.1.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/nhl-tonight-1.1.0/nhl-tonight-1.1.0.zip) | Dec 19 2026, 22:38 UTC | [`40c31b2f`](https://github.com/Dispatcharr/Plugins/commit/40c31b2f4833ccab21baa1e09b7bef3546b7e499) | 987db4a0e58073d50c1aa5dbc19a40cd | df76e0cbf5d6558c6be7e213d8f38bc534e1eea2397aa3b048b1c18eb7301ad7 |
 | `1.0.3` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/nhl-tonight-1.0.3/nhl-tonight-1.0.3.zip) | Dec 10 2026, 13:22 UTC | [`70bcaa4e`](https://github.com/Dispatcharr/Plugins/commit/70bcaa4eb3ad1e668db3f6cf288519dc36db84f9) | 6aed6c15d5dcae60ae85f3f7b5c4daa2 | 2ce6d0fff86650fec765fa8398cdff19d13f3f3d00415f53ab11c47ecba668dc |
 

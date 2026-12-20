@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T16:49:03Z",
+  "generated_at": "2026-12-20T01:57:30Z",
   "manifest": {
     "slug": "youtubearr",
     "name": "YouTubearr",
@@ -10,12 +10,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-09-16T12:55:53Z",
-    "download_count": 2302,
+    "download_count": 2303,
     "download_stats": {
-      "7d": 53,
-      "30d": 106,
-      "90d": 106,
-      "1y": 106
+      "7d": 44,
+      "30d": 107,
+      "90d": 107,
+      "1y": 107
     },
     "latest": {
       "version": "1.40.1",
@@ -31,7 +31,7 @@
       "latest_url": "youtubearr-1.40.1/youtubearr-1.40.1.zip",
       "url": "youtubearr-1.40.1/youtubearr-1.40.1.zip",
       "size": 5017,
-      "download_count": 953
+      "download_count": 954
     },
     "versions": [
       {
@@ -46,7 +46,7 @@
         "min_dispatcharr_version": "v0.20.0",
         "url": "youtubearr-1.40.1/youtubearr-1.40.1.zip",
         "size": 5017,
-        "download_count": 953
+        "download_count": 954
       },
       {
         "version": "1.40.0",
@@ -148,5 +148,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaya1iAAKCRB+wDprTCI0\nzvFjAQC7UWRAheZ8sj0dC4dA3COKgRWN6RLDxS22phz+5OwgagEAuebkWQaLV2e3\n3hKHNYN4p1EYcBJOWv6gxEHzQw/u4w4=\n=t2/F\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayc2FgAKCRB+wDprTCI0\nzjDVAQD7q87gZv7BFg6jpH5jeOOvHpWZ93LG6PYHGvJy2VmYPAD7B1pPW+tH8qoU\nSBfxR2MUIFC3M9MwZlPZcwCvKkRx1wI=\n=a4MY\n-----END PGP SIGNATURE-----"
 }
