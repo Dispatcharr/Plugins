@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "NHL Tonight",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Companion for the NHL Tonight info channel: creates the channel, guide and stream, and keeps the container's settings and channel numbers in sync.",
   "author": "mstanka11",
   "license": "MIT",
@@ -521,6 +521,40 @@
       "type": "boolean",
       "default": true,
       "section": "sec_game"
+    },
+    {
+      "id": "live_refresh_sec",
+      "label": "Live score refresh",
+      "type": "select",
+      "default": "15",
+      "section": "sec_game",
+      "options": [
+        {
+          "value": "10",
+          "label": "Every 10 seconds"
+        },
+        {
+          "value": "15",
+          "label": "Every 15 seconds"
+        },
+        {
+          "value": "20",
+          "label": "Every 20 seconds"
+        },
+        {
+          "value": "30",
+          "label": "Every 30 seconds"
+        }
+      ],
+      "help_text": "How often ESPN is checked while a game is in progress."
+    },
+    {
+      "id": "live_delay_sec",
+      "label": "Live delay (seconds, 0-180)",
+      "type": "number",
+      "default": 0,
+      "section": "sec_game",
+      "help_text": "Holds live scores and goal alerts back to match game streams that run behind real time (often 30-60). 0 = no delay."
     },
     {
       "id": "sec_music",
