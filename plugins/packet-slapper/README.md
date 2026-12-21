@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/write-erase/packet-slapper/releases/latest"><img src="https://img.shields.io/github/v/release/write-erase/packet-slapper" alt="Latest release"></a>
+  <a href="https://github.com/Dispatcharr/Plugins/tree/main/plugins/packet-slapper"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdispatcharr.github.io%2FPlugins%2Fmetadata%2Fpacket-slapper%2Fmanifest.json&query=%24.manifest.download_count&label=downloads&color=brightgreen" alt="Total downloads"></a>
   <a href="https://github.com/write-erase/packet-slapper/actions/workflows/tests.yml"><img src="https://github.com/write-erase/packet-slapper/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <img src="https://img.shields.io/badge/Dispatcharr-0.34%2B-blue" alt="Dispatcharr 0.34 or newer">
   <a href="https://github.com/write-erase/packet-slapper/blob/main/LICENSE"><img src="https://img.shields.io/github/license/write-erase/packet-slapper" alt="License: MIT"></a>
