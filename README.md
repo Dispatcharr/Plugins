@@ -87,13 +87,13 @@ Speeds up channel startup for low-bitrate (usually audio only) streams by loweri
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Discord](https://img.shields.io/badge/Discord-Discussion-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com/channels/1340492560220684331/1549510259775635536) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/CtznSniiips/audio-buffer-tuner)
 
-![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.31.0-brightgreen?style=flat-square)
+![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.31.0-brightgreen?style=flat-square) ![Dispatcharr max](https://img.shields.io/badge/Dispatcharr_max-v0.34.1-orange?style=flat-square)
 
 **Downloads:**
 - [Latest Release (`0.4.2`)](https://github.com/Dispatcharr/Plugins/releases/download/audio-buffer-tuner-0.4.2/audio-buffer-tuner-0.4.2.zip)
 - [All Versions (4 available)](./metadata/audio-buffer-tuner)
 
-**Maintainers:** CtznSniiips | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/audio-buffer-tuner) | **Last Change:** [`ad0311fa`](https://github.com/Dispatcharr/Plugins/commit/ad0311fab4809bffbecf73e442fe4ab800442691)
+**Maintainers:** CtznSniiips | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/audio-buffer-tuner) | **Last Change:** [`81602d08`](https://github.com/Dispatcharr/Plugins/commit/81602d0812854e7c5a0160d11cbadc485750f45c)
 
 ---
 
@@ -921,4 +921,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 21 2026, 04:53 UTC*
+*Last updated: Dec 21 2026, 15:45 UTC*

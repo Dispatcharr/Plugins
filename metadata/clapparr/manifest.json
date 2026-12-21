@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T04:53:16Z",
+  "generated_at": "2026-12-21T15:45:31Z",
   "manifest": {
     "slug": "clapparr",
     "name": "Clapparr",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-08-22T18:50:11-04:00",
-    "download_count": 466,
+    "download_count": 467,
     "download_stats": {
-      "7d": 15,
-      "30d": 31,
-      "90d": 31,
-      "1y": 31
+      "7d": 16,
+      "30d": 32,
+      "90d": 32,
+      "1y": 32
     },
     "latest": {
       "version": "1.3.0",
@@ -34,7 +34,7 @@
       "latest_url": "clapparr-1.3.0/clapparr-1.3.0.zip",
       "url": "clapparr-1.3.0/clapparr-1.3.0.zip",
       "size": 43,
-      "download_count": 466
+      "download_count": 467
     },
     "versions": [
       {
@@ -50,9 +50,9 @@
         "source_url": "https://github.com/v8eta/clapparr/releases/download/v1.3.0/plugin-clapparr-v1.3.0.zip",
         "url": "clapparr-1.3.0/clapparr-1.3.0.zip",
         "size": 43,
-        "download_count": 466
+        "download_count": 467
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayiwwAAKCRB+wDprTCI0\nzuOKAQDE7FNhonqesN4hRI7l+mT0bgS+PXEbbrufj+wExauqMAEAhK2CtqBaMbev\nDnOgTCqSBqUs5Dhvr3yP8xkJw/SlBQ4=\n=CM5R\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaylJngAKCRB+wDprTCI0\nzmC7AP41pj8NIjWjro0/SSjb+eOyk2ndm6jloyshi3tOQFd4GwD+NOVRj+cQdZm9\n8t6OiQgu1GNRqFMLVQtmNAEcfXFKPQQ=\n=orSn\n-----END PGP SIGNATURE-----"
 }
