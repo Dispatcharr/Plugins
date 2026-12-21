@@ -55,6 +55,7 @@ This branch contains all published plugin releases.
 | [`Viewarr`](#viewarr) | `0.6.17` | petebutty | MIT | The server half of Viewarr: does the sports and guide work once for the whole house, puts each channel's best stream first, acts on reports from the TVs, so every TV is quicker and keeps working with the TVs off. |
 | [`VOD Manager`](#vod-manager) | `2.6.5` | oxios0x00 | MIT | Curates Dispatcharr's VOD catalogue from vod-probe's measurements: keeps the versions matching your quality/language settings and prunes the rest. Optional .strm generation for Emby/Jellyfin. Needs vod-probe. Dry-run by default. |
 | [`VOD Probe`](#vod-probe) | `1.3.4` | oxios0x00 | MIT | Probes the real quality of each VOD relation (movies and every episode of every series version) with ffprobe in a background task and writes it into the relation's custom_properties, so every tool reading Dispatcharr's API can use it. Can also backfill missing tmdb_id/imdb_id from the provider's per-title detail endpoint, merging safely into an existing catalogue entry when one already has the id. Dry run by default. |
+| [`YouTube Channels`](#youtube-channels) | `0.3.0` | mdisturbed | MIT | Turns each listed YouTube channel into a TV-style channel that loops its newest videos from files stored on this server, with guide data. |
 | [`YouTubearr`](#youtubearr) | `1.40.1` | jeff-gooch | Unlicense | Zero-dependency YouTube livestream plugin with automatic monitoring and configurable numbering |
 | [`YuleLog`](#yulelog) | `0.2.5` | CtznSniiips | MIT | A Dispatcharr plugin for homemade Yule Log channels: a crackling fireplace (or any video or channel) with your own music on top, and a now-playing card with album art. |
 
@@ -868,6 +869,25 @@ Probes the real quality of each VOD relation (movies and every episode of every 
 ---
 
 
+### [YouTube Channels](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/youtube-channels/README.md)
+
+**Version:** `0.3.0` | **Author:** mdisturbed | **Last Updated:** Dec 21 2026, 17:57 UTC
+
+Turns each listed YouTube channel into a TV-style channel that loops its newest videos from files stored on this server, with guide data.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/mdisturbed/dispatcharr-youtube-channels)
+
+![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
+
+**Downloads:**
+- [Latest Release (`0.3.0`)](https://github.com/Dispatcharr/Plugins/releases/download/youtube-channels-0.3.0/youtube-channels-0.3.0.zip)
+- [All Versions (1 available)](./metadata/youtube-channels)
+
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/youtube-channels) | **Last Change:** [`6e3929b8`](https://github.com/Dispatcharr/Plugins/commit/6e3929b837c170b68af1a5f3434c859bedc953b9)
+
+---
+
+
 ### [YouTubearr](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/youtubearr/README.md)
 
 **Version:** `1.40.1` | **Author:** jeff-gooch | **Last Updated:** Sep 16 2026, 12:55 UTC
@@ -921,4 +941,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 21 2026, 16:29 UTC*
+*Last updated: Dec 21 2026, 17:58 UTC*

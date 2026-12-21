@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:45:31Z",
+  "generated_at": "2026-12-21T17:58:15Z",
   "manifest": {
     "slug": "nhl-tonight",
     "name": "NHL Tonight",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-20T01:56:47Z",
-    "download_count": 39,
+    "download_count": 42,
     "download_stats": {
-      "7d": 26,
-      "30d": 39,
-      "90d": 39,
-      "1y": 39
+      "7d": 29,
+      "30d": 42,
+      "90d": 42,
+      "1y": 42
     },
     "latest": {
       "version": "1.2.0",
@@ -34,7 +34,7 @@
       "latest_url": "nhl-tonight-1.2.0/nhl-tonight-1.2.0.zip",
       "url": "nhl-tonight-1.2.0/nhl-tonight-1.2.0.zip",
       "size": 58,
-      "download_count": 11
+      "download_count": 13
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v1.2.0/nhl-tonight-plugin.zip",
         "url": "nhl-tonight-1.2.0/nhl-tonight-1.2.0.zip",
         "size": 58,
-        "download_count": 11
+        "download_count": 13
       },
       {
         "version": "1.1.0",
@@ -65,7 +65,7 @@
         "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v1.1.0/nhl-tonight-plugin.zip",
         "url": "nhl-tonight-1.1.0/nhl-tonight-1.1.0.zip",
         "size": 57,
-        "download_count": 4
+        "download_count": 5
       },
       {
         "version": "1.0.3",
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaylJoQAKCRB+wDprTCI0\nzg6zAP4sBDcGW0d+fzVfCbxQKMR64mO7PTKASZNw0KJLUUIWKAD/dzR5vTj4+t5B\nysDObWCaX3yfuclslateeQnAFoY4eg4=\n=2V2C\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaylovQAKCRB+wDprTCI0\nzrqNAQCogM6nLu3/Ea3GiLtCevtHK50XvPAZhtpVgFDm0pSScAD8CC67D1HDAH1t\njF5OalYQvbg9uAMKYoWhha3yXZM+cwE=\n=SoOu\n-----END PGP SIGNATURE-----"
 }
