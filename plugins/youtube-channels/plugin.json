@@ -1,6 +1,6 @@
 {
   "name": "YouTube Channels",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "manifest_version": 1,
   "description": "Turns each listed YouTube channel into a TV-style channel that loops its newest videos from files stored on this server, with guide data.",
   "author": "mdisturbed",
