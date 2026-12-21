@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "NHL Tonight",
-  "version": "1.0.3",
+  "version": "1.2.0",
   "description": "Companion for the NHL Tonight info channel: creates the channel, guide and stream, and keeps the container's settings and channel numbers in sync.",
   "author": "mstanka11",
   "license": "MIT",
@@ -417,6 +417,72 @@
       "section": "sec_look"
     },
     {
+      "id": "sec_playoffs",
+      "type": "section",
+      "label": "Playoffs",
+      "collapsed": true
+    },
+    {
+      "id": "playoff_mode",
+      "label": "Playoff mode",
+      "type": "select",
+      "default": "auto",
+      "section": "sec_playoffs",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic (follows ESPN's season)"
+        },
+        {
+          "value": "on",
+          "label": "Always on"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ],
+      "help_text": "Automatic turns on the bracket, series screens and playoff leaders when the postseason starts."
+    },
+    {
+      "id": "race_start",
+      "label": "Show the playoff race from (MM-DD)",
+      "type": "string",
+      "default": "03-01",
+      "section": "sec_playoffs",
+      "help_text": "Wild-card race screens run from this date until the playoffs begin."
+    },
+    {
+      "id": "playoff_screens",
+      "label": "Playoff screens",
+      "type": "multiselect",
+      "default": [
+        "bracket",
+        "playoffSeries",
+        "clinched",
+        "race"
+      ],
+      "options": [
+        {
+          "value": "bracket",
+          "label": "Playoff bracket"
+        },
+        {
+          "value": "playoffSeries",
+          "label": "Favorite team's series"
+        },
+        {
+          "value": "clinched",
+          "label": "Series decided (advanced / eliminated)"
+        },
+        {
+          "value": "race",
+          "label": "Playoff race (regular season)"
+        }
+      ],
+      "section": "sec_playoffs"
+    },
+    {
       "id": "sec_game",
       "type": "section",
       "label": "Game night"
@@ -455,6 +521,40 @@
       "type": "boolean",
       "default": true,
       "section": "sec_game"
+    },
+    {
+      "id": "live_refresh_sec",
+      "label": "Live score refresh",
+      "type": "select",
+      "default": "15",
+      "section": "sec_game",
+      "options": [
+        {
+          "value": "10",
+          "label": "Every 10 seconds"
+        },
+        {
+          "value": "15",
+          "label": "Every 15 seconds"
+        },
+        {
+          "value": "20",
+          "label": "Every 20 seconds"
+        },
+        {
+          "value": "30",
+          "label": "Every 30 seconds"
+        }
+      ],
+      "help_text": "How often ESPN is checked while a game is in progress."
+    },
+    {
+      "id": "live_delay_sec",
+      "label": "Live delay (seconds, 0-180)",
+      "type": "number",
+      "default": 0,
+      "section": "sec_game",
+      "help_text": "Holds live scores and goal alerts back to match game streams that run behind real time (often 30-60). 0 = no delay."
     },
     {
       "id": "sec_music",
