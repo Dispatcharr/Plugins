@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:08:39Z",
+  "generated_at": "2026-12-21T20:57:24Z",
   "manifest": {
     "slug": "packet-slapper",
     "name": "Packet Slapper",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-21T20:07:27Z",
-    "download_count": 727,
+    "download_count": 729,
     "download_stats": {
-      "7d": 76,
-      "30d": 144,
-      "90d": 144,
-      "1y": 144
+      "7d": 78,
+      "30d": 146,
+      "90d": 146,
+      "1y": 146
     },
     "latest": {
       "version": "2.6.4",
@@ -35,7 +35,7 @@
       "latest_url": "packet-slapper-2.6.4/packet-slapper-2.6.4.zip",
       "url": "packet-slapper-2.6.4/packet-slapper-2.6.4.zip",
       "size": 102,
-      "download_count": 0
+      "download_count": 2
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.6.4/packet-slapper.zip",
         "url": "packet-slapper-2.6.4/packet-slapper-2.6.4.zip",
         "size": 102,
-        "download_count": 0
+        "download_count": 2
       },
       {
         "version": "2.6.3",
@@ -190,5 +190,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaymHSwAKCRB+wDprTCI0\nzvdjAQCT9kRcd66+dlTJPHxGJKLG18GH9ohAzyn+V6Tt20vsMAEAlCLhAa5lcFJC\nVRe7buf5jtmd3P2t5COUQlBHcut+WwI=\n=RXP9\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaymSuAAKCRB+wDprTCI0\nzrO6AP9kF3xG5V08mSnL8dBRLE4kBuTFR73QvlUPQ9qhNeST3gD/XlHf+TMKQk2E\nLOodIWchxwatLB9RcImSk6JrBKk2EQg=\n=k1gx\n-----END PGP SIGNATURE-----"
 }
