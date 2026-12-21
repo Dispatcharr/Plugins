@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:35:56Z",
+  "generated_at": "2026-12-21T04:53:16Z",
   "manifest": {
     "slug": "telegram-alerts",
     "name": "Telegram Alerts",
@@ -14,7 +14,7 @@
     "last_updated": "2026-06-01T20:07:46Z",
     "download_count": 271,
     "download_stats": {
-      "7d": 8,
+      "7d": 7,
       "30d": 9,
       "90d": 9,
       "1y": 9
@@ -48,5 +48,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayfZxAAKCRB+wDprTCI0\nzqw5AP9XKAWTceokvfwX8lCZ35KoQN66ZwLzWHXNJsohEN+e2QD7BeX4AaoZrVD2\nUFcXhcCAcOkavyHgRFVaLzPBBYCUlwg=\n=SlCW\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayiwxwAKCRB+wDprTCI0\nzqp2AQDZPolT3M5EUVwv8aA3NulCJEboSNYEmzaswnYuVl2QdgEA15/3j4T/vp3e\nhk7d/th6Z9IbXP3oqLqtEtgqNfd++A4=\n=rj7E\n-----END PGP SIGNATURE-----"
 }

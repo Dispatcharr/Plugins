@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T01:57:30Z",
+  "generated_at": "2026-12-21T04:53:16Z",
   "manifest": {
     "slug": "dispatchwrapparr",
     "name": "Dispatchwrapparr",
@@ -16,7 +16,7 @@
     "last_updated": "2026-09-16T09:25:12Z",
     "download_count": 1434,
     "download_stats": {
-      "7d": 21,
+      "7d": 17,
       "30d": 39,
       "90d": 39,
       "1y": 39
@@ -180,5 +180,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayc2DgAKCRB+wDprTCI0\nzq5AAQCfVEexUg/OnMH0omeopkoIjpCyE71545VH5Q4PQj+WhgEAwH1+xcPYa0Si\nv/qbq50FcmqGCG1+ccaGLi22Tm4IvAk=\n=nsd0\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayiwwQAKCRB+wDprTCI0\nzlzEAP4h9FqMuidnXalUSdHFd72v3MtYjSkx5pmk+wTR0M6q4QD8Cf7Nq1PTKVE5\n79A+r13gdSpdhpFxX4UlnSzXULolfw4=\n=4fDB\n-----END PGP SIGNATURE-----"
 }

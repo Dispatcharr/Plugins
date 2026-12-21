@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T01:57:30Z",
+  "generated_at": "2026-12-21T04:53:16Z",
   "manifest": {
     "slug": "tablo-tuner",
     "name": "Tablo Tuner",
@@ -14,7 +14,7 @@
     "last_updated": "2026-11-29T23:08:16Z",
     "download_count": 64,
     "download_stats": {
-      "7d": 9,
+      "7d": 7,
       "30d": 18,
       "90d": 18,
       "1y": 18
@@ -67,5 +67,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayc2FAAKCRB+wDprTCI0\nzry8AQCbfNOhjUrYZsD8gCJ1RDq77fu999ftjzIv8cvPGs+gZwEA7Etd1MtQcbYZ\n8Gu/qHjURI7XZqLUBIG6upZAKOqvPQ0=\n=apkB\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayiwxwAKCRB+wDprTCI0\nzuh0AP4qgk18+HmUzb6b93mBgfftZa3ISdTb1hhmpCPLelTLmAD/WYlffCz53Nby\nd7/NESSy2SlXo1AN98+kFt24DUyTCQk=\n=RWhC\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:04:18Z",
+  "generated_at": "2026-12-21T04:53:16Z",
   "manifest": {
     "slug": "yulelog",
     "name": "YuleLog",
@@ -16,12 +16,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-19T17:07:11Z",
-    "download_count": 30,
+    "download_count": 35,
     "download_stats": {
-      "7d": 30,
-      "30d": 30,
-      "90d": 30,
-      "1y": 30
+      "7d": 35,
+      "30d": 35,
+      "90d": 35,
+      "1y": 35
     },
     "latest": {
       "version": "0.2.4",
@@ -38,7 +38,7 @@
       "latest_url": "yulelog-0.2.4/yulelog-0.2.4.zip",
       "url": "yulelog-0.2.4/yulelog-0.2.4.zip",
       "size": 11698,
-      "download_count": 16
+      "download_count": 21
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v0.2.4/yulelog-0.2.4.zip",
         "url": "yulelog-0.2.4/yulelog-0.2.4.zip",
         "size": 11698,
-        "download_count": 16
+        "download_count": 21
       },
       {
         "version": "0.2.2",
@@ -88,5 +88,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaygKnAAKCRB+wDprTCI0\nzouKAQDu/19gRwXncW3YuboUGqahB5BqDl/P3S9IZo2jvr24hAEA626QUz7KF+TC\npAn8a596yCCrh8nyP7buR69MIqWX3QU=\n=1CkM\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayiwyQAKCRB+wDprTCI0\nzmcJAP0aNbLjWJnZ9TZjcl8Zg6xgFR02Oe6WXO7RfiBdnQNLPAEA+++zZrvaRm69\nccu9Vsiz25ndPKDf0Co8tD5/8aNN7gQ=\n=ARza\n-----END PGP SIGNATURE-----"
 }

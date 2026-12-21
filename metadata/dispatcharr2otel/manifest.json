@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T01:57:30Z",
+  "generated_at": "2026-12-21T04:53:16Z",
   "manifest": {
     "slug": "dispatcharr2otel",
     "name": "Dispatcharr2OTel",
@@ -14,7 +14,7 @@
     "last_updated": "2026-12-09T13:31:54-05:00",
     "download_count": 6,
     "download_stats": {
-      "7d": 2,
+      "7d": 1,
       "30d": 6,
       "90d": 6,
       "1y": 6
@@ -54,5 +54,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayc2DgAKCRB+wDprTCI0\nzlYgAQCjnc2RR7wCUq5cbK6tOOPxJCeROjbUTNFQcecIpZPb2gD/chtQ3r2w7vp5\nFJP9lwlZUxFIrHRqAorga+AyjiXa/gk=\n=WXMJ\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayiwwQAKCRB+wDprTCI0\nzoLQAQDgIPTyC/FlWxhig/8F3t+h9ln7WCkCC904eg4TFtHhvAEAqmJ6ZEGMcZDo\nMGxUOgl2piBcocsW3EtX+XXsHJxjfQ0=\n=Ise5\n-----END PGP SIGNATURE-----"
 }
