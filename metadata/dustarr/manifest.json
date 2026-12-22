@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:36:24Z",
+  "generated_at": "2026-12-22T09:29:00Z",
   "manifest": {
     "slug": "dustarr",
     "name": "Dustarr",
@@ -16,12 +16,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-26T18:25:48-05:00",
-    "download_count": 1236,
+    "download_count": 1239,
     "download_stats": {
-      "7d": 34,
-      "30d": 122,
-      "90d": 122,
-      "1y": 122
+      "7d": 37,
+      "30d": 125,
+      "90d": 125,
+      "1y": 125
     },
     "latest": {
       "version": "1.26.3302105",
@@ -38,7 +38,7 @@
       "latest_url": "dustarr-1.26.3302105/dustarr-1.26.3302105.zip",
       "url": "dustarr-1.26.3302105/dustarr-1.26.3302105.zip",
       "size": 151,
-      "download_count": 223
+      "download_count": 225
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Dustarr-Plugin/releases/download/1.26.3302105/Dustarr-1.26.3302105.zip",
         "url": "dustarr-1.26.3302105/dustarr-1.26.3302105.zip",
         "size": 151,
-        "download_count": 223
+        "download_count": 225
       },
       {
         "version": "1.26.3301548",
@@ -144,7 +144,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Dustarr-Plugin/releases/download/1.26.2481620/Dustarr-1.26.2481620.zip",
         "url": "dustarr-1.26.2481620/dustarr-1.26.2481620.zip",
         "size": 125,
-        "download_count": 283
+        "download_count": 284
       },
       {
         "version": "1.26.2362242",
@@ -163,5 +163,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaynGDAAKCRB+wDprTCI0\nziPBAQDC0ZsPPrtJFfFS+3gT2eLqr8ZOAV3r/nZd5IR/jowRMAEA5D5Tuiaomnua\nqT7ddxSKiwwM+1oWmPygt4xHBhbBjAA=\n=TVAI\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaypC4AAKCRB+wDprTCI0\nznrRAPsGxKNldctfS4ateJGKU38ljT9AhAo0F2RY26eBVZubmAEAwmQSNyDeHjFP\nnBJGL3V6JxY8iFGlSQyA/tWAAjLkYwM=\n=VEKX\n-----END PGP SIGNATURE-----"
 }
