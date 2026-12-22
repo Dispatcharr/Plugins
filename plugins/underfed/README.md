@@ -41,7 +41,7 @@ changes nothing. Read the journal under Check status, then turn it off.
 | Trigger below | Share of the content rate under which a source counts as underfed. 70 is a sensible floor: a healthy source sits at 100 |
 | Confirm for | How long a shortfall must last before acting. Short dips recover on their own |
 | Switches per hour | Per channel, over the last hour, restarts of the watcher included. Stops it bouncing between two sources that are both weak |
-| Ignore first | Right after a channel opens the measured content rate is not trustworthy yet |
+| Ignore first | Right after a channel opens the measured content rate is not trustworthy yet. A source starved from its first telemetry line does not wait for it |
 | Stable after | A source that holds up this long is treated as recovered. A shorter recovery keeps the shortfall counting, so a source that flickers is still caught |
 | Timestamp discontinuities | Per minute, per source. A healthy source logs a handful, one whose sound drifts away from the picture hundreds. At this many, for Confirm discontinuities for, the source is switched. 0 turns it off |
 | Confirm discontinuities for | How long the discontinuities must last before acting, 15 s by default. A storm is unmistakable and the sound drifts further every second, so this is shorter than Confirm for |
@@ -87,6 +87,11 @@ confirmation window it calls `POST /proxy/ts/next_stream/<uuid>`, which is the s
 the Dispatcharr interface does when you change source by hand. The channel moves to the next
 entry in its chain and the viewer keeps watching.
 
+A source that is starved from the moment the channel opens does not wait for the warm-up or
+the confirmation window: when its first two telemetry lines are both under the threshold with
+the cushion at zero, and the bytes counted between them agree, the channel moves on at the
+second one, about 35 seconds after the tune.
+
 Some sources arrive with their audio and video timestamps minutes apart. ffmpeg keeps one
 offset for the whole input and flips it on every packet, so each packet gets the time ffmpeg
 expected: a gap in the video disappears instead of freezing the picture, and the sound falls
@@ -129,7 +134,7 @@ It refuses to act when any of these is true:
 
 - the channel is not streaming, or nobody is watching it
 - the channel is in Excluded channels
-- the watcher has seen the source for less than the warm-up window, where `crate` may still be settling: it counts from the first telemetry line it reads for that source, so it starts over after a gap of more than 45 seconds in the log or a watcher restart
+- the watcher has seen the source for less than the warm-up window, where `crate` may still be settling: it counts from the first telemetry line it reads for that source, so it starts over after a gap of more than 45 seconds in the log or a watcher restart. A source starved from its first line does not wait for it
 - the channel has already been switched too often this hour
 - the next entry in the chain is the fallback slate
 - there is no entry after the current one
