@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:26:02Z",
+  "generated_at": "2026-12-22T16:13:04Z",
   "manifest": {
     "slug": "iptv-checker",
     "name": "IPTV Checker",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-20T18:35:08Z",
-    "download_count": 10337,
+    "download_count": 10357,
     "download_stats": {
-      "7d": 642,
-      "30d": 1700,
-      "90d": 1700,
-      "1y": 1700
+      "7d": 662,
+      "30d": 1720,
+      "90d": 1720,
+      "1y": 1720
     },
     "latest": {
       "version": "1.26.3521301",
@@ -34,7 +34,7 @@
       "latest_url": "iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip",
       "url": "iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip",
       "size": 445,
-      "download_count": 257
+      "download_count": 277
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3521301/iptv_checker-v1.26.3521301.zip",
         "url": "iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip",
         "size": 445,
-        "download_count": 257
+        "download_count": 277
       },
       {
         "version": "1.26.3480123",
@@ -189,5 +189,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaypsXgAKCRB+wDprTCI0\nzlecAQD3Pt5LPmEx0iAV9rkDcGSzC5P9Mwh/PCKK1M6m8E3VOwD9GGHqeAGwhve7\nUxnQ0fgUPymCr8UlkGWmyOJC/VLXCgI=\n=GZzQ\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayqhlQAKCRB+wDprTCI0\nztF/AP94+EdqvSVxcEfcPbPkuCnzfznNXpNWlA1jhSxwzrZdBQD+L3PZzW3YwXEZ\nJig8B38Z//oW5eDz1ewM2Y2dazWSXQM=\n=5STH\n-----END PGP SIGNATURE-----"
 }
