@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:57:24Z",
+  "generated_at": "2026-12-22T00:36:24Z",
   "manifest": {
     "slug": "segmentarr",
     "name": "Segmentarr",
@@ -17,7 +17,7 @@
     "last_updated": "2026-10-09T14:25:33Z",
     "download_count": 378,
     "download_stats": {
-      "7d": 18,
+      "7d": 15,
       "30d": 45,
       "90d": 45,
       "1y": 45
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaymSuQAKCRB+wDprTCI0\nzohZAQDr4BYolMb3By0hv3ZcpDbZd7Fsdss8QWSzAT4NKCjZXwD/Q91CERvK0guh\nDdu4ImTlV6ICRw8YoHTjG92m2xSchgk=\n=ib3/\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaynGDwAKCRB+wDprTCI0\nzrTkAPwNxkIRI7rQ416e4SsYJkDL1iTbWz2+JtbRJnutGA0xOQEAvjEK9qECeyzq\nZvX/pS9/gwR3KEPsnow+VembGfyhOAo=\n=qCoL\n-----END PGP SIGNATURE-----"
 }

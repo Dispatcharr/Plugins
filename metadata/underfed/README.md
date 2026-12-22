@@ -2,7 +2,7 @@
 
 # Underfed
 
-**Version:** `0.10.0` | **Author:** PilaScat | **Last Updated:** Nov 17 2026, 19:51 UTC
+**Version:** `0.11.0` | **Author:** PilaScat | **Last Updated:** Dec 22 2026, 00:35 UTC
 
 Moves a channel off a source that is starving it, drifting its sound, missing whole stretches, looping on corrupt packets or refusing it: to the next source when the stream arrives at a fraction of its bitrate, with its timestamps apart, with holes in its picture or sound or forcing reconnect after reconnect, to the back of the chain when the provider answers 403 or closes the connection without sending a byte.
 
@@ -12,20 +12,21 @@ Moves a channel off a source that is starving it, drifting its sound, missing wh
 
 ### Latest Release
 
-- **Download:** [`underfed-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.10.0/underfed-0.10.0.zip)
-- **Built:** Nov 17 2026, 19:52 UTC
-- **Source Commit:** [`79d5fe6`](https://github.com/Dispatcharr/Plugins/commit/79d5fe6ebf7513d439210eba40de51767d9ed52d)
+- **Download:** [`underfed-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.11.0/underfed-0.11.0.zip)
+- **Built:** Dec 22 2026, 00:35 UTC
+- **Source Commit:** [`6d80bb68`](https://github.com/Dispatcharr/Plugins/commit/6d80bb685f5f61029869e4807a3e1ddae3c0e4b5)
 
 **Checksums:**
 ```
-MD5:    13fff0c0884e1915aec9a76fe5a584af
-SHA256: 773cb299d8e87290063b54eb45c4d48f515085288f4be05d353cf1e2dd52e3b3
+MD5:    c75d13e140792cfdd54caa723acf6f24
+SHA256: f9b46857e9c884106db286837473afd97b74a7fdf575a60dc3a58f458c098eb9
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `0.11.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.11.0/underfed-0.11.0.zip) | Dec 22 2026, 00:35 UTC | [`6d80bb68`](https://github.com/Dispatcharr/Plugins/commit/6d80bb685f5f61029869e4807a3e1ddae3c0e4b5) | c75d13e140792cfdd54caa723acf6f24 | f9b46857e9c884106db286837473afd97b74a7fdf575a60dc3a58f458c098eb9 |
 | `0.10.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.10.0/underfed-0.10.0.zip) | Nov 17 2026, 19:52 UTC | [`79d5fe6`](https://github.com/Dispatcharr/Plugins/commit/79d5fe6ebf7513d439210eba40de51767d9ed52d) | 13fff0c0884e1915aec9a76fe5a584af | 773cb299d8e87290063b54eb45c4d48f515085288f4be05d353cf1e2dd52e3b3 |
 | `0.9.2` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.9.2/underfed-0.9.2.zip) | Nov 09 2026, 13:16 UTC | [`bc2f7ed`](https://github.com/Dispatcharr/Plugins/commit/bc2f7edaa36a01fee9a2d9c6ebdb5d77db5e4ded) | f8e6e30de5a6ab1ecdca324d01ac4339 | cf267fde1849cf341930fb6f978e81d824cbd98fbf2f24ed1226562f0838ef36 |
 | `0.9.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.9.0/underfed-0.9.0.zip) | Oct 24 2026, 19:52 UTC | [`0cdd425`](https://github.com/Dispatcharr/Plugins/commit/0cdd425ef77581f371a78348c0a827cdcf8ea5a6) | 198c02af1d06237f2a88a680a7e4c22d | a2083f7172109c18faabafed5c163334b46cc7209fc384a652fa1ffdc46d7ee1 |
@@ -89,7 +90,7 @@ changes nothing. Read the journal under Check status, then turn it off.
 | Trigger below | Share of the content rate under which a source counts as underfed. 70 is a sensible floor: a healthy source sits at 100 |
 | Confirm for | How long a shortfall must last before acting. Short dips recover on their own |
 | Switches per hour | Per channel, over the last hour, restarts of the watcher included. Stops it bouncing between two sources that are both weak |
-| Ignore first | Right after a channel opens the measured content rate is not trustworthy yet |
+| Ignore first | Right after a channel opens the measured content rate is not trustworthy yet. A source starved from its first telemetry line does not wait for it |
 | Stable after | A source that holds up this long is treated as recovered. A shorter recovery keeps the shortfall counting, so a source that flickers is still caught |
 | Timestamp discontinuities | Per minute, per source. A healthy source logs a handful, one whose sound drifts away from the picture hundreds. At this many, for Confirm discontinuities for, the source is switched. 0 turns it off |
 | Confirm discontinuities for | How long the discontinuities must last before acting, 15 s by default. A storm is unmistakable and the sound drifts further every second, so this is shorter than Confirm for |
@@ -135,6 +136,11 @@ confirmation window it calls `POST /proxy/ts/next_stream/<uuid>`, which is the s
 the Dispatcharr interface does when you change source by hand. The channel moves to the next
 entry in its chain and the viewer keeps watching.
 
+A source that is starved from the moment the channel opens does not wait for the warm-up or
+the confirmation window: when its first two telemetry lines are both under the threshold with
+the cushion at zero, and the bytes counted between them agree, the channel moves on at the
+second one, about 35 seconds after the tune.
+
 Some sources arrive with their audio and video timestamps minutes apart. ffmpeg keeps one
 offset for the whole input and flips it on every packet, so each packet gets the time ffmpeg
 expected: a gap in the video disappears instead of freezing the picture, and the sound falls
@@ -177,7 +183,7 @@ It refuses to act when any of these is true:
 
 - the channel is not streaming, or nobody is watching it
 - the channel is in Excluded channels
-- the watcher has seen the source for less than the warm-up window, where `crate` may still be settling: it counts from the first telemetry line it reads for that source, so it starts over after a gap of more than 45 seconds in the log or a watcher restart
+- the watcher has seen the source for less than the warm-up window, where `crate` may still be settling: it counts from the first telemetry line it reads for that source, so it starts over after a gap of more than 45 seconds in the log or a watcher restart. A source starved from its first line does not wait for it
 - the channel has already been switched too often this hour
 - the next entry in the chain is the fallback slate
 - there is no entry after the current one

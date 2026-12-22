@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T18:53:39Z",
+  "generated_at": "2026-12-22T00:36:24Z",
   "manifest": {
     "slug": "m3u-expiration-notifier",
     "name": "M3U Expiration Notifier",
@@ -14,7 +14,7 @@
     "last_updated": "2026-07-16T20:26:29-04:00",
     "download_count": 519,
     "download_stats": {
-      "7d": 16,
+      "7d": 15,
       "30d": 33,
       "90d": 33,
       "1y": 33
@@ -53,5 +53,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayl1uAAKCRB+wDprTCI0\nznVyAQCFsnmwfef/7WFlJ12IDrfnluKSIBdR4YofTL+TJqzfEgD/YPh50xHR7Mh1\ndXWjZ65Yp2fZwUxBsTWiOPmFzD9w0wU=\n=qfEM\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaynGDgAKCRB+wDprTCI0\nzleuAQD2yjXycNPt9RjSMoX8+hMrNgkU0Vct1XkanFG2kiBqcwD+K+kuUnL8osIN\nuVO7BrGjzd0Y09ILqfa63r4K+ByXvQU=\n=6ybX\n-----END PGP SIGNATURE-----"
 }

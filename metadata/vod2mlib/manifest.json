@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T04:53:16Z",
+  "generated_at": "2026-12-22T00:36:24Z",
   "manifest": {
     "slug": "vod2mlib",
     "name": "VOD to Media Library",
@@ -15,7 +15,7 @@
     "last_updated": "2026-10-05T21:29:03Z",
     "download_count": 3997,
     "download_stats": {
-      "7d": 17,
+      "7d": 3,
       "30d": 155,
       "90d": 155,
       "1y": 155
@@ -163,5 +163,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayiwyQAKCRB+wDprTCI0\nzn8PAP9nxe3fXMlJgrIf5CTytGuXA4XOcTKyGz2uiJgUSqt1TwD/Um6PkaHZttFI\nf1cVTmXYlnbYNyORAyXu4do0wA9kfQs=\n=b3IN\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaynGEgAKCRB+wDprTCI0\nzhtZAP9tpH//3aNrz5OdXpbriXVno4jG6qv878OleSyFv/SGuQD6ArbGGCe2eWbm\nAoWvmzeKOC4KzjYLf/U8jZ0h9qfgqQA=\n=qEf+\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T17:58:15Z",
+  "generated_at": "2026-12-22T00:36:24Z",
   "manifest": {
     "slug": "decypharr-vod",
     "name": "Decypharr VOD",
@@ -17,7 +17,7 @@
     "last_updated": "2026-10-02T18:22:22Z",
     "download_count": 385,
     "download_stats": {
-      "7d": 10,
+      "7d": 7,
       "30d": 33,
       "90d": 33,
       "1y": 33
@@ -168,5 +168,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaylougAKCRB+wDprTCI0\nzit4AP9zRQPjsHdEEpGYFXhgK0IjczT63HlP9nJyjEE1IvPsBQD+NQjAMG9epv19\np0FSJgRRKewy1QBqoVbxJqXGh9HIlQU=\n=hfhq\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaynGCwAKCRB+wDprTCI0\nzmPOAQD8FZo0fuLHPWeIfWw0W6BE9R3/pOdP9cyhCS9CIE0UyQD+JNYJFsSfLF2V\njPy4Hk7VUJwDVL9hNg3TWd/Hq1ISpg0=\n=qWU9\n-----END PGP SIGNATURE-----"
 }
