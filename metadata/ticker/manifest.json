@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T16:13:04Z",
+  "generated_at": "2026-12-23T05:31:18Z",
   "manifest": {
     "slug": "ticker",
     "name": "Ticker",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-22T07:26:47Z",
-    "download_count": 653,
+    "download_count": 654,
     "download_stats": {
-      "7d": 18,
-      "30d": 49,
-      "90d": 49,
-      "1y": 49
+      "7d": 17,
+      "30d": 50,
+      "90d": 50,
+      "1y": 50
     },
     "latest": {
       "version": "0.6.01",
@@ -34,7 +34,7 @@
       "latest_url": "ticker-0.6.01/ticker-0.6.01.zip",
       "url": "ticker-0.6.01/ticker-0.6.01.zip",
       "size": 2149,
-      "download_count": 114
+      "download_count": 115
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/jstevenscl/ticker/releases/download/v0.6.01/ticker-0.6.01.zip",
         "url": "ticker-0.6.01/ticker-0.6.01.zip",
         "size": 2149,
-        "download_count": 114
+        "download_count": 115
       },
       {
         "version": "0.6.0",
@@ -166,5 +166,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayqhmAAKCRB+wDprTCI0\nzmIhAPwO2Ng1YLXc4PgxEiAF5eUWHW5H6rVEO0C4MyeYdAss9wEAlMigSe8ns9ve\nbwUECzabSrzrgnxUEWvZQVTLdziciwc=\n=9TlY\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaytcsQAKCRB+wDprTCI0\nzvi9AP9m5RWXSRtwXg126hUjGPOTpXHQOak6UzlnjvQ+C6Am/QEA1my4uFKe69H5\nnDcevs06u2JLrwqDuPELREdiRXfJrA8=\n=WxFY\n-----END PGP SIGNATURE-----"
 }

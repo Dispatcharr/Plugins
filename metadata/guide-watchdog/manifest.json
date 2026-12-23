@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:59:31Z",
+  "generated_at": "2026-12-23T05:31:18Z",
   "manifest": {
     "slug": "guide-watchdog",
     "name": "Guide Watchdog",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-13T12:57:08Z",
-    "download_count": 138,
+    "download_count": 145,
     "download_stats": {
-      "7d": 60,
-      "30d": 102,
-      "90d": 102,
-      "1y": 102
+      "7d": 57,
+      "30d": 109,
+      "90d": 109,
+      "1y": 109
     },
     "latest": {
       "version": "1.3.0",
@@ -34,7 +34,7 @@
       "latest_url": "guide-watchdog-1.3.0/guide-watchdog-1.3.0.zip",
       "url": "guide-watchdog-1.3.0/guide-watchdog-1.3.0.zip",
       "size": 236,
-      "download_count": 85
+      "download_count": 92
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-guide-watchdog/releases/download/v1.3.0/guide_watchdog-1.3.0.zip",
         "url": "guide-watchdog-1.3.0/guide-watchdog-1.3.0.zip",
         "size": 236,
-        "download_count": 85
+        "download_count": 92
       },
       {
         "version": "1.2.2",
@@ -69,5 +69,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayrIlwAKCRB+wDprTCI0\nzsurAPsH8Dj2IoyVOs1HLdE8E15eyTX0+H+ii3dWs5neQsVo1QEAqx0Uh9HU3QF3\nKe/yDm4d+IsXXvdEhdj8cdcI+vx/Hgk=\n=O9TU\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaytcrAAKCRB+wDprTCI0\nzlXvAQDnbQ8BIAAfe0/H3xGGmMdbliiVmbqSQrD8lCz5zVIezQEA4uGQMlMM4CLY\nwoDNZLUQnviY0uxYnViIEBJPp/O2ggs=\n=Nxts\n-----END PGP SIGNATURE-----"
 }
