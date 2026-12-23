@@ -1,6 +1,6 @@
 {
   "name": "VOD Prunarr",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "manifest_version": 1,
   "description": "Remove unwanted VOD movies and series by rule, along with their .strm files, so media servers like Jellyfin stay fast.",
   "author": "kristopherkick",
