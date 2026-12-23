@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T20:10:47Z",
+  "generated_at": "2026-12-23T23:10:20Z",
   "manifest": {
     "slug": "yulelog",
     "name": "YuleLog",
@@ -15,32 +15,47 @@
     "discord_thread": "https://discord.com/channels/1340492560220684331/1583498556940091422",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-23T20:09:50Z",
-    "download_count": 85,
+    "last_updated": "2026-12-23T23:09:28Z",
+    "download_count": 89,
     "download_stats": {
-      "7d": 85,
-      "30d": 85,
-      "90d": 85,
-      "1y": 85
+      "7d": 89,
+      "30d": 89,
+      "90d": 89,
+      "1y": 89
     },
     "latest": {
-      "version": "0.2.13",
-      "commit_sha": "da1b171da4920eb6077b696e73195f54c06dbb89",
-      "commit_sha_short": "da1b171d",
-      "changelog": "735",
-      "build_timestamp": "2026-12-23T20:10:14Z",
-      "last_updated": "2026-12-23T20:09:50Z",
-      "checksum_md5": "7572cd16c96f2246a29c4d3f4c373c8f",
-      "checksum_sha256": "9fabd5a7fc4c91e119d2e2cf770eb48911833cf97db07da1b983748376800b13",
+      "version": "0.2.15",
+      "commit_sha": "1f65821c0bab746a4deb06b1823f6464479b1ce6",
+      "commit_sha_short": "1f65821c",
+      "changelog": "737",
+      "build_timestamp": "2026-12-23T23:09:48Z",
+      "last_updated": "2026-12-23T23:09:28Z",
+      "checksum_md5": "8edb6d7a71aa822590e30a89e1a585db",
+      "checksum_sha256": "9aed637e3e3bb371e57ca6027fd5f887fa810312253dac9f2867a8797b90cf9c",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v0.2.13/yulelog-0.2.13.zip",
-      "latest_url": "yulelog-0.2.13/yulelog-0.2.13.zip",
-      "url": "yulelog-0.2.13/yulelog-0.2.13.zip",
-      "size": 11709,
+      "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v0.2.15/yulelog-0.2.15.zip",
+      "latest_url": "yulelog-0.2.15/yulelog-0.2.15.zip",
+      "url": "yulelog-0.2.15/yulelog-0.2.15.zip",
+      "size": 11710,
       "download_count": 0
     },
     "versions": [
+      {
+        "version": "0.2.15",
+        "commit_sha": "1f65821c0bab746a4deb06b1823f6464479b1ce6",
+        "commit_sha_short": "1f65821c",
+        "changelog": "737",
+        "build_timestamp": "2026-12-23T23:09:48Z",
+        "last_updated": "2026-12-23T23:09:28Z",
+        "checksum_md5": "8edb6d7a71aa822590e30a89e1a585db",
+        "checksum_sha256": "9aed637e3e3bb371e57ca6027fd5f887fa810312253dac9f2867a8797b90cf9c",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v0.2.15/yulelog-0.2.15.zip",
+        "url": "yulelog-0.2.15/yulelog-0.2.15.zip",
+        "size": 11710,
+        "download_count": 0
+      },
       {
         "version": "0.2.13",
         "commit_sha": "da1b171da4920eb6077b696e73195f54c06dbb89",
@@ -54,7 +69,7 @@
         "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v0.2.13/yulelog-0.2.13.zip",
         "url": "yulelog-0.2.13/yulelog-0.2.13.zip",
         "size": 11709,
-        "download_count": 0
+        "download_count": 2
       },
       {
         "version": "0.2.10",
@@ -69,7 +84,7 @@
         "source_url": "https://github.com/CtznSniiips/YuleLog/releases/download/v0.2.10/yulelog-0.2.10.zip",
         "url": "yulelog-0.2.10/yulelog-0.2.10.zip",
         "size": 11704,
-        "download_count": 3
+        "download_count": 5
       },
       {
         "version": "0.2.8",
@@ -148,5 +163,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaywqzgAKCRB+wDprTCI0\nzq1IAQC1gZ9rL4BxKrSVmX/nuG/oYl9/zaA07YUT7OszIJOfiwD+LBI7EhKykGPw\nFVZuq0c6lhtFlnLjMvLZa/9k3Ap+rAA=\n=vXXC\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayxU5AAKCRB+wDprTCI0\nzraAAP9M7YSymD9TQ5fNRnp+EJj8FwUR54k0DpiI7r65sAEfVwEA+nDqjeNS0WJV\nh59HGpW8fWfbsPV+i2MM2xV6odKRzgE=\n=XUlr\n-----END PGP SIGNATURE-----"
 }

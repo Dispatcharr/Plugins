@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T20:18:48Z",
+  "generated_at": "2026-12-23T23:10:20Z",
   "manifest": {
     "slug": "reservoarr",
     "name": "reservoarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-23T20:17:40Z",
-    "download_count": 3602,
+    "download_count": 3618,
     "download_stats": {
-      "7d": 242,
-      "30d": 822,
-      "90d": 822,
-      "1y": 822
+      "7d": 258,
+      "30d": 838,
+      "90d": 838,
+      "1y": 838
     },
     "latest": {
       "version": "6.13.0",
@@ -37,7 +37,7 @@
       "latest_url": "reservoarr-6.13.0/reservoarr-6.13.0.zip",
       "url": "reservoarr-6.13.0/reservoarr-6.13.0.zip",
       "size": 70,
-      "download_count": 0
+      "download_count": 14
     },
     "versions": [
       {
@@ -53,7 +53,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.13.0/reservoarr-6.13.0.zip",
         "url": "reservoarr-6.13.0/reservoarr-6.13.0.zip",
         "size": 70,
-        "download_count": 0
+        "download_count": 14
       },
       {
         "version": "6.12.3",
@@ -68,7 +68,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.12.3/reservoarr-6.12.3.zip",
         "url": "reservoarr-6.12.3/reservoarr-6.12.3.zip",
         "size": 68,
-        "download_count": 115
+        "download_count": 117
       },
       {
         "version": "6.12.2",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaywsqgAKCRB+wDprTCI0\nzlbUAQCY3G6ATuDdbeM+1f6AFgo53Z0dOH1p1/JhEOH0pvRr7wEAurpo5Gemgy0/\nGG0QK2dB4X8+pBz9zKnxe3/7HRd2Zw4=\n=t9r1\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayxU4gAKCRB+wDprTCI0\nznscAQDLOu5TlHoh03H/+r7VlWK59Yr1bqETJ8Cf1kU1PehnAgD/W1Ld9GsP9jAe\n/BT18YzOyGHF4J6cfKbKC63DTdlnkQw=\n=xNbR\n-----END PGP SIGNATURE-----"
 }
