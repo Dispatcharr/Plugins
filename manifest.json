@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T15:35:40Z",
+  "generated_at": "2026-12-23T15:39:09Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -1008,6 +1008,29 @@
         "latest_size": 590
       },
       {
+        "slug": "vod-prunarr",
+        "name": "VOD Prunarr",
+        "description": "Remove unwanted VOD movies and series by rule, along with their .strm files, so media servers like Jellyfin stay fast.",
+        "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/vod-prunarr/manifest.json",
+        "author": "kristopherkick",
+        "license": "MIT",
+        "last_updated": "2026-12-23T10:38:13-05:00",
+        "download_count": 0,
+        "download_stats": {
+          "7d": 0,
+          "30d": 0,
+          "90d": 0,
+          "1y": 0
+        },
+        "latest_version": "1.8.3",
+        "latest_changelog": "733",
+        "latest_md5": "50e8d4ff74d2f62e5c31a54a5b290994",
+        "latest_sha256": "451e6ce5f0d0c6d36603480ae414f5c29e8a98fa21af57be93f52bf9e4e957d9",
+        "latest_url": "vod-prunarr-1.8.3/vod-prunarr-1.8.3.zip",
+        "latest_size": 56,
+        "min_dispatcharr_version": "v0.34.0"
+      },
+      {
         "slug": "youtube-channels",
         "name": "YouTube Channels",
         "description": "Turns each listed YouTube channel into a TV-style channel that loops its newest videos from files stored on this server, with guide data.",
@@ -1078,5 +1101,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayvqVQAKCRB+wDprTCI0\nzrWxAPsGmJcAVANzGVCTSztlFv4oXlzFVWjPP8KTabPyAPIJwAEAhCvaYYA9+VK0\nxYg7OUIzLiOmN+vIPc/TizjiqaR6PwQ=\n=Lnzg\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayvrIAAKCRB+wDprTCI0\nzlrsAQDnfazd2Nis1nrm/H3rT5fQIKG8nJ0W4EDKAqsH1rk6uwD/V2qYZG/qoNAd\nOVeFsBmt1qaIbIsCaV7oomF9Ww2VqQI=\n=J8b8\n-----END PGP SIGNATURE-----"
 }

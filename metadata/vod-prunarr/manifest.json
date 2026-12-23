@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-23T15:39:09Z",
+  "manifest": {
+    "slug": "vod-prunarr",
+    "name": "VOD Prunarr",
+    "description": "Remove unwanted VOD movies and series by rule, along with their .strm files, so media servers like Jellyfin stay fast.",
+    "author": "kristopherkick",
+    "license": "MIT",
+    "source_type": "external",
+    "source_url": "https://github.com/kristopherkick/vod-prunarr/releases/download/v{version}/vod-prunarr.zip",
+    "repo_url": "https://github.com/kristopherkick/vod-prunarr",
+    "registry_url": "https://github.com/Dispatcharr/Plugins",
+    "registry_name": "Dispatcharr/Plugins",
+    "last_updated": "2026-12-23T10:38:13-05:00",
+    "download_count": 0,
+    "download_stats": {
+      "7d": 0,
+      "30d": 0,
+      "90d": 0,
+      "1y": 0
+    },
+    "latest": {
+      "version": "1.8.3",
+      "commit_sha": "94c1522074e0755e12515a7b2b074039300dc084",
+      "commit_sha_short": "94c15220",
+      "changelog": "733",
+      "build_timestamp": "2026-12-23T15:38:34Z",
+      "last_updated": "2026-12-23T10:38:13-05:00",
+      "checksum_md5": "50e8d4ff74d2f62e5c31a54a5b290994",
+      "checksum_sha256": "451e6ce5f0d0c6d36603480ae414f5c29e8a98fa21af57be93f52bf9e4e957d9",
+      "min_dispatcharr_version": "v0.34.0",
+      "max_dispatcharr_version": "",
+      "source_url": "https://github.com/kristopherkick/vod-prunarr/releases/download/v1.8.3/vod-prunarr.zip",
+      "latest_url": "vod-prunarr-1.8.3/vod-prunarr-1.8.3.zip",
+      "url": "vod-prunarr-1.8.3/vod-prunarr-1.8.3.zip",
+      "size": 56,
+      "download_count": 0
+    },
+    "versions": [
+      {
+        "version": "1.8.3",
+        "commit_sha": "94c1522074e0755e12515a7b2b074039300dc084",
+        "commit_sha_short": "94c15220",
+        "changelog": "733",
+        "build_timestamp": "2026-12-23T15:38:34Z",
+        "last_updated": "2026-12-23T10:38:13-05:00",
+        "checksum_md5": "50e8d4ff74d2f62e5c31a54a5b290994",
+        "checksum_sha256": "451e6ce5f0d0c6d36603480ae414f5c29e8a98fa21af57be93f52bf9e4e957d9",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/kristopherkick/vod-prunarr/releases/download/v1.8.3/vod-prunarr.zip",
+        "url": "vod-prunarr-1.8.3/vod-prunarr-1.8.3.zip",
+        "size": 56,
+        "download_count": 0
+      }
+    ]
+  },
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayvrHwAKCRB+wDprTCI0\nzneXAQDYSFMrO47x/3M3vQGZvPdZS6g87RrmroHkAdfzV8TwcQEA02xsOo5+iioy\ncfWUCeypl5qHYtsAIj/486lire5xlgY=\n=ezSF\n-----END PGP SIGNATURE-----"
+}
