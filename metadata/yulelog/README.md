@@ -2,7 +2,7 @@
 
 # YuleLog
 
-**Version:** `0.2.15` | **Author:** CtznSniiips | **Last Updated:** Dec 23 2026, 23:09 UTC
+**Version:** `0.2.20` | **Author:** CtznSniiips | **Last Updated:** Dec 24 2026, 16:39 UTC
 
 A Dispatcharr plugin for homemade Yule Log channels: a crackling fireplace (or any video or channel) with your own music on top, and a now-playing card with album art.
 
@@ -14,20 +14,21 @@ A Dispatcharr plugin for homemade Yule Log channels: a crackling fireplace (or a
 
 ### Latest Release
 
-- **Download:** [`yulelog-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.15/yulelog-0.2.15.zip)
-- **Built:** Dec 23 2026, 23:09 UTC
-- **Source Commit:** [`1f65821c`](https://github.com/Dispatcharr/Plugins/commit/1f65821c0bab746a4deb06b1823f6464479b1ce6)
+- **Download:** [`yulelog-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.20/yulelog-0.2.20.zip)
+- **Built:** Dec 24 2026, 16:39 UTC
+- **Source Commit:** [`3fccc4db`](https://github.com/Dispatcharr/Plugins/commit/3fccc4dbb819e17125114a7874279462b4a5f754)
 
 **Checksums:**
 ```
-MD5:    8edb6d7a71aa822590e30a89e1a585db
-SHA256: 9aed637e3e3bb371e57ca6027fd5f887fa810312253dac9f2867a8797b90cf9c
+MD5:    f2900edff0da6c73dab1a3295557df5c
+SHA256: 37d8ca91fe4446fb84c2ecaa97b822a75dbdea2fc7a880c967c04835c31babf0
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `0.2.20` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.20/yulelog-0.2.20.zip) | Dec 24 2026, 16:39 UTC | [`3fccc4db`](https://github.com/Dispatcharr/Plugins/commit/3fccc4dbb819e17125114a7874279462b4a5f754) | f2900edff0da6c73dab1a3295557df5c | 37d8ca91fe4446fb84c2ecaa97b822a75dbdea2fc7a880c967c04835c31babf0 |
 | `0.2.15` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.15/yulelog-0.2.15.zip) | Dec 23 2026, 23:09 UTC | [`1f65821c`](https://github.com/Dispatcharr/Plugins/commit/1f65821c0bab746a4deb06b1823f6464479b1ce6) | 8edb6d7a71aa822590e30a89e1a585db | 9aed637e3e3bb371e57ca6027fd5f887fa810312253dac9f2867a8797b90cf9c |
 | `0.2.13` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.13/yulelog-0.2.13.zip) | Dec 23 2026, 20:10 UTC | [`da1b171d`](https://github.com/Dispatcharr/Plugins/commit/da1b171da4920eb6077b696e73195f54c06dbb89) | 7572cd16c96f2246a29c4d3f4c373c8f | 9fabd5a7fc4c91e119d2e2cf770eb48911833cf97db07da1b983748376800b13 |
 | `0.2.10` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.10/yulelog-0.2.10.zip) | Dec 23 2026, 15:35 UTC | [`ea732501`](https://github.com/Dispatcharr/Plugins/commit/ea7325017d2331babcc475af7f45a0582d246488) | a3e271f5814a0d0f62228c09f5bf16dc | 6a4a0a63fc14c167f9d9369f7cc7adf9b3a5bb48d6560ec4a89c487b853e5382 |

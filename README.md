@@ -58,7 +58,7 @@ This branch contains all published plugin releases.
 | [`VOD Prunarr`](#vod-prunarr) | `1.8.3` | kristopherkick | MIT | Remove unwanted VOD movies and series by rule, along with their .strm files, so media servers like Jellyfin stay fast. |
 | [`YouTube Channels`](#youtube-channels) | `0.3.1` | mdisturbed | MIT | Turns each listed YouTube channel into a TV-style channel that loops its newest videos from files stored on this server, with guide data. |
 | [`YouTubearr`](#youtubearr) | `1.40.1` | jeff-gooch | Unlicense | Zero-dependency YouTube livestream plugin with automatic monitoring and configurable numbering |
-| [`YuleLog`](#yulelog) | `0.2.15` | CtznSniiips | MIT | A Dispatcharr plugin for homemade Yule Log channels: a crackling fireplace (or any video or channel) with your own music on top, and a now-playing card with album art. |
+| [`YuleLog`](#yulelog) | `0.2.20` | CtznSniiips | MIT | A Dispatcharr plugin for homemade Yule Log channels: a crackling fireplace (or any video or channel) with your own music on top, and a now-playing card with album art. |
 
 ---
 
@@ -929,7 +929,7 @@ Zero-dependency YouTube livestream plugin with automatic monitoring and configur
 
 ### [YuleLog](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/yulelog/README.md)
 
-**Version:** `0.2.15` | **Author:** CtznSniiips | **Last Updated:** Dec 23 2026, 23:09 UTC
+**Version:** `0.2.20` | **Author:** CtznSniiips | **Last Updated:** Dec 24 2026, 16:39 UTC
 
 A Dispatcharr plugin for homemade Yule Log channels: a crackling fireplace (or any video or channel) with your own music on top, and a now-playing card with album art.
 
@@ -938,10 +938,10 @@ A Dispatcharr plugin for homemade Yule Log channels: a crackling fireplace (or a
 ![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
 
 **Downloads:**
-- [Latest Release (`0.2.15`)](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.15/yulelog-0.2.15.zip)
-- [All Versions (8 available)](./metadata/yulelog)
+- [Latest Release (`0.2.20`)](https://github.com/Dispatcharr/Plugins/releases/download/yulelog-0.2.20/yulelog-0.2.20.zip)
+- [All Versions (9 available)](./metadata/yulelog)
 
-**Maintainers:** CtznSniiips | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/yulelog) | **Last Change:** [`1f65821c`](https://github.com/Dispatcharr/Plugins/commit/1f65821c0bab746a4deb06b1823f6464479b1ce6)
+**Maintainers:** CtznSniiips | **Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/yulelog) | **Last Change:** [`3fccc4db`](https://github.com/Dispatcharr/Plugins/commit/3fccc4dbb819e17125114a7874279462b4a5f754)
 
 ---
 
@@ -961,4 +961,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 24 2026, 13:41 UTC*
+*Last updated: Dec 24 2026, 16:40 UTC*
