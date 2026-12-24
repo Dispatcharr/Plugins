@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T23:10:20Z",
+  "generated_at": "2026-12-24T03:57:29Z",
   "manifest": {
     "slug": "stream-dripper",
     "name": "Stream Dripper",
@@ -12,7 +12,7 @@
     "last_updated": "2026-09-15T16:02:35-04:00",
     "download_count": 458,
     "download_stats": {
-      "7d": 8,
+      "7d": 6,
       "30d": 18,
       "90d": 18,
       "1y": 18
@@ -63,5 +63,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayxU4gAKCRB+wDprTCI0\nzmG1AQDkWnD4b+Dhci26DzEWkII/hu7P/kWYPZi13MgLhOIHQwD/f7rPVxLkcenl\nRdytzJ6v1FgM0b/gwSHnCPF//rau3AY=\n=0jLl\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyYMQAKCRB+wDprTCI0\nzkxUAP4wjnbF3Gr+sWlryu82SWQ9ww9C8ku2/wZhYbYaX9ii5wEAsMlY+v0tQE8Y\nFw4mASfZ6obD8dKnMNJfuiaojE2u0AA=\n=aen4\n-----END PGP SIGNATURE-----"
 }

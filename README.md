@@ -52,7 +52,7 @@ This branch contains all published plugin releases.
 | [`Twitcharr`](#twitcharr) | `1.4.5` | eliasbruno124-dev | MIT | Twitch live-TV plugin for Dispatcharr with automatic channels, streams, XMLTV guide data and Streamlink playback. |
 | [`UK Sport on TV`](#uk-sport-on-tv) | `0.3.0` | petebutty | MIT | Which channel shows each UK football match, weeks ahead: UK TV (Sky Sports, TNT Sports, Premier Sports, BBC, ITV…, from live-footballontv.com), and club channels (Celtic TV, Hearts TV…) for the home club's games UK TV doesn't show. Added to those channels' guides at each match's time (gaps only) and kept for players such as Viewarr. Polite, cached fetching. |
 | [`Underfed`](#underfed) | `0.11.0` | PilaScat | MIT | Moves a channel off a source that is starving it, drifting its sound, missing whole stretches, looping on corrupt packets or refusing it: to the next source when the stream arrives at a fraction of its bitrate, with its timestamps apart, with holes in its picture or sound or forcing reconnect after reconnect, to the back of the chain when the provider answers 403 or closes the connection without sending a byte. |
-| [`Viewarr`](#viewarr) | `0.6.17` | petebutty | MIT | The server half of Viewarr: does the sports and guide work once for the whole house, puts each channel's best stream first, acts on reports from the TVs, so every TV is quicker and keeps working with the TVs off. |
+| [`Viewarr`](#viewarr) | `0.6.18` | petebutty | MIT | The server half of Viewarr: does the sports and guide work once for the whole house, puts each channel's best stream first, acts on reports from the TVs, so every TV is quicker and keeps working with the TVs off. |
 | [`VOD Manager`](#vod-manager) | `2.6.5` | oxios0x00 | MIT | Curates Dispatcharr's VOD catalogue from vod-probe's measurements: keeps the versions matching your quality/language settings and prunes the rest. Optional .strm generation for Emby/Jellyfin. Needs vod-probe. Dry-run by default. |
 | [`VOD Probe`](#vod-probe) | `1.3.4` | oxios0x00 | MIT | Probes the real quality of each VOD relation (movies and every episode of every series version) with ffprobe in a background task and writes it into the relation's custom_properties, so every tool reading Dispatcharr's API can use it. Can also backfill missing tmdb_id/imdb_id from the provider's per-title detail endpoint, merging safely into an existing catalogue entry when one already has the id. Dry run by default. |
 | [`VOD Prunarr`](#vod-prunarr) | `1.8.3` | kristopherkick | MIT | Remove unwanted VOD movies and series by rule, along with their .strm files, so media servers like Jellyfin stay fast. |
@@ -821,17 +821,17 @@ Moves a channel off a source that is starving it, drifting its sound, missing wh
 
 ### [Viewarr](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/viewarr/README.md)
 
-**Version:** `0.6.17` | **Author:** petebutty | **Last Updated:** Dec 11 2026, 16:45 UTC
+**Version:** `0.6.18` | **Author:** petebutty | **Last Updated:** Dec 24 2026, 03:56 UTC
 
 The server half of Viewarr: does the sports and guide work once for the whole house, puts each channel's best stream first, acts on reports from the TVs, so every TV is quicker and keeps working with the TVs off.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/petebutty/viewarr-plugin)
 
 **Downloads:**
-- [Latest Release (`0.6.17`)](https://github.com/Dispatcharr/Plugins/releases/download/viewarr-0.6.17/viewarr-0.6.17.zip)
-- [All Versions (2 available)](./metadata/viewarr)
+- [Latest Release (`0.6.18`)](https://github.com/Dispatcharr/Plugins/releases/download/viewarr-0.6.18/viewarr-0.6.18.zip)
+- [All Versions (3 available)](./metadata/viewarr)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/viewarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/viewarr/README.md) | **Last Change:** [`d2bed99a`](https://github.com/Dispatcharr/Plugins/commit/d2bed99a7cd6caf9e83131a1cb5a48a27a84321d)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/viewarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/viewarr/README.md) | **Last Change:** [`a59e3762`](https://github.com/Dispatcharr/Plugins/commit/a59e3762953305c24e14e2da0cce57367a9bdc99)
 
 ---
 
@@ -961,4 +961,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 23 2026, 23:10 UTC*
+*Last updated: Dec 24 2026, 03:57 UTC*

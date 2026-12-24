@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:52:24Z",
+  "generated_at": "2026-12-24T03:57:29Z",
   "manifest": {
     "slug": "dustarr",
     "name": "Dustarr",
@@ -18,7 +18,7 @@
     "last_updated": "2026-11-26T18:25:48-05:00",
     "download_count": 1250,
     "download_stats": {
-      "7d": 40,
+      "7d": 34,
       "30d": 136,
       "90d": 136,
       "1y": 136
@@ -163,5 +163,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaywYbAAKCRB+wDprTCI0\nzqgVAP9wvL5g4A4fr/0ipBz/ufHBH9G5VbxyWdRmn16K8tWiiAEAqSkdT//9d7tN\nzv+ucrx+Lqv1jW52e4woN2BJeX/tbAw=\n=eX8o\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyYLQAKCRB+wDprTCI0\nzpkIAPwI6CS7ye9228xzjXOHyFramJGRZNnKTaADkESibiZCPAD/UMslxr3k7bkW\n4txecLTTP5NiWjLEJ2G5nZzqxf3/rwI=\n=xdOA\n-----END PGP SIGNATURE-----"
 }

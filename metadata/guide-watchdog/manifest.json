@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T20:10:47Z",
+  "generated_at": "2026-12-24T03:57:29Z",
   "manifest": {
     "slug": "guide-watchdog",
     "name": "Guide Watchdog",
@@ -14,7 +14,7 @@
     "last_updated": "2026-12-13T12:57:08Z",
     "download_count": 151,
     "download_stats": {
-      "7d": 63,
+      "7d": 57,
       "30d": 115,
       "90d": 115,
       "1y": 115
@@ -69,5 +69,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaywqywAKCRB+wDprTCI0\nzri8AP96SMGerSdB8jHDgbJOePlJcq/J/z7yJajlHApyqaC2BwD/adl6/TPv0UwN\nUgdh1A/hCZBeA6b8e9sGNtOg47EXywM=\n=FdB6\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyYLgAKCRB+wDprTCI0\nztXdAP4nTFC0h3F2MJi7W5g1ejrZnJHStTeXyn3F4OwObzFX8wD/WPg/3ch95wbl\n1s4Xzy0EO1wVwCQlSCPlLT2G5Nktnww=\n=MzGM\n-----END PGP SIGNATURE-----"
 }
