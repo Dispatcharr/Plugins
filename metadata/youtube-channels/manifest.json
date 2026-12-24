@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T16:40:21Z",
+  "generated_at": "2026-12-24T23:55:18Z",
   "manifest": {
     "slug": "youtube-channels",
     "name": "YouTube Channels",
@@ -11,7 +11,7 @@
     "repo_url": "https://github.com/mdisturbed/dispatcharr-youtube-channels",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-21T18:52:33Z",
+    "last_updated": "2026-12-24T23:54:20Z",
     "download_count": 31,
     "download_stats": {
       "7d": 31,
@@ -20,23 +20,38 @@
       "1y": 31
     },
     "latest": {
-      "version": "0.3.1",
-      "commit_sha": "e32fb6ef8e7546cdbfe74544713a2c2bbb7ca346",
-      "commit_sha_short": "e32fb6ef",
-      "changelog": "726",
-      "build_timestamp": "2026-12-21T18:53:09Z",
-      "last_updated": "2026-12-21T18:52:33Z",
-      "checksum_md5": "46d3e80b06c3d6e605bb3d60483c2a71",
-      "checksum_sha256": "15f59ed1300a46059f8cdb934fbf3dc0a4260a90939946ff375fc660cdd666a3",
+      "version": "0.3.2",
+      "commit_sha": "3053a93cea6ca06b7e570c9eacb460689110ea2b",
+      "commit_sha_short": "3053a93c",
+      "changelog": "744",
+      "build_timestamp": "2026-12-24T23:54:45Z",
+      "last_updated": "2026-12-24T23:54:20Z",
+      "checksum_md5": "76e987745e01a8a93faca5d1a3dac315",
+      "checksum_sha256": "f486116eab709e7d501094073d85126e9e4a10dc4cc6ea826e6dc8aa61446a97",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/mdisturbed/dispatcharr-youtube-channels/releases/download/v0.3.1/youtube_channels-0.3.1.zip",
-      "latest_url": "youtube-channels-0.3.1/youtube-channels-0.3.1.zip",
-      "url": "youtube-channels-0.3.1/youtube-channels-0.3.1.zip",
-      "size": 4012,
-      "download_count": 29
+      "source_url": "https://github.com/mdisturbed/dispatcharr-youtube-channels/releases/download/v0.3.2/youtube_channels-0.3.2.zip",
+      "latest_url": "youtube-channels-0.3.2/youtube-channels-0.3.2.zip",
+      "url": "youtube-channels-0.3.2/youtube-channels-0.3.2.zip",
+      "size": 4238,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "0.3.2",
+        "commit_sha": "3053a93cea6ca06b7e570c9eacb460689110ea2b",
+        "commit_sha_short": "3053a93c",
+        "changelog": "744",
+        "build_timestamp": "2026-12-24T23:54:45Z",
+        "last_updated": "2026-12-24T23:54:20Z",
+        "checksum_md5": "76e987745e01a8a93faca5d1a3dac315",
+        "checksum_sha256": "f486116eab709e7d501094073d85126e9e4a10dc4cc6ea826e6dc8aa61446a97",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/mdisturbed/dispatcharr-youtube-channels/releases/download/v0.3.2/youtube_channels-0.3.2.zip",
+        "url": "youtube-channels-0.3.2/youtube-channels-0.3.2.zip",
+        "size": 4238,
+        "download_count": 0
+      },
       {
         "version": "0.3.1",
         "commit_sha": "e32fb6ef8e7546cdbfe74544713a2c2bbb7ca346",
@@ -69,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay1K/QAKCRB+wDprTCI0\nzsmAAP9M/nPYI/Z/Nd6lSiFyhjivRRTV+cpwhTrTm3UPGihe7AD+PwVhsSJbQ18c\nEzWhSc09JD0Wwq/ZYcZO9SFQ+bgnrgU=\n=xI5i\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay2w7gAKCRB+wDprTCI0\nzlzGAQD5csknrHEmh4sLsD/Px+8QXJR4C6oUiycBZbwjGsoQMQEA8BvZWGjX2hCy\n7dv2MLcEhAmtf+y0YMz9ksWaxh709ww=\n=o76o\n-----END PGP SIGNATURE-----"
 }
