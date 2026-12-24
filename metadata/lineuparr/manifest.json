@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:36:00Z",
+  "generated_at": "2026-12-24T12:12:15Z",
   "manifest": {
     "slug": "lineuparr",
     "name": "Lineuparr",
@@ -9,31 +9,45 @@
     "repo_url": "https://github.com/PiratesIRC/Dispatcharr-Lineuparr-Plugin",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-19T21:54:52Z",
-    "download_count": 6745,
+    "last_updated": "2026-12-24T12:10:57Z",
+    "download_count": 6754,
     "download_stats": {
-      "7d": 471,
-      "30d": 1001,
-      "90d": 1001,
-      "1y": 1001
+      "7d": 480,
+      "30d": 1010,
+      "90d": 1010,
+      "1y": 1010
     },
     "latest": {
-      "version": "1.26.3532136",
-      "commit_sha": "347f3cdcffbed9443694b178fd43ba9a59832ab0",
-      "commit_sha_short": "347f3cdc",
-      "changelog": "716",
-      "build_timestamp": "2026-12-19T21:55:10Z",
-      "last_updated": "2026-12-19T21:54:52Z",
-      "checksum_md5": "86791219f44746bea0df8bf13264d518",
-      "checksum_sha256": "ea2ff577892caa2827eb3b319b1d1ee12c8ebbf3f25ce006866d23ddebd38952",
+      "version": "1.26.3581154",
+      "commit_sha": "2514e5b5408aebd1bf29fc8fbd0087e0e790ec8f",
+      "commit_sha_short": "2514e5b5",
+      "changelog": "740",
+      "build_timestamp": "2026-12-24T12:11:28Z",
+      "last_updated": "2026-12-24T12:10:57Z",
+      "checksum_md5": "b91e93be4572533253473d9524649a95",
+      "checksum_sha256": "70cbf0da438c17f5e4bde94ab9ee908ab8debb2fedd3c399dc83158056c6405f",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "latest_url": "lineuparr-1.26.3532136/lineuparr-1.26.3532136.zip",
-      "url": "lineuparr-1.26.3532136/lineuparr-1.26.3532136.zip",
+      "latest_url": "lineuparr-1.26.3581154/lineuparr-1.26.3581154.zip",
+      "url": "lineuparr-1.26.3581154/lineuparr-1.26.3581154.zip",
       "size": 498,
-      "download_count": 337
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "1.26.3581154",
+        "commit_sha": "2514e5b5408aebd1bf29fc8fbd0087e0e790ec8f",
+        "commit_sha_short": "2514e5b5",
+        "changelog": "740",
+        "build_timestamp": "2026-12-24T12:11:28Z",
+        "last_updated": "2026-12-24T12:10:57Z",
+        "checksum_md5": "b91e93be4572533253473d9524649a95",
+        "checksum_sha256": "70cbf0da438c17f5e4bde94ab9ee908ab8debb2fedd3c399dc83158056c6405f",
+        "min_dispatcharr_version": "v0.34.0",
+        "url": "lineuparr-1.26.3581154/lineuparr-1.26.3581154.zip",
+        "size": 498,
+        "download_count": 0
+      },
       {
         "version": "1.26.3532136",
         "commit_sha": "347f3cdcffbed9443694b178fd43ba9a59832ab0",
@@ -46,7 +60,7 @@
         "min_dispatcharr_version": "v0.34.0",
         "url": "lineuparr-1.26.3532136/lineuparr-1.26.3532136.zip",
         "size": 498,
-        "download_count": 337
+        "download_count": 346
       },
       {
         "version": "1.26.3500141",
@@ -158,22 +172,8 @@
         "url": "lineuparr-1.26.2901915/lineuparr-1.26.2901915.zip",
         "size": 457,
         "download_count": 805
-      },
-      {
-        "version": "1.26.2881058",
-        "commit_sha": "b119e7ea6cb2726098fa4da7adfd94b9d1fc0543",
-        "commit_sha_short": "b119e7e",
-        "changelog": "437",
-        "build_timestamp": "2026-10-15T11:03:47Z",
-        "last_updated": "2026-10-15T11:03:26Z",
-        "checksum_md5": "113800ec1a7977440f1afc369c87c6e9",
-        "checksum_sha256": "39aed56384f4ed9066c25bffee8b817043faeec2c07f29393be6d7e73f54d38c",
-        "min_dispatcharr_version": "v0.20.0",
-        "url": "lineuparr-1.26.2881058/lineuparr-1.26.2881058.zip",
-        "size": 441,
-        "download_count": 241
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyvRQAKCRB+wDprTCI0\nziZ5AP9OWMOfbBp3qlyJlt+myMtDoBkv8FKGHkX4th43dyfbjQD/VvmsJoVxcpr6\nRlW/6Rui3jQrvyaJRRo+DyEekYxkow0=\n=RAFZ\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay0MJAAKCRB+wDprTCI0\nznhZAQDGlx7quz29BtuaLEgwZavd/WSzCpx3+Nrbod+K82VRqAEA9jJT4zGZu37s\nc3NTZELQe8ofxzGvpm2QLjHYj1Z/MAg=\n=QSbj\n-----END PGP SIGNATURE-----"
 }

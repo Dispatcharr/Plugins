@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:57:29Z",
+  "generated_at": "2026-12-24T12:12:15Z",
   "manifest": {
     "slug": "stream-probe",
     "name": "Stream Probe",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-14T13:17:18Z",
-    "download_count": 374,
+    "download_count": 375,
     "download_stats": {
-      "7d": 85,
-      "30d": 233,
-      "90d": 233,
-      "1y": 233
+      "7d": 86,
+      "30d": 234,
+      "90d": 234,
+      "1y": 234
     },
     "latest": {
       "version": "1.2.3",
@@ -34,7 +34,7 @@
       "latest_url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
       "url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
       "size": 198,
-      "download_count": 169
+      "download_count": 170
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-stream-probe/releases/download/v1.2.3/stream_probe-1.2.3.zip",
         "url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
         "size": 198,
-        "download_count": 169
+        "download_count": 170
       },
       {
         "version": "1.2.2",
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyYMQAKCRB+wDprTCI0\nzuRaAPoDihmAQpFdWKbs7ZaaNy2UqNZB8PXSvHo6TQB43Z/y0wEA6WKjJohrJPMZ\nGk+x0+d4Jk6iOikSn9qMM1QMSeTU7AQ=\n=BLmX\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay0MJQAKCRB+wDprTCI0\nzttxAP9HCIGan7jPBN92+kJUdCRZqMdQ6K0QZ0/uyZdwImqJhAD/fhgIT7HGq25r\n8yXy2ReaJb7o8+/LDztvLvmxsIlcUgA=\n=y72g\n-----END PGP SIGNATURE-----"
 }
