@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:12:15Z",
+  "generated_at": "2026-12-24T13:41:45Z",
   "manifest": {
     "slug": "underfed",
     "name": "Underfed",
@@ -11,32 +11,47 @@
     "repo_url": "https://github.com/PilaScat/underfed",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-21T19:35:30-05:00",
-    "download_count": 1238,
+    "last_updated": "2026-12-24T13:40:16Z",
+    "download_count": 1239,
     "download_stats": {
-      "7d": 78,
-      "30d": 173,
-      "90d": 173,
-      "1y": 173
+      "7d": 79,
+      "30d": 174,
+      "90d": 174,
+      "1y": 174
     },
     "latest": {
-      "version": "0.11.0",
-      "commit_sha": "6d80bb685f5f61029869e4807a3e1ddae3c0e4b5",
-      "commit_sha_short": "6d80bb68",
-      "changelog": "728",
-      "build_timestamp": "2026-12-22T00:35:52Z",
-      "last_updated": "2026-12-21T19:35:30-05:00",
-      "checksum_md5": "c75d13e140792cfdd54caa723acf6f24",
-      "checksum_sha256": "f9b46857e9c884106db286837473afd97b74a7fdf575a60dc3a58f458c098eb9",
+      "version": "0.12.0",
+      "commit_sha": "f6fca3f7b705ae475e5fbfb958526d24c509b051",
+      "commit_sha_short": "f6fca3f7",
+      "changelog": "741",
+      "build_timestamp": "2026-12-24T13:40:37Z",
+      "last_updated": "2026-12-24T13:40:16Z",
+      "checksum_md5": "c8ff141c4833321781d7185e8ec0a5a3",
+      "checksum_sha256": "467b2cfa4272d7b92edf3ff3293b25ff143db8669648cb5e9175529bd5b2dacc",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/PilaScat/underfed/releases/download/v0.11.0/underfed-0.11.0.zip",
-      "latest_url": "underfed-0.11.0/underfed-0.11.0.zip",
-      "url": "underfed-0.11.0/underfed-0.11.0.zip",
+      "source_url": "https://github.com/PilaScat/underfed/releases/download/v0.12.0/underfed-0.12.0.zip",
+      "latest_url": "underfed-0.12.0/underfed-0.12.0.zip",
+      "url": "underfed-0.12.0/underfed-0.12.0.zip",
       "size": 57,
-      "download_count": 50
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "0.12.0",
+        "commit_sha": "f6fca3f7b705ae475e5fbfb958526d24c509b051",
+        "commit_sha_short": "f6fca3f7",
+        "changelog": "741",
+        "build_timestamp": "2026-12-24T13:40:37Z",
+        "last_updated": "2026-12-24T13:40:16Z",
+        "checksum_md5": "c8ff141c4833321781d7185e8ec0a5a3",
+        "checksum_sha256": "467b2cfa4272d7b92edf3ff3293b25ff143db8669648cb5e9175529bd5b2dacc",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/PilaScat/underfed/releases/download/v0.12.0/underfed-0.12.0.zip",
+        "url": "underfed-0.12.0/underfed-0.12.0.zip",
+        "size": 57,
+        "download_count": 0
+      },
       {
         "version": "0.11.0",
         "commit_sha": "6d80bb685f5f61029869e4807a3e1ddae3c0e4b5",
@@ -50,7 +65,7 @@
         "source_url": "https://github.com/PilaScat/underfed/releases/download/v0.11.0/underfed-0.11.0.zip",
         "url": "underfed-0.11.0/underfed-0.11.0.zip",
         "size": 57,
-        "download_count": 50
+        "download_count": 51
       },
       {
         "version": "0.10.0",
@@ -164,22 +179,8 @@
         "url": "underfed-0.4.0/underfed-0.4.0.zip",
         "size": 47,
         "download_count": 85
-      },
-      {
-        "version": "0.3.2",
-        "commit_sha": "68f11812be1864f33d9fc130497071908dbdca97",
-        "commit_sha_short": "68f1181",
-        "changelog": "300",
-        "build_timestamp": "2026-09-14T20:13:36Z",
-        "last_updated": "2026-09-14T16:13:18-04:00",
-        "checksum_md5": "597f324791f1f7c5ea471e262b062e7e",
-        "checksum_sha256": "a6451dcc46d5be26958cc8cd3a318797499509de713f8f0f04c9bf0dd424dd19",
-        "source_url": "https://github.com/PilaScat/underfed/releases/download/v0.3.2/underfed-0.3.2.zip",
-        "url": "underfed-0.3.2/underfed-0.3.2.zip",
-        "size": 44,
-        "download_count": 14
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay0MJgAKCRB+wDprTCI0\nznPhAQDSkuLdLvP3wUqkqymJCV6s/xt4GySS7FImcadax6733gD6ArRDz7cEQd2Q\nlQQHtGHSw7wqSnX7QUtxMs3uwrXEkwc=\n=x/ft\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay0hHgAKCRB+wDprTCI0\nzkZIAP0VgNOsTBbQxOgEAMBItp9RwWTEI8DJ4aU5/RyEBmn7jAD/aInA3Uzladj2\n+0Hzi0r5y9JrBHPrMAPVHdEq42itCgM=\n=uQel\n-----END PGP SIGNATURE-----"
 }

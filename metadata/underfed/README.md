@@ -2,7 +2,7 @@
 
 # Underfed
 
-**Version:** `0.11.0` | **Author:** PilaScat | **Last Updated:** Dec 22 2026, 00:35 UTC
+**Version:** `0.12.0` | **Author:** PilaScat | **Last Updated:** Dec 24 2026, 13:40 UTC
 
 Moves a channel off a source that is starving it, drifting its sound, missing whole stretches, looping on corrupt packets or refusing it: to the next source when the stream arrives at a fraction of its bitrate, with its timestamps apart, with holes in its picture or sound or forcing reconnect after reconnect, to the back of the chain when the provider answers 403 or closes the connection without sending a byte.
 
@@ -12,20 +12,21 @@ Moves a channel off a source that is starving it, drifting its sound, missing wh
 
 ### Latest Release
 
-- **Download:** [`underfed-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.11.0/underfed-0.11.0.zip)
-- **Built:** Dec 22 2026, 00:35 UTC
-- **Source Commit:** [`6d80bb68`](https://github.com/Dispatcharr/Plugins/commit/6d80bb685f5f61029869e4807a3e1ddae3c0e4b5)
+- **Download:** [`underfed-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.12.0/underfed-0.12.0.zip)
+- **Built:** Dec 24 2026, 13:40 UTC
+- **Source Commit:** [`f6fca3f7`](https://github.com/Dispatcharr/Plugins/commit/f6fca3f7b705ae475e5fbfb958526d24c509b051)
 
 **Checksums:**
 ```
-MD5:    c75d13e140792cfdd54caa723acf6f24
-SHA256: f9b46857e9c884106db286837473afd97b74a7fdf575a60dc3a58f458c098eb9
+MD5:    c8ff141c4833321781d7185e8ec0a5a3
+SHA256: 467b2cfa4272d7b92edf3ff3293b25ff143db8669648cb5e9175529bd5b2dacc
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `0.12.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.12.0/underfed-0.12.0.zip) | Dec 24 2026, 13:40 UTC | [`f6fca3f7`](https://github.com/Dispatcharr/Plugins/commit/f6fca3f7b705ae475e5fbfb958526d24c509b051) | c8ff141c4833321781d7185e8ec0a5a3 | 467b2cfa4272d7b92edf3ff3293b25ff143db8669648cb5e9175529bd5b2dacc |
 | `0.11.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.11.0/underfed-0.11.0.zip) | Dec 22 2026, 00:35 UTC | [`6d80bb68`](https://github.com/Dispatcharr/Plugins/commit/6d80bb685f5f61029869e4807a3e1ddae3c0e4b5) | c75d13e140792cfdd54caa723acf6f24 | f9b46857e9c884106db286837473afd97b74a7fdf575a60dc3a58f458c098eb9 |
 | `0.10.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.10.0/underfed-0.10.0.zip) | Nov 17 2026, 19:52 UTC | [`79d5fe6`](https://github.com/Dispatcharr/Plugins/commit/79d5fe6ebf7513d439210eba40de51767d9ed52d) | 13fff0c0884e1915aec9a76fe5a584af | 773cb299d8e87290063b54eb45c4d48f515085288f4be05d353cf1e2dd52e3b3 |
 | `0.9.2` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.9.2/underfed-0.9.2.zip) | Nov 09 2026, 13:16 UTC | [`bc2f7ed`](https://github.com/Dispatcharr/Plugins/commit/bc2f7edaa36a01fee9a2d9c6ebdb5d77db5e4ded) | f8e6e30de5a6ab1ecdca324d01ac4339 | cf267fde1849cf341930fb6f978e81d824cbd98fbf2f24ed1226562f0838ef36 |
@@ -35,7 +36,6 @@ SHA256: f9b46857e9c884106db286837473afd97b74a7fdf575a60dc3a58f458c098eb9
 | `0.6.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.6.0/underfed-0.6.0.zip) | Oct 06 2026, 23:31 UTC | [`8e1ce6d`](https://github.com/Dispatcharr/Plugins/commit/8e1ce6dae65c33aa4bd0539e1ebe2587c76fccbe) | faaffb023d37daab1ff5c932062ed8b7 | 87017dbeba521321b5cb0030e5ab56873ce7109f4ea914227aebd94b9d82d55e |
 | `0.5.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.5.0/underfed-0.5.0.zip) | Sep 21 2026, 21:09 UTC | [`89900f9`](https://github.com/Dispatcharr/Plugins/commit/89900f9516a27a1946af159412d2210b7e97cb65) | a23dc15479b0c662c80f8c155f4a11d9 | 7ecaecd27548ecb156baac8d1e1b2bd1b5e67cb1d99904387f286fa6e729fd3a |
 | `0.4.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.4.0/underfed-0.4.0.zip) | Sep 15 2026, 11:41 UTC | [`c800f7e`](https://github.com/Dispatcharr/Plugins/commit/c800f7e99fea3c625a96061f2ba8a52fe596d4c3) | f2fd14dbcdc951499290bd391f0d8d43 | 191c82987939f14ee6c477e069037e0d02609c09793718b2e60bff8fd2e94967 |
-| `0.3.2` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/underfed-0.3.2/underfed-0.3.2.zip) | Sep 14 2026, 20:13 UTC | [`68f1181`](https://github.com/Dispatcharr/Plugins/commit/68f11812be1864f33d9fc130497071908dbdca97) | 597f324791f1f7c5ea471e262b062e7e | a6451dcc46d5be26958cc8cd3a318797499509de713f8f0f04c9bf0dd424dd19 |
 
 ---
 
@@ -90,7 +90,7 @@ changes nothing. Read the journal under Check status, then turn it off.
 | Trigger below | Share of the content rate under which a source counts as underfed. 70 is a sensible floor: a healthy source sits at 100 |
 | Confirm for | How long a shortfall must last before acting. Short dips recover on their own |
 | Switches per hour | Per channel, over the last hour, restarts of the watcher included. Stops it bouncing between two sources that are both weak |
-| Ignore first | Right after a channel opens the measured content rate is not trustworthy yet. A source starved from its first telemetry line does not wait for it |
+| Ignore first | Right after a channel opens the measured content rate is not trustworthy yet |
 | Stable after | A source that holds up this long is treated as recovered. A shorter recovery keeps the shortfall counting, so a source that flickers is still caught |
 | Timestamp discontinuities | Per minute, per source. A healthy source logs a handful, one whose sound drifts away from the picture hundreds. At this many, for Confirm discontinuities for, the source is switched. 0 turns it off |
 | Confirm discontinuities for | How long the discontinuities must last before acting, 15 s by default. A storm is unmistakable and the sound drifts further every second, so this is shorter than Confirm for |
@@ -136,11 +136,6 @@ confirmation window it calls `POST /proxy/ts/next_stream/<uuid>`, which is the s
 the Dispatcharr interface does when you change source by hand. The channel moves to the next
 entry in its chain and the viewer keeps watching.
 
-A source that is starved from the moment the channel opens does not wait for the warm-up or
-the confirmation window: when its first two telemetry lines are both under the threshold with
-the cushion at zero, and the bytes counted between them agree, the channel moves on at the
-second one, about 35 seconds after the tune.
-
 Some sources arrive with their audio and video timestamps minutes apart. ffmpeg keeps one
 offset for the whole input and flips it on every packet, so each packet gets the time ffmpeg
 expected: a gap in the video disappears instead of freezing the picture, and the sound falls
@@ -182,8 +177,10 @@ the channel on the same way.
 It refuses to act when any of these is true:
 
 - the channel is not streaming, or nobody is watching it
+- the source is no longer the one on air: the channel status is read again right before a switch, so a channel Dispatcharr has just moved is left alone
+- the channel status cannot be read
 - the channel is in Excluded channels
-- the watcher has seen the source for less than the warm-up window, where `crate` may still be settling: it counts from the first telemetry line it reads for that source, so it starts over after a gap of more than 45 seconds in the log or a watcher restart. A source starved from its first line does not wait for it
+- the watcher has seen the source for less than the warm-up window, where `crate` may still be settling: it counts from the first telemetry line it reads for that source, so it starts over after a gap of more than 45 seconds in the log or a watcher restart
 - the channel has already been switched too often this hour
 - the next entry in the chain is the fallback slate
 - there is no entry after the current one

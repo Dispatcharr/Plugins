@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:12:15Z",
+  "generated_at": "2026-12-24T13:41:45Z",
   "manifest": {
     "slug": "reservoarr",
     "name": "reservoarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-23T20:17:40Z",
-    "download_count": 3650,
+    "download_count": 3654,
     "download_stats": {
-      "7d": 266,
-      "30d": 870,
-      "90d": 870,
-      "1y": 870
+      "7d": 270,
+      "30d": 874,
+      "90d": 874,
+      "1y": 874
     },
     "latest": {
       "version": "6.13.0",
@@ -37,7 +37,7 @@
       "latest_url": "reservoarr-6.13.0/reservoarr-6.13.0.zip",
       "url": "reservoarr-6.13.0/reservoarr-6.13.0.zip",
       "size": 70,
-      "download_count": 44
+      "download_count": 48
     },
     "versions": [
       {
@@ -53,7 +53,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.13.0/reservoarr-6.13.0.zip",
         "url": "reservoarr-6.13.0/reservoarr-6.13.0.zip",
         "size": 70,
-        "download_count": 44
+        "download_count": 48
       },
       {
         "version": "6.12.3",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay0MJQAKCRB+wDprTCI0\nzngCAQDnie0iIE0l5X/AIbZmsBp+v9FXtTCC48hLT6cZyY6rCwEAgRXAk0LRMSwJ\nPQjV2REpEu7J37G2+sykXsqsyzxkdAQ=\n=G4uy\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay0hHQAKCRB+wDprTCI0\nzo+eAQCEoD6eWdIsL4c85U14YBX9fEzEhq5wtU7xCtZWtvbtuwD/YQZc1LC5Iiow\nYkhyCN2K2XK42pEf1x7JBUR88BPtVws=\n=JYBI\n-----END PGP SIGNATURE-----"
 }
