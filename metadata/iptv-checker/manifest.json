@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:57:29Z",
+  "generated_at": "2026-12-24T05:36:00Z",
   "manifest": {
     "slug": "iptv-checker",
     "name": "IPTV Checker",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-20T18:35:08Z",
-    "download_count": 10510,
+    "download_count": 10515,
     "download_stats": {
-      "7d": 668,
-      "30d": 1873,
-      "90d": 1873,
-      "1y": 1873
+      "7d": 673,
+      "30d": 1878,
+      "90d": 1878,
+      "1y": 1878
     },
     "latest": {
       "version": "1.26.3521301",
@@ -34,7 +34,7 @@
       "latest_url": "iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip",
       "url": "iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip",
       "size": 445,
-      "download_count": 430
+      "download_count": 434
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3521301/iptv_checker-v1.26.3521301.zip",
         "url": "iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip",
         "size": 445,
-        "download_count": 430
+        "download_count": 434
       },
       {
         "version": "1.26.3480123",
@@ -185,9 +185,9 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3121307/iptv_checker-v1.26.3121307.zip",
         "url": "iptv-checker-1.26.3121307/iptv-checker-1.26.3121307.zip",
         "size": 415,
-        "download_count": 915
+        "download_count": 916
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyYLgAKCRB+wDprTCI0\nzjNQAP0UUUoB+4rl8/nX1zsh4SZkAFT7nMRSx0Pvq3wY1djafwD/RsCXqNoPimz6\ni2lQAcPm/iZaCK/I4gb1xcUg0DnWsgU=\n=rZAi\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyvRQAKCRB+wDprTCI0\nzsmMAP9YoM3xgb/lF+8b3wRFIbZ/ASZ8CAmWTcyxHLKNivO98AEAhJfQHaBOlJqJ\ndiEfjOR7uz/3YSHXl7ZIaHYkgK1CXwE=\n=JaRa\n-----END PGP SIGNATURE-----"
 }

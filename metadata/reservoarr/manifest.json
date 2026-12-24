@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:57:29Z",
+  "generated_at": "2026-12-24T05:36:00Z",
   "manifest": {
     "slug": "reservoarr",
     "name": "reservoarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-23T20:17:40Z",
-    "download_count": 3638,
+    "download_count": 3644,
     "download_stats": {
-      "7d": 254,
-      "30d": 858,
-      "90d": 858,
-      "1y": 858
+      "7d": 260,
+      "30d": 864,
+      "90d": 864,
+      "1y": 864
     },
     "latest": {
       "version": "6.13.0",
@@ -37,7 +37,7 @@
       "latest_url": "reservoarr-6.13.0/reservoarr-6.13.0.zip",
       "url": "reservoarr-6.13.0/reservoarr-6.13.0.zip",
       "size": 70,
-      "download_count": 34
+      "download_count": 38
     },
     "versions": [
       {
@@ -53,7 +53,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.13.0/reservoarr-6.13.0.zip",
         "url": "reservoarr-6.13.0/reservoarr-6.13.0.zip",
         "size": 70,
-        "download_count": 34
+        "download_count": 38
       },
       {
         "version": "6.12.3",
@@ -68,7 +68,7 @@
         "source_url": "https://github.com/brko7/reservoarr/releases/download/v6.12.3/reservoarr-6.12.3.zip",
         "url": "reservoarr-6.12.3/reservoarr-6.12.3.zip",
         "size": 68,
-        "download_count": 117
+        "download_count": 119
       },
       {
         "version": "6.12.2",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyYMAAKCRB+wDprTCI0\nzlbSAP9+NFjESZzmq9HIt94nmvknsAhNfijT+j8wM/e7qzvsTgD/cAlPzoehzSQ7\nkxNxI1s2asxwgtqwclLFUil0yjkehQ8=\n=nkqk\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyvRgAKCRB+wDprTCI0\nzpESAQC1o1R0knxFBCkcES1bBCN11SOk7D3Ir4XxLi4IzZb8CAEAkA7/VtJswllx\n+1ALrZ+STm4kYMCiFL7P9pYY+y5EdwU=\n=Af32\n-----END PGP SIGNATURE-----"
 }
