@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:44:52Z",
+  "generated_at": "2026-12-25T14:52:12Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -84,12 +84,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-11-26T18:26:09-05:00",
-        "download_count": 5707,
+        "download_count": 5708,
         "download_stats": {
-          "7d": 139,
-          "30d": 471,
-          "90d": 471,
-          "1y": 471
+          "7d": 140,
+          "30d": 472,
+          "90d": 472,
+          "1y": 472
         },
         "latest_version": "1.26.3302105",
         "latest_changelog": "651",
@@ -336,12 +336,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-11-28T21:25:38Z",
-        "download_count": 8463,
+        "download_count": 8464,
         "download_stats": {
-          "7d": 242,
-          "30d": 850,
-          "90d": 850,
-          "1y": 850
+          "7d": 243,
+          "30d": 851,
+          "90d": 851,
+          "1y": 851
         },
         "latest_version": "1.26.3322055",
         "latest_md5": "742857fee0b11acabd04c9ed43cb9872",
@@ -357,20 +357,20 @@
         "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/event-channel-managarr/manifest.json",
         "author": "PiratesIRC",
         "license": "MIT",
-        "last_updated": "2026-11-28T20:18:38Z",
-        "download_count": 3564,
+        "last_updated": "2026-12-25T14:51:00Z",
+        "download_count": 3565,
         "download_stats": {
-          "7d": 96,
-          "30d": 390,
-          "90d": 390,
-          "1y": 390
+          "7d": 97,
+          "30d": 391,
+          "90d": 391,
+          "1y": 391
         },
-        "latest_version": "1.26.3321948",
-        "latest_changelog": "657",
-        "latest_md5": "6936fcffadbe3171c2327cd789888501",
-        "latest_sha256": "2a9b96a36284c79190be635bd3dec4053b9764a34186f8669d2dbdc90f175fb6",
-        "latest_url": "event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip",
-        "latest_size": 292,
+        "latest_version": "1.26.3581201",
+        "latest_changelog": "747",
+        "latest_md5": "1e95ad766d2c872912ab8691152a9ba7",
+        "latest_sha256": "0e8590b3f683d94f875f80e883bbd388a70f509f005e4cd9595ea5b7e606ece7",
+        "latest_url": "event-channel-managarr-1.26.3581201/event-channel-managarr-1.26.3581201.zip",
+        "latest_size": 286,
         "min_dispatcharr_version": "v0.34.0"
       },
       {
@@ -745,12 +745,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-11-29T14:45:26Z",
-        "download_count": 6476,
+        "download_count": 6478,
         "download_stats": {
-          "7d": 234,
-          "30d": 848,
-          "90d": 848,
-          "1y": 848
+          "7d": 236,
+          "30d": 850,
+          "90d": 850,
+          "1y": 850
         },
         "latest_version": "1.26.3331356",
         "latest_changelog": "660",
@@ -1101,5 +1101,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay6BbQAKCRB+wDprTCI0\nzoMsAP4suq44gP05h/MLa8+vcpLf5ce3Iwiea7qlWRTeKSGh6wD/cScGHScTzD00\nwq9gKbZlz2SlFW4BCxoY6Lw9CBmB4wE=\n=K+GE\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay6DIQAKCRB+wDprTCI0\nzj9tAP4haTvE+jmCUTk2YvuVOFDMGr3rPHxcy1o9xMnqrC0w6wD+JIimgUlBjn95\nZD59W2kTmZ6U//8vUGUtFid/Cjx4VQM=\n=D869\n-----END PGP SIGNATURE-----"
 }
