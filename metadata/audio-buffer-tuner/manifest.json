@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:57:29Z",
+  "generated_at": "2026-12-25T05:22:59Z",
   "manifest": {
     "slug": "audio-buffer-tuner",
     "name": "Audio Buffer Tuner",
@@ -18,7 +18,7 @@
     "last_updated": "2026-11-17T17:06:36Z",
     "download_count": 256,
     "download_stats": {
-      "7d": 5,
+      "7d": 4,
       "30d": 33,
       "90d": 33,
       "1y": 33
@@ -104,5 +104,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCayyYKwAKCRB+wDprTCI0\nzi0OAP40GwoNmTPoJL/9jMVCcOEyZDW0su8N+p/SHu0Vo12/fQD/de54G35UDLHP\nJM/l7Dn9WwEGw02xtUkx4Eeje+WKSAk=\n=Qn5X\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay39tgAKCRB+wDprTCI0\nznDHAQCfKwhpEE8WxnVMCQiVdUchNCMZ2XmbZVOBbVZNZHWCvgD9GHg2n0DgI8G0\nwofnWSpWI7c4xbq59R5j9S9vAuEPBgk=\n=ngjd\n-----END PGP SIGNATURE-----"
 }

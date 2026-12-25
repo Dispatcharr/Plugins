@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T16:40:21Z",
+  "generated_at": "2026-12-25T05:22:59Z",
   "manifest": {
     "slug": "gluetun-rotate",
     "name": "Gluetun Rotate",
@@ -14,7 +14,7 @@
     "last_updated": "2026-12-10T19:06:28Z",
     "download_count": 875,
     "download_stats": {
-      "7d": 31,
+      "7d": 28,
       "30d": 147,
       "90d": 147,
       "1y": 147
@@ -139,5 +139,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay1K+QAKCRB+wDprTCI0\nzkBwAQDBEUksXlKuW7ncsZS5M9zukyFAQ9UYt90gPGT7LuO7tAD9Eh38a8v/Pios\nFUcELsh7hTKjE75AYeFQJfQuLnLPxAU=\n=ZEC2\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay39uQAKCRB+wDprTCI0\nzriMAP48Es86G60xM8SATPSiyRiTEpED/xykSsuJDWp2WugVAAD/UXpG11BtCCzJ\niHhSeOZolFRYZequHYPmPJSP5lm5Lgg=\n=3T/t\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:55:18Z",
+  "generated_at": "2026-12-25T05:22:59Z",
   "manifest": {
     "slug": "automap-channelarr",
     "name": "Automap Channelarr",
@@ -12,7 +12,7 @@
     "last_updated": "2026-11-01T16:20:51Z",
     "download_count": 683,
     "download_stats": {
-      "7d": 56,
+      "7d": 51,
       "30d": 151,
       "90d": 151,
       "1y": 151
@@ -64,5 +64,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay2w5wAKCRB+wDprTCI0\nzk8JAQDaqO4OX5Wx2N+M8tK0yaD8UeMPZIhr+c6r4T32bAZogQEA3xH0Af4W8CDd\nwmdVuPtLjmm0vV18+VBJdBi5MZTA3QQ=\n=3w88\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay39tgAKCRB+wDprTCI0\nzsslAP9ReRKcfb5VHr8iF+40Qq5smIS0Y+Qd5gQFPmBERkSVbQD+JVxV7R8QHBaU\nu2faWL8amfpay+fvqmLZtene2bSPPQk=\n=rOIT\n-----END PGP SIGNATURE-----"
 }

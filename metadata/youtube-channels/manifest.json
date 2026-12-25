@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:55:18Z",
+  "generated_at": "2026-12-25T05:22:59Z",
   "manifest": {
     "slug": "youtube-channels",
     "name": "YouTube Channels",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-24T23:54:20Z",
-    "download_count": 31,
+    "download_count": 37,
     "download_stats": {
-      "7d": 31,
-      "30d": 31,
-      "90d": 31,
-      "1y": 31
+      "7d": 37,
+      "30d": 37,
+      "90d": 37,
+      "1y": 37
     },
     "latest": {
       "version": "0.3.2",
@@ -34,7 +34,7 @@
       "latest_url": "youtube-channels-0.3.2/youtube-channels-0.3.2.zip",
       "url": "youtube-channels-0.3.2/youtube-channels-0.3.2.zip",
       "size": 4238,
-      "download_count": 0
+      "download_count": 5
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/mdisturbed/dispatcharr-youtube-channels/releases/download/v0.3.2/youtube_channels-0.3.2.zip",
         "url": "youtube-channels-0.3.2/youtube-channels-0.3.2.zip",
         "size": 4238,
-        "download_count": 0
+        "download_count": 5
       },
       {
         "version": "0.3.1",
@@ -65,7 +65,7 @@
         "source_url": "https://github.com/mdisturbed/dispatcharr-youtube-channels/releases/download/v0.3.1/youtube_channels-0.3.1.zip",
         "url": "youtube-channels-0.3.1/youtube-channels-0.3.1.zip",
         "size": 4012,
-        "download_count": 29
+        "download_count": 30
       },
       {
         "version": "0.3.0",
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay2w7gAKCRB+wDprTCI0\nzlzGAQD5csknrHEmh4sLsD/Px+8QXJR4C6oUiycBZbwjGsoQMQEA8BvZWGjX2hCy\n7dv2MLcEhAmtf+y0YMz9ksWaxh709ww=\n=o76o\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay39vwAKCRB+wDprTCI0\nzhcPAP44/adjD6HgSrx6CZTAYo7tBuciWtUrLj27LgwI6HVkzwD+KnpSPTflEgEa\nkOGWfA/2+IJyQnegawNFdahOhB/Hbgk=\n=Q+Da\n-----END PGP SIGNATURE-----"
 }
