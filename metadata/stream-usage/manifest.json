@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T05:22:59Z",
+  "generated_at": "2026-12-25T18:33:42Z",
   "manifest": {
     "slug": "stream-usage",
     "name": "Stream Usage",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-14T13:16:54Z",
-    "download_count": 123,
+    "download_count": 124,
     "download_stats": {
-      "7d": 26,
-      "30d": 70,
-      "90d": 70,
-      "1y": 70
+      "7d": 27,
+      "30d": 71,
+      "90d": 71,
+      "1y": 71
     },
     "latest": {
       "version": "0.3.1",
@@ -34,7 +34,7 @@
       "latest_url": "stream-usage-0.3.1/stream-usage-0.3.1.zip",
       "url": "stream-usage-0.3.1/stream-usage-0.3.1.zip",
       "size": 173,
-      "download_count": 53
+      "download_count": 54
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-stream-usage/releases/download/v0.3.1/stream_usage-0.3.1.zip",
         "url": "stream-usage-0.3.1/stream-usage-0.3.1.zip",
         "size": 173,
-        "download_count": 53
+        "download_count": 54
       },
       {
         "version": "0.2.2",
@@ -69,5 +69,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay39vQAKCRB+wDprTCI0\nzgWmAP9fSAipTdvNh403vjuTZvbAuX1IyE0zyuWdFkttlnZvsQD/YIhu5SKhbmUw\nZPJ3uSgQiKNgIpkK+52JjDZkhKr5qQk=\n=igby\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay63DQAKCRB+wDprTCI0\nzkd1AQCKf5/tUTSIUcg7ILHri3CUhdC0iV5dyhfw9NdNfp0WfAD/chfGDsR/j/Ru\nNr4R3wM/wxQb0FoPI+vNw0ofn1ZU7QA=\n=4AAC\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:44:52Z",
+  "generated_at": "2026-12-25T18:33:42Z",
   "manifest": {
     "slug": "iptv-checker",
     "name": "IPTV Checker",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-25T14:43:40Z",
-    "download_count": 10600,
+    "download_count": 10621,
     "download_stats": {
-      "7d": 691,
-      "30d": 1963,
-      "90d": 1963,
-      "1y": 1963
+      "7d": 712,
+      "30d": 1984,
+      "90d": 1984,
+      "1y": 1984
     },
     "latest": {
       "version": "1.26.3581125",
@@ -34,7 +34,7 @@
       "latest_url": "iptv-checker-1.26.3581125/iptv-checker-1.26.3581125.zip",
       "url": "iptv-checker-1.26.3581125/iptv-checker-1.26.3581125.zip",
       "size": 439,
-      "download_count": 0
+      "download_count": 18
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3581125/iptv_checker-v1.26.3581125.zip",
         "url": "iptv-checker-1.26.3581125/iptv-checker-1.26.3581125.zip",
         "size": 439,
-        "download_count": 0
+        "download_count": 18
       },
       {
         "version": "1.26.3521301",
@@ -65,7 +65,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3521301/iptv_checker-v1.26.3521301.zip",
         "url": "iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip",
         "size": 445,
-        "download_count": 519
+        "download_count": 522
       },
       {
         "version": "1.26.3480123",
@@ -189,5 +189,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay6BaQAKCRB+wDprTCI0\nziufAQDgiD0tNJ6WQjcmcHZ0gD8UFYp1+XNnB2pNTQcFFBbjHgEAubandOmd0oUR\nHzDyUOdmaJpES7BHH1XUKk4+sik7rAg=\n=nikQ\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay63CwAKCRB+wDprTCI0\nzo+8AP96fFPZnRkLZEhU0818/E6vF71oxN/yX5OAhaL6fUrkkgEAz36nMtLF37Wk\nDz/ZUH0TmDYPIqv/OSRbKfFvQMGOhAo=\n=52ID\n-----END PGP SIGNATURE-----"
 }

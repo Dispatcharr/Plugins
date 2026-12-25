@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:44:52Z",
+  "generated_at": "2026-12-25T18:33:42Z",
   "manifest": {
     "slug": "multiview",
     "name": "Multiview",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-15T17:13:02Z",
-    "download_count": 2199,
+    "download_count": 2203,
     "download_stats": {
-      "7d": 91,
-      "30d": 218,
-      "90d": 218,
-      "1y": 218
+      "7d": 95,
+      "30d": 222,
+      "90d": 222,
+      "1y": 222
     },
     "latest": {
       "version": "0.7.1",
@@ -35,7 +35,7 @@
       "latest_url": "multiview-0.7.1/multiview-0.7.1.zip",
       "url": "multiview-0.7.1/multiview-0.7.1.zip",
       "size": 400,
-      "download_count": 144
+      "download_count": 148
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/swvn-dispatch/dispatcharr-multiview/releases/download/v0.7.1/multiview-0.7.1.zip",
         "url": "multiview-0.7.1/multiview-0.7.1.zip",
         "size": 400,
-        "download_count": 144
+        "download_count": 148
       },
       {
         "version": "0.7.0",
@@ -183,5 +183,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay6BaQAKCRB+wDprTCI0\nzrJiAPwLTGwqkiIw+Oeyddz79GWcCYX/zp1SC07r4TAFOW722QD+Lsn7Fm+gGQ9n\nR5gaaI3WBNi83DpFCzxEwGd1xXfykAw=\n=WU/k\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay63DAAKCRB+wDprTCI0\nzn7NAQCLUpb/DQKGtibDNAgDb3f9T1oLflfJ0KE5o9nC2KNmmQD9E3grk4HJKNYj\npNGsiBq/I65CntJd/mVUDlIehJ0gfwc=\n=bpsn\n-----END PGP SIGNATURE-----"
 }
