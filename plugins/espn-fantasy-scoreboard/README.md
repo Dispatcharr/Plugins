@@ -1,0 +1,71 @@
+# Fantasy Scoreboard for ESPN (Dispatcharr plugin)
+
+A TV channel that shows this week's scores for your ESPN Fantasy Football leagues.
+
+Unofficial. Not affiliated with or endorsed by ESPN. It reads ESPN's undocumented web
+service, which can change or stop working at any time.
+
+## Features
+- Per league: a matchup scoreboard, plus the playoff bracket (playoffs) or standings (regular season)
+- Per team: a player-by-player score card and a win probability screen, each with its own switch
+- Optional background music: an internet radio stream, or your own files in `/data/music` (shuffled). Only play music you have the right to use
+- Projections, players left to play, game clock and red zone tags
+- Chance of winning, with a chart of how it moves through the week
+- Score arrows, TOUCHDOWN and FIELD GOAL call-outs, jump to the matchup that just scored
+- League and team logos, with drawn stand-ins
+
+## Install
+1. In Dispatcharr, open My Plugins, choose Import Plugin and pick the zip.
+2. Enable it, approve its permissions and restart Dispatcharr.
+3. Enter your SWID and espn_s2 cookies and save.
+4. Press Find, then Reload Plugin. Switch on the screens you want, save, then press Start.
+
+Tested on Dispatcharr 0.35.1.
+
+## Settings
+| Setting | What it does |
+| --- | --- |
+| League: Scoreboard | All of the week's matchups |
+| League: Playoff bracket or standings | The bracket in the playoffs, standings before them |
+| Team: Score card | Both lineups of that team's matchup, player by player |
+| Team: Win probability | That matchup's chances, charted through the week |
+| Music and volume | A direct radio stream address, or a file or folder in `/data/music` (`.` plays all of it). Blank is silent |
+| Jump to a score card | Shows a chosen team's matchup as soon as its players score |
+| Time zone, channel number, refresh, league logo | As named |
+
+Press Save and then Start after changing settings.
+
+To add your own music to a Docker install:
+
+    docker exec dispatcharr mkdir -p /data/music
+    docker cp song.mp3 dispatcharr:/data/music/
+
+## Finding your cookies
+Suggested: the [ESPN Cookie Finder](https://chromewebstore.google.com/detail/espn-cookie-finder/oapfffhnckhffnpiophbcmjnpomjkfcj)
+extension for Chrome. Sign in to ESPN, open the extension and copy SWID and espn_s2.
+
+It is a third-party extension that we do not make or control, and it can read the cookies
+that open your ESPN account. If you would rather not install it, copy the two values from
+your browser's developer tools, under cookies for espn.com.
+
+If Find misses a league, add its number (leagueId in the league's web address)
+under Extra league IDs.
+
+## Your cookies
+They give access to your ESPN account. Do not share them, screenshots of them, or your
+Dispatcharr data folder. The plugin sends them only to ESPN. Besides ESPN, it connects to
+the web addresses of league and team logos and of your music stream, without cookies.
+
+## Limits
+- Permissions used: a background service, a local port, running ffmpeg and outbound network
+- SVG logos are not supported
+- Projections are calculated from ESPN's pregame player projections
+- The chance of winning is our own estimate, not ESPN's. The chart starts when the channel starts
+
+## License and credit
+Anyone may use, change and share this code under the MIT license (see LICENSE).
+If you use it or build on it, please credit us:
+
+> Uses code from Fantasy Scoreboard for ESPN by Jason.
+
+The bundled Roboto Condensed font is covered by fonts/OFL.txt.
