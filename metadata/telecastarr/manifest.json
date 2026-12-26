@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-26T14:37:58Z",
+  "manifest": {
+    "slug": "telecastarr",
+    "name": "Telecastarr",
+    "description": "Turns your own movies and shows into TV-style channels with guide data: loop a folder, pick by decade, genre or actor, or follow a weekly schedule. Also plays public domain films.",
+    "author": "mdisturbed",
+    "license": "MIT",
+    "source_type": "external",
+    "source_url": "https://github.com/mdisturbed/telecastarr/releases/download/v{version}/telecastarr-{version}.zip",
+    "repo_url": "https://github.com/mdisturbed/telecastarr",
+    "registry_url": "https://github.com/Dispatcharr/Plugins",
+    "registry_name": "Dispatcharr/Plugins",
+    "last_updated": "2026-12-26T09:36:59-05:00",
+    "download_count": 0,
+    "download_stats": {
+      "7d": 0,
+      "30d": 0,
+      "90d": 0,
+      "1y": 0
+    },
+    "latest": {
+      "version": "0.4.1",
+      "commit_sha": "d2584529d1375e6f83465d4c1e128504b11bb676",
+      "commit_sha_short": "d2584529",
+      "changelog": "745",
+      "build_timestamp": "2026-12-26T14:37:20Z",
+      "last_updated": "2026-12-26T09:36:59-05:00",
+      "checksum_md5": "8d42180be20ff832a78da555f74b501e",
+      "checksum_sha256": "80b2ea9ac9871fb08a99a43b8db3802ac768942b7a70c3a6e02a01791a91784c",
+      "min_dispatcharr_version": "v0.34.0",
+      "max_dispatcharr_version": "",
+      "source_url": "https://github.com/mdisturbed/telecastarr/releases/download/v0.4.1/telecastarr-0.4.1.zip",
+      "latest_url": "telecastarr-0.4.1/telecastarr-0.4.1.zip",
+      "url": "telecastarr-0.4.1/telecastarr-0.4.1.zip",
+      "size": 244,
+      "download_count": 0
+    },
+    "versions": [
+      {
+        "version": "0.4.1",
+        "commit_sha": "d2584529d1375e6f83465d4c1e128504b11bb676",
+        "commit_sha_short": "d2584529",
+        "changelog": "745",
+        "build_timestamp": "2026-12-26T14:37:20Z",
+        "last_updated": "2026-12-26T09:36:59-05:00",
+        "checksum_md5": "8d42180be20ff832a78da555f74b501e",
+        "checksum_sha256": "80b2ea9ac9871fb08a99a43b8db3802ac768942b7a70c3a6e02a01791a91784c",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/mdisturbed/telecastarr/releases/download/v0.4.1/telecastarr-0.4.1.zip",
+        "url": "telecastarr-0.4.1/telecastarr-0.4.1.zip",
+        "size": 244,
+        "download_count": 0
+      }
+    ]
+  },
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay/RTgAKCRB+wDprTCI0\nzjxmAQCut3yRMzXCTSS+ghU4eYrh3wxXAm6BRGtLV4Ok9ge/LgD+KxrainApqHDd\nI6aaNhSIlHGMc6rMMXLKNmrdBg7s9w4=\n=FJwo\n-----END PGP SIGNATURE-----"
+}

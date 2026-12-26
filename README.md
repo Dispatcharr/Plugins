@@ -47,6 +47,7 @@ This branch contains all published plugin releases.
 | [`Stream Probe`](#stream-probe) | `1.2.3` | funkasaur | MIT | Plays each channel for a few seconds through Dispatcharr's own proxy, one at a time, and records resolution, codec, frame rate and bitrate on the stream that served it. Connection limits are respected, so a busy account is skipped, never kicked. Report-only. |
 | [`Stream Usage`](#stream-usage) | `0.3.1` | funkasaur | MIT | Track sampled streaming traffic and watch time by user and channel. |
 | [`Tablo Tuner`](#tablo-tuner) | `0.1.2` | jkoehler11 | MIT | Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV source, channels and EPG mapping, and keeps them in sync. |
+| [`Telecastarr`](#telecastarr) | `0.4.1` | mdisturbed | MIT | Turns your own movies and shows into TV-style channels with guide data: loop a folder, pick by decade, genre or actor, or follow a weekly schedule. Also plays public domain films. |
 | [`Telegram Alerts`](#telegram-alerts) | `0.4.5` | R3XCHRIS | MIT | Push Dispatcharr channel/stream/VOD events to a Telegram chat via a bot. Includes a manual test action, per-event toggles, and an optional cron-driven daily report (public IP + geo + speedtest + activity + source health). |
 | [`Ticker`](#ticker) | `0.6.01` | jstevenscl | MIT | Dynamic text overlays for IPTV channels — Satellite Radio Now Playing, Sports Ticker, Custom Text, EAS/JAS Weather Alerts |
 | [`Twitcharr`](#twitcharr) | `1.4.5` | eliasbruno124-dev | MIT | Twitch live-TV plugin for Dispatcharr with automatic channels, streams, XMLTV guide data and Streamlink playback. |
@@ -730,6 +731,25 @@ Connects a legacy Tablo through tablo-bridge: creates the M3U account, XMLTV sou
 ---
 
 
+### [Telecastarr](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/telecastarr/README.md)
+
+**Version:** `0.4.1` | **Author:** mdisturbed | **Last Updated:** Dec 26 2026, 14:36 UTC
+
+Turns your own movies and shows into TV-style channels with guide data: loop a folder, pick by decade, genre or actor, or follow a weekly schedule. Also plays public domain films.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/mdisturbed/telecastarr)
+
+![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
+
+**Downloads:**
+- [Latest Release (`0.4.1`)](https://github.com/Dispatcharr/Plugins/releases/download/telecastarr-0.4.1/telecastarr-0.4.1.zip)
+- [All Versions (1 available)](./metadata/telecastarr)
+
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/telecastarr) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/telecastarr/README.md) | **Last Change:** [`d2584529`](https://github.com/Dispatcharr/Plugins/commit/d2584529d1375e6f83465d4c1e128504b11bb676)
+
+---
+
+
 ### [Telegram Alerts](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/telegram-alerts/README.md)
 
 **Version:** `0.4.5` | **Author:** R3XCHRIS | **Last Updated:** Jun 01 2026, 20:07 UTC
@@ -961,4 +981,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 26 2026, 05:19 UTC*
+*Last updated: Dec 26 2026, 14:38 UTC*
