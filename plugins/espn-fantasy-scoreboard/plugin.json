@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Fantasy Scoreboard for ESPN",
-  "version": "1.5.2",
+  "version": "1.6.0",
   "description": "A live TV channel of this week's scores for your ESPN Fantasy Football leagues. Unofficial; not affiliated with ESPN.",
   "author": "jasonjday",
   "license": "MIT",

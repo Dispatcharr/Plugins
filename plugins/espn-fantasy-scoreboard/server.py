@@ -241,8 +241,18 @@ def chart_page(board, sides, points, updated):
     return img
 
 
+def _footer():
+    """The plugin's name and version, read from its manifest so they never drift apart."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "plugin.json")) as f:
+        manifest = json.load(f)
+    return "%s v%s" % (manifest["name"], manifest["version"])
+
+
+FOOTER = _footer()
+
+
 def header(img, d, board, updated):
-    """The same frame on every score screen: logo, name and week on top, update time bottom right."""
+    """The same frame on every score screen: logo, name and week on top, plugin and version bottom left, update time bottom right."""
     d.rectangle((0, 0, W, 100), fill=NAVY)
     d.rectangle((0, 100, W, 104), fill=RED)
     left = 140
@@ -253,6 +263,7 @@ def header(img, d, board, updated):
     week = (board.get("week_label") or "Week %s" % board["week"]).upper()
     d.rounded_rectangle((W - 68 - d.textlength(week, font=F_NAME), 28, W - 40, 72), radius=6, fill=GOLD)
     d.text((W - 54, 50), week, font=F_NAME, fill=NAVY, anchor="rm")
+    d.text((40, H - 14), FOOTER, font=F_TAG_R, fill=GREY, anchor="ld")
     d.text((W - 40, H - 14), "Updated " + updated, font=F_TAG_R, fill=GREY, anchor="rd")
 
 

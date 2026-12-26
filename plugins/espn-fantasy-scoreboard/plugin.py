@@ -26,8 +26,8 @@ def _read(path, default):
 
 def _write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    fd = os.open(path + ".tmp", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(fd, "w") as f:
+    with open(path + ".tmp", "w") as f:
+        os.chmod(path + ".tmp", 0o600)  # holds the cookies: owner only, set before anything is written
         json.dump(data, f)
     os.replace(path + ".tmp", path)
 
