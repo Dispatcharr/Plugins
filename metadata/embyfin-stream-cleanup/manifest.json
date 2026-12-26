@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:31:18Z",
+  "generated_at": "2026-12-26T05:19:35Z",
   "manifest": {
     "slug": "embyfin-stream-cleanup",
     "name": "Embyfin Stream Cleanup",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-07-17T17:38:58-04:00",
-    "download_count": 864,
+    "download_count": 865,
     "download_stats": {
-      "7d": 1,
-      "30d": 1,
-      "90d": 1,
-      "1y": 1
+      "7d": 2,
+      "30d": 2,
+      "90d": 2,
+      "1y": 2
     },
     "latest": {
       "version": "1.3.0",
@@ -62,7 +62,7 @@
         "min_dispatcharr_version": "v0.22.0",
         "url": "embyfin-stream-cleanup-1.2.0/embyfin-stream-cleanup-1.2.0.zip",
         "size": 1567,
-        "download_count": 439
+        "download_count": 440
       },
       {
         "version": "1.1.2",
@@ -136,5 +136,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaytcqwAKCRB+wDprTCI0\nzqHMAP9FlPPlFKol5I9BgWT133T0tWucywMWagZ556BRlj+ULwEAvmV9jNkgJ92k\nuM/1s0zpoVALOaYodYvSE9BI5Dh51wc=\n=iqA5\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCay9ObAAKCRB+wDprTCI0\nzh5cAQCH4vSsCQkHivFwN3NDuClgaz4hrVtz7wcdt/13TiQhNQEAtosq+7jiGWAv\nSdze8u4b0XrKxK/UE4v2l5os4IMgRgk=\n=r552\n-----END PGP SIGNATURE-----"
 }
