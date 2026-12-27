@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:37:31Z",
+  "generated_at": "2026-12-27T17:55:37Z",
   "manifest": {
     "slug": "event-channel-managarr",
     "name": "Event Channel Managarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-25T14:51:00Z",
-    "download_count": 3697,
+    "download_count": 3698,
     "download_stats": {
-      "7d": 209,
-      "30d": 523,
-      "90d": 523,
-      "1y": 523
+      "7d": 210,
+      "30d": 524,
+      "90d": 524,
+      "1y": 524
     },
     "latest": {
       "version": "1.26.3581201",
@@ -37,7 +37,7 @@
       "latest_url": "event-channel-managarr-1.26.3581201/event-channel-managarr-1.26.3581201.zip",
       "url": "event-channel-managarr-1.26.3581201/event-channel-managarr-1.26.3581201.zip",
       "size": 286,
-      "download_count": 131
+      "download_count": 132
     },
     "versions": [
       {
@@ -53,7 +53,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3581201/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3581201/event-channel-managarr-1.26.3581201.zip",
         "size": 286,
-        "download_count": 131
+        "download_count": 132
       },
       {
         "version": "1.26.3321948",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFM3gAKCRB+wDprTCI0\nzlc8AP0ZjiBeYdYCBJNybKFpHBlkND/EwsFlidakCyHVivn6ywD+PZzb3SAxA8r1\nGRLFUaTa6aT8uorxTVBulbGmfEqX3As=\n=J6/2\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFRHQAKCRB+wDprTCI0\nzsZ8AQC+bgItjjYBf7H2nzSsM4Q4QAs0HpK/NOREJJdfzslNDQEAo6pCkV+X63V9\nGdITVpI6sIjgTUVZFmYrfp7ERLslLA4=\n=68IC\n-----END PGP SIGNATURE-----"
 }
