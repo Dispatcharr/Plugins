@@ -12,7 +12,10 @@ service, which can change or stop working at any time.
 - Projections, players left to play, game clock and red zone tags
 - Chance of winning, with a chart of how it moves through the week
 - Score arrows, TOUCHDOWN and FIELD GOAL call-outs, jump to the matchup that just scored
+- Each player's game time and TV network on the score cards
+- Optional NFL Game Day screen: the whole week's games with TV networks, live scores and finals (losers greyed out)
 - League and team logos, with drawn stand-ins
+- A goalpost logo on the channel in your guide, replaced by your league logo if you set one (press Start to apply)
 
 ## Install
 1. In Dispatcharr, open My Plugins, choose Import Plugin and pick the zip.
@@ -30,6 +33,7 @@ Tested on Dispatcharr 0.35.1.
 | Team: Score card | Both lineups of that team's matchup, player by player |
 | Team: Win probability | That matchup's chances, charted through the week |
 | Music and volume | A direct radio stream address, or a file or folder in `/data/music` (`.` plays all of it). Blank is silent |
+| NFL Game Day screen | Off by default. Adds this week's NFL games with kickoff times, TV networks and live scores. ESPN lists national networks; CBS and FOX games vary by region |
 | Jump to a score card | Shows a chosen team's matchup as soon as its players score |
 | Time zone, channel number, refresh, league logo | As named |
 
@@ -58,7 +62,7 @@ the web addresses of league and team logos and of your music stream, without coo
 
 ## Limits
 - Permissions used: a background service, a local port, running ffmpeg and outbound network
-- SVG logos are not supported
+- SVG logos are not supported; team logos must be https addresses
 - Projections are calculated from ESPN's pregame player projections
 - The chance of winning is our own estimate, not ESPN's. The chart starts when the channel starts
 
@@ -69,3 +73,10 @@ If you use it or build on it, please credit us:
 > Uses code from Fantasy Scoreboard for ESPN by Jason.
 
 The bundled Roboto Condensed font is covered by fonts/OFL.txt.
+
+## Troubleshooting
+
+1. Press **Status**. It shows the last update, what is failing and the latest warnings.
+2. The full log is `server.log` in the plugin's data folder (Status shows the path). It is rolled over to `server.log.1` at about 2 MB. Cookies are removed from it, and web addresses are cut down to the host.
+3. For more detail, turn on **Detailed logging**, press **Save**, then **Start**.
+4. Messages from Start, Find leagues and the background service are also in Dispatcharr's own log.

@@ -1,6 +1,7 @@
 """Fetch fantasy team logos for the score screens."""
 import io
 import ipaddress
+import logging
 import os
 import socket
 from urllib.parse import urlsplit
@@ -8,9 +9,13 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from PIL import Image
 
+import logs
+
 MAX_BYTES, SIZE = 4_000_000, 430
 UPLOADS = "/data/logos"
 _cache = {}
+_failed = set()  # addresses already reported
+log = logging.getLogger("ffs.logos")
 
 
 def _check(url):
@@ -39,9 +44,9 @@ def load(data):
     return img
 
 
-def small(url, size=46):
+def small(url, size=46, uploads=False):
     """Full-strength logo that fits a size x size box, or None."""
-    img = get(url)
+    img = get(url, uploads)
     if img is None:
         return None
     img = img.copy()
@@ -57,13 +62,24 @@ def load_file(name):
         return load(f.read(MAX_BYTES))
 
 
-def get(url):
-    """Logo, or None if there is none or Pillow cannot read it (SVG, for one)."""
+def _report(url, error):
+    if url not in _failed:
+        _failed.add(url)
+        name = logs.host(url) if "//" in url else os.path.basename(url)
+        log.warning("cannot use the logo from %s: %s %s", name, type(error).__name__, logs.scrub(error))
+
+
+def get(url, uploads=False):
+    """Logo, or None if there is none or Pillow cannot read it (SVG, for one).
+
+    uploads: the value is the owner's own setting and may name a file on the Logos page. Team logos come
+    from league members through ESPN, so they are web addresses only.
+    """
     if not url:
         return None
     if url not in _cache:
         try:
-            if not url.startswith("http"):  # a picture uploaded in Dispatcharr's Logos page
+            if uploads and not url.startswith("http"):  # a picture uploaded in Dispatcharr's Logos page
                 _cache[url] = load_file(url)
                 return _cache[url]
             _check(url)
@@ -73,8 +89,10 @@ def get(url):
             if len(data) > MAX_BYTES:
                 raise ValueError("too large")
             _cache[url] = load(data)
-        except OSError:
+        except OSError as e:
+            _report(url, e)
             return None  # network trouble or unreadable; try again next refresh
-        except Exception:
+        except Exception as e:
+            _report(url, e)
             _cache[url] = None
     return _cache[url]

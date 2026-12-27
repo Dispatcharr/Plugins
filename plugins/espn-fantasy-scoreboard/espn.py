@@ -12,28 +12,79 @@ LEAGUE = "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/%d/seg
 NFL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 
 
-def nfl_games(week=None):
-    """{pro team id: (state, kickoff epoch, clock text, share of game left, in red zone)}. Public, no cookies."""
-    url = NFL + ("?seasontype=2&week=%d" % week if week and week <= 18 else "")
-    with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0 (FantasyScoreboard)"}), timeout=15) as r:
-        data = json.load(r)
-    games = {}
+AGENT = "Mozilla/5.0 (FantasyScoreboard)"
+
+
+def _fetch(req):
+    with urlopen(req, timeout=15) as r:
+        return json.load(r)
+
+
+def _events(url):
+    """(week number, [(kickoff epoch or None, status, competition)]) from the public scoreboard. No cookies."""
+    data = _fetch(Request(url, headers={"User-Agent": AGENT}))
+    events = []
     for ev in data.get("events") or []:
-        status = ev.get("status") or {}
-        state = (status.get("type") or {}).get("state")
-        clock, left = game_clock(status) if state == "in" else ("", 0.0 if state == "post" else 1.0)
         try:
             kickoff = calendar.timegm(time.strptime(ev["date"].replace("Z", ""), "%Y-%m-%dT%H:%M"))
         except (KeyError, ValueError):
             kickoff = None
-        for comp in ev.get("competitions") or []:
-            situation = comp.get("situation") or {}
-            ball = str(situation.get("possession") or "") if situation.get("isRedZone") else ""
-            for c in comp.get("competitors") or []:
-                team = str((c.get("team") or {}).get("id") or "")
-                if team.isdigit():
-                    games[int(team)] = (state, kickoff, clock, left, state == "in" and team == ball)
+        events += [(kickoff, ev.get("status") or {}, comp) for comp in ev.get("competitions") or []]
+    return (data.get("week") or {}).get("number"), events
+
+
+def _red_zone(comp):
+    """The id of the team inside the 20 with the ball, or ""."""
+    situation = comp.get("situation") or {}
+    return str(situation.get("possession") or "") if situation.get("isRedZone") else ""
+
+
+def tv_text(comp):
+    """The network or two carrying a game, as ESPN lists them."""
+    names = [n for b in comp.get("broadcasts") or [] for n in b.get("names") or []]
+    return " / ".join(names[:2]) or comp.get("broadcast") or ""
+
+
+def nfl_games(week=None):
+    """{pro team id: (state, kickoff epoch, clock text, share of game left, in red zone, TV)}."""
+    url = NFL + ("?seasontype=2&week=%d" % week if week and week <= 18 else "")
+    games = {}
+    for kickoff, status, comp in _events(url)[1]:
+        state = (status.get("type") or {}).get("state")
+        clock, left = game_clock(status) if state == "in" else ("", 0.0 if state == "post" else 1.0)
+        tv, ball = tv_text(comp), _red_zone(comp)
+        for c in comp.get("competitors") or []:
+            team = str((c.get("team") or {}).get("id") or "")
+            if team.isdigit():
+                games[int(team)] = (state, kickoff, clock, left, state == "in" and team == ball, tv)
     return games
+
+
+def nfl_schedule():
+    """(week number, this week's games in kickoff order)."""
+    week, events = _events(NFL)
+    games = []
+    for kickoff, status, comp in events:
+        if kickoff is None:
+            continue
+        kind = status.get("type") or {}
+        game = {"kickoff": kickoff, "state": kind.get("state"), "tv": tv_text(comp)}
+        if game["state"] == "in":
+            game["status"] = game_clock(status)[0]
+        elif game["state"] == "post":
+            game["status"] = kind.get("shortDetail") or "Final"
+        elif kind.get("name") in ("STATUS_POSTPONED", "STATUS_CANCELED"):
+            game["status"] = kind.get("shortDetail") or "Postponed"
+        ball = _red_zone(comp)
+        for c in comp.get("competitors") or []:
+            team = c.get("team") or {}
+            game["home" if c.get("homeAway") == "home" else "away"] = {
+                "name": team.get("abbreviation") or "?", "score": str(c.get("score") or "0"),
+                "red": game["state"] == "in" and str(team.get("id") or "") == ball}
+        if "home" in game and "away" in game:
+            games.append(game)
+    games.sort(key=lambda g: g["kickoff"])
+    return week, games
 
 
 def game_clock(status):
@@ -55,17 +106,21 @@ def season_now():
     return t.tm_year if t.tm_mon >= 8 else t.tm_year - 1
 
 
+def clean_cookie(value):
+    """A pasted cookie without quotes, spaces or line breaks, any of which would break the request header."""
+    return "".join(str(value or "").split()).strip('"')
+
+
 def clean_swid(swid):
-    s = (swid or "").strip().strip('"').strip("{}")
+    s = clean_cookie(swid).strip("{}")
     return "{%s}" % s if s else ""
 
 
 def get_json(url, swid, s2):
-    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (FantasyScoreboard)", "Accept": "application/json"})
+    req = Request(url, headers={"User-Agent": AGENT, "Accept": "application/json"})
     # Unredirected, so the cookies never follow a redirect to another host.
-    req.add_unredirected_header("Cookie", "SWID=%s; espn_s2=%s" % (clean_swid(swid), (s2 or "").strip().strip('"')))
-    with urlopen(req, timeout=15) as r:
-        return json.load(r)
+    req.add_unredirected_header("Cookie", "SWID=%s; espn_s2=%s" % (clean_swid(swid), clean_cookie(s2)))
+    return _fetch(req)
 
 
 def find_leagues(swid, s2, season):
@@ -81,11 +136,6 @@ def find_leagues(swid, s2, season):
             if g.get("groupId"):
                 found[int(g["groupId"])] = g.get("groupName") or "League %s" % g["groupId"]
     return found
-
-
-def league_name(swid, s2, season, league_id):
-    d = get_json((LEAGUE % (season, league_id)) + "?view=mSettings", swid, s2)
-    return (d.get("settings") or {}).get("name") or "League %d" % league_id
 
 
 SLOTS = {0: "QB", 2: "RB", 3: "RB/WR", 4: "WR", 5: "WR/TE", 6: "TE", 7: "OP", 16: "D/ST", 17: "K", 23: "FLEX"}

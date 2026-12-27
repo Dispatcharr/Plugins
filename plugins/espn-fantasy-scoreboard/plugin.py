@@ -1,18 +1,24 @@
 import json
+import logging
 import os
 import shutil
 import subprocess
 import sys
+import time
+import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 try:
-    from . import espn
+    from . import espn, logs
 except ImportError:
     import espn
+    import logs
 
 CHANNEL_NAME = "Fantasy Scores"
+LOGO_DIR = "/data/logos"  # where Dispatcharr keeps uploaded logos
+LOG_LIMIT = 2_000_000  # server.log is rolled over to server.log.1 at this size
 
 
 
@@ -80,10 +86,63 @@ def _config(settings, data_dir):
             "music": str(settings.get("music") or "").strip(), "volume": _number(settings, "volume", 50),
             "timezone": str(settings.get("timezone") or "America/New_York").strip(),
             "jump": bool(settings.get("jump", True)),
+            "game_day": bool(settings.get("game_day", False)),
+            "debug": bool(settings.get("debug", False)),
             "league_logo": str(settings.get("league_logo") or "").strip()}
 
 
-def _ensure_channel(number, port):
+def _logo_source(setting):
+    """(address Dispatcharr can show, True if it is the user's own) for the channel's guide logo."""
+    if setting.startswith(("http://", "https://")):
+        return setting, True
+    if setting:  # a file name uploaded on the Logos page
+        root = os.path.realpath(LOGO_DIR)
+        path = os.path.realpath(os.path.join(root, setting))
+        if path.startswith(root + os.sep) and os.path.isfile(path):
+            return path, True
+    path = os.path.join(LOGO_DIR, "fantasy_scoreboard_goalposts.png")
+    os.makedirs(LOGO_DIR, exist_ok=True)
+    shutil.copyfile(os.path.join(HERE, "logo.png"), path)
+    return path, False
+
+
+def _set_logo(channel, setting, data_dir):
+    """Put the logo on the channel. A logo picked by hand stays unless the setting names one."""
+    from apps.channels.models import Logo
+
+    note = os.path.join(data_dir, "channel_logo.json")
+    address, own = _logo_source(setting)
+    if not own and channel.logo_id not in (None, _read(note, {}).get("id")):
+        return
+    logo, _ = Logo.objects.get_or_create(url=address, defaults={"name": "%s logo" % CHANNEL_NAME})
+    if channel.logo_id != logo.id:
+        channel.logo = logo
+        channel.save(update_fields=["logo"])
+    _write(note, {"id": logo.id})
+
+
+def _tail(path, count, only=()):
+    """The last lines of a log, optionally only those containing one of some words."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(max(0, os.path.getsize(path) - 65536))
+            lines = f.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return []
+    return [logs.scrub(line) for line in lines if not only or any(word in line for word in only)][-count:]
+
+
+def _roll(path):
+    """Keep the log small. Copy then truncate, so a running process keeps writing to the same file."""
+    try:
+        if os.path.getsize(path) > LOG_LIMIT:
+            shutil.copyfile(path, path + ".1")
+            os.truncate(path, 0)
+    except OSError:
+        pass
+
+
+def _ensure_channel(number, port, logo, data_dir):
     from django.db import transaction
     from apps.channels.models import Channel, ChannelGroup, ChannelStream, Stream
 
@@ -97,12 +156,14 @@ def _ensure_channel(number, port):
             stream.save()
         link = ChannelStream.objects.filter(stream=stream).first()
         if link:
+            _set_logo(link.channel, logo, data_dir)
             return "Channel %g already exists." % link.channel.channel_number
         if Channel.objects.filter(channel_number=number).exists():
             raise ValueError("Channel number %d is taken. Pick another in settings." % number)
         group, _ = ChannelGroup.objects.get_or_create(name="Sports")
         channel = Channel.objects.create(name=CHANNEL_NAME, channel_number=number, channel_group=group)
         ChannelStream.objects.create(channel=channel, stream=stream, order=0)
+        _set_logo(channel, logo, data_dir)
     return "Created channel %d." % number
 
 
@@ -125,13 +186,17 @@ class Plugin:
                  ("America/Phoenix", "Arizona"), ("America/Los_Angeles", "Pacific"),
                  ("America/Anchorage", "Alaska"), ("Pacific/Honolulu", "Hawaii"), ("America/Halifax", "Atlantic"), ("Europe/London", "UK and Ireland"),
                  ("Europe/Berlin", "Central Europe"), ("Australia/Sydney", "Australia Eastern"))]},
-            {"id": "league_logo", "label": "League logo (web address, or a file name uploaded on the Logos page)",
+            {"id": "league_logo", "label": "League and channel logo (web address, or a file name uploaded on the Logos page; blank = goalposts)",
              "type": "string", "default": ""},
             {"id": "music", "label": "Music: a radio stream address, or a file or folder name in /data/music (blank = silent, . = whole folder)",
              "type": "string", "default": ""},
             {"id": "volume", "label": "Music volume (1-100)", "type": "number", "default": 50},
+            {"id": "game_day", "label": "NFL Game Day screen: this week's kickoff times, TV networks and live scores", "type": "boolean",
+             "default": False},
             {"id": "jump", "label": "Jump to a score card when its players score", "type": "boolean",
              "default": True},
+            {"id": "debug", "label": "Detailed logging (for troubleshooting; applies after Save and Start)", "type": "boolean",
+             "default": False},
             {"id": "port", "label": "Internal port", "type": "number", "default": 5970},
             {"id": "extra_ids", "label": "Extra league IDs (comma-separated, for leagues not listed)", "type": "string", "default": ""},
         ]
@@ -151,6 +216,8 @@ class Plugin:
     def run(self, action, params, context):
         settings, data = context["settings"], context["data_dir"]
         state_file = os.path.join(data, "state.json")
+        log = context["logger"]
+        logs.hide(settings.get("swid"), settings.get("espn_s2"))
         try:
             if action == "find":
                 if not (settings.get("swid") and settings.get("espn_s2")):
@@ -158,12 +225,21 @@ class Plugin:
                 season = _season(settings)
                 found = espn.find_leagues(settings["swid"], settings["espn_s2"], season)
                 ids = list(found) + [i for i in _selected(settings, data) if i not in found]
-                leagues = {str(i): espn.league_info(settings["swid"], settings["espn_s2"], season, i) for i in ids}
+                leagues, failed = {}, []
+                for i in ids:  # one bad league ID must not hide the others
+                    try:
+                        leagues[str(i)] = espn.league_info(settings["swid"], settings["espn_s2"], season, i)
+                    except Exception as e:
+                        log.warning("league %s could not be read: %s", i, logs.scrub("%s: %s" % (type(e).__name__, e)))
+                        failed.append(str(i))
+                log.info("find leagues, season %s: %d read, %d failed", season, len(leagues), len(failed))
                 if not leagues:
-                    return {"status": "error", "message": "No leagues found. Add the league IDs by hand."}
+                    return {"status": "error", "message": "No leagues could be read (%s). Check the cookies and season, "
+                            "or add the league IDs by hand." % (", ".join(failed) or "none found")}
                 _write(os.path.join(data, "leagues.json"), leagues)
-                return {"status": "ok", "message": "Found: %s. Press Reload Plugin to see the teams." % ", ".join(
-                    v["name"] for v in leagues.values()), "_dispatcharr": {"refresh": "plugin"}}
+                note = " Could not read league %s." % ", ".join(failed) if failed else ""
+                return {"status": "ok", "message": "Found: %s. Press Reload Plugin to see the teams.%s" % (", ".join(
+                    v["name"] for v in leagues.values()), note), "_dispatcharr": {"refresh": "plugin"}}
             if action == "start":
                 cfg = _config(settings, data)
                 if not (cfg["leagues"] or cfg["brackets"] or cfg["teams"] or cfg["wins"]):
@@ -171,48 +247,87 @@ class Plugin:
                 check = subprocess.run([_python(), "-c", "import PIL"], capture_output=True)
                 if check.returncode:
                     return {"status": "error", "message": "The Pillow image library is missing in this container."}
-                message = _ensure_channel(_number(settings, "channel_number", 1070), cfg["port"])
+                message = _ensure_channel(_number(settings, "channel_number", 1070), cfg["port"],
+                                          cfg["league_logo"], data)
                 _write(state_file, {"run": True, "config": cfg})
+                log.info("start: %s Leagues %s, game day %s, detailed logging %s", message, cfg["leagues"],
+                         cfg["game_day"], cfg["debug"])
                 return {"status": "ok", "message": message + " Scoreboard starts within 10 seconds."}
             if action == "stop":
                 _write(state_file, {"run": False})
+                log.info("stop requested")
                 return {"status": "ok", "message": "Stopping."}
             if action == "status":
                 state = _read(state_file, {})
                 last = _read(os.path.join(data, "status.json"), {})
                 errors = ", ".join("%s: %s" % kv for kv in (last.get("errors") or {}).items()) or "none"
-                return {"status": "ok", "message": "%s. Last ESPN update: %s. Errors: %s" % (
-                    "Running" if state.get("run") else "Stopped", last.get("updated", "never"), errors)}
+                running = bool(state.get("run"))
+                log_file = os.path.join(data, "server.log")
+                message = "%s. Last ESPN update: %s. Screens: %s. Errors: %s" % (
+                    "Running" if running else "Stopped", last.get("updated", "never"), last.get("screens", "?"), errors)
+                try:
+                    age = time.time() - os.path.getmtime(os.path.join(data, "status.json"))
+                    if running and age > 3 * max(60, int((state.get("config") or {}).get("refresh", 60))):
+                        message += ". No update for %d minutes: see the log" % (age // 60)
+                except OSError:
+                    pass
+                recent = _tail(log_file, 3, (" WARNING ", " ERROR "))
+                if recent:
+                    message += ". Recent warnings: " + " / ".join(recent)
+                return {"status": "ok", "message": message + ". Full log: " + log_file}
         except Exception as e:
-            context["logger"].exception("fantasy scoreboard %s failed", action)
-            return {"status": "error", "message": "%s: %s" % (type(e).__name__, e)}
+            log.error("fantasy scoreboard %s failed:\n%s", action, logs.scrub(traceback.format_exc()))
+            return {"status": "error", "message": logs.scrub("%s: %s" % (type(e).__name__, e))}
         return {"status": "error", "message": "Unknown action"}
 
     def on_leader_acquired(self, context):
         data = context["data_dir"]
+        log = context.get("logger") or logging.getLogger(__name__)
 
         def supervise(stop_event):
             # Keeps one renderer process matching state.json, including after a restart.
-            proc, running = None, None
+            proc, running, started, delay, next_try = None, None, 0.0, 5, 0.0
+            log_file = os.path.join(data, "server.log")
+
+            def end():
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    log.warning("scoreboard did not stop in time; killing it")
+                    proc.kill()
+                    proc.wait()
+
             while not stop_event.is_set():
-                state = _read(os.path.join(data, "state.json"), {})
-                want = state.get("config") if state.get("run") else None
-                if proc and (want != running or proc.poll() is not None):
-                    proc.terminate()
-                    try:
-                        proc.wait(timeout=5)
-                    except subprocess.TimeoutExpired:
-                        proc.kill()
-                    proc = None
-                if want and proc is None:
-                    cfg_file = os.path.join(data, "config.json")
-                    _write(cfg_file, want)
-                    with open(os.path.join(data, "server.log"), "w") as log:
-                        proc = subprocess.Popen([_python(), os.path.join(HERE, "server.py"), cfg_file],
-                                                stdout=log, stderr=log)
-                    running = want
+                try:
+                    state = _read(os.path.join(data, "state.json"), {})
+                    want = state.get("config") if state.get("run") else None
+                    if want != running:  # new settings, or stopped: act at once
+                        if proc:
+                            log.info("stopping the scoreboard (%s)", "new settings" if want else "stop requested")
+                            end()
+                            proc = None
+                        running, delay, next_try = want, 5, 0.0
+                    if proc and proc.poll() is not None:
+                        delay = min(300, delay * 2) if time.monotonic() - started < 60 else 5
+                        log.error("scoreboard exited with code %s; restarting in %ds. Last lines of server.log:\n%s",
+                                  proc.returncode, delay, "\n".join(_tail(log_file, 8)))
+                        proc, next_try = None, time.monotonic() + delay
+                    if want and proc is None and time.monotonic() >= next_try:
+                        cfg_file = os.path.join(data, "config.json")
+                        _write(cfg_file, want)
+                        _roll(log_file)
+                        with open(log_file, "a") as out:  # appended, so the reason for a crash survives the restart
+                            proc = subprocess.Popen([_python(), os.path.join(HERE, "server.py"), cfg_file],
+                                                    stdout=out, stderr=out)
+                        started = time.monotonic()
+                        log.info("scoreboard started (pid %d), log: %s", proc.pid, log_file)
+                    _roll(log_file)
+                except Exception:  # the supervisor must outlive a bad file or a full disk
+                    log.error("scoreboard supervisor: %s", logs.scrub(traceback.format_exc()))
+                    next_try = time.monotonic() + 30
                 stop_event.wait(5)
             if proc:
-                proc.terminate()
+                end()
 
         context["start_service"](supervise, name="fantasy-scoreboard")
