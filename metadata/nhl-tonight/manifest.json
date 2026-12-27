@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T15:54:35Z",
+  "generated_at": "2026-12-27T17:39:17Z",
   "manifest": {
     "slug": "nhl-tonight",
     "name": "NHL Tonight",
@@ -11,7 +11,7 @@
     "repo_url": "https://github.com/mstanka11/nhl-tonight",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-20T01:56:47Z",
+    "last_updated": "2026-12-27T17:38:34Z",
     "download_count": 56,
     "download_stats": {
       "7d": 21,
@@ -20,23 +20,38 @@
       "1y": 56
     },
     "latest": {
-      "version": "1.2.0",
-      "commit_sha": "3028121f68f13988794e7050e72361f2d43c9fee",
-      "commit_sha_short": "3028121f",
-      "changelog": "718",
-      "build_timestamp": "2026-12-20T01:57:05Z",
-      "last_updated": "2026-12-20T01:56:47Z",
-      "checksum_md5": "a65925d5470bf6c942bb574124730629",
-      "checksum_sha256": "4b0c83259bf1523da03b47308dfef20ea7433c66de204f3ed0b66c795dd06fcb",
+      "version": "1.3.0",
+      "commit_sha": "b31da4e3474564b1ff6cc153ebc89e7d9ce3f6bd",
+      "commit_sha_short": "b31da4e3",
+      "changelog": "755",
+      "build_timestamp": "2026-12-27T17:38:52Z",
+      "last_updated": "2026-12-27T17:38:34Z",
+      "checksum_md5": "a890f5ead6c125fec04d2f9444ea011d",
+      "checksum_sha256": "d645bbf562790e5615726ec6b2a71cf5a7bf3d21805d89ab1824bb71606d07ce",
       "min_dispatcharr_version": "0.34.0",
       "max_dispatcharr_version": "",
-      "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v1.2.0/nhl-tonight-plugin.zip",
-      "latest_url": "nhl-tonight-1.2.0/nhl-tonight-1.2.0.zip",
-      "url": "nhl-tonight-1.2.0/nhl-tonight-1.2.0.zip",
-      "size": 58,
-      "download_count": 27
+      "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v1.3.0/nhl-tonight-plugin.zip",
+      "latest_url": "nhl-tonight-1.3.0/nhl-tonight-1.3.0.zip",
+      "url": "nhl-tonight-1.3.0/nhl-tonight-1.3.0.zip",
+      "size": 59,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "1.3.0",
+        "commit_sha": "b31da4e3474564b1ff6cc153ebc89e7d9ce3f6bd",
+        "commit_sha_short": "b31da4e3",
+        "changelog": "755",
+        "build_timestamp": "2026-12-27T17:38:52Z",
+        "last_updated": "2026-12-27T17:38:34Z",
+        "checksum_md5": "a890f5ead6c125fec04d2f9444ea011d",
+        "checksum_sha256": "d645bbf562790e5615726ec6b2a71cf5a7bf3d21805d89ab1824bb71606d07ce",
+        "min_dispatcharr_version": "0.34.0",
+        "source_url": "https://github.com/mstanka11/nhl-tonight/releases/download/plugin-v1.3.0/nhl-tonight-plugin.zip",
+        "url": "nhl-tonight-1.3.0/nhl-tonight-1.3.0.zip",
+        "size": 59,
+        "download_count": 0
+      },
       {
         "version": "1.2.0",
         "commit_sha": "3028121f68f13988794e7050e72361f2d43c9fee",
@@ -84,5 +99,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazE0wQAKCRB+wDprTCI0\nztbeAP47zoNhXBclhr9CJIGH0ipnMTLCfseFncvYBCghBxu4wAD+J2ZYYWydR6Za\nviNZCm+x84OmOP8lyub8o932krM/bgU=\n=vBI0\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFNRwAKCRB+wDprTCI0\nzg90AP0QQZHoqjAdverbvIzn69JjPQjiY9uzY/Wf8WvfsU5CmgD9HA16JWIEEJKn\n/1110lolYgqaCVbT1ooDDdTyRVUNQgA=\n=JNuY\n-----END PGP SIGNATURE-----"
 }

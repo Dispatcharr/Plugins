@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:37:31Z",
+  "generated_at": "2026-12-27T17:39:17Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -564,7 +564,7 @@
         "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/nhl-tonight/manifest.json",
         "author": "mstanka11",
         "license": "MIT",
-        "last_updated": "2026-12-20T01:56:47Z",
+        "last_updated": "2026-12-27T17:38:34Z",
         "download_count": 56,
         "download_stats": {
           "7d": 21,
@@ -572,12 +572,12 @@
           "90d": 56,
           "1y": 56
         },
-        "latest_version": "1.2.0",
-        "latest_changelog": "718",
-        "latest_md5": "a65925d5470bf6c942bb574124730629",
-        "latest_sha256": "4b0c83259bf1523da03b47308dfef20ea7433c66de204f3ed0b66c795dd06fcb",
-        "latest_url": "nhl-tonight-1.2.0/nhl-tonight-1.2.0.zip",
-        "latest_size": 58,
+        "latest_version": "1.3.0",
+        "latest_changelog": "755",
+        "latest_md5": "a890f5ead6c125fec04d2f9444ea011d",
+        "latest_sha256": "d645bbf562790e5615726ec6b2a71cf5a7bf3d21805d89ab1824bb71606d07ce",
+        "latest_url": "nhl-tonight-1.3.0/nhl-tonight-1.3.0.zip",
+        "latest_size": 59,
         "min_dispatcharr_version": "0.34.0"
       },
       {
@@ -927,12 +927,12 @@
         "author": "petebutty",
         "license": "MIT",
         "last_updated": "2026-11-12T12:07:43-05:00",
-        "download_count": 190,
+        "download_count": 191,
         "download_stats": {
-          "7d": 19,
-          "30d": 73,
-          "90d": 73,
-          "1y": 73
+          "7d": 20,
+          "30d": 74,
+          "90d": 74,
+          "1y": 74
         },
         "latest_version": "0.3.0",
         "latest_changelog": "546",
@@ -1125,5 +1125,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFM4QAKCRB+wDprTCI0\nzoaxAQDxJBGlWglm/TyUcwuyuR5qWJb3IHkqxlThEJOIFqF+ewD7BJWgQcHgHvvp\nWK0B/Y00V3Q0VMfhwklMx552/PJ9gg8=\n=sej2\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFNSQAKCRB+wDprTCI0\nzuVVAQCzXEVjjp5P912PXN1C5YgLm/oMSRwF+95xPfiKQLNJIQD9FixnNw63XnuP\ntMVouT0nIdSMXwXS53oLiL0hLmfBrAM=\n=0zmJ\n-----END PGP SIGNATURE-----"
 }
