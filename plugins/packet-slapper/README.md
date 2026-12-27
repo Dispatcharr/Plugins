@@ -390,6 +390,7 @@ Packet Slapper stores the latest result in Redis under the key `packet_slapper:p
 - `packet_loss` is `null` when the Ookla server does not report it, and the exporter then omits that metric.
 - Tests skipped because someone is watching do not count as attempts, so `last_success_timestamp_seconds` can become old during long viewing sessions. Each skip sets `last_skip_timestamp_seconds`, which lets a staleness alert stay quiet while recent skips explain the gap.
 - Dispatcharr Exporter 3.3.0 and later publish the skip time as `dispatcharr_speedtest_last_skip_timestamp_seconds`, and loaded latency as `dispatcharr_speedtest_download_latency_ms` and `dispatcharr_speedtest_upload_latency_ms`.
+- Packet Slapper 2.7.0 and later also store `alerts`, with each alert type (`vpn`, `download`, `upload`, `loss`, `loaded`, `bloat`, `usual` and `failed`) set to `1` while it is active and `0` otherwise, and the Room for estimate as `capacity_viewers` and `capacity_streams` in `result`. With **Alert: outages** on, they also store `outage`: whether an outage is in progress (`active`) and since when, the outages in the last 7 days, and the last outage's length and end time. Outage changes are stored as they happen, not only after a test. The exporter publishes these once it supports them.
 - The exit IP, your usual numbers, your plan, Dispatcharr's own traffic and recent buffering are never included.
 
 </details>
