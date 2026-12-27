@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:28:29Z",
+  "generated_at": "2026-12-27T19:09:29Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -84,12 +84,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-12-27T18:27:13Z",
-        "download_count": 5770,
+        "download_count": 5776,
         "download_stats": {
-          "7d": 166,
-          "30d": 534,
-          "90d": 534,
-          "1y": 534
+          "7d": 172,
+          "30d": 540,
+          "90d": 540,
+          "1y": 540
         },
         "latest_version": "1.26.3611706",
         "latest_changelog": "756",
@@ -153,12 +153,12 @@
         "author": "PilaScat",
         "license": "MIT",
         "last_updated": "2026-11-17T19:41:30Z",
-        "download_count": 2669,
+        "download_count": 2671,
         "download_stats": {
-          "7d": 99,
-          "30d": 305,
-          "90d": 305,
-          "1y": 305
+          "7d": 101,
+          "30d": 307,
+          "90d": 307,
+          "1y": 307
         },
         "latest_version": "0.8.0",
         "latest_changelog": "569",
@@ -336,12 +336,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-12-27T15:50:20Z",
-        "download_count": 8572,
+        "download_count": 8577,
         "download_stats": {
-          "7d": 288,
-          "30d": 959,
-          "90d": 959,
-          "1y": 959
+          "7d": 293,
+          "30d": 964,
+          "90d": 964,
+          "1y": 964
         },
         "latest_version": "1.26.3611438",
         "latest_changelog": "749",
@@ -358,19 +358,19 @@
         "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/event-channel-managarr/manifest.json",
         "author": "PiratesIRC",
         "license": "MIT",
-        "last_updated": "2026-12-25T14:51:00Z",
-        "download_count": 3700,
+        "last_updated": "2026-12-27T19:08:06Z",
+        "download_count": 3701,
         "download_stats": {
-          "7d": 212,
-          "30d": 526,
-          "90d": 526,
-          "1y": 526
+          "7d": 213,
+          "30d": 527,
+          "90d": 527,
+          "1y": 527
         },
-        "latest_version": "1.26.3581201",
-        "latest_changelog": "747",
-        "latest_md5": "1e95ad766d2c872912ab8691152a9ba7",
-        "latest_sha256": "0e8590b3f683d94f875f80e883bbd388a70f509f005e4cd9595ea5b7e606ece7",
-        "latest_url": "event-channel-managarr-1.26.3581201/event-channel-managarr-1.26.3581201.zip",
+        "latest_version": "1.26.3611600",
+        "latest_changelog": "757",
+        "latest_md5": "839019da63b9354f274a1df619b2a464",
+        "latest_sha256": "ef270a910fceeda2dd0e8556d44bb2e2f3041441284e4f7f6a1130702ded463a",
+        "latest_url": "event-channel-managarr-1.26.3611600/event-channel-managarr-1.26.3611600.zip",
         "latest_size": 286,
         "min_dispatcharr_version": "v0.34.0"
       },
@@ -405,12 +405,12 @@
         "author": "funkasaur",
         "license": "MIT",
         "last_updated": "2026-12-13T12:57:08Z",
-        "download_count": 176,
+        "download_count": 177,
         "download_stats": {
-          "7d": 54,
-          "30d": 140,
-          "90d": 140,
-          "1y": 140
+          "7d": 55,
+          "30d": 141,
+          "90d": 141,
+          "1y": 141
         },
         "latest_version": "1.3.0",
         "latest_changelog": "699",
@@ -428,12 +428,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-12-25T14:43:40Z",
-        "download_count": 10897,
+        "download_count": 10903,
         "download_stats": {
-          "7d": 825,
-          "30d": 2260,
-          "90d": 2260,
-          "1y": 2260
+          "7d": 831,
+          "30d": 2266,
+          "90d": 2266,
+          "1y": 2266
         },
         "latest_version": "1.26.3581125",
         "latest_changelog": "746",
@@ -451,12 +451,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-12-24T12:10:57Z",
-        "download_count": 7016,
+        "download_count": 7020,
         "download_stats": {
-          "7d": 526,
-          "30d": 1272,
-          "90d": 1272,
-          "1y": 1272
+          "7d": 530,
+          "30d": 1276,
+          "90d": 1276,
+          "1y": 1276
         },
         "latest_version": "1.26.3581154",
         "latest_changelog": "740",
@@ -519,12 +519,12 @@
         "author": "sethwv",
         "license": "MIT",
         "last_updated": "2026-12-15T17:13:02Z",
-        "download_count": 2220,
+        "download_count": 2222,
         "download_stats": {
-          "7d": 79,
-          "30d": 239,
-          "90d": 239,
-          "1y": 239
+          "7d": 81,
+          "30d": 241,
+          "90d": 241,
+          "1y": 241
         },
         "latest_version": "0.7.1",
         "latest_changelog": "709",
@@ -542,12 +542,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-10-10T21:19:00Z",
-        "download_count": 659,
+        "download_count": 660,
         "download_stats": {
-          "7d": 10,
-          "30d": 48,
-          "90d": 48,
-          "1y": 48
+          "7d": 11,
+          "30d": 49,
+          "90d": 49,
+          "1y": 49
         },
         "latest_version": "1.26.2832058",
         "latest_changelog": "420",
@@ -588,12 +588,12 @@
         "author": "write-erase",
         "license": "MIT",
         "last_updated": "2026-12-27T17:36:04Z",
-        "download_count": 774,
+        "download_count": 777,
         "download_stats": {
-          "7d": 61,
-          "30d": 191,
-          "90d": 191,
-          "1y": 191
+          "7d": 64,
+          "30d": 194,
+          "90d": 194,
+          "1y": 194
         },
         "latest_version": "2.7.0",
         "latest_changelog": "754",
@@ -655,12 +655,12 @@
         "author": "brko7",
         "license": "MIT",
         "last_updated": "2026-12-23T20:17:40Z",
-        "download_count": 3782,
+        "download_count": 3783,
         "download_stats": {
-          "7d": 342,
-          "30d": 1002,
-          "90d": 1002,
-          "1y": 1002
+          "7d": 343,
+          "30d": 1003,
+          "90d": 1003,
+          "1y": 1003
         },
         "latest_version": "6.13.0",
         "latest_changelog": "736",
@@ -746,12 +746,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-12-27T17:16:00Z",
-        "download_count": 6579,
+        "download_count": 6582,
         "download_stats": {
-          "7d": 267,
-          "30d": 951,
-          "90d": 951,
-          "1y": 951
+          "7d": 270,
+          "30d": 954,
+          "90d": 954,
+          "1y": 954
         },
         "latest_version": "1.26.3611656",
         "latest_changelog": "752",
@@ -769,12 +769,12 @@
         "author": "funkasaur",
         "license": "MIT",
         "last_updated": "2026-12-14T13:17:18Z",
-        "download_count": 400,
+        "download_count": 402,
         "download_stats": {
-          "7d": 72,
-          "30d": 259,
-          "90d": 259,
-          "1y": 259
+          "7d": 74,
+          "30d": 261,
+          "90d": 261,
+          "1y": 261
         },
         "latest_version": "1.2.3",
         "latest_changelog": "701",
@@ -905,12 +905,12 @@
         "author": "eliasbruno124-dev",
         "license": "MIT",
         "last_updated": "2026-12-22T12:24:29Z",
-        "download_count": 1676,
+        "download_count": 1677,
         "download_stats": {
-          "7d": 85,
-          "30d": 375,
-          "90d": 375,
-          "1y": 375
+          "7d": 86,
+          "30d": 376,
+          "90d": 376,
+          "1y": 376
         },
         "latest_version": "1.4.5",
         "latest_changelog": "731",
@@ -949,12 +949,12 @@
         "author": "PilaScat",
         "license": "MIT",
         "last_updated": "2026-12-24T13:40:16Z",
-        "download_count": 1303,
+        "download_count": 1305,
         "download_stats": {
-          "7d": 125,
-          "30d": 238,
-          "90d": 238,
-          "1y": 238
+          "7d": 127,
+          "30d": 240,
+          "90d": 240,
+          "1y": 240
         },
         "latest_version": "0.12.0",
         "latest_changelog": "741",
@@ -972,12 +972,12 @@
         "author": "petebutty",
         "license": "MIT",
         "last_updated": "2026-12-24T03:56:40Z",
-        "download_count": 239,
+        "download_count": 240,
         "download_stats": {
-          "7d": 63,
-          "30d": 199,
-          "90d": 199,
-          "1y": 199
+          "7d": 64,
+          "30d": 200,
+          "90d": 200,
+          "1y": 200
         },
         "latest_version": "0.6.18",
         "latest_changelog": "739",
@@ -995,12 +995,12 @@
         "author": "oxios0x00",
         "license": "MIT",
         "last_updated": "2026-11-20T14:17:06Z",
-        "download_count": 740,
+        "download_count": 741,
         "download_stats": {
-          "7d": 64,
-          "30d": 198,
-          "90d": 198,
-          "1y": 198
+          "7d": 65,
+          "30d": 199,
+          "90d": 199,
+          "1y": 199
         },
         "latest_version": "2.6.5",
         "latest_changelog": "584",
@@ -1017,12 +1017,12 @@
         "author": "oxios0x00",
         "license": "MIT",
         "last_updated": "2026-10-24T07:02:13Z",
-        "download_count": 475,
+        "download_count": 476,
         "download_stats": {
-          "7d": 45,
-          "30d": 101,
-          "90d": 101,
-          "1y": 101
+          "7d": 46,
+          "30d": 102,
+          "90d": 102,
+          "1y": 102
         },
         "latest_version": "1.3.4",
         "latest_changelog": "472",
@@ -1125,5 +1125,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFY0wAKCRB+wDprTCI0\nzuKEAP9w0xTSb+Ng/jk71qfPaOBWaxyc5k8qxZRntPKPH516GQD9EqZ6hJ18yhoX\nEEIwt7S2MAPlOuxVWpX2b7K8oR7GWgk=\n=0PlW\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFicQAKCRB+wDprTCI0\nzhvQAQCe7PLVJ+AilGwdDL5Ghpq7WSUCzP/bC9cpIezdNCWiUgEAjY7eiUPQhHCM\n60jGfFUmqM/VzvjL6xLHWlI8tehxYwA=\n=QjNC\n-----END PGP SIGNATURE-----"
 }

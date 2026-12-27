@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:28:29Z",
+  "generated_at": "2026-12-27T19:09:29Z",
   "manifest": {
     "slug": "packet-slapper",
     "name": "Packet Slapper",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-27T17:36:04Z",
-    "download_count": 774,
+    "download_count": 777,
     "download_stats": {
-      "7d": 61,
-      "30d": 191,
-      "90d": 191,
-      "1y": 191
+      "7d": 64,
+      "30d": 194,
+      "90d": 194,
+      "1y": 194
     },
     "latest": {
       "version": "2.7.0",
@@ -35,7 +35,7 @@
       "latest_url": "packet-slapper-2.7.0/packet-slapper-2.7.0.zip",
       "url": "packet-slapper-2.7.0/packet-slapper-2.7.0.zip",
       "size": 103,
-      "download_count": 2
+      "download_count": 4
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.7.0/packet-slapper.zip",
         "url": "packet-slapper-2.7.0/packet-slapper-2.7.0.zip",
         "size": 103,
-        "download_count": 2
+        "download_count": 4
       },
       {
         "version": "2.6.4",
@@ -66,7 +66,7 @@
         "source_url": "https://github.com/write-erase/packet-slapper/releases/download/v2.6.4/packet-slapper.zip",
         "url": "packet-slapper-2.6.4/packet-slapper-2.6.4.zip",
         "size": 102,
-        "download_count": 44
+        "download_count": 45
       },
       {
         "version": "2.6.3",
@@ -190,5 +190,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFY0gAKCRB+wDprTCI0\nzj4vAPwODYSyMGWLiiLmcTolU8e9IWIyqYcHAIcR6uQAWqdaoQD9GZ+uC0/T4oPb\ndnqUrVl4Yd6QNHPIe1zCuWnOLxRc8gc=\n=KhCs\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFibgAKCRB+wDprTCI0\nzi+yAQD+una0LwKHky3DG/dy8GYd1m/jrxpOCqyegGUPWxuGNAEA9KW6JvcwUlC5\noP7ZnK502r5nUdtncN48YNjAoou0VwI=\n=Q1Qr\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:28:29Z",
+  "generated_at": "2026-12-27T19:09:29Z",
   "manifest": {
     "slug": "multiview",
     "name": "Multiview",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-15T17:13:02Z",
-    "download_count": 2220,
+    "download_count": 2222,
     "download_stats": {
-      "7d": 79,
-      "30d": 239,
-      "90d": 239,
-      "1y": 239
+      "7d": 81,
+      "30d": 241,
+      "90d": 241,
+      "1y": 241
     },
     "latest": {
       "version": "0.7.1",
@@ -35,7 +35,7 @@
       "latest_url": "multiview-0.7.1/multiview-0.7.1.zip",
       "url": "multiview-0.7.1/multiview-0.7.1.zip",
       "size": 400,
-      "download_count": 165
+      "download_count": 166
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/swvn-dispatch/dispatcharr-multiview/releases/download/v0.7.1/multiview-0.7.1.zip",
         "url": "multiview-0.7.1/multiview-0.7.1.zip",
         "size": 400,
-        "download_count": 165
+        "download_count": 166
       },
       {
         "version": "0.7.0",
@@ -81,7 +81,7 @@
         "source_url": "https://github.com/swvn-dispatch/dispatcharr-multiview/releases/download/v0.6.0/multiview-0.6.0.zip",
         "url": "multiview-0.6.0/multiview-0.6.0.zip",
         "size": 383,
-        "download_count": 177
+        "download_count": 178
       },
       {
         "version": "0.5.0",
@@ -183,5 +183,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFY0gAKCRB+wDprTCI0\nztT3AQDxKKLrCuW4cpFC7E8JXsX7YEs9YNKk0uyfHZzku6+UOAD/Qd/4809562zo\n87Rqf3wFccuUYEojPH09vetiKrfYPwY=\n=cUFS\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFibgAKCRB+wDprTCI0\nzmNnAQCqIy5v/azXTETOlCRtzFj+0njACxBC69EfVoWQG1XMrwD+Ld5JsltReBwG\nWgVto/AnioZlKfSHYj+FjwXSVgpW6wk=\n=ZaUV\n-----END PGP SIGNATURE-----"
 }

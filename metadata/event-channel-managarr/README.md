@@ -2,7 +2,7 @@
 
 # Event Channel Managarr
 
-**Version:** `1.26.3581201` | **Author:** PiratesIRC | **Last Updated:** Dec 25 2026, 14:51 UTC
+**Version:** `1.26.3611600` | **Author:** PiratesIRC | **Last Updated:** Dec 27 2026, 19:08 UTC
 
 Automates channel visibility by hiding channels without events and showing those with events, based on EPG data and channel names. Optionally manages dummy EPG for channels without real EPG.
 
@@ -14,20 +14,21 @@ Automates channel visibility by hiding channels without events and showing those
 
 ### Latest Release
 
-- **Download:** [`event-channel-managarr-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.3581201/event-channel-managarr-1.26.3581201.zip)
-- **Built:** Dec 25 2026, 14:51 UTC
-- **Source Commit:** [`7ec4694d`](https://github.com/Dispatcharr/Plugins/commit/7ec4694dede57a1b78a6637a506a3e02f5f269be)
+- **Download:** [`event-channel-managarr-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.3611600/event-channel-managarr-1.26.3611600.zip)
+- **Built:** Dec 27 2026, 19:08 UTC
+- **Source Commit:** [`fac04b3c`](https://github.com/Dispatcharr/Plugins/commit/fac04b3c12dce7e7bd29cd5bc4a660aa6dd0a92f)
 
 **Checksums:**
 ```
-MD5:    1e95ad766d2c872912ab8691152a9ba7
-SHA256: 0e8590b3f683d94f875f80e883bbd388a70f509f005e4cd9595ea5b7e606ece7
+MD5:    839019da63b9354f274a1df619b2a464
+SHA256: ef270a910fceeda2dd0e8556d44bb2e2f3041441284e4f7f6a1130702ded463a
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `1.26.3611600` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.3611600/event-channel-managarr-1.26.3611600.zip) | Dec 27 2026, 19:08 UTC | [`fac04b3c`](https://github.com/Dispatcharr/Plugins/commit/fac04b3c12dce7e7bd29cd5bc4a660aa6dd0a92f) | 839019da63b9354f274a1df619b2a464 | ef270a910fceeda2dd0e8556d44bb2e2f3041441284e4f7f6a1130702ded463a |
 | `1.26.3581201` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.3581201/event-channel-managarr-1.26.3581201.zip) | Dec 25 2026, 14:51 UTC | [`7ec4694d`](https://github.com/Dispatcharr/Plugins/commit/7ec4694dede57a1b78a6637a506a3e02f5f269be) | 1e95ad766d2c872912ab8691152a9ba7 | 0e8590b3f683d94f875f80e883bbd388a70f509f005e4cd9595ea5b7e606ece7 |
 | `1.26.3321948` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip) | Nov 28 2026, 20:18 UTC | [`d7a97e0`](https://github.com/Dispatcharr/Plugins/commit/d7a97e044a7fd11d7203c69e2888358244282c32) | 6936fcffadbe3171c2327cd789888501 | 2a9b96a36284c79190be635bd3dec4053b9764a34186f8669d2dbdc90f175fb6 |
 | `1.26.3302104` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.3302104/event-channel-managarr-1.26.3302104.zip) | Nov 26 2026, 23:26 UTC | [`49193e2`](https://github.com/Dispatcharr/Plugins/commit/49193e2884cf8cad49b46278a71951729213771e) | 233482b0872204080ddb856fd0a50b6d | d988805c33adeb99678ce0c7a476780ec0ced40454c2db38c367bbdc7e6659ef |
@@ -37,7 +38,6 @@ SHA256: 0e8590b3f683d94f875f80e883bbd388a70f509f005e4cd9595ea5b7e606ece7
 | `1.26.3111512` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.3111512/event-channel-managarr-1.26.3111512.zip) | Nov 07 2026, 15:21 UTC | [`d30b729`](https://github.com/Dispatcharr/Plugins/commit/d30b729cf1384a97d9ab49af175bd8dbf5cc6cd6) | 1b53a374f78b44e87282ef3f2a127918 | 266be7c51a3ca269866f8b47116141340b3dcdb4482404aa385c9b768a3078ec |
 | `1.26.2981641` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.2981641/event-channel-managarr-1.26.2981641.zip) | Oct 25 2026, 16:50 UTC | [`4d86769`](https://github.com/Dispatcharr/Plugins/commit/4d867694d8e2ef82e0a5f3da4f0303738184df70) | 9c683c54b9455d047508472c364bf80a | 7716643164ded2cad2f2d523beb6cf4252f4ac27f6a190fd962665456575bbe2 |
 | `1.26.2981408` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.2981408/event-channel-managarr-1.26.2981408.zip) | Oct 25 2026, 14:17 UTC | [`02d21a6`](https://github.com/Dispatcharr/Plugins/commit/02d21a65ec69b8a2d66b68ebcf921d606c3eaf03) | c60ae887d51105e418d36bb492065422 | 3aaba9931cdca6bcf6dd8dd5dc7b353ea3cddf71f3062e5ca0ab536bf4f64d80 |
-| `1.26.2832019` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/event-channel-managarr-1.26.2832019/event-channel-managarr-1.26.2832019.zip) | Oct 10 2026, 20:26 UTC | [`39cf0ba`](https://github.com/Dispatcharr/Plugins/commit/39cf0ba01aa2120e0ad1d42bfe5ac11813a8d4ad) | b4db356095d5cf3a106502dc029bf478 | caa3a24791a4c5d59fac89094d4d7880759f3142c646344e5abdfafc0eb1a16f |
 
 ---
 
