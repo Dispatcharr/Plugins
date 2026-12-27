@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T19:09:29Z",
+  "generated_at": "2026-12-27T21:19:57Z",
   "manifest": {
     "slug": "iptv-checker",
     "name": "IPTV Checker",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-25T14:43:40Z",
-    "download_count": 10903,
+    "download_count": 10926,
     "download_stats": {
-      "7d": 831,
-      "30d": 2266,
-      "90d": 2266,
-      "1y": 2266
+      "7d": 854,
+      "30d": 2289,
+      "90d": 2289,
+      "1y": 2289
     },
     "latest": {
       "version": "1.26.3581125",
@@ -34,7 +34,7 @@
       "latest_url": "iptv-checker-1.26.3581125/iptv-checker-1.26.3581125.zip",
       "url": "iptv-checker-1.26.3581125/iptv-checker-1.26.3581125.zip",
       "size": 439,
-      "download_count": 299
+      "download_count": 320
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3581125/iptv_checker-v1.26.3581125.zip",
         "url": "iptv-checker-1.26.3581125/iptv-checker-1.26.3581125.zip",
         "size": 439,
-        "download_count": 299
+        "download_count": 320
       },
       {
         "version": "1.26.3521301",
@@ -65,7 +65,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-IPTV-Checker-Plugin/releases/download/v1.26.3521301/iptv_checker-v1.26.3521301.zip",
         "url": "iptv-checker-1.26.3521301/iptv-checker-1.26.3521301.zip",
         "size": 445,
-        "download_count": 522
+        "download_count": 524
       },
       {
         "version": "1.26.3480123",
@@ -189,5 +189,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFibQAKCRB+wDprTCI0\nzqM8AQD/yHEdFu/h6L9Myorh0GOYDROgLBKQsFBW+uRa/W1O+gEA7vwDaImM1OTX\n1vvvdIMBeyA5Zr2RWzjU7YPyLPjrdwQ=\n=CtGn\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazGBAgAKCRB+wDprTCI0\nzrdfAP0aTriAgf/e0FNRewnW2/wB5FoKrE6Qk2UNypUv07xMowEAu16O8ZT6bsZg\nEgzAMGwTAYvmepR3yhdSrRdjrMcWqAM=\n=Jt4f\n-----END PGP SIGNATURE-----"
 }
