@@ -11,6 +11,7 @@ from urllib.error import HTTPError
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import espn  # noqa: E402
+import guide  # noqa: E402
 import logs  # noqa: E402
 import music  # noqa: E402
 import odds  # noqa: E402
@@ -18,6 +19,10 @@ from render import (FOOTER, H, HOLD_SECONDS, PAGE_SECONDS, W, Changes, add_chanc
                     focus_pages, frame_index, game_day_pages, message_page, score_pages)
 
 FPS = 5
+IDLE_SECONDS = 600  # how often ESPN is checked when no NFL game is on
+MAX_BACKOFF = 900
+KEEP_SECONDS = 900  # how long the last good screens stand in for a league ESPN will not serve
+GUIDE_SECONDS = 1800
 log = logging.getLogger("ffs.server")
 
 # POSIX rules work even in containers that ship without the time zone database.
@@ -43,6 +48,68 @@ class State:
         self.rotation = (0, time.monotonic())  # (first page, when it went up)
         self.problems = {}  # what is failing now, so each problem is logged once and again when it clears
         self.shown = None
+        self.lock = threading.Lock()
+        self.pending = []  # (when to show, screens, screens to jump to), for the score delay
+        self.good = {}  # league id: (when, screens, screens to jump to)
+        self.failures, self.retry_after, self.interval = 0, 0, None
+        self.guide_due, self.guide_text = 0, None
+
+    def release(self, now):
+        """Put up any screens whose delay has passed."""
+        with self.lock:
+            due = [p for p in self.pending if p[0] <= now]
+            if not due:
+                return
+            del self.pending[:len(due)]
+            pages = due[-1][1]
+            self.pages = pages
+            hot = [i for i in due[-1][2] if i < len(pages)]
+            if hot and self.cfg.get("jump", True):  # a chosen team just scored: show that matchup now
+                log.info("a chosen team scored: jumping to its score card")
+                self.rotation = (hot[0], now)
+
+    def publish(self, pages, hot, now):
+        delay = max(0, min(180, self.cfg.get("delay", 0))) if self.shown is not None else 0
+        with self.lock:
+            self.pending.append((now + delay, pages, hot))
+        self.release(now)
+
+    def next_check(self, nfl, errors, now):
+        """Seconds until ESPN is asked again: often during games, rarely otherwise, slower while refused."""
+        normal = max(30, self.cfg.get("refresh", 60))
+        if errors:
+            self.failures += 1
+            return max(min(MAX_BACKOFF, normal * 2 ** min(self.failures - 1, 5)), min(MAX_BACKOFF, self.retry_after))
+        self.failures = 0
+        games = [g for week in nfl.values() for g in week.values()]
+        if not games:  # no game status: assume there could be football
+            return normal
+        if any(g[0] == "in" for g in games):
+            return normal
+        kickoffs = [g[1] - now for g in games if g[0] == "pre" and g[1]]
+        if not kickoffs:
+            return IDLE_SECONDS
+        return int(max(normal, min(IDLE_SECONDS, min(kickoffs) - 600)))  # back to normal 10 minutes before
+
+    def write_guide(self, now):
+        """Refresh guide.xml when its listings change; the plugin imports it into Dispatcharr."""
+        path = self.cfg.get("guide_file")
+        if not path or now < self.guide_due:
+            return
+        try:
+            week, games = espn.nfl_schedule()
+            text = guide.xmltv(week, games, time.time(), "Fantasy Scores")
+            if text != self.guide_text or not os.path.exists(path):
+                with open(path + ".tmp", "w", encoding="utf-8") as f:
+                    f.write(text)
+                os.replace(path + ".tmp", path)
+                self.guide_text = text
+                log.info("guide listings updated (week %s, %d games)", week, len(games))
+            self.guide_due = now + GUIDE_SECONDS
+            self._problem("guide")
+        except Exception as e:  # the screens carry on without listings
+            self.guide_due = now + 300
+            self._problem("guide", e)
 
     def _problem(self, name, error=None):
         """Call with an exception while something fails, and with nothing once it works."""
@@ -59,13 +126,23 @@ class State:
         return text
 
     def frame(self, now):
+        self.release(now)
         pages, (first, since) = self.pages, self.rotation
         elapsed = max(0.0, now - since)
         return pages[(first + int(elapsed // PAGE_SECONDS)) % len(pages)][frame_index(elapsed)]
 
+    def _reuse(self, lid, now, pages):
+        """Keep showing a league's last good screens through a short outage."""
+        when, kept = self.good.get(lid, (0, []))
+        if not kept or now - when > KEEP_SECONDS:
+            return False
+        pages.extend(kept)
+        return True
+
     def update(self):
         c, pages, errors, nfl, hot = self.cfg, [], {}, {}, []
         began, updated = time.monotonic(), clock_text()
+        self.retry_after = 0
         focus, wins = c.get("teams") or {}, c.get("wins") or {}
         brackets = c.get("brackets") or []
         show = list(c["leagues"])
@@ -73,6 +150,7 @@ class State:
             if other not in show:
                 show.append(other)
         for lid in show:
+            start = len(pages)
             try:
                 board = espn.scoreboard(c["swid"], c["espn_s2"], c["season"], lid)
                 board["league_logo"] = c.get("league_logo")
@@ -97,13 +175,19 @@ class State:
                                     wins.get(str(lid), ()))
                 hot += [len(pages) + i for i in mine]
                 pages += built
+                self.good[lid] = (began, pages[start:])
                 self._problem("league %s" % lid)
             except HTTPError as e:
                 errors[str(lid)] = self._problem("league %s" % lid, e)
-                pages.append((message_page("League %s: ESPN returned %s. Check your cookies." % (lid, e.code)),) * 3)
+                self.retry_after = max(self.retry_after, _retry_after(e))
+                del pages[start:]
+                if e.code in (401, 403) or not self._reuse(lid, began, pages):
+                    pages.append((message_page("League %s: ESPN returned %s. Check your cookies." % (lid, e.code)),) * 3)
             except Exception as e:  # keep the channel up whatever ESPN sends
                 errors[str(lid)] = self._problem("league %s" % lid, e)
-                pages.append((message_page("League %s: could not load scores" % lid),) * 3)
+                del pages[start:]
+                if not self._reuse(lid, began, pages):
+                    pages.append((message_page("League %s: could not load scores" % lid),) * 3)
         if c.get("game_day"):
             try:
                 week, games = espn.nfl_schedule()
@@ -119,16 +203,18 @@ class State:
                 if id(img) not in raw:
                     raw[id(img)] = img.tobytes()
             done.append(tuple(raw[id(img)] for img in frames))
-        self.pages = done
-        if hot and c.get("jump", True):  # a chosen team just scored: show that matchup now
-            log.info("a chosen team scored: jumping to its score card")
-            self.rotation = (hot[0], time.monotonic())
+        self.publish(done, hot, time.monotonic())
         took = time.monotonic() - began
         level = logging.INFO if len(done) != self.shown else logging.DEBUG
         log.log(level, "updated: %d screens, %d problems, %.1fs", len(done), len(errors), took)
         self.shown = len(done)
+        interval = self.next_check(nfl, errors, time.time())
+        if interval != self.interval:
+            log.info("checking ESPN every %ds", interval)
+            self.interval = interval
         with open(c["status_file"] + ".tmp", "w") as f:  # swapped in whole, so Status never reads half a file
-            json.dump({"updated": time.strftime("%Y-%m-%d %H:%M:%S"), "errors": errors, "screens": len(done)}, f)
+            json.dump({"updated": time.strftime("%Y-%m-%d %H:%M:%S"), "errors": errors, "screens": len(done),
+                       "interval": interval}, f)
         os.replace(c["status_file"] + ".tmp", c["status_file"])
 
     def loop(self):
@@ -137,7 +223,17 @@ class State:
                 self.update()
             except Exception:
                 log.exception("update failed; trying again")
-            time.sleep(max(30, self.cfg.get("refresh", 60)))
+                self.interval = None
+            self.write_guide(time.monotonic())
+            time.sleep(self.interval or max(30, self.cfg.get("refresh", 60)))
+
+
+def _retry_after(error):
+    """Seconds ESPN asked us to wait, or 0."""
+    try:
+        return int(error.headers.get("Retry-After") or 0)
+    except (AttributeError, ValueError):
+        return 0
 
 
 def ffmpeg_cmd(audio_fd):

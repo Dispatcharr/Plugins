@@ -17,6 +17,10 @@ service, which can change or stop working at any time.
 - League and team logos, with drawn stand-ins
 - A goalpost logo on the channel in your guide, replaced by your league logo if you set one (press Start to apply)
 
+- Program listings in the guide: "Week 16 Fantasy Scores", marked LIVE with the matchups while NFL games are on
+- Optional score delay, so the channel does not get ahead of a game stream that runs behind
+- Checks ESPN at your refresh interval during games and every 10 minutes otherwise, and slows down if ESPN refuses requests
+
 ## Install
 1. In Dispatcharr, open My Plugins, choose Import Plugin and pick the zip.
 2. Enable it, approve its permissions and restart Dispatcharr.
@@ -35,7 +39,9 @@ Tested on Dispatcharr 0.35.1.
 | Music and volume | A direct radio stream address, or a file or folder in `/data/music` (`.` plays all of it). Blank is silent |
 | NFL Game Day screen | Off by default. Adds this week's NFL games with kickoff times, TV networks and live scores. ESPN lists national networks; CBS and FOX games vary by region |
 | Jump to a score card | Shows a chosen team's matchup as soon as its players score |
-| Time zone, channel number, refresh, league logo | As named |
+| Show program listings | On by default. Adds a guide source named "Fantasy Scores" and assigns it to the channel, unless you gave the channel another guide. To remove the listings, switch this off and delete that source under M3U & EPG |
+| Delay scores by | 0 by default, up to 180 seconds. Added on top of the refresh interval |
+| Time zone, channel number, refresh, league logo | As named. To move the channel, change the number, Save, then Start. Refresh is how often ESPN is checked while games are on |
 
 Press Save and then Start after changing settings.
 

@@ -7,7 +7,7 @@ import socket
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 import logs
 
@@ -89,9 +89,12 @@ def get(url, uploads=False):
             if len(data) > MAX_BYTES:
                 raise ValueError("too large")
             _cache[url] = load(data)
+        except UnidentifiedImageError as e:  # not a picture Pillow reads (SVG, for one): don't fetch it again
+            _report(url, e)
+            _cache[url] = None
         except OSError as e:
             _report(url, e)
-            return None  # network trouble or unreadable; try again next refresh
+            return None  # network trouble; try again next refresh
         except Exception as e:
             _report(url, e)
             _cache[url] = None

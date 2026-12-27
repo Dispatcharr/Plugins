@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -11,9 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 try:
-    from . import espn, logs
+    from . import espn, guide, logs
 except ImportError:
     import espn
+    import guide
     import logs
 
 CHANNEL_NAME = "Fantasy Scores"
@@ -87,6 +89,8 @@ def _config(settings, data_dir):
             "timezone": str(settings.get("timezone") or "America/New_York").strip(),
             "jump": bool(settings.get("jump", True)),
             "game_day": bool(settings.get("game_day", False)),
+            "delay": max(0, min(180, _number(settings, "delay", 0))),
+            "guide_file": os.path.join(data_dir, "guide.xml") if settings.get("guide", True) else "",
             "debug": bool(settings.get("debug", False)),
             "league_logo": str(settings.get("league_logo") or "").strip()}
 
@@ -132,6 +136,16 @@ def _tail(path, count, only=()):
     return [logs.scrub(line) for line in lines if not only or any(word in line for word in only)][-count:]
 
 
+def _brief(lines, count=2):
+    """Recent warnings cut down to fit Status: no timestamps or object addresses, repeats once."""
+    out = []
+    for line in reversed(lines):
+        text = re.sub(r"^.*? (WARNING|ERROR) +| <[^<>]* object at 0x[0-9a-f]+>", "", line)[:90]
+        if text not in out:
+            out.append(text)
+    return list(reversed(out[:count]))
+
+
 def _roll(path):
     """Keep the log small. Copy then truncate, so a running process keeps writing to the same file."""
     try:
@@ -142,7 +156,41 @@ def _roll(path):
         pass
 
 
-def _ensure_channel(number, port, logo, data_dir):
+def _import_guide(path):
+    """Point a guide source at our listings file, give the channel that guide, and ask for a refresh.
+
+    Returns False while there is no channel yet."""
+    from django.db import close_old_connections
+    from apps.channels.models import ChannelStream
+    from apps.epg.models import EPGData, EPGSource
+    from apps.epg.tasks import refresh_epg_data
+
+    close_old_connections()
+    try:
+        link = ChannelStream.objects.filter(stream__name=CHANNEL_NAME, stream__is_custom=True).first()
+        if link is None:
+            return False
+        source = EPGSource.objects.filter(name=CHANNEL_NAME, source_type="xmltv").first()
+        created = source is None
+        if created:  # creating it starts the first import
+            source = EPGSource.objects.create(name=CHANNEL_NAME, source_type="xmltv", file_path=path)
+        elif source.file_path != path:
+            source.file_path = path
+            source.save(update_fields=["file_path"])
+        data, _ = EPGData.objects.get_or_create(tvg_id=guide.GUIDE_ID, epg_source=source,
+                                                defaults={"name": CHANNEL_NAME})
+        channel = link.channel
+        if channel.epg_data_id is None:  # a guide picked by hand stays
+            channel.epg_data = data
+            channel.save(update_fields=["epg_data"])
+        if not created and source.is_active:
+            refresh_epg_data.delay(source.id)
+        return True
+    finally:
+        close_old_connections()
+
+
+def _ensure_channel(number, port, logo, data_dir, previous=1070):
     from django.db import transaction
     from apps.channels.models import Channel, ChannelGroup, ChannelStream, Stream
 
@@ -156,8 +204,16 @@ def _ensure_channel(number, port, logo, data_dir):
             stream.save()
         link = ChannelStream.objects.filter(stream=stream).first()
         if link:
-            _set_logo(link.channel, logo, data_dir)
-            return "Channel %g already exists." % link.channel.channel_number
+            channel = link.channel
+            _set_logo(channel, logo, data_dir)
+            # move only when the setting changed, so a renumber made in Channels is kept
+            if number != previous and number != channel.channel_number:
+                if Channel.objects.filter(channel_number=number).exclude(pk=channel.pk).exists():
+                    raise ValueError("Channel number %d is taken. Pick another in settings." % number)
+                old, channel.channel_number = channel.channel_number, number
+                channel.save(update_fields=["channel_number"])
+                return "Moved channel %g to %g." % (old, number)
+            return "Channel %g already exists." % channel.channel_number
         if Channel.objects.filter(channel_number=number).exists():
             raise ValueError("Channel number %d is taken. Pick another in settings." % number)
         group, _ = ChannelGroup.objects.get_or_create(name="Sports")
@@ -193,6 +249,10 @@ class Plugin:
             {"id": "volume", "label": "Music volume (1-100)", "type": "number", "default": 50},
             {"id": "game_day", "label": "NFL Game Day screen: this week's kickoff times, TV networks and live scores", "type": "boolean",
              "default": False},
+            {"id": "guide", "label": "Show program listings for the channel in the guide", "type": "boolean",
+             "default": True},
+            {"id": "delay", "label": "Delay scores by (seconds, 0-180), so they do not get ahead of a game stream", "type": "number",
+             "default": 0},
             {"id": "jump", "label": "Jump to a score card when its players score", "type": "boolean",
              "default": True},
             {"id": "debug", "label": "Detailed logging (for troubleshooting; applies after Save and Start)", "type": "boolean",
@@ -247,8 +307,11 @@ class Plugin:
                 check = subprocess.run([_python(), "-c", "import PIL"], capture_output=True)
                 if check.returncode:
                     return {"status": "error", "message": "The Pillow image library is missing in this container."}
-                message = _ensure_channel(_number(settings, "channel_number", 1070), cfg["port"],
-                                          cfg["league_logo"], data)
+                number = _number(settings, "channel_number", 1070)
+                number_file = os.path.join(data, "channel.json")
+                message = _ensure_channel(number, cfg["port"], cfg["league_logo"], data,
+                                          _read(number_file, {}).get("number", 1070))
+                _write(number_file, {"number": number})
                 _write(state_file, {"run": True, "config": cfg})
                 log.info("start: %s Leagues %s, game day %s, detailed logging %s", message, cfg["leagues"],
                          cfg["game_day"], cfg["debug"])
@@ -267,11 +330,11 @@ class Plugin:
                     "Running" if running else "Stopped", last.get("updated", "never"), last.get("screens", "?"), errors)
                 try:
                     age = time.time() - os.path.getmtime(os.path.join(data, "status.json"))
-                    if running and age > 3 * max(60, int((state.get("config") or {}).get("refresh", 60))):
+                    if running and age > 3 * max(60, int(last.get("interval") or (state.get("config") or {}).get("refresh", 60))):
                         message += ". No update for %d minutes: see the log" % (age // 60)
                 except OSError:
                     pass
-                recent = _tail(log_file, 3, (" WARNING ", " ERROR "))
+                recent = _brief(_tail(log_file, 20, (" WARNING ", " ERROR ")))
                 if recent:
                     message += ". Recent warnings: " + " / ".join(recent)
                 return {"status": "ok", "message": message + ". Full log: " + log_file}
@@ -287,6 +350,7 @@ class Plugin:
         def supervise(stop_event):
             # Keeps one renderer process matching state.json, including after a restart.
             proc, running, started, delay, next_try = None, None, 0.0, 5, 0.0
+            imported, import_after = 0.0, 0.0  # the guide file last handed to Dispatcharr
             log_file = os.path.join(data, "server.log")
 
             def end():
@@ -323,6 +387,14 @@ class Plugin:
                         started = time.monotonic()
                         log.info("scoreboard started (pid %d), log: %s", proc.pid, log_file)
                     _roll(log_file)
+                    listing = (want or {}).get("guide_file")
+                    if listing and os.path.isfile(listing) and time.monotonic() >= import_after:
+                        changed = os.path.getmtime(listing)
+                        if changed != imported:
+                            import_after = time.monotonic() + 60
+                            if _import_guide(listing):
+                                imported = changed
+                                log.info("guide listings sent to Dispatcharr")
                 except Exception:  # the supervisor must outlive a bad file or a full disk
                     log.error("scoreboard supervisor: %s", logs.scrub(traceback.format_exc()))
                     next_try = time.monotonic() + 30
