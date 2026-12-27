@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T05:05:44Z",
+  "generated_at": "2026-12-27T15:54:35Z",
   "manifest": {
     "slug": "lineuparr",
     "name": "Lineuparr",
@@ -10,12 +10,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-24T12:10:57Z",
-    "download_count": 6984,
+    "download_count": 7006,
     "download_stats": {
-      "7d": 494,
-      "30d": 1240,
-      "90d": 1240,
-      "1y": 1240
+      "7d": 516,
+      "30d": 1262,
+      "90d": 1262,
+      "1y": 1262
     },
     "latest": {
       "version": "1.26.3581154",
@@ -31,7 +31,7 @@
       "latest_url": "lineuparr-1.26.3581154/lineuparr-1.26.3581154.zip",
       "url": "lineuparr-1.26.3581154/lineuparr-1.26.3581154.zip",
       "size": 498,
-      "download_count": 229
+      "download_count": 251
     },
     "versions": [
       {
@@ -46,7 +46,7 @@
         "min_dispatcharr_version": "v0.34.0",
         "url": "lineuparr-1.26.3581154/lineuparr-1.26.3581154.zip",
         "size": 498,
-        "download_count": 229
+        "download_count": 251
       },
       {
         "version": "1.26.3532136",
@@ -175,5 +175,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazCcrwAKCRB+wDprTCI0\nzu6MAQC3jNryLyX2F8eVi5lk/w7MYfn+0MYj7yahzqChbf3A0wD/Yzt7bF6CDmYe\nFysBk64Hg3NBFp4WCMb0nCo4STxktwA=\n=Gh61\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazE0wQAKCRB+wDprTCI0\nzjjoAP9jQORoAPthwXMzgYny8WfubZYRTp/EacuOtETOMNXs2gD9GXU1UlfAoKN3\nsJpYKUYfenUTkoolAXshwmJ/cyqZ1AQ=\n=a1Xt\n-----END PGP SIGNATURE-----"
 }
