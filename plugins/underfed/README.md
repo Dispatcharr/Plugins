@@ -128,6 +128,8 @@ the channel on the same way.
 It refuses to act when any of these is true:
 
 - the channel is not streaming, or nobody is watching it
+- the source is no longer the one on air: the channel status is read again right before a switch, so a channel Dispatcharr has just moved is left alone
+- the channel status cannot be read
 - the channel is in Excluded channels
 - the watcher has seen the source for less than the warm-up window, where `crate` may still be settling: it counts from the first telemetry line it reads for that source, so it starts over after a gap of more than 45 seconds in the log or a watcher restart
 - the channel has already been switched too often this hour

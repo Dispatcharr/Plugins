@@ -1,0 +1,12 @@
+{
+  "name": "Telecastarr",
+  "version": "0.4.1",
+  "manifest_version": 2,
+  "description": "Turns your own movies and shows into TV-style channels with guide data: loop a folder, pick by decade, genre or actor, or follow a weekly schedule. Also plays public domain films.",
+  "author": "mdisturbed",
+  "license": "MIT",
+  "min_dispatcharr_version": "v0.34.0",
+  "source_type": "external",
+  "source_url": "https://github.com/mdisturbed/telecastarr/releases/download/v{version}/telecastarr-{version}.zip",
+  "repo_url": "https://github.com/mdisturbed/telecastarr"
+}
