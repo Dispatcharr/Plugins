@@ -1,7 +1,7 @@
 {
   "name": "Ticker",
   "manifest_version": 1,
-  "version": "0.6.01",
+  "version": "0.7.00",
   "min_dispatcharr_version": "0.34.0",
   "capabilities": [
     "outbound_network",
