@@ -220,13 +220,13 @@ Expose Dispatcharr metrics in Prometheus exporter-compatible format for monitori
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Discord](https://img.shields.io/badge/Discord-Discussion-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com/channels/1340492560220684331/1451260201775923421) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/swvn-dispatch/dispatcharr-exporter)
 
-![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
+![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.35.0-brightgreen?style=flat-square)
 
 **Downloads:**
 - [Latest Release (`3.4.0`)](https://github.com/Dispatcharr/Plugins/releases/download/dispatcharr-exporter-3.4.0/dispatcharr-exporter-3.4.0.zip)
 - [All Versions (8 available)](./metadata/dispatcharr-exporter)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr-exporter) | **Last Change:** [`d9df6d5d`](https://github.com/Dispatcharr/Plugins/commit/d9df6d5d72c6a5488054ff58f958fac6851fd308)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/dispatcharr-exporter) | **Last Change:** [`2e435063`](https://github.com/Dispatcharr/Plugins/commit/2e435063184e3c2a38876a583b96a39de9706da6)
 
 ---
 
@@ -999,4 +999,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 28 2026, 21:21 UTC*
+*Last updated: Dec 28 2026, 21:47 UTC*
