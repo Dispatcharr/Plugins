@@ -503,9 +503,9 @@ Tile multiple Dispatcharr channel streams into multi-view outputs using FFmpeg
 
 **Downloads:**
 - [Latest Release (`0.7.1`)](https://github.com/Dispatcharr/Plugins/releases/download/multiview-0.7.1/multiview-0.7.1.zip)
-- [All Versions (10 available)](./metadata/multiview)
+- [All Versions (11 available)](./metadata/multiview)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/multiview) | **Last Change:** [`aa8b8999`](https://github.com/Dispatcharr/Plugins/commit/aa8b89995766ff303507f1fb8ab72f74aaf02ae6)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/multiview) | **Last Change:** [`3e1e4745`](https://github.com/Dispatcharr/Plugins/commit/3e1e47451f7251d9e6fdcd1e0bb448d70ad340a2)
 
 ---
 
@@ -999,4 +999,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 28 2026, 16:27 UTC*
+*Last updated: Dec 28 2026, 21:21 UTC*

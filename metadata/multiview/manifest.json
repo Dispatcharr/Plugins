@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:38:31Z",
+  "generated_at": "2026-12-28T21:21:04Z",
   "manifest": {
     "slug": "multiview",
     "name": "Multiview",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-15T17:13:02Z",
-    "download_count": 2227,
+    "download_count": 2228,
     "download_stats": {
-      "7d": 72,
-      "30d": 246,
-      "90d": 246,
-      "1y": 246
+      "7d": 73,
+      "30d": 247,
+      "90d": 247,
+      "1y": 247
     },
     "latest": {
       "version": "0.7.1",
@@ -35,7 +35,7 @@
       "latest_url": "multiview-0.7.1/multiview-0.7.1.zip",
       "url": "multiview-0.7.1/multiview-0.7.1.zip",
       "size": 400,
-      "download_count": 171
+      "download_count": 172
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/swvn-dispatch/dispatcharr-multiview/releases/download/v0.7.1/multiview-0.7.1.zip",
         "url": "multiview-0.7.1/multiview-0.7.1.zip",
         "size": 400,
-        "download_count": 171
+        "download_count": 172
       },
       {
         "version": "0.7.0",
@@ -180,8 +180,24 @@
         "url": "multiview-0.3.0/multiview-0.3.0.zip",
         "size": 288,
         "download_count": 98
+      },
+      {
+        "version": "0.7.1-dev-e963df4f",
+        "prerelease": true,
+        "commit_sha": "3e1e47451f7251d9e6fdcd1e0bb448d70ad340a2",
+        "commit_sha_short": "3e1e4745",
+        "changelog": "764",
+        "build_timestamp": "2026-12-28T21:20:28Z",
+        "last_updated": "2026-12-28T21:20:08Z",
+        "checksum_md5": "89c2b91db6f0d4e1732ac7758a7a28bb",
+        "checksum_sha256": "ac9712280146e3cd69f94d4856bee70deb584ff0a34e32a08b396b8793565d7f",
+        "min_dispatcharr_version": "v0.34.0",
+        "source_url": "https://github.com/swvn-dispatch/dispatcharr-multiview/releases/download/v0.7.1-dev-e963df4f/multiview-0.7.1-dev-e963df4f.zip",
+        "url": "multiview-0.7.1-dev-e963df4f/multiview-0.7.1-dev-e963df4f.zip",
+        "size": 399,
+        "download_count": 0
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazJ0bQAKCRB+wDprTCI0\nzlYcAP9A0wFd3nkrHvGYZVeQY94CXutVBfgPR3qgrJdSLfsMoAEA448o07fCaEFD\n1K6Cr7byctGiHGevPGj3V9450VpdLAs=\n=0SuL\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazLSxgAKCRB+wDprTCI0\nzsjQAQDLM6rejmlS6rdh6mR56lj/wuWUrFGk4EdE+iDMeXrm1wEAjuz9Ev0MTHfx\nCegvG46ws6oejFoMmZwzYl+JDzlppgY=\n=gPbv\n-----END PGP SIGNATURE-----"
 }

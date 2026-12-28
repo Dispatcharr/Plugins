@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:38:31Z",
+  "generated_at": "2026-12-28T21:21:04Z",
   "manifest": {
     "slug": "youtube-channels",
     "name": "YouTube Channels",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-24T23:54:20Z",
-    "download_count": 64,
+    "download_count": 66,
     "download_stats": {
-      "7d": 61,
-      "30d": 64,
-      "90d": 64,
-      "1y": 64
+      "7d": 63,
+      "30d": 66,
+      "90d": 66,
+      "1y": 66
     },
     "latest": {
       "version": "0.3.2",
@@ -34,7 +34,7 @@
       "latest_url": "youtube-channels-0.3.2/youtube-channels-0.3.2.zip",
       "url": "youtube-channels-0.3.2/youtube-channels-0.3.2.zip",
       "size": 4238,
-      "download_count": 32
+      "download_count": 34
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/mdisturbed/dispatcharr-youtube-channels/releases/download/v0.3.2/youtube_channels-0.3.2.zip",
         "url": "youtube-channels-0.3.2/youtube-channels-0.3.2.zip",
         "size": 4238,
-        "download_count": 32
+        "download_count": 34
       },
       {
         "version": "0.3.1",
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazJ0cQAKCRB+wDprTCI0\nzmy1AQDMhP4cup7AIXfSbwFwUpcyIK0D6gzbhfMDdrKANjN2/gEAmgtfo/h4z0uP\nkM8EIkQdqVjVP7hsmCi//zetwWPGFgQ=\n=rAZM\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazLSyQAKCRB+wDprTCI0\nzqEkAP4nV6cHKzC7U+knSll3I5iHRef46x5t6aV6ERbriE383QD/QjMtU/nXDfs5\n5PBbgqPfNrUPto9YnPy1Rok/G9MlRAU=\n=YJ4C\n-----END PGP SIGNATURE-----"
 }

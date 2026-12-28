@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T16:27:42Z",
+  "generated_at": "2026-12-28T21:21:04Z",
   "manifest": {
     "slug": "automap-channelarr",
     "name": "Automap Channelarr",
@@ -10,12 +10,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-01T16:20:51Z",
-    "download_count": 703,
+    "download_count": 704,
     "download_stats": {
-      "7d": 52,
-      "30d": 171,
-      "90d": 171,
-      "1y": 171
+      "7d": 53,
+      "30d": 172,
+      "90d": 172,
+      "1y": 172
     },
     "latest": {
       "version": "0.4.2",
@@ -31,7 +31,7 @@
       "latest_url": "automap-channelarr-0.4.2/automap-channelarr-0.4.2.zip",
       "url": "automap-channelarr-0.4.2/automap-channelarr-0.4.2.zip",
       "size": 328,
-      "download_count": 595
+      "download_count": 596
     },
     "versions": [
       {
@@ -46,7 +46,7 @@
         "min_dispatcharr_version": "0.20.0",
         "url": "automap-channelarr-0.4.2/automap-channelarr-0.4.2.zip",
         "size": 328,
-        "download_count": 595
+        "download_count": 596
       },
       {
         "version": "0.2.0",
@@ -64,5 +64,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazKOAAAKCRB+wDprTCI0\nzvw+AQCpbW4ranMzHdBhIaF0B+6/oVv3ETgtxD/8KLSz4tk5IAEAn0zFmoIQ2wjh\nt8iX/NDn2Vt3CyQ01dRB7fGF428P8As=\n=5Yg0\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazLSwgAKCRB+wDprTCI0\nznS8AQC3pUjIb5Sn6XSAchJuL3bYIpPSWZkOeRX3XaBC3VActAD+IXK07WHd7Q5J\nvyE9Rf0TdpwLkF1EjWtZs8T9ZeeJmA4=\n=8AsW\n-----END PGP SIGNATURE-----"
 }
