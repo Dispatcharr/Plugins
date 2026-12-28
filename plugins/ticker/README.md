@@ -11,14 +11,22 @@ Dynamic text overlays for IPTV channels managed by Dispatcharr.
 
 ## Features
 
-- **SiriusXM Now Playing** — auto-maps Dispatcharr channels to SiriusXM stations and displays the current artist and track in a centered overlay box
+- **Satellite Radio Now Playing** — auto-maps Dispatcharr channels to stations and displays the current artist and track, usually within about 20 seconds of a song starting
+- **Lineup Check** — reports outdated channel names and numbers, then updates them when you choose to; channels you list are left alone
+- **Satellite Radio channel setup** — guide data, sorting by station number, and logos
 - **EAS/JAS Weather Alerts (USA + Canada)** — NWS and Environment Canada alert overlays with broadcast-style ticker and attention tone
 - **Custom Text** — user-defined static or scrolling text, with always-on or timed display schedules
-- **Sports Ticker** — live scores from the ESPN API across 23 leagues and NASCAR, with single-color and multi-color rendering modes
+- **Sports Ticker** — live scores from the ESPN API across 26 leagues and NASCAR, with single-color and multi-color rendering modes
+
+## Screenshots
+
+![Ticker plugin page](https://raw.githubusercontent.com/jstevenscl/ticker/master/docs/screenshots/plugin-page.jpg)
+
+![Lineup Check report](https://raw.githubusercontent.com/jstevenscl/ticker/master/docs/screenshots/lineup-check.jpg)
 
 ## Requirements
 
-- Dispatcharr v0.25.0 or later
+- Dispatcharr v0.34.0 or later (use Ticker 0.5.x on older versions)
 
 ## Documentation
 
