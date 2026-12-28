@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T05:34:35Z",
+  "generated_at": "2026-12-28T14:38:31Z",
   "manifest": {
     "slug": "vod-prunarr",
     "name": "VOD Prunarr",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-23T10:38:13-05:00",
-    "download_count": 22,
+    "download_count": 24,
     "download_stats": {
-      "7d": 22,
-      "30d": 22,
-      "90d": 22,
-      "1y": 22
+      "7d": 24,
+      "30d": 24,
+      "90d": 24,
+      "1y": 24
     },
     "latest": {
       "version": "1.8.3",
@@ -34,7 +34,7 @@
       "latest_url": "vod-prunarr-1.8.3/vod-prunarr-1.8.3.zip",
       "url": "vod-prunarr-1.8.3/vod-prunarr-1.8.3.zip",
       "size": 56,
-      "download_count": 22
+      "download_count": 24
     },
     "versions": [
       {
@@ -50,9 +50,9 @@
         "source_url": "https://github.com/kristopherkick/vod-prunarr/releases/download/v1.8.3/vod-prunarr.zip",
         "url": "vod-prunarr-1.8.3/vod-prunarr-1.8.3.zip",
         "size": 56,
-        "download_count": 22
+        "download_count": 24
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazH09gAKCRB+wDprTCI0\nzqnhAP9LiWdcsvTxpFGfjUBKg+sTs95cIo8Z58X6HdewjYV+ewD9E34vcCzAvTsr\ny2gQ2CFLKVBZsSQ7DTEn6+OXu+AWdQo=\n=AzKd\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazJ0cQAKCRB+wDprTCI0\nzn8lAPwOrw7fYYqL6kHoF5rOBsRwX0TJT2WI4XIOHbz7crW6EgD/bgXxdL/Wv1i/\nStShkt/1TKlFIJemZ/hmkgGOUKyOPAo=\n=AWE6\n-----END PGP SIGNATURE-----"
 }
