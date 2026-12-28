@@ -2,7 +2,7 @@
 
 # Ticker
 
-**Version:** `0.6.01` | **Author:** jstevenscl | **Last Updated:** Nov 22 2026, 07:26 UTC
+**Version:** `0.7.00` | **Author:** jstevenscl | **Last Updated:** Dec 28 2026, 07:50 UTC
 
 Dynamic text overlays for IPTV channels — Satellite Radio Now Playing, Sports Ticker, Custom Text, EAS/JAS Weather Alerts
 
@@ -14,20 +14,21 @@ Dynamic text overlays for IPTV channels — Satellite Radio Now Playing, Sports 
 
 ### Latest Release
 
-- **Download:** [`ticker-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.6.01/ticker-0.6.01.zip)
-- **Built:** Nov 22 2026, 07:27 UTC
-- **Source Commit:** [`a34a834`](https://github.com/Dispatcharr/Plugins/commit/a34a834d297e319d33109032c5966013b5347601)
+- **Download:** [`ticker-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.7.00/ticker-0.7.00.zip)
+- **Built:** Dec 28 2026, 07:50 UTC
+- **Source Commit:** [`9ff05729`](https://github.com/Dispatcharr/Plugins/commit/9ff0572996013db47559f3af5d09aca5f805ce59)
 
 **Checksums:**
 ```
-MD5:    60f579a448e55f0c8e5a7d7d4b252177
-SHA256: 7d9d73f8d1b3a33f6b0eae22965a4defac7fead808ad08d44db33841825c72be
+MD5:    1635e3bc28c6bd7c2f8db8365536f389
+SHA256: 4d11c5c51af65b9dc829718a0f229fca75e2e93c5ede522473aeff4510c79472
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `0.7.00` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.7.00/ticker-0.7.00.zip) | Dec 28 2026, 07:50 UTC | [`9ff05729`](https://github.com/Dispatcharr/Plugins/commit/9ff0572996013db47559f3af5d09aca5f805ce59) | 1635e3bc28c6bd7c2f8db8365536f389 | 4d11c5c51af65b9dc829718a0f229fca75e2e93c5ede522473aeff4510c79472 |
 | `0.6.01` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.6.01/ticker-0.6.01.zip) | Nov 22 2026, 07:27 UTC | [`a34a834`](https://github.com/Dispatcharr/Plugins/commit/a34a834d297e319d33109032c5966013b5347601) | 60f579a448e55f0c8e5a7d7d4b252177 | 7d9d73f8d1b3a33f6b0eae22965a4defac7fead808ad08d44db33841825c72be |
 | `0.6.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.6.0/ticker-0.6.0.zip) | Nov 17 2026, 19:47 UTC | [`4ac2b53`](https://github.com/Dispatcharr/Plugins/commit/4ac2b53678c99bec97c738193d88450f8d1bc855) | b2f51f0fef6434bf36df22caa88502fe | 9039dbb87f55ccd181f6a1d53eccec4b4d9bcf573c84b2594259cbbf2515c2b7 |
 | `0.5.06` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.5.06/ticker-0.5.06.zip) | Nov 16 2026, 20:17 UTC | [`5e3a120`](https://github.com/Dispatcharr/Plugins/commit/5e3a120cd5c4d3fc05d07467395bd53965bde7d5) | cf78c96f6d978f246fdf95ac01d152cc | ae8b5fcd0996f63797e57f04821f2f30eba8b1ff1e89bae2ca4b22bdf7ecd84d |
@@ -61,14 +62,22 @@ Dynamic text overlays for IPTV channels managed by Dispatcharr.
 
 ## Features
 
-- **SiriusXM Now Playing** — auto-maps Dispatcharr channels to SiriusXM stations and displays the current artist and track in a centered overlay box
+- **Satellite Radio Now Playing** — auto-maps Dispatcharr channels to stations and displays the current artist and track, usually within about 20 seconds of a song starting
+- **Lineup Check** — reports outdated channel names and numbers, then updates them when you choose to; channels you list are left alone
+- **Satellite Radio channel setup** — guide data, sorting by station number, and logos
 - **EAS/JAS Weather Alerts (USA + Canada)** — NWS and Environment Canada alert overlays with broadcast-style ticker and attention tone
 - **Custom Text** — user-defined static or scrolling text, with always-on or timed display schedules
-- **Sports Ticker** — live scores from the ESPN API across 23 leagues and NASCAR, with single-color and multi-color rendering modes
+- **Sports Ticker** — live scores from the ESPN API across 26 leagues and NASCAR, with single-color and multi-color rendering modes
+
+## Screenshots
+
+![Ticker plugin page](https://raw.githubusercontent.com/jstevenscl/ticker/master/docs/screenshots/plugin-page.jpg)
+
+![Lineup Check report](https://raw.githubusercontent.com/jstevenscl/ticker/master/docs/screenshots/lineup-check.jpg)
 
 ## Requirements
 
-- Dispatcharr v0.25.0 or later
+- Dispatcharr v0.34.0 or later (use Ticker 0.5.x on older versions)
 
 ## Documentation
 
