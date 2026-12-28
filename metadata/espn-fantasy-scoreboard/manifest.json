@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-28T16:01:31Z",
+  "manifest": {
+    "slug": "espn-fantasy-scoreboard",
+    "name": "Fantasy Scoreboard for ESPN",
+    "description": "A live TV channel of this week's scores for your ESPN Fantasy Football leagues. Unofficial; not affiliated with ESPN.",
+    "author": "jasonjday",
+    "license": "MIT",
+    "registry_url": "https://github.com/Dispatcharr/Plugins",
+    "registry_name": "Dispatcharr/Plugins",
+    "last_updated": "2026-12-28T11:00:44-05:00",
+    "download_count": 0,
+    "download_stats": {
+      "7d": 0,
+      "30d": 0,
+      "90d": 0,
+      "1y": 0
+    },
+    "latest": {
+      "version": "1.10.3",
+      "commit_sha": "1403611619c2448df8d2cb1fd77dfe87d6a84d98",
+      "commit_sha_short": "14036116",
+      "changelog": "748",
+      "build_timestamp": "2026-12-28T16:01:01Z",
+      "last_updated": "2026-12-28T11:00:44-05:00",
+      "checksum_md5": "ad67fa6b77016750d5752fb48900f26c",
+      "checksum_sha256": "2080d86bd06d2fe2da5227d9b7cf611204ac79f9ce27b181fd2373d1223edc04",
+      "min_dispatcharr_version": "v0.34.0",
+      "max_dispatcharr_version": "",
+      "latest_url": "espn-fantasy-scoreboard-1.10.3/espn-fantasy-scoreboard-1.10.3.zip",
+      "url": "espn-fantasy-scoreboard-1.10.3/espn-fantasy-scoreboard-1.10.3.zip",
+      "size": 248,
+      "download_count": 0
+    },
+    "versions": [
+      {
+        "version": "1.10.3",
+        "commit_sha": "1403611619c2448df8d2cb1fd77dfe87d6a84d98",
+        "commit_sha_short": "14036116",
+        "changelog": "748",
+        "build_timestamp": "2026-12-28T16:01:01Z",
+        "last_updated": "2026-12-28T11:00:44-05:00",
+        "checksum_md5": "ad67fa6b77016750d5752fb48900f26c",
+        "checksum_sha256": "2080d86bd06d2fe2da5227d9b7cf611204ac79f9ce27b181fd2373d1223edc04",
+        "min_dispatcharr_version": "v0.34.0",
+        "url": "espn-fantasy-scoreboard-1.10.3/espn-fantasy-scoreboard-1.10.3.zip",
+        "size": 248,
+        "download_count": 0
+      }
+    ]
+  },
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazKH3QAKCRB+wDprTCI0\nzv/fAQC4WRYcvvuTkpdn5Dc65+gHxRljPhCEltXPlZvIt2WyowD/VvjeYasgkl34\nEIm78YwhAxCWwwMN5qxUP3NPquyCqQE=\n=qYjq\n-----END PGP SIGNATURE-----"
+}

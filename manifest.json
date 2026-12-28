@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:54:44Z",
+  "generated_at": "2026-12-28T16:01:31Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -349,6 +349,29 @@
         "latest_sha256": "dc1df68e316e794379ca304c6763f9eaad05b592fd46ef5600e5c9a1d46e8b3f",
         "latest_url": "epg-janitor-1.26.3611438/epg-janitor-1.26.3611438.zip",
         "latest_size": 511,
+        "min_dispatcharr_version": "v0.34.0"
+      },
+      {
+        "slug": "espn-fantasy-scoreboard",
+        "name": "Fantasy Scoreboard for ESPN",
+        "description": "A live TV channel of this week's scores for your ESPN Fantasy Football leagues. Unofficial; not affiliated with ESPN.",
+        "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/espn-fantasy-scoreboard/manifest.json",
+        "author": "jasonjday",
+        "license": "MIT",
+        "last_updated": "2026-12-28T11:00:44-05:00",
+        "download_count": 0,
+        "download_stats": {
+          "7d": 0,
+          "30d": 0,
+          "90d": 0,
+          "1y": 0
+        },
+        "latest_version": "1.10.3",
+        "latest_changelog": "748",
+        "latest_md5": "ad67fa6b77016750d5752fb48900f26c",
+        "latest_sha256": "2080d86bd06d2fe2da5227d9b7cf611204ac79f9ce27b181fd2373d1223edc04",
+        "latest_url": "espn-fantasy-scoreboard-1.10.3/espn-fantasy-scoreboard-1.10.3.zip",
+        "latest_size": 248,
         "min_dispatcharr_version": "v0.34.0"
       },
       {
@@ -1125,5 +1148,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazKGTAAKCRB+wDprTCI0\nzi6cAQCSQfm6/ThP9rKJJj6WlWvavz8mxD8wGIIEboc2+YMJfgEA/3UnKHgpxJMQ\nDM4B2i+UJn17WHPOzexy8JMnJkvf1A0=\n=kamo\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazKH3gAKCRB+wDprTCI0\nzstdAP9addcSRNlMQKRAt2341b+HTLvikwnu43AUtqJ2uo6S9gEAi9d+CU/Tc9AG\nTJ2UT0T2uX3STA28AWwSNa7RoyVBygM=\n=Xr2J\n-----END PGP SIGNATURE-----"
 }
