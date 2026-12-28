@@ -2,7 +2,7 @@
 
 # Ticker
 
-**Version:** `0.7.01` | **Author:** jstevenscl | **Last Updated:** Dec 28 2026, 15:53 UTC
+**Version:** `0.7.02` | **Author:** jstevenscl | **Last Updated:** Dec 28 2026, 16:25 UTC
 
 Dynamic text overlays for IPTV channels — Satellite Radio Now Playing, Sports Ticker, Custom Text, EAS/JAS Weather Alerts
 
@@ -14,20 +14,21 @@ Dynamic text overlays for IPTV channels — Satellite Radio Now Playing, Sports 
 
 ### Latest Release
 
-- **Download:** [`ticker-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.7.01/ticker-0.7.01.zip)
-- **Built:** Dec 28 2026, 15:53 UTC
-- **Source Commit:** [`0c1bdf7e`](https://github.com/Dispatcharr/Plugins/commit/0c1bdf7e09c80f8be9d563fc3ec64dcdbd1da728)
+- **Download:** [`ticker-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.7.02/ticker-0.7.02.zip)
+- **Built:** Dec 28 2026, 16:26 UTC
+- **Source Commit:** [`60459e64`](https://github.com/Dispatcharr/Plugins/commit/60459e64da458fc7739281616e6fae3a066b7359)
 
 **Checksums:**
 ```
-MD5:    9744e731228535be5f10c30608c89913
-SHA256: 3910cd4b9818992fc7bb45746f3dfe436f21f104c109c58ecb4b78212ca7b99e
+MD5:    0c592020d04f00a6c86d1705194811f7
+SHA256: 7c638ea481f6c844aa0164ca3a2151e6990746c4efa71a3cef6fca373b003b4d
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `0.7.02` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.7.02/ticker-0.7.02.zip) | Dec 28 2026, 16:26 UTC | [`60459e64`](https://github.com/Dispatcharr/Plugins/commit/60459e64da458fc7739281616e6fae3a066b7359) | 0c592020d04f00a6c86d1705194811f7 | 7c638ea481f6c844aa0164ca3a2151e6990746c4efa71a3cef6fca373b003b4d |
 | `0.7.01` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.7.01/ticker-0.7.01.zip) | Dec 28 2026, 15:53 UTC | [`0c1bdf7e`](https://github.com/Dispatcharr/Plugins/commit/0c1bdf7e09c80f8be9d563fc3ec64dcdbd1da728) | 9744e731228535be5f10c30608c89913 | 3910cd4b9818992fc7bb45746f3dfe436f21f104c109c58ecb4b78212ca7b99e |
 | `0.7.00` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.7.00/ticker-0.7.00.zip) | Dec 28 2026, 07:50 UTC | [`9ff05729`](https://github.com/Dispatcharr/Plugins/commit/9ff0572996013db47559f3af5d09aca5f805ce59) | 1635e3bc28c6bd7c2f8db8365536f389 | 4d11c5c51af65b9dc829718a0f229fca75e2e93c5ede522473aeff4510c79472 |
 | `0.6.01` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.6.01/ticker-0.6.01.zip) | Nov 22 2026, 07:27 UTC | [`a34a834`](https://github.com/Dispatcharr/Plugins/commit/a34a834d297e319d33109032c5966013b5347601) | 60f579a448e55f0c8e5a7d7d4b252177 | 7d9d73f8d1b3a33f6b0eae22965a4defac7fead808ad08d44db33841825c72be |
@@ -37,7 +38,6 @@ SHA256: 3910cd4b9818992fc7bb45746f3dfe436f21f104c109c58ecb4b78212ca7b99e
 | `0.5.04` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.5.04/ticker-0.5.04.zip) | Oct 13 2026, 03:30 UTC | [`12e6ac1`](https://github.com/Dispatcharr/Plugins/commit/12e6ac1b921157e685777e5816a77a4959088aac) | 1eee1c0cec68a26ac8ea5d4605641706 | e005dfb1192b50bdb3839e155bba068617c96ab9ba2f5d8e90abdd245e69826e |
 | `0.5.03` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.5.03/ticker-0.5.03.zip) | Sep 13 2026, 05:45 UTC | [`61b5fbb`](https://github.com/Dispatcharr/Plugins/commit/61b5fbb8daa786c8a24e51991355c0cf3c107d1e) | d3de5c7a34890016c76373b4e70382b9 | 285e107e323293d155559f94734f4f43bf8333032b2805c8dd772f14ea88a65b |
 | `0.5.02` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.5.02/ticker-0.5.02.zip) | Sep 08 2026, 17:19 UTC | [`9ffe367`](https://github.com/Dispatcharr/Plugins/commit/9ffe367055bac8074b4c7e279333ac65df12b093) | e3d85d9d5bdb782701482dc1f85f05c5 | 09b3c746026747d954f35071be827b4183dba805d07aee21fafc3deb8ce9ae30 |
-| `0.5.01` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/ticker-0.5.01/ticker-0.5.01.zip) | Sep 05 2026, 17:26 UTC | [`ca1fdaf`](https://github.com/Dispatcharr/Plugins/commit/ca1fdaf115d066b61b73d570add8491bd060833c) | d780ae1b75d76ba6f5ffaca17bd3dc63 | d052b2bc110d75959f715bda3813d0bb11de54341f48c202295bc9ceb8ed5445 |
 
 ---
 
