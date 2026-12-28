@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T21:19:57Z",
+  "generated_at": "2026-12-28T05:34:35Z",
   "manifest": {
     "slug": "event-channel-managarr",
     "name": "Event Channel Managarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-27T21:18:35Z",
-    "download_count": 3712,
+    "download_count": 3749,
     "download_stats": {
-      "7d": 224,
-      "30d": 538,
-      "90d": 538,
-      "1y": 538
+      "7d": 241,
+      "30d": 575,
+      "90d": 575,
+      "1y": 575
     },
     "latest": {
       "version": "1.26.3611911",
@@ -37,7 +37,7 @@
       "latest_url": "event-channel-managarr-1.26.3611911/event-channel-managarr-1.26.3611911.zip",
       "url": "event-channel-managarr-1.26.3611911/event-channel-managarr-1.26.3611911.zip",
       "size": 287,
-      "download_count": 0
+      "download_count": 32
     },
     "versions": [
       {
@@ -53,7 +53,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3611911/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3611911/event-channel-managarr-1.26.3611911.zip",
         "size": 287,
-        "download_count": 0
+        "download_count": 32
       },
       {
         "version": "1.26.3611600",
@@ -68,7 +68,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3611600/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3611600/event-channel-managarr-1.26.3611600.zip",
         "size": 286,
-        "download_count": 10
+        "download_count": 13
       },
       {
         "version": "1.26.3581201",
@@ -83,7 +83,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3581201/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3581201/event-channel-managarr-1.26.3581201.zip",
         "size": 286,
-        "download_count": 136
+        "download_count": 138
       },
       {
         "version": "1.26.3321948",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazGBAgAKCRB+wDprTCI0\nzmMTAQCk8glGwHgQLePhkghVVyEXx6XQ9JZsTcY+YaRALGpHMQD+Jmx1436HowoQ\nK9teO8kVj1GYN2gY78dz84joN+A/agM=\n=+Kx1\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazH08AAKCRB+wDprTCI0\nzgQoAQD3LkkK6dzOBrroikf8Mb25VRsapCTHtFWXFp40xiBOsQEAn7QADASHste1\nSMJEubQVMWk6sRr+4WwLNacr9AbR9AY=\n=6l6/\n-----END PGP SIGNATURE-----"
 }

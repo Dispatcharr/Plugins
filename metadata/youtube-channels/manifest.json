@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:17:37Z",
+  "generated_at": "2026-12-28T05:34:35Z",
   "manifest": {
     "slug": "youtube-channels",
     "name": "YouTube Channels",
@@ -14,7 +14,7 @@
     "last_updated": "2026-12-24T23:54:20Z",
     "download_count": 63,
     "download_stats": {
-      "7d": 63,
+      "7d": 60,
       "30d": 63,
       "90d": 63,
       "1y": 63
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFIOQAKCRB+wDprTCI0\nzl/1AP9i8UXYmLiN7XQhBLYm3KYuquptC0owYPwDVVrZRxUh4AEAir6Ao5zH8RVm\nM5Y6xtpic4CvxbRuMIQXpE78v8dzfwQ=\n=oW0D\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazH09gAKCRB+wDprTCI0\nzsmeAQCd2Dv7VJWwCYDz9/AHWS8/HyvwNod3QyEM1rDxlD5O9AD/awOYMlMs3gcU\n9PaUUp/uYe4r4CtBNytQGkt9MSakzws=\n=BNG6\n-----END PGP SIGNATURE-----"
 }

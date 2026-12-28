@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:55:37Z",
+  "generated_at": "2026-12-28T05:34:35Z",
   "manifest": {
     "slug": "telecastarr",
     "name": "Telecastarr",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-26T09:36:59-05:00",
-    "download_count": 8,
+    "download_count": 9,
     "download_stats": {
-      "7d": 8,
-      "30d": 8,
-      "90d": 8,
-      "1y": 8
+      "7d": 9,
+      "30d": 9,
+      "90d": 9,
+      "1y": 9
     },
     "latest": {
       "version": "0.4.1",
@@ -34,7 +34,7 @@
       "latest_url": "telecastarr-0.4.1/telecastarr-0.4.1.zip",
       "url": "telecastarr-0.4.1/telecastarr-0.4.1.zip",
       "size": 244,
-      "download_count": 8
+      "download_count": 9
     },
     "versions": [
       {
@@ -50,9 +50,9 @@
         "source_url": "https://github.com/mdisturbed/telecastarr/releases/download/v0.4.1/telecastarr-0.4.1.zip",
         "url": "telecastarr-0.4.1/telecastarr-0.4.1.zip",
         "size": 244,
-        "download_count": 8
+        "download_count": 9
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazFRHgAKCRB+wDprTCI0\nzh7pAP99hjDKk1llThM9dwL8H2ENWzsIndyJhWS5wPhi4/1fwwD/QgZDtyuii9vQ\n77ca/iQaA8HlaJAHGs7kmslZtO/2fgo=\n=E7Mk\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazH09AAKCRB+wDprTCI0\nzhiJAQCxnRuF5mNwEMjp9HzcvwcSXY6YxjcfLCTl2vgRvz4w8QD+P5wMUzzq2pC5\nnuMxX3tZ8uiL8bzvCRvQsnVqr+ifOQM=\n=JKd1\n-----END PGP SIGNATURE-----"
 }
