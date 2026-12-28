@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "Fantasy Scoreboard for ESPN",
+  "version": "1.10.3",
+  "description": "A live TV channel of this week's scores for your ESPN Fantasy Football leagues. Unofficial; not affiliated with ESPN.",
+  "author": "jasonjday",
+  "license": "MIT",
+  "capabilities": ["persistent_service", "network_listener", "subprocess", "outbound_network", "filesystem_write", "celery_dispatch"],
+  "fields": [],
+  "actions": [
+    {"id": "find", "label": "Find my leagues", "description": "List the leagues on your ESPN account. Save settings first, then press Reload Plugin afterward.", "button_label": "Find"},
+    {"id": "start", "label": "Start channel", "description": "Create the channel and start the scoreboard.", "button_label": "Start"},
+    {"id": "stop", "label": "Stop", "description": "Stop the scoreboard.", "button_label": "Stop", "button_color": "orange"},
+    {"id": "status", "label": "Status", "description": "Show what is running and the last ESPN update.", "button_label": "Status"}
+  ]
+}
