@@ -12,6 +12,7 @@ from urllib.error import HTTPError
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import espn  # noqa: E402
 import guide  # noqa: E402
+import logos  # noqa: E402
 import logs  # noqa: E402
 import music  # noqa: E402
 import odds  # noqa: E402
@@ -309,6 +310,7 @@ def main():
     set_timezone(cfg.get("timezone"))  # containers usually run on UTC
     logs.hide(cfg.get("swid"), cfg.get("espn_s2"))
     logs.setup(cfg.get("debug"))
+    logos.UPLOADS = cfg.get("logos_dir") or ""
     log.info("%s starting: port %s, leagues %s, brackets %s, game day %s, refresh %ss, time zone %s",
              FOOTER, cfg.get("port"), cfg.get("leagues"), cfg.get("brackets"), bool(cfg.get("game_day")),
              cfg.get("refresh"), cfg.get("timezone"))

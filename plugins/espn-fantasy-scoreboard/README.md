@@ -67,7 +67,9 @@ Dispatcharr data folder. The plugin sends them only to ESPN. Besides ESPN, it co
 the web addresses of league and team logos and of your music stream, without cookies.
 
 ## Limits
-- Permissions used: a background service, a local port, running ffmpeg and outbound network
+- Permissions used: a background service, a local port, running ffmpeg, outbound network, writing outside
+  its own storage (only to put the goalpost logo in Dispatcharr's logos folder) and dispatching an approved
+  Dispatcharr task (only to refresh the channel's guide)
 - SVG logos are not supported; team logos must be https addresses
 - Projections are calculated from ESPN's pregame player projections
 - The chance of winning is our own estimate, not ESPN's. The chart starts when the channel starts

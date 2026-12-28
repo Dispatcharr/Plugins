@@ -12,7 +12,7 @@ from PIL import Image, UnidentifiedImageError
 import logs
 
 MAX_BYTES, SIZE = 4_000_000, 430
-UPLOADS = "/data/logos"
+UPLOADS = ""  # Dispatcharr's logos folder; server.py sets it from the config
 _cache = {}
 _failed = set()  # addresses already reported
 log = logging.getLogger("ffs.logos")
@@ -55,6 +55,8 @@ def small(url, size=46, uploads=False):
 
 
 def load_file(name):
+    if not UPLOADS:
+        raise ValueError("logos folder not known")
     path = os.path.realpath(os.path.join(UPLOADS, name))
     if not path.startswith(os.path.realpath(UPLOADS) + os.sep):
         raise ValueError("outside the logos folder")

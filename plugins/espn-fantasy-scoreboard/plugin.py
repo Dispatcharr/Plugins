@@ -19,7 +19,6 @@ except ImportError:
     import logs
 
 CHANNEL_NAME = "Fantasy Scores"
-LOGO_DIR = "/data/logos"  # where Dispatcharr keeps uploaded logos
 LOG_LIMIT = 2_000_000  # server.log is rolled over to server.log.1 at this size
 
 
@@ -95,27 +94,30 @@ def _config(settings, data_dir):
             "league_logo": str(settings.get("league_logo") or "").strip()}
 
 
-def _logo_source(setting):
+def _logo_source(context, setting):
     """(address Dispatcharr can show, True if it is the user's own) for the channel's guide logo."""
     if setting.startswith(("http://", "https://")):
         return setting, True
     if setting:  # a file name uploaded on the Logos page
-        root = os.path.realpath(LOGO_DIR)
+        root = os.path.realpath(context["dispatcharr"]["directories"]["logos"])
         path = os.path.realpath(os.path.join(root, setting))
         if path.startswith(root + os.sep) and os.path.isfile(path):
             return path, True
-    path = os.path.join(LOGO_DIR, "fantasy_scoreboard_goalposts.png")
-    os.makedirs(LOGO_DIR, exist_ok=True)
+    path = os.path.join(context["dispatcharr"]["ensure_directory"]("logos"), "fantasy_scoreboard_goalposts.png")
     shutil.copyfile(os.path.join(HERE, "logo.png"), path)
     return path, False
 
 
-def _set_logo(channel, setting, data_dir):
+def _set_logo(context, channel, setting, data_dir):
     """Put the logo on the channel. A logo picked by hand stays unless the setting names one."""
     from apps.channels.models import Logo
 
     note = os.path.join(data_dir, "channel_logo.json")
-    address, own = _logo_source(setting)
+    try:
+        address, own = _logo_source(context, setting)
+    except ValueError as e:  # Dispatcharr refuses a logos folder that is a symlink; the channel works without a logo
+        context["logger"].warning("channel logo not set: %s", e)
+        return
     if not own and channel.logo_id not in (None, _read(note, {}).get("id")):
         return
     logo, _ = Logo.objects.get_or_create(url=address, defaults={"name": "%s logo" % CHANNEL_NAME})
@@ -156,14 +158,13 @@ def _roll(path):
         pass
 
 
-def _import_guide(path):
+def _import_guide(context, path):
     """Point a guide source at our listings file, give the channel that guide, and ask for a refresh.
 
     Returns False while there is no channel yet."""
     from django.db import close_old_connections
     from apps.channels.models import ChannelStream
     from apps.epg.models import EPGData, EPGSource
-    from apps.epg.tasks import refresh_epg_data
 
     close_old_connections()
     try:
@@ -184,13 +185,13 @@ def _import_guide(path):
             channel.epg_data = data
             channel.save(update_fields=["epg_data"])
         if not created and source.is_active:
-            refresh_epg_data.delay(source.id)
+            context["dispatch_internal_task"]("apps.epg.tasks.refresh_epg_data", args=[source.id])
         return True
     finally:
         close_old_connections()
 
 
-def _ensure_channel(number, port, logo, data_dir, previous=1070):
+def _ensure_channel(context, number, port, logo, data_dir, previous=1070):
     from django.db import transaction
     from apps.channels.models import Channel, ChannelGroup, ChannelStream, Stream
 
@@ -205,7 +206,7 @@ def _ensure_channel(number, port, logo, data_dir, previous=1070):
         link = ChannelStream.objects.filter(stream=stream).first()
         if link:
             channel = link.channel
-            _set_logo(channel, logo, data_dir)
+            _set_logo(context, channel, logo, data_dir)
             # move only when the setting changed, so a renumber made in Channels is kept
             if number != previous and number != channel.channel_number:
                 if Channel.objects.filter(channel_number=number).exclude(pk=channel.pk).exists():
@@ -219,7 +220,7 @@ def _ensure_channel(number, port, logo, data_dir, previous=1070):
         group, _ = ChannelGroup.objects.get_or_create(name="Sports")
         channel = Channel.objects.create(name=CHANNEL_NAME, channel_number=number, channel_group=group)
         ChannelStream.objects.create(channel=channel, stream=stream, order=0)
-        _set_logo(channel, logo, data_dir)
+        _set_logo(context, channel, logo, data_dir)
     return "Created channel %d." % number
 
 
@@ -309,7 +310,7 @@ class Plugin:
                     return {"status": "error", "message": "The Pillow image library is missing in this container."}
                 number = _number(settings, "channel_number", 1070)
                 number_file = os.path.join(data, "channel.json")
-                message = _ensure_channel(number, cfg["port"], cfg["league_logo"], data,
+                message = _ensure_channel(context, number, cfg["port"], cfg["league_logo"], data,
                                           _read(number_file, {}).get("number", 1070))
                 _write(number_file, {"number": number})
                 _write(state_file, {"run": True, "config": cfg})
@@ -379,7 +380,7 @@ class Plugin:
                         proc, next_try = None, time.monotonic() + delay
                     if want and proc is None and time.monotonic() >= next_try:
                         cfg_file = os.path.join(data, "config.json")
-                        _write(cfg_file, want)
+                        _write(cfg_file, dict(want, logos_dir=context["dispatcharr"]["directories"]["logos"]))
                         _roll(log_file)
                         with open(log_file, "a") as out:  # appended, so the reason for a crash survives the restart
                             proc = subprocess.Popen([_python(), os.path.join(HERE, "server.py"), cfg_file],
@@ -392,7 +393,7 @@ class Plugin:
                         changed = os.path.getmtime(listing)
                         if changed != imported:
                             import_after = time.monotonic() + 60
-                            if _import_guide(listing):
+                            if _import_guide(context, listing):
                                 imported = changed
                                 log.info("guide listings sent to Dispatcharr")
                 except Exception:  # the supervisor must outlive a bad file or a full disk
