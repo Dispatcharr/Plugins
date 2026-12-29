@@ -1,0 +1,8 @@
+| bad.py:6:1:6:32 | ControlFlowNode for Attribute() | This write targets a default Dispatcharr watched directory. Use the host-provided directory context and declare filesystem_write where applicable. |
+| bad.py:8:1:8:33 | ControlFlowNode for Attribute() | This write targets a default Dispatcharr watched directory. Use the host-provided directory context and declare filesystem_write where applicable. |
+| bad.py:9:6:9:37 | ControlFlowNode for open() | This write targets a default Dispatcharr watched directory. Use the host-provided directory context and declare filesystem_write where applicable. |
+| bad.py:11:6:11:44 | ControlFlowNode for open() | This write targets a default Dispatcharr watched directory. Use the host-provided directory context and declare filesystem_write where applicable. |
+| bad.py:13:1:13:50 | ControlFlowNode for Attribute() | This write targets a default Dispatcharr watched directory. Use the host-provided directory context and declare filesystem_write where applicable. |
+| bad.py:14:1:14:33 | ControlFlowNode for Attribute() | This write targets a default Dispatcharr watched directory. Use the host-provided directory context and declare filesystem_write where applicable. |
+| bad.py:20:5:20:40 | ControlFlowNode for Attribute() | This write targets a default Dispatcharr watched directory. Use the host-provided directory context and declare filesystem_write where applicable. |
+| bad.py:21:5:21:39 | ControlFlowNode for Attribute() | This write targets a default Dispatcharr watched directory. Use the host-provided directory context and declare filesystem_write where applicable. |

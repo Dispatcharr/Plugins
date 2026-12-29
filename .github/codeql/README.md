@@ -46,6 +46,12 @@ interpreter helpers retain findings. The inference is not a process isolation
 boundary and does not prove that a subprocess is restricted by capability
 wrappers.
 
+Direct first-party task dispatch is reported as a sandbox-bypass finding even
+when `celery_dispatch` is declared. Selected writes to default watched paths
+are reported through the existing `filesystem_write` capability contract
+when that capability is undeclared. See `docs/plugin-security.md` for exact
+scope, manifest behavior, and detection limits.
+
 `codeql-config.yml` is passed directly to CodeQL `init` from the trusted base
 checkout. It uses JSON syntax (valid YAML) and includes language-specific
 suppression packs. Those suppression queries are necessary for inline

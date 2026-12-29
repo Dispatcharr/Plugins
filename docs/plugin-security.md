@@ -20,6 +20,7 @@ scanned runtime manifest supports capabilities and omits the matching capability
 | `celery-dispatch` | `context["dispatch_internal_task"]` without `celery_dispatch` |
 | `persistent-service` | `on_leader_acquired` without `persistent_service` |
 | `filesystem-write` | Direct watched-directory creation helper without `filesystem_write` |
+| `watched-directory-write` | Selected writes to default watched paths without `filesystem_write` |
 | `proxy-internals` | Known live proxy `ChannelService` internals without `proxy_internals` |
 
 `pluginctl.capabilities` mirrors Dispatcharr's capability and manifest-version
@@ -36,10 +37,11 @@ treated as a legacy manifest by the scanner.
 
 The runtime's `filesystem_write` decision also depends on whether the resolved
 path is inside the plugin's code or version-stable data directory. The scanner
-does not issue a declaration finding for `open` because it cannot determine that
-path boundary reliably from source alone. Direct `io.open` and potentially
-writing `os.open` calls are instead reported as potential wrapper-bypass
-attempts for maintainer review. Explicitly read-only `os.open` calls with only
+only recognizes selected writes to literal default watched paths, not arbitrary
+`open` calls, because it cannot determine the path boundary reliably in general.
+Direct `io.open` and potentially writing `os.open` calls are instead reported
+as potential wrapper-bypass attempts for maintainer review. Read-only
+`os.open` calls with only
 recognized non-writing flags are excluded; unknown flags remain findings.
 
 ## Sandbox Bypass Queries
@@ -61,15 +63,44 @@ version range:
 | `os-process-api` | Direct `os` process-launch APIs outside guarded `subprocess` |
 | `asyncio-process-api` | Asyncio subprocess APIs outside guarded `subprocess` |
 | `filesystem-api` | Direct `io.open`, potentially writing `os.open`, and `pathlib.Path` open or content-write APIs outside guarded `open` |
+| `direct-internal-task` | Direct Dispatcharr Celery task dispatch outside the allowlisted plugin dispatcher |
 
 The broad frame, introspection, and dynamic-evaluation heuristics from the
 earlier query pack were removed because they do not model Dispatcharr's current
 `ContextVar` and plugin-local builtins design.
 
-The filesystem query does not report ordinary file-management APIs such as
-`shutil.copy2` or `Path.unlink`. These operations can bypass the wrapper too,
-but are common in legitimate plugins, and the wrapper is not a security boundary.
-The absence of a finding does not establish that filesystem access is confined.
+The sandbox-bypass filesystem query does not report ordinary file-management
+APIs such as `shutil.copy2` or `Path.unlink`. These operations can bypass the
+wrapper too, and the wrapper is not a security boundary. The absence of a
+finding does not establish that filesystem access is confined.
+
+## Direct Tasks and Watched-Directory Writes
+
+Two additional queries identify direct task dispatch and writes to default
+watched paths:
+
+- `plugin/sandbox-bypass/direct-internal-task` detects `.delay()` and `.apply_async()`
+  on imports from known first-party `apps.*.tasks` modules, including simple
+  local aliases. For allowlisted tasks use `context["dispatch_internal_task"]`
+  with `celery_dispatch`; other direct dispatches need maintainer review.
+  Dynamic imports and cross-function aliases are not comprehensively modeled.
+- `plugin/capability-contract/watched-directory-write` detects selected `open`, `pathlib`,
+  directory-creation, and `shutil` writes to literal default `/data/logos`,
+  `/data/m3us`, and `/data/epgs` paths, including straightforward aliases and
+  literal `os.path.join` components. Reads, copy sources, and private plugin
+  data paths do not qualify. Custom directories, unknown join components, and
+  many dynamic paths are not covered. A `pathlib` write can also trigger the
+  separate sandbox-bypass rule because the rules describe different concerns.
+
+Use `context["dispatcharr"]["directories"]` and `ensure_directory` for shared
+exports, with `filesystem_write` where required. The default paths above are
+not a complete description of every installation.
+
+The task finding requires review for version 2 and later even when
+`celery_dispatch` is declared. The watched-path finding uses the existing
+`filesystem_write` capability contract: declaring the capability clears it,
+version 1 findings are informational, and undeclared version 2 findings require
+review. Existing manifest and suppression rules apply to both.
 
 Both query families are informational to required validation. An enforcing-manifest
 contract finding, bypass finding, or applicable CodeQL suppression applies `Manual Review Required`, which
