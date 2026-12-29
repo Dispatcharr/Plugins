@@ -14,7 +14,7 @@ Versions up to 1.4.2 installed under a folder the plugin browser couldn't match,
 
 ## Pages
 
-Up to nine pages, 14 seconds each by default; choose which appear, their order and the time per page in settings.
+Up to 14 pages, 14 seconds each by default; choose which appear, their order and the time per page in settings.
 
 | Page | Contents |
 |---|---|
@@ -27,8 +27,21 @@ Up to nine pages, 14 seconds each by default; choose which appear, their order a
 | Extended Forecast | Narrative panels for today and tomorrow with a stat grid |
 | Surf Report | Optional, with a surf spot set: estimated surf and rating, swell, wind, water temperature, tides and a 5-day wave outlook |
 | Almanac | Sunrise/sunset, dawn/dusk, moon phase, UV, ozone, accumulations, fire index |
+| Space Weather / Ham Conditions | Optional, three pages: solar flux, K index, NOAA scales and estimated HF bands; aurora forecast and the Sun; HF absorption and overview |
+| Night Sky | Optional, two pages: stargazing rating, moon, planets and meteor showers; animated satellite cloud map |
 
-Every page carries a colour-coded alert bar (no alerts / watch-advisory / warning) fed by NWS alerts polled every minute for US locations.
+Every page carries a colour-coded alert bar (no alerts / watch-advisory / warning) fed by NWS alerts polled every 30 seconds for US locations.
+
+## What's new in 1.8
+
+- **Fixes Dispatcharr becoming unresponsive** after a restart: the start lock never blocks a web worker, and on Dispatcharr 0.34+ auto-start runs in one elected process. Stopping and reloading the plugin is also much faster.
+- **New weather alerts break in:** the music stops, an alert sound plays and the alert fills the screen for 30 seconds. On by default; can be limited to warnings or turned off.
+- Space weather and cloud cover maps
+
+## What's new in 1.7
+
+- Space Weather and Night Sky pages
+- WeatherAware Music: music that matches the current weather
 
 ## What's new in 1.6
 
