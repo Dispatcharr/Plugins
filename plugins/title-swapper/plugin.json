@@ -1,0 +1,174 @@
+{
+  "name": "Title Swapper",
+  "version": "1.5.0",
+  "manifest_version": 1,
+  "description": "See who is playing right in your guide. Replaces generic sports titles like \"College Football\" with the matchup, such as \"Pop-Tarts Bowl: Oklahoma State vs. Clemson\". Works on your real EPG with no virtual sources, and undoes everything if you remove it.",
+  "author": "2Pixelated",
+  "license": "MIT",
+  "min_dispatcharr_version": "0.34.0",
+  "fields": [
+    {
+      "id": "dry_run_notice",
+      "label": "⚠️ DRY RUN IS ON WHEN YOU FIRST INSTALL. YOUR GUIDE WILL NOT CHANGE UNTIL YOU TURN IT OFF.",
+      "type": "info",
+      "description": "Try it out first, then switch off Dry run below and save."
+    },
+    {
+      "id": "intro",
+      "label": "See who is playing, right in the guide",
+      "type": "info",
+      "description": "Before: College Football  →  After: Pop-Tarts Bowl: Oklahoma State vs. Clemson"
+    },
+    {
+      "id": "quick_start",
+      "label": "Quick start",
+      "type": "info",
+      "description": "1. List your generic titles below and save.  2. Click Preview and check the examples.  3. TURN OFF DRY RUN, save, and click Swap now. After that it runs by itself whenever your EPG refreshes."
+    },
+    {
+      "id": "sec_titles",
+      "label": "Titles",
+      "type": "section"
+    },
+    {
+      "id": "titles",
+      "label": "Titles to replace",
+      "type": "text",
+      "rows": 5,
+      "default": "College Football",
+      "section": "sec_titles",
+      "placeholder": "College Football\nCollege Basketball\nNFL Football",
+      "help_text": "One per line, written exactly as your guide shows them (capitals don't matter). Examples: College Football, College Basketball, NFL Football, NBA Basketball, NHL Hockey, MLB Baseball. Not sure what to add? Click Suggest titles."
+    },
+    {
+      "id": "dry_run",
+      "label": "⚠️ DRY RUN: turn this OFF to change your guide",
+      "type": "boolean",
+      "default": true,
+      "section": "sec_titles",
+      "help_text": "While this is ON, nothing in your guide changes; swaps are only written to the log. When the examples look right, turn it OFF and save. (Turning it back on later does not undo earlier swaps. Use Restore originals for that.)"
+    },
+    {
+      "id": "auto",
+      "label": "Run automatically after every EPG refresh",
+      "type": "boolean",
+      "default": true,
+      "section": "sec_titles",
+      "help_text": "Recommended. Each refresh brings the generic titles back, so this swaps them again."
+    },
+    {
+      "id": "sec_suggest",
+      "label": "Suggested titles",
+      "type": "section"
+    },
+    {
+      "id": "add_titles",
+      "label": "Pick titles to add",
+      "type": "multiselect",
+      "default": [],
+      "options": [],
+      "section": "sec_suggest",
+      "placeholder": "Click to choose",
+      "help_text": "1. Click the Suggest titles button to fill this list from your own guide.  2. Choose the ones you want here.  3. Click the Add picked titles button. They move into Titles to replace above."
+    },
+    {
+      "id": "sec_how",
+      "label": "How it finds the matchup",
+      "type": "section",
+      "collapsed": true
+    },
+    {
+      "id": "how_1",
+      "label": "1. Subtitle",
+      "type": "info",
+      "description": "\"JLab Birmingham Bowl: East Carolina vs. South Carolina\" is used as it is. The old title moves to the subtitle.",
+      "section": "sec_how"
+    },
+    {
+      "id": "how_2",
+      "label": "2. Description",
+      "type": "info",
+      "description": "If the subtitle has no matchup, \"The Oregon Ducks (8-4) face the Houston Cougars (9-3) in the...\" becomes \"Oregon Ducks vs Houston Cougars\". The description itself stays the same.",
+      "section": "sec_how"
+    },
+    {
+      "id": "how_3",
+      "label": "3. No matchup found",
+      "type": "info",
+      "description": "The program is left alone. \"From Salem Stadium in Salem, Va.\" never becomes a title.",
+      "section": "sec_how"
+    },
+    {
+      "id": "sec_adv",
+      "label": "Advanced",
+      "type": "section",
+      "collapsed": true
+    },
+    {
+      "id": "max_len",
+      "label": "Longest title allowed",
+      "type": "number",
+      "default": 80,
+      "section": "sec_adv",
+      "help_text": "In characters, up to 255. A program is left alone if its matchup is longer than this."
+    }
+  ],
+  "actions": [
+    {
+      "id": "preview",
+      "label": "Preview",
+      "description": "Shows what would change, with examples. Never changes anything, even when Dry run is off.",
+      "button_label": "Preview",
+      "button_variant": "filled",
+      "button_color": "blue"
+    },
+    {
+      "id": "swap_now",
+      "label": "Swap now",
+      "description": "Replaces the titles in your guide right away. ⚠️ Dry run must be OFF, or nothing will change.",
+      "button_label": "Swap now",
+      "button_variant": "filled",
+      "button_color": "green"
+    },
+    {
+      "id": "suggest",
+      "label": "Suggest titles",
+      "description": "Finds other sports titles in your guide and lists them in Settings under Suggested titles, with examples.",
+      "button_label": "Suggest",
+      "button_variant": "light",
+      "button_color": "blue"
+    },
+    {
+      "id": "add_picked",
+      "label": "Add picked titles",
+      "description": "Moves the titles you picked under Suggested titles into your Titles to replace list.",
+      "button_label": "Add picked",
+      "button_variant": "light",
+      "button_color": "green"
+    },
+    {
+      "id": "restore",
+      "label": "Restore originals",
+      "description": "Puts every changed program back. The next EPG refresh swaps again unless you turn off the automatic run.",
+      "button_label": "Restore",
+      "button_variant": "outline",
+      "button_color": "red",
+      "confirm": {
+        "required": true,
+        "title": "Restore original titles?",
+        "message": "This undoes every swap in your guide. You can swap again at any time."
+      }
+    },
+    {
+      "id": "after_epg_refresh",
+      "label": "After EPG refresh",
+      "description": "Runs by itself when an EPG source finishes refreshing. You don't need to click it.",
+      "button_label": "Run",
+      "button_variant": "subtle",
+      "button_color": "gray",
+      "events": [
+        "epg_refresh"
+      ]
+    }
+  ]
+}
