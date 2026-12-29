@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:55:46Z",
+  "generated_at": "2026-12-29T21:02:39Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -313,12 +313,12 @@
         "author": "jstevenscl",
         "license": "MIT",
         "last_updated": "2026-12-28T05:33:14Z",
-        "download_count": 2510,
+        "download_count": 2511,
         "download_stats": {
-          "7d": 184,
-          "30d": 467,
-          "90d": 467,
-          "1y": 467
+          "7d": 185,
+          "30d": 468,
+          "90d": 468,
+          "1y": 468
         },
         "latest_version": "0.6.09",
         "latest_changelog": "759",
@@ -451,12 +451,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-12-28T14:37:16Z",
-        "download_count": 11187,
+        "download_count": 11188,
         "download_stats": {
-          "7d": 812,
-          "30d": 2550,
-          "90d": 2550,
-          "1y": 2550
+          "7d": 813,
+          "30d": 2551,
+          "90d": 2551,
+          "1y": 2551
         },
         "latest_version": "1.26.3611656",
         "latest_changelog": "761",
@@ -922,6 +922,29 @@
         "min_dispatcharr_version": "0.34.0"
       },
       {
+        "slug": "title-swapper",
+        "name": "Title Swapper",
+        "description": "See who is playing right in your guide. Replaces generic sports titles like \"College Football\" with the matchup, such as \"Pop-Tarts Bowl: Oklahoma State vs. Clemson\". Works on your real EPG with no...",
+        "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/title-swapper/manifest.json",
+        "author": "2Pixelated",
+        "license": "MIT",
+        "last_updated": "2026-12-29T16:01:48-05:00",
+        "download_count": 0,
+        "download_stats": {
+          "7d": 0,
+          "30d": 0,
+          "90d": 0,
+          "1y": 0
+        },
+        "latest_version": "1.5.0",
+        "latest_changelog": "768",
+        "latest_md5": "3ea97bd12bbed687657418f38dd63507",
+        "latest_sha256": "f194376b62cb7ab48eabb4a97554bcd9ff13c8758ac34aaca0f4b1a64fa65663",
+        "latest_url": "title-swapper-1.5.0/title-swapper-1.5.0.zip",
+        "latest_size": 196,
+        "min_dispatcharr_version": "0.34.0"
+      },
+      {
         "slug": "twitcharr",
         "name": "Twitcharr",
         "description": "Twitch live-TV plugin for Dispatcharr with automatic channels, streams, XMLTV guide data and Streamlink playback.",
@@ -1149,5 +1172,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazQeVwAKCRB+wDprTCI0\nzsslAP4vg2/XH6Dqc5SZDLnYBOk0JRmsf831BGINwOkYXccDvwD/dY5U8UT7Tshm\nkyMQrSSZEkY5b10+pGQnCtJaJMhCygI=\n=DdW4\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazQf8wAKCRB+wDprTCI0\nzrItAP9G3Q+kBWo/IP6hZon1fZ3NaGpTmzQillV5w0kavNX19gD/SSIq92cYzhBl\n0/wm5AhnOJ5jkNAeilqP4KUf5KEo9Ak=\n=1YXU\n-----END PGP SIGNATURE-----"
 }

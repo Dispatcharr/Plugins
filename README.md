@@ -51,6 +51,7 @@ This branch contains all published plugin releases.
 | [`Telecastarr`](#telecastarr) | `0.4.1` | mdisturbed | MIT | Turns your own movies and shows into TV-style channels with guide data: loop a folder, pick by decade, genre or actor, or follow a weekly schedule. Also plays public domain films. |
 | [`Telegram Alerts`](#telegram-alerts) | `0.4.5` | R3XCHRIS | MIT | Push Dispatcharr channel/stream/VOD events to a Telegram chat via a bot. Includes a manual test action, per-event toggles, and an optional cron-driven daily report (public IP + geo + speedtest + activity + source health). |
 | [`Ticker`](#ticker) | `0.7.02` | jstevenscl | MIT | Dynamic text overlays for IPTV channels — Satellite Radio Now Playing, Sports Ticker, Custom Text, EAS/JAS Weather Alerts |
+| [`Title Swapper`](#title-swapper) | `1.5.0` | 2Pixelated | MIT | See who is playing right in your guide. Replaces generic sports titles like "College Football" with the matchup, such as "Pop-Tarts Bowl: Oklahoma State vs. Clemson". Works on your real EPG with no virtual sources, and undoes everything if you remove it. |
 | [`Twitcharr`](#twitcharr) | `1.4.5` | eliasbruno124-dev | MIT | Twitch live-TV plugin for Dispatcharr with automatic channels, streams, XMLTV guide data and Streamlink playback. |
 | [`UK Sport on TV`](#uk-sport-on-tv) | `0.3.0` | petebutty | MIT | Which channel shows each UK football match, weeks ahead: UK TV (Sky Sports, TNT Sports, Premier Sports, BBC, ITV…, from live-footballontv.com), and club channels (Celtic TV, Hearts TV…) for the home club's games UK TV doesn't show. Added to those channels' guides at each match's time (gaps only) and kept for players such as Viewarr. Polite, cached fetching. |
 | [`Underfed`](#underfed) | `0.12.0` | PilaScat | MIT | Moves a channel off a source that is starving it, drifting its sound, missing whole stretches, looping on corrupt packets or refusing it: to the next source when the stream arrives at a fraction of its bitrate, with its timestamps apart, with holes in its picture or sound or forcing reconnect after reconnect, to the back of the chain when the provider answers 403 or closes the connection without sending a byte. |
@@ -806,6 +807,25 @@ Dynamic text overlays for IPTV channels — Satellite Radio Now Playing, Sports 
 ---
 
 
+### [Title Swapper](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/title-swapper/README.md)
+
+**Version:** `1.5.0` | **Author:** 2Pixelated | **Last Updated:** Dec 29 2026, 21:01 UTC
+
+See who is playing right in your guide. Replaces generic sports titles like "College Football" with the matchup, such as "Pop-Tarts Bowl: Oklahoma State vs. Clemson". Works on your real EPG with no virtual sources, and undoes everything if you remove it.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html)
+
+![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-0.34.0-brightgreen?style=flat-square)
+
+**Downloads:**
+- [Latest Release (`1.5.0`)](https://github.com/Dispatcharr/Plugins/releases/download/title-swapper-1.5.0/title-swapper-1.5.0.zip)
+- [All Versions (1 available)](./metadata/title-swapper)
+
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/title-swapper) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/title-swapper/README.md) | **Last Change:** [`22cff4aa`](https://github.com/Dispatcharr/Plugins/commit/22cff4aab7bd6b88da217e2a7d6de43e5409e9a1)
+
+---
+
+
 ### [Twitcharr](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/twitcharr/README.md)
 
 **Version:** `1.4.5` | **Author:** eliasbruno124-dev | **Last Updated:** Dec 22 2026, 12:24 UTC
@@ -999,4 +1019,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 29 2026, 20:55 UTC*
+*Last updated: Dec 29 2026, 21:02 UTC*

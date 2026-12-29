@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-29T21:02:39Z",
+  "manifest": {
+    "slug": "title-swapper",
+    "name": "Title Swapper",
+    "description": "See who is playing right in your guide. Replaces generic sports titles like \"College Football\" with the matchup, such as \"Pop-Tarts Bowl: Oklahoma State vs. Clemson\". Works on your real EPG with no virtual sources, and undoes everything if you remove it.",
+    "author": "2Pixelated",
+    "license": "MIT",
+    "registry_url": "https://github.com/Dispatcharr/Plugins",
+    "registry_name": "Dispatcharr/Plugins",
+    "last_updated": "2026-12-29T16:01:48-05:00",
+    "download_count": 0,
+    "download_stats": {
+      "7d": 0,
+      "30d": 0,
+      "90d": 0,
+      "1y": 0
+    },
+    "latest": {
+      "version": "1.5.0",
+      "commit_sha": "22cff4aab7bd6b88da217e2a7d6de43e5409e9a1",
+      "commit_sha_short": "22cff4aa",
+      "changelog": "768",
+      "build_timestamp": "2026-12-29T21:02:08Z",
+      "last_updated": "2026-12-29T16:01:48-05:00",
+      "checksum_md5": "3ea97bd12bbed687657418f38dd63507",
+      "checksum_sha256": "f194376b62cb7ab48eabb4a97554bcd9ff13c8758ac34aaca0f4b1a64fa65663",
+      "min_dispatcharr_version": "0.34.0",
+      "max_dispatcharr_version": "",
+      "latest_url": "title-swapper-1.5.0/title-swapper-1.5.0.zip",
+      "url": "title-swapper-1.5.0/title-swapper-1.5.0.zip",
+      "size": 196,
+      "download_count": 0
+    },
+    "versions": [
+      {
+        "version": "1.5.0",
+        "commit_sha": "22cff4aab7bd6b88da217e2a7d6de43e5409e9a1",
+        "commit_sha_short": "22cff4aa",
+        "changelog": "768",
+        "build_timestamp": "2026-12-29T21:02:08Z",
+        "last_updated": "2026-12-29T16:01:48-05:00",
+        "checksum_md5": "3ea97bd12bbed687657418f38dd63507",
+        "checksum_sha256": "f194376b62cb7ab48eabb4a97554bcd9ff13c8758ac34aaca0f4b1a64fa65663",
+        "min_dispatcharr_version": "0.34.0",
+        "url": "title-swapper-1.5.0/title-swapper-1.5.0.zip",
+        "size": 196,
+        "download_count": 0
+      }
+    ]
+  },
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazQf8wAKCRB+wDprTCI0\nznXjAP9O6MnRwM3+yEYXAHpQMBiYTo3D/eeW/PPk9npOKnOMygEAtzulQPSDQatx\nj4Y5+KBdla6VkG/lollpbiINt2Rr2wo=\n=dGzN\n-----END PGP SIGNATURE-----"
+}
