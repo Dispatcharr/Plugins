@@ -36,6 +36,22 @@ and the complete trusted custom Python pack. There are no language matrices,
 query shards, preparation jobs, or inter-job SARIF aggregation.
 Adding informational rules does not save query execution time.
 
+The ctypes, requests-session, and direct-filesystem bypass queries infer
+child-only Python modules from `python -m module` launches and static imports.
+The interpreter may be a literal, `sys.executable`, or a recognized resolver
+method. Resolver matching is heuristic and does not guarantee the executable
+returned at runtime. Modules also imported by the plugin entry point remain
+findings. Recognized dynamic host imports, shell launches, and unresolved
+interpreter helpers retain findings. The inference is not a process isolation
+boundary and does not prove that a subprocess is restricted by capability
+wrappers.
+
+Direct first-party task dispatch is reported as a sandbox-bypass finding even
+when `celery_dispatch` is declared. Selected writes to default watched paths
+are reported through the existing `filesystem_write` capability contract
+when that capability is undeclared. See `docs/plugin-security.md` for exact
+scope, manifest behavior, and detection limits.
+
 `codeql-config.yml` is passed directly to CodeQL `init` from the trusted base
 checkout. It uses JSON syntax (valid YAML) and includes language-specific
 suppression packs. Those suppression queries are necessary for inline

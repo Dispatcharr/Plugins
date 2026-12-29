@@ -1,0 +1,4 @@
+| dynamicplugin/worker/main.py:2:1:2:18 | ControlFlowNode for Attribute() | Constructing a requests session bypasses Dispatcharr's guarded module-level HTTP helpers. |
+| notpython/main.py:2:1:2:18 | ControlFlowNode for Attribute() | Constructing a requests session bypasses Dispatcharr's guarded module-level HTTP helpers. |
+| shellworker/main.py:2:1:2:18 | ControlFlowNode for Attribute() | Constructing a requests session bypasses Dispatcharr's guarded module-level HTTP helpers. |
+| unknownworker/main.py:2:1:2:18 | ControlFlowNode for Attribute() | Constructing a requests session bypasses Dispatcharr's guarded module-level HTTP helpers. |

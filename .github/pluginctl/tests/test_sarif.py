@@ -64,6 +64,75 @@ def _write_runtime_manifest(tmp_path, manifest):
     (plugin_dir / "plugin.json").write_text(json.dumps(manifest), encoding="utf-8")
 
 
+@pytest.mark.parametrize("version,declared,expected_review,expected_info", [
+    (0, False, 0, 0),
+    (1, False, 0, 1),
+    (2, False, 1, 0),
+    (2, True, 0, 0),
+])
+def test_watched_path_uses_filesystem_contract(tmp_path, monkeypatch, version, declared,
+                                               expected_review, expected_info):
+    _write_runtime_manifest(tmp_path, {
+        "manifest_version": version,
+        "capabilities": ["filesystem_write"] if declared else [],
+    })
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sarif.feature_flags, "CAPABILITY_CONTRACT_DETECTION", True)
+    result = {
+        "ruleId": "plugin/capability-contract/watched-directory-write",
+        "locations": [{"physicalLocation": {
+            "artifactLocation": {"uri": "plugins/demo/plugin.py"},
+            "region": {"startLine": 7},
+        }}],
+    }
+    objs = [{"runs": [{"tool": {"driver": {}}, "results": [result]}]}]
+    counts = sarif.classify(objs)
+    assert counts.capability_contract_review == expected_review
+    assert counts.capability_contract_info == expected_info
+    assert counts.blocking == 0
+
+
+@pytest.mark.parametrize("declared", [False, True])
+@pytest.mark.parametrize("suppressed", [False, True])
+def test_direct_task_uses_sandbox_bypass(tmp_path, monkeypatch, declared, suppressed):
+    _write_runtime_manifest(tmp_path, {
+        "manifest_version": 2, "capabilities": ["celery_dispatch"] if declared else [],
+    })
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sarif.feature_flags, "SANDBOX_BYPASS_DETECTION", True)
+    result = {
+        "ruleId": "plugin/sandbox-bypass/direct-internal-task",
+        "locations": [{"physicalLocation": {
+            "artifactLocation": {"uri": "plugins/demo/plugin.py"},
+            "region": {"startLine": 7},
+        }}],
+    }
+    if suppressed:
+        result["suppressions"] = [{"kind": "inSource"}]
+    objs = [{"runs": [{"tool": {"driver": {}}, "results": [result]}]}]
+    counts = sarif.classify(objs)
+    assert counts.sandbox_bypass_review == 1
+    assert counts.sandbox_bypass == int(not suppressed)
+    assert counts.suppressed == int(suppressed)
+    assert counts.blocking == 0
+
+
+@pytest.mark.parametrize("version,expected", [(0, 0), (1, 0), (2, 1), ("invalid", 1)])
+def test_direct_task_manifest_scope(tmp_path, monkeypatch, version, expected):
+    _write_runtime_manifest(tmp_path, {"manifest_version": version})
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sarif.feature_flags, "SANDBOX_BYPASS_DETECTION", True)
+    result = {
+        "ruleId": "plugin/sandbox-bypass/direct-internal-task",
+        "locations": [{"physicalLocation": {
+            "artifactLocation": {"uri": "plugins/demo/plugin.py"},
+            "region": {"startLine": 7},
+        }}],
+    }
+    objs = [{"runs": [{"tool": {"driver": {}}, "results": [result]}]}]
+    assert sarif.classify(objs).sandbox_bypass_review == expected
+
+
 def test_extension_rules_override_driver():
     objs = _load()
     secmap = sarif.build_secmap(objs[0]["runs"][0])

@@ -82,7 +82,10 @@ KNOWN_CAPABILITIES: dict[str, dict[str, Any]] = {
         "min_manifest_version": 1,
         "max_manifest_version": None,
         "runtime_enforced": True,
-        "codeql_rules": ["plugin/capability-contract/filesystem-write"],
+        "codeql_rules": [
+            "plugin/capability-contract/filesystem-write",
+            "plugin/capability-contract/watched-directory-write",
+        ],
     },
     "celery_dispatch": {
         "group": "system",
@@ -140,6 +143,10 @@ SANDBOX_BYPASS_RULES: dict[str, dict[str, int | None]] = {
         "max_manifest_version": None,
     },
     "plugin/sandbox-bypass/direct-builtins-access": {
+        "min_manifest_version": 2,
+        "max_manifest_version": None,
+    },
+    "plugin/sandbox-bypass/direct-internal-task": {
         "min_manifest_version": 2,
         "max_manifest_version": None,
     },

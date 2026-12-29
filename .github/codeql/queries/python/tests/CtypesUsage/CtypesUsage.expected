@@ -1,1 +1,3 @@
 | bad.py:1:1:1:13 | Import | ctypes can load native code outside Dispatcharr's plugin capability wrappers. |
+| bad.py:5:1:5:23 | Import | ctypes can load native code outside Dispatcharr's plugin capability wrappers. |
+| bad.py:6:1:6:39 | Import | ctypes can load native code outside Dispatcharr's plugin capability wrappers. |
