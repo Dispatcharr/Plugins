@@ -1,6 +1,6 @@
 {
   "name": "PWS - Pirate Weatharr Station",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "manifest_version": 2,
   "description": "TV-style weather channels powered by the Pirate Weather API & NOAA. Runs up to three stations, each with its own location and Dispatcharr channel.",
   "author": "dexdeadly",
