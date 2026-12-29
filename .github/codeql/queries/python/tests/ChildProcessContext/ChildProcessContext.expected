@@ -1,6 +1,0 @@
-| helperworker/main.py:0:0:0:0 | Module helperworker.main | Child-only module |
-| resolverworker/main.py:0:0:0:0 | Module resolverworker.main | Child-only module |
-| worker/child.py:0:0:0:0 | Module worker.child | Child-only module |
-| worker/main.py:0:0:0:0 | Module worker.main | Child-only module |
-| worker/nested/__init__.py:0:0:0:0 | Module worker.nested.__init__ | Child-only module |
-| worker/nested/deeper.py:0:0:0:0 | Module worker.nested.deeper | Child-only module |
