@@ -10,6 +10,7 @@
 
 import python
 import semmle.python.ApiGraphs
+import ChildProcessContext
 
 /** A directly referenced, non-writing os.open flag. */
 predicate safeOpenFlag(Expr flag) {
@@ -49,5 +50,6 @@ where
     call = API::moduleImport("pathlib").getMember("Path").getACall().getReturn()
       .getMember(["open", "write_text", "write_bytes"])
       .getACall()
-  )
+  ) and
+  not childOnlyModule(call.asExpr().getEnclosingModule())
 select call, "This direct filesystem API bypasses Dispatcharr's plugin-local open wrapper."

@@ -10,8 +10,10 @@
 
 import python
 import semmle.python.ApiGraphs
+import ChildProcessContext
 
 from API::CallNode call
 where
-  call = API::moduleImport("requests").getMember(["Session", "session"]).getACall()
+  call = API::moduleImport("requests").getMember(["Session", "session"]).getACall() and
+  not childOnlyModule(call.asExpr().getEnclosingModule())
 select call, "Constructing a requests session bypasses Dispatcharr's guarded module-level HTTP helpers."

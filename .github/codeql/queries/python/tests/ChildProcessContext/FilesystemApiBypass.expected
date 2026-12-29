@@ -1,0 +1,1 @@
+| worker/shared.py:2:1:2:30 | ControlFlowNode for Attribute() | This direct filesystem API bypasses Dispatcharr's plugin-local open wrapper. |
