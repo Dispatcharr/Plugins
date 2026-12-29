@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T16:27:42Z",
+  "generated_at": "2026-12-29T06:38:26Z",
   "manifest": {
     "slug": "twitcharr",
     "name": "Twitcharr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-22T12:24:29Z",
-    "download_count": 1691,
+    "download_count": 1698,
     "download_stats": {
-      "7d": 93,
-      "30d": 390,
-      "90d": 390,
-      "1y": 390
+      "7d": 86,
+      "30d": 397,
+      "90d": 397,
+      "1y": 397
     },
     "latest": {
       "version": "1.4.5",
@@ -37,7 +37,7 @@
       "latest_url": "twitcharr-1.4.5/twitcharr-1.4.5.zip",
       "url": "twitcharr-1.4.5/twitcharr-1.4.5.zip",
       "size": 646,
-      "download_count": 85
+      "download_count": 92
     },
     "versions": [
       {
@@ -52,7 +52,7 @@
         "source_url": "https://github.com/eliasbruno124-dev/Twitcharr/releases/download/v1.4.5/twitcharr.zip",
         "url": "twitcharr-1.4.5/twitcharr-1.4.5.zip",
         "size": 646,
-        "download_count": 85
+        "download_count": 92
       },
       {
         "version": "1.4.4",
@@ -182,5 +182,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazKOBQAKCRB+wDprTCI0\nzo26AP9qJTcea/VTmYIHUw0+uwV7qMdJ3wN8rRKqvQ1rroM1KAD9FUFqwLV158Zg\nCM6JfDAFY713XXZDRDADFHjblKHfygc=\n=IrI2\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazNVbQAKCRB+wDprTCI0\nzl14AQCVyrTAZ91XBU5jhjBNMwdb+GSH5bYbowoVAUKaJSeg/QEAsnfS+HTxOQRH\nXw8HzR23+DH7SwRk6R/yG09s2aS69ws=\n=xqVr\n-----END PGP SIGNATURE-----"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T05:34:35Z",
+  "generated_at": "2026-12-29T06:38:26Z",
   "manifest": {
     "slug": "stream-dripper",
     "name": "Stream Dripper",
@@ -10,12 +10,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-09-15T16:02:35-04:00",
-    "download_count": 465,
+    "download_count": 466,
     "download_stats": {
       "7d": 11,
-      "30d": 25,
-      "90d": 25,
-      "1y": 25
+      "30d": 26,
+      "90d": 26,
+      "1y": 26
     },
     "latest": {
       "version": "2.0.0",
@@ -31,7 +31,7 @@
       "latest_url": "stream-dripper-2.0.0/stream-dripper-2.0.0.zip",
       "url": "stream-dripper-2.0.0/stream-dripper-2.0.0.zip",
       "size": 31,
-      "download_count": 233
+      "download_count": 234
     },
     "versions": [
       {
@@ -46,7 +46,7 @@
         "min_dispatcharr_version": "0.25.0",
         "url": "stream-dripper-2.0.0/stream-dripper-2.0.0.zip",
         "size": 31,
-        "download_count": 233
+        "download_count": 234
       },
       {
         "version": "1.0.0",
@@ -63,5 +63,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazH08wAKCRB+wDprTCI0\nzhCiAP9MotsgkK/nhw2G5sSyYwz0knARJTJy7SNwEnoJomXXSwEA7P64RxLeQn/g\nVf4AoNbJAhYCyxYNW+3L/a4Qt8iB4QQ=\n=s9Sx\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazNVawAKCRB+wDprTCI0\nzm22AP4h30+o75fzHbAe6Dq85CkXwmDY1TuPT+GGgosP5s7odwEAyQ7ThPffdMha\nz7UEal3jzFs0tiJB+jeUGgT3V7rg4As=\n=e8vT\n-----END PGP SIGNATURE-----"
 }
