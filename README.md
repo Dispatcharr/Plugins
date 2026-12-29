@@ -38,7 +38,7 @@ This branch contains all published plugin releases.
 | [`Newsflasharr`](#newsflasharr) | `1.26.2832058` | PiratesIRC | MIT | Central notification service: other plugins drop events, Newsflasharr routes them to Discord, a webhook, ntfy, Apprise, email, a Dispatcharr Connect Integration, or an on-screen banner over live TV, with deduplication, storm throttling, quiet hours and per-channel retry. |
 | [`NHL Tonight`](#nhl-tonight) | `1.3.0` | mstanka11 | MIT | Companion for the NHL Tonight info channel: creates the channel, guide and stream, and keeps the container's settings and channel numbers in sync. |
 | [`Packet Slapper`](#packet-slapper) | `2.7.0` | write-erase | MIT | Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network connection, with alerts and optional Discord posts and Prometheus metrics. |
-| [`PWS - Pirate Weatharr Station`](#pws-pirate-weatharr-station) | `1.6.0` | dexdeadly | MIT | TV-style weather channels powered by the Pirate Weather API & NOAA. Runs up to three stations, each with its own location and Dispatcharr channel. |
+| [`PWS - Pirate Weatharr Station`](#pws-pirate-weatharr-station) | `1.8.3` | dexdeadly | MIT | TV-style weather channels powered by the Pirate Weather API & NOAA. Runs up to three stations, each with its own location and Dispatcharr channel. |
 | [`Profilarr`](#profilarr) | `2.1.6` | Tw1zT3d2four7 | MIT | Hybrid ffmpeg + cvlc stream profiles. ffmpeg fetches the provider stream directly with a custom user-agent and reconnect handling, and regenerates timestamps (+genpts+igndts+discardcorrupt); cvlc then buffers and delivers the already-clean stream, so downstream players don't freeze on a CDN-hiccup discontinuity. |
 | [`reservoarr`](#reservoarr) | `6.13.0` | brko7 | MIT | Delay-buffer stream profile that absorbs IPTV CDN gaps so Plex Live TV stops dying |
 | [`Segmentarr`](#segmentarr) | `1.5.7` | Tw1zT3d2four7 | MIT | HLS-segmenting stream profile for Dispatcharr: splits XC/URL provider streams into segments, repairs timestamp breaks, and delivers clean MPEG-TS through cvlc to a matching Output Profile. |
@@ -569,17 +569,17 @@ Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network c
 
 ### [PWS - Pirate Weatharr Station](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/pirate-weatharr-station/README.md)
 
-**Version:** `1.6.0` | **Author:** dexdeadly | **Last Updated:** Oct 06 2026, 08:09 UTC
+**Version:** `1.8.3` | **Author:** dexdeadly | **Last Updated:** Dec 29 2026, 20:54 UTC
 
 TV-style weather channels powered by the Pirate Weather API & NOAA. Runs up to three stations, each with its own location and Dispatcharr channel.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html) [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/dexdeadly/pirate-weatharr-station/)
 
 **Downloads:**
-- [Latest Release (`1.6.0`)](https://github.com/Dispatcharr/Plugins/releases/download/pirate-weatharr-station-1.6.0/pirate-weatharr-station-1.6.0.zip)
-- [All Versions (5 available)](./metadata/pirate-weatharr-station)
+- [Latest Release (`1.8.3`)](https://github.com/Dispatcharr/Plugins/releases/download/pirate-weatharr-station-1.8.3/pirate-weatharr-station-1.8.3.zip)
+- [All Versions (6 available)](./metadata/pirate-weatharr-station)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/pirate-weatharr-station) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/pirate-weatharr-station/README.md) | **Last Change:** [`c2e3d69a`](https://github.com/Dispatcharr/Plugins/commit/c2e3d69ab46b4bfc91ed80ae219cb234a7c7c60c)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/pirate-weatharr-station) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/pirate-weatharr-station/README.md) | **Last Change:** [`932f33eb`](https://github.com/Dispatcharr/Plugins/commit/932f33eb65e392e832e94f7258809c6d3f1c77e9)
 
 ---
 
@@ -999,4 +999,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Dec 29 2026, 20:49 UTC*
+*Last updated: Dec 29 2026, 20:55 UTC*
