@@ -273,13 +273,21 @@ def parse_bracket(d, teams, current):
     return rounds
 
 
-def week_label(d, current):
-    """"Week 9" in the regular season, "Playoff Week 2" once the playoffs start."""
+def round_name(index, total):
+    """A playoff round's name, counting back from the final. index starts at 0."""
+    left = total - 1 - index
+    return ("Championship", "Semifinals", "Quarterfinals")[left] if left < 3 else "Round %d" % (index + 1)
+
+
+def week_label(d, current, rounds=None):
+    """"Week 9" in the regular season, the round's name in the playoffs ("Playoff Week 2" if it cannot be told)."""
     starts = [m.get("matchupPeriodId", 0) for m in d.get("schedule") or []
               if m.get("playoffTierType") == "WINNERS_BRACKET"]
     if not starts or current < min(starts):
         return "Week %s" % current
     start = min(starts)
+    if rounds and current - start < len(rounds):
+        return round_name(current - start, len(rounds))
     # a playoff round can span two NFL weeks, so count NFL weeks where ESPN says which they are
     periods = ((d.get("settings") or {}).get("scheduleSettings") or {}).get("matchupPeriods") or {}
     first, now = periods.get(str(start)), periods.get(str(current))
@@ -287,6 +295,29 @@ def week_label(d, current):
         week = max(min(d.get("scoringPeriodId") or max(now), max(now)), min(now))
         return "Playoff Week %d" % (week - min(first) + 1)
     return "Playoff Week %d" % (current - start + 1)
+
+
+CLINCHED = ("PLAYOFFS", "DIVISION", "BYE", "PLAYOFFS_BYE", "DIVISION_BYE")
+TOP_SEED = ("TOP_SEED", "TOP_SEED_BYE")
+
+
+def playoff_outlook(team):
+    """(chance of making the playoffs 0-1 or None, "top", "in", "out" or "") as ESPN works them out."""
+    sim = team.get("currentSimulationResults") or {}
+    try:
+        chance = min(1.0, max(0.0, float(sim.get("playoffPct"))))
+    except (TypeError, ValueError):
+        chance = None
+    flag = team.get("playoffClinchType") or sim.get("playoffClinchType")
+    # a value ESPN adds later counts as nothing settled, never as clinched
+    status = "top" if flag in TOP_SEED else "in" if flag in CLINCHED else "out" if flag == "ELIMINATED" else ""
+    return chance, status
+
+
+def playoff_spots(d):
+    """How many teams make the playoffs, or None if ESPN does not say or every team does."""
+    count = ((d.get("settings") or {}).get("scheduleSettings") or {}).get("playoffTeamCount")
+    return count if count and count < len(d.get("teams") or []) else None
 
 
 def parse_standings(d):
@@ -297,6 +328,7 @@ def parse_standings(d):
         rows.append({"id": t.get("id"), "name": team_name(t), "logo": t.get("logo"), "seed": t.get("playoffSeed") or 0,
                      "wins": r.get("wins") or 0, "losses": r.get("losses") or 0, "ties": r.get("ties") or 0,
                      "pf": float(r.get("pointsFor") or 0), "pa": float(r.get("pointsAgainst") or 0)})
+        rows[-1]["chance"], rows[-1]["status"] = playoff_outlook(t)
     rows.sort(key=lambda x: (x["seed"] or 999, -(x["wins"] + x["ties"] / 2.0), -x["pf"]))
     return rows
 
@@ -314,21 +346,22 @@ def parse_scoreboard(d, league_id):
         if m.get("matchupPeriodId") != current:
             continue
         home, away = _side(m.get("home"), teams), _side(m.get("away"), teams)
-        if not (home and away):
-            if home or away:
-                byes.append(home or away)  # no opponent, but a focused team still gets a screen
-            continue
         tier = m.get("playoffTierType") or "NONE"
         label = "" if tier == "NONE" else "PLAYOFFS" if tier == "WINNERS_BRACKET" else "CONSOLATION"
+        if not (home and away):
+            if home or away:
+                byes.append(dict(home or away, tier=label))  # no opponent, but a focused team still gets a screen
+            continue
         games.append({"home": home, "away": away, "label": label})
     games.sort(key=lambda g: {"PLAYOFFS": 0, "": 1, "CONSOLATION": 2}[g["label"]])
+    bracket = parse_bracket(d, teams, current)
     return {"scoring_period": d.get("scoringPeriodId"), "id": league_id, "name": (d.get("settings") or {}).get("name") or "League %d" % league_id,
             "week": current, "games": games, "byes": byes,
-            "week_label": week_label(d, current),
-            "bracket": parse_bracket(d, teams, current),
-            "standings": parse_standings(d)}
+            "week_label": week_label(d, current, bracket),
+            "bracket": bracket,
+            "standings": parse_standings(d), "playoff_spots": playoff_spots(d)}
 
 
 def scoreboard(swid, s2, season, league_id):
-    url = (LEAGUE % (season, league_id)) + "?view=mSettings&view=mTeam&view=mMatchupScore&view=mScoreboard&view=mBoxscore"
+    url = (LEAGUE % (season, league_id)) + "?view=mSettings&view=mTeam&view=mMatchupScore&view=mScoreboard&view=mBoxscore&view=mStandings"
     return parse_scoreboard(get_json(url, swid, s2), league_id)

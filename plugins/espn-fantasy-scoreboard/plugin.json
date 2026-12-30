@@ -1,9 +1,10 @@
 {
   "manifest_version": 2,
   "name": "Fantasy Scoreboard for ESPN",
-  "version": "1.10.3",
+  "version": "1.14.2",
   "description": "A live TV channel of this week's scores for your ESPN Fantasy Football leagues. Unofficial; not affiliated with ESPN.",
   "author": "jasonjday",
+  "min_dispatcharr_version": "v0.34.0",
   "license": "MIT",
   "capabilities": ["persistent_service", "network_listener", "subprocess", "outbound_network", "filesystem_write", "celery_dispatch"],
   "fields": [],

@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 import art
 import logos
 import odds
+from espn import round_name
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1280, 720
@@ -17,6 +18,7 @@ PER_PAGE, PAGE_SECONDS = 6, 12
 BG, CARD, INK, GREY = (237, 238, 240), (255, 255, 255), (29, 31, 35), (116, 121, 130)
 NAVY, WHITE, GOLD, RED = (22, 28, 40), (255, 255, 255), (240, 188, 60), (204, 0, 0)
 RULE = (224, 226, 230)
+MINE = (255, 243, 208)  # behind the owner's own team, with a GOLD bar at the edge
 LIVE, DONE = (22, 163, 74), (220, 38, 38)
 SILVER = (196, 200, 208)  # position badge: not played yet
 
@@ -82,6 +84,20 @@ def name_lines(d, text, width, wrap=True):
 
 def team_logo(board, side, size):
     return logos.small(side.get("logo"), size) or art.helmet("%s:%s" % (board.get("id"), side.get("id")), size)
+
+
+def mark_mine(d, board, side, box, corners=(False,) * 4, bar_right=False):
+    """Highlight one team's area if it is the owner's team. Draw it before the text and rules.
+
+    corners: which to round (top left, top right, bottom right, bottom left), to sit inside a card."""
+    if board.get("mine") is None or side.get("id") != board["mine"]:
+        return
+    x0, y0, x1, y1 = box
+    d.rounded_rectangle(box, radius=6, fill=MINE, corners=corners)
+    near = (corners[1], corners[2]) if bar_right else (corners[0], corners[3])
+    bar = (x1 - 6, y0, x1, y1) if bar_right else (x0, y0, x0 + 6, y1)
+    d.rounded_rectangle(bar, radius=6, fill=GOLD, corners=(False, near[0], near[1], False) if bar_right
+                        else (near[0], False, False, near[1]))
 
 
 HOLD_SECONDS = 90  # how long a changed score stays marked, at the least
@@ -203,6 +219,8 @@ def chart_page(board, sides, points, updated):
     for i, side in enumerate(sides):
         right = i == 1
         x = 1150 if right else 80
+        mark_mine(d, board, side, (792, 118, 1238, 214) if right else (42, 118, 488, 214),
+                  (not right, right, False, False), right)
         logo = team_logo(board, side, 50)
         img.paste(logo, (x + (50 - logo.width) // 2, 170 - logo.height // 2), logo)
         name, f = fit_name(d, side["name"], 330, 28)
@@ -277,8 +295,7 @@ def bracket_page(board, updated, show=True):
     for r, games in enumerate(rounds):
         slots = max(2 ** (n - 1 - r), len(games))
         x = left + r * (width + gap)
-        title = ("Championship", "Semifinals", "Quarterfinals")[n - 1 - r] if n - 1 - r < 3 else "Round %d" % (r + 1)
-        d.text((x + width / 2, 122), title.upper(), font=F_TAG, fill=RED, anchor="mm")
+        d.text((x + width / 2, 122), round_name(r, n).upper(), font=F_TAG, fill=RED, anchor="mm")
         step = height / slots
         row = int(min(46, (step - 8) / 2))
         boxes.append([])
@@ -286,6 +303,10 @@ def bracket_page(board, updated, show=True):
             game = games[i] if i < len(games) else [None, None]
             mid = int(top + step * (i + 0.5))
             d.rounded_rectangle((x, mid - row, x + width, mid + row), radius=8, fill=CARD, outline=RULE, width=2)
+            for k, side in enumerate(game):
+                if side:
+                    mark_mine(d, board, side, (x + 2, mid + 1, x + width - 2, mid + row - 2) if k else
+                              (x + 2, mid - row + 2, x + width - 2, mid - 1), (not k, not k, bool(k), bool(k)))
             d.line((x + 10, mid, x + width - 10, mid), fill=RULE, width=2)
             boxes[r].append((x, mid, [s["id"] for s in game if s]))
             bye = bool(game[0]) != bool(game[1])
@@ -319,46 +340,72 @@ def bracket_page(board, updated, show=True):
     return img
 
 
-def score_pages(board, updated, show=True, games=None, matchups=True, extra=True):
-    """matchups: the week's score screen. extra: the bracket in the playoffs, standings before them."""
-    pages = []
-    if extra:
-        if board.get("bracket"):
-            pages.append(bracket_page(board, updated, show))
-        else:
-            pages += standings_pages(board, updated)
-    if matchups:
-        # games already on the bracket are not repeated
-        listed = [g for g in board["games"] if not (extra and board.get("bracket") and g["label"] == "PLAYOFFS")]
-        if listed or not pages:
-            pages += league_pages(dict(board, games=listed), updated, show, games)
+def consolation_board(board):
+    """The same league with the badge naming these games, which are not part of the bracket's round."""
+    return dict(board, week_label="Consolation")
+
+
+def score_pages(board, updated, show=True, games=None, scoreboard=True, standings=True, bracket=True, consolation=True):
+    """A league's own screens. The first two switches count in the regular season, the last two in the playoffs."""
+    if board.get("bracket"):
+        pages = [bracket_page(board, updated, show)] if bracket else []
+        listed = [g for g in board["games"] if g["label"] != "PLAYOFFS"]  # the rest are on the bracket
+        if consolation and listed:
+            pages += league_pages(dict(consolation_board(board), games=listed), updated, show, games)
+        return pages
+    pages = standings_pages(board, updated) if standings else []
+    if scoreboard and (board["games"] or not pages):
+        pages += league_pages(board, updated, show, games)
     return pages
+
+
+def _draw_outlook(d, right, y, row):
+    """A team's playoff chance, or a badge once ESPN says it is settled."""
+    badge = {"top": ("TOP SEED", LIVE), "in": ("CLINCHED", LIVE), "out": ("ELIMINATED", DONE)}.get(row["status"])
+    if badge:
+        d.rounded_rectangle((right - 116, y - 15, right, y + 15), radius=6, fill=badge[1])
+        d.text((right - 58, y), badge[0], font=F_TAG, fill=WHITE, anchor="mm")
+    elif row["chance"] is not None:
+        # never 0% or 100% before it is settled
+        pct = round(row["chance"] * 100)
+        text = "<1%" if pct < 1 else ">99%" if pct > 99 else "%d%%" % pct
+        d.text((right, y), text, font=F_SUB, fill=INK, anchor="rm")
 
 
 def standings_pages(board, updated, per_page=12):
     rows, pages = board.get("standings") or [], []
+    spots = board.get("playoff_spots")
+    # no column when ESPN sends no odds, or when every team makes the playoffs
+    odds = bool(spots) and any(r.get("chance") or r.get("status") for r in rows)
+    record_x, for_x, against_x = (700, 860, 1040) if odds else (880, 1050, 1220)
     for start in range(0, len(rows), per_page):
         img = Image.new("RGB", (W, H), BG)
         d = ImageDraw.Draw(img)
         header(img, d, board, updated)
         d.rounded_rectangle((40, 116, 1240, 678), radius=8, fill=CARD, outline=RULE, width=2)
         d.text((60, 138), "STANDINGS", font=F_TAG, fill=RED, anchor="lm")
-        for x, text in ((880, "W-L"), (1050, "PTS FOR"), (1220, "PTS AGAINST")):
+        for x, text in ((record_x, "W-L"), (for_x, "PTS FOR"), (against_x, "PTS AGAINST")):
             d.text((x, 138), text, font=F_TAG, fill=GREY, anchor="rm")
+        if odds:
+            d.text((1220, 138), "PLAYOFFS", font=F_TAG, fill=GREY, anchor="rm")
         d.line((42, 158, 1238, 158), fill=INK, width=2)
         for i, row in enumerate(rows[start:start + per_page]):
             y = 180 + i * 42
+            mark_mine(d, board, row, (42, y - 20, 1238, y + 20))
             if i:
-                d.line((60, y - 21, 1220, y - 21), fill=RULE, width=1)
+                last_in = start + i == spots  # the row above holds the last playoff spot
+                d.line((60, y - 21, 1220, y - 21), fill=RED if last_in else RULE, width=3 if last_in else 1)
             d.text((80, y), str(start + i + 1), font=F_SUB, fill=GREY, anchor="mm")
             logo = team_logo(board, row, 34)
             img.paste(logo, (110 + (34 - logo.width) // 2, y - logo.height // 2), logo)
-            name, f = fit_name(d, row["name"], 560, 26)
+            name, f = fit_name(d, row["name"], 430 if odds else 560, 26)
             d.text((158, y), name, font=f, fill=INK, anchor="lm")
             record = "%d-%d" % (row["wins"], row["losses"]) + ("-%d" % row["ties"] if row["ties"] else "")
-            d.text((880, y), record, font=F_SUB, fill=INK, anchor="rm")
-            d.text((1050, y), "%.1f" % row["pf"], font=F_SUB, fill=INK, anchor="rm")
-            d.text((1220, y), "%.1f" % row["pa"], font=F_SUB, fill=GREY, anchor="rm")
+            d.text((record_x, y), record, font=F_SUB, fill=INK, anchor="rm")
+            d.text((for_x, y), "%.1f" % row["pf"], font=F_SUB, fill=INK, anchor="rm")
+            d.text((against_x, y), "%.1f" % row["pa"], font=F_SUB, fill=GREY, anchor="rm")
+            if odds:
+                _draw_outlook(d, 1220, y, row)
         pages.append(img)
     return pages
 
@@ -380,6 +427,8 @@ def league_pages(board, updated, show=True, games=None):
             best = max(g["home"]["points"], g["away"]["points"])
             for row, side in enumerate((g["away"], g["home"])):
                 ty = y + 68 + row * 62
+                mark_mine(d, board, side, (x + 2, y + 101, x + 588, y + 168) if row else (x + 2, y + 39, x + 588, y + 99),
+                          (False, False, bool(row), bool(row)))
                 color = INK if side["points"] >= best else GREY
                 logo = team_logo(board, side, 46)
                 img.paste(logo, (x + 20 + (46 - logo.width) // 2, ty - logo.height // 2), logo)
@@ -468,6 +517,7 @@ def focus_page(board, sides, label, updated, games=None, show=True, shout=False)
     for i, side in enumerate(sides):
         x = 40 + i * 610
         d.rounded_rectangle((x, 116, x + 590, 672), radius=8, fill=CARD, outline=RULE, width=2)
+        mark_mine(d, board, side, (x + 2, 118, x + 588, 174), (True, True, False, False))
         d.line((x + 2, 175, x + 588, 175), fill=INK, width=3)
         color = INK if side["points"] >= best else GREY
         logo = team_logo(board, side, 50)
@@ -526,8 +576,9 @@ def focus_pages(board, team_ids, updated, games=None, hot=None, history=None, wi
     """Score card and/or win probability screen for chosen teams. Each page is three frames."""
     matchups = [([g["away"], g["home"]], g["label"]) for g in board["games"]]
     matchups += [([side], "") for side in board["byes"]]
-    pages = []
+    pages, league = [], board
     for sides, label in matchups:
+        board = consolation_board(league) if "CONSOLATION" in (label, sides[0].get("tier")) else league
         card = any(side["id"] in team_ids for side in sides)
         if card:
             changed = any(side.get("delta") or any(p.get("delta") or p.get("call") for p in side["players"]) for side in sides)

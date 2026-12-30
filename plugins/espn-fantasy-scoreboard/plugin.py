@@ -52,14 +52,47 @@ def _number(settings, key, default):
     return int(settings.get(key) or default)
 
 
+def _extras(settings):
+    """League ids typed into Extra league IDs."""
+    parts = str(settings.get("extra_ids") or "").replace(" ", "").split(",")
+    return list(dict.fromkeys(int(p) for p in parts if p.isdigit()))
+
+
 def _selected(settings, data_dir, key="league"):
-    """League ids with the scoreboard ("league") or bracket/standings ("bracket") switch on."""
+    """League ids with one whole-league switch on: "league" (scoreboard), "bracket" (standings), "playoffs" (bracket)
+    or "consolation". The first two ids are older than the playoff switches; renaming them would lose saved settings.
+
+    An extra league has no switches until Find reads it, so it counts as on until one is saved off."""
     known = _read(os.path.join(data_dir, "leagues.json"), {})
-    ids = [int(i) for i in known if settings.get("%s_%s" % (key, i))]
-    for part in str(settings.get("extra_ids") or "").replace(" ", "").split(","):
-        if part.isdigit() and int(part) not in ids:
-            ids.append(int(part))
-    return ids
+    extras = _extras(settings)
+    ids = dict.fromkeys([int(i) for i in known] + extras)
+    return [i for i in ids if settings.get("%s_%d" % (key, i), i in extras)]
+
+
+def _playoff_defaults(settings, data_dir, known):
+    """{league id: {switch: on or off, or None}}: how the playoff switches start for each league.
+
+    Before 1.14.0 the scoreboard and standings switches also covered the playoffs. The first time a league is seen,
+    its saved choices are copied over. The answer is kept in a file, so the four switches are independent from then on."""
+    path = os.path.join(data_dir, "playoff_defaults.json")
+    starts, new = _read(path, {}), False
+    for lid in known:
+        if lid in starts:
+            continue
+        new, on = True, int(lid) in _extras(settings)
+        saved = [settings.get("%s_%s" % (key, lid)) for key in ("league", "bracket")]
+        if saved == [None, None]:
+            starts[lid] = {"playoffs": None, "consolation": None}  # nothing to copy
+            continue
+        scoreboard, standings = [on if v is None else bool(v) for v in saved]
+        # the scoreboard used to show every playoff game, so it now needs both screens to do the same
+        starts[lid] = {"playoffs": scoreboard or standings, "consolation": scoreboard}
+    if new:
+        try:
+            _write(path, starts)
+        except OSError:
+            pass  # worked out again next time
+    return starts
 
 
 def _league(entry, lid):
@@ -77,11 +110,22 @@ def _focus(settings, data_dir, key="team"):
     return picked
 
 
+def _mine(settings, data_dir):
+    """{league id: team id} for the teams picked as My Team. A team that has left the league is skipped."""
+    picked = {}
+    for lid, entry in _read(os.path.join(data_dir, "leagues.json"), {}).items():
+        tid = str(settings.get("mine_%s" % lid) or "")  # None when the choice is cleared
+        if tid in _league(entry, lid)["teams"]:
+            picked[lid] = int(tid)
+    return picked
+
+
 def _config(settings, data_dir):
     return {"swid": settings.get("swid", ""), "espn_s2": settings.get("espn_s2", ""),
             "season": _season(settings), "leagues": _selected(settings, data_dir),
-            "teams": _focus(settings, data_dir),
+            "teams": _focus(settings, data_dir), "mine": _mine(settings, data_dir),
             "wins": _focus(settings, data_dir, "win"), "brackets": _selected(settings, data_dir, "bracket"),
+            "playoffs": _selected(settings, data_dir, "playoffs"), "consolation": _selected(settings, data_dir, "consolation"),
             "port": _number(settings, "port", 5970), "refresh": _number(settings, "refresh", 60),
             "status_file": os.path.join(data_dir, "status.json"),
             "music": str(settings.get("music") or "").strip(), "volume": _number(settings, "volume", 50),
@@ -224,54 +268,83 @@ def _ensure_channel(context, number, port, logo, data_dir, previous=1070):
     return "Created channel %d." % number
 
 
+# Dispatcharr trims ordinary leading spaces from a label; the zero-width space in front keeps these.
+INDENT = "\u200b\u00a0\u00a0\u00a0"
+
+
 class Plugin:
     name = "Fantasy Scoreboard for ESPN"
 
     def get_fields(self, context):
+        settings = context.get("settings") or {}
         fields = [
-            {"id": "cookie_help", "label": "Finding your cookies", "type": "info",
+            {"id": "layout_help", "label": "", "type": "info",
+             "description": "Click a box to open it. Each league gets its own box after you press Find, then Reload Plugin."},
+            {"id": "sec_account", "label": "ESPN account and leagues", "type": "section", "collapsed": bool(settings.get("swid") and settings.get("espn_s2"))},
+            {"id": "cookie_help", "section": "sec_account", "label": "Finding your cookies", "type": "info",
              "description": "While signed in to ESPN, the ESPN Cookie Finder extension for Chrome shows both values: "
                             "https://chromewebstore.google.com/detail/espn-cookie-finder/oapfffhnckhffnpiophbcmjnpomjkfcj (third-party; it can read these cookies, so install it only if you trust it)."},
-            {"id": "swid", "label": "ESPN SWID cookie", "type": "string", "input_type": "password", "default": ""},
-            {"id": "espn_s2", "label": "ESPN espn_s2 cookie", "type": "string", "input_type": "password", "default": ""},
-            {"id": "season", "label": "Season year (0 = current)", "type": "number", "default": 0},
-            {"id": "channel_number", "label": "Channel number", "type": "number", "default": 1070},
-            {"id": "refresh", "label": "Refresh scores every (seconds)", "type": "number", "default": 60},
-            {"id": "timezone", "label": "Time zone", "type": "select", "default": "America/New_York",
+            {"id": "swid", "section": "sec_account", "label": "ESPN SWID cookie", "type": "string", "input_type": "password", "default": ""},
+            {"id": "espn_s2", "section": "sec_account", "label": "ESPN espn_s2 cookie", "type": "string", "input_type": "password", "default": ""},
+            {"id": "season", "section": "sec_account", "label": "Season year (0 = current)", "type": "number", "default": 0},
+            {"id": "extra_ids", "section": "sec_account", "label": "Extra league IDs (comma-separated, for leagues not listed)", "type": "string", "default": ""},
+            {"id": "sec_channel", "label": "Channel and guide", "type": "section", "collapsed": True},
+            {"id": "channel_number", "section": "sec_channel", "label": "Channel number", "type": "number", "default": 1070},
+            {"id": "league_logo", "section": "sec_channel", "label": "League and channel logo (web address, or a file name uploaded on the Logos page; blank = goalposts)",
+             "type": "string", "default": ""},
+            {"id": "guide", "section": "sec_channel", "label": "Show program listings for the channel in the guide", "type": "boolean",
+             "default": True},
+            {"id": "timezone", "section": "sec_channel", "label": "Time zone", "type": "select", "default": "America/New_York",
              "options": [{"value": v, "label": n} for v, n in (
                  ("America/New_York", "Eastern"), ("America/Chicago", "Central"), ("America/Denver", "Mountain"),
                  ("America/Phoenix", "Arizona"), ("America/Los_Angeles", "Pacific"),
                  ("America/Anchorage", "Alaska"), ("Pacific/Honolulu", "Hawaii"), ("America/Halifax", "Atlantic"), ("Europe/London", "UK and Ireland"),
                  ("Europe/Berlin", "Central Europe"), ("Australia/Sydney", "Australia Eastern"))]},
-            {"id": "league_logo", "label": "League and channel logo (web address, or a file name uploaded on the Logos page; blank = goalposts)",
-             "type": "string", "default": ""},
-            {"id": "music", "label": "Music: a radio stream address, or a file or folder name in /data/music (blank = silent, . = whole folder)",
-             "type": "string", "default": ""},
-            {"id": "volume", "label": "Music volume (1-100)", "type": "number", "default": 50},
-            {"id": "game_day", "label": "NFL Game Day screen: this week's kickoff times, TV networks and live scores", "type": "boolean",
-             "default": False},
-            {"id": "guide", "label": "Show program listings for the channel in the guide", "type": "boolean",
-             "default": True},
-            {"id": "delay", "label": "Delay scores by (seconds, 0-180), so they do not get ahead of a game stream", "type": "number",
+            {"id": "sec_scores", "label": "Scores and NFL Game Day", "type": "section", "collapsed": True},
+            {"id": "refresh", "section": "sec_scores", "label": "Refresh scores every (seconds)", "type": "number", "default": 60},
+            {"id": "delay", "section": "sec_scores", "label": "Delay scores by (seconds, 0-180), so they do not get ahead of a game stream", "type": "number",
              "default": 0},
-            {"id": "jump", "label": "Jump to a score card when its players score", "type": "boolean",
+            {"id": "jump", "section": "sec_scores", "label": "Jump to a score card when its players score", "type": "boolean",
              "default": True},
-            {"id": "debug", "label": "Detailed logging (for troubleshooting; applies after Save and Start)", "type": "boolean",
+            {"id": "game_day", "section": "sec_scores", "label": "NFL Game Day screen: this week's kickoff times, TV networks and live scores", "type": "boolean",
              "default": False},
-            {"id": "port", "label": "Internal port", "type": "number", "default": 5970},
-            {"id": "extra_ids", "label": "Extra league IDs (comma-separated, for leagues not listed)", "type": "string", "default": ""},
+            {"id": "sec_music", "label": "Music", "type": "section", "collapsed": True},
+            {"id": "music", "section": "sec_music", "label": "Music: a radio stream address, or a file or folder name in /data/music (blank = silent, . = whole folder)",
+             "type": "string", "default": ""},
+            {"id": "volume", "section": "sec_music", "label": "Music volume (1-100)", "type": "number", "default": 50},
+            {"id": "sec_advanced", "label": "Advanced", "type": "section", "collapsed": True},
+            {"id": "port", "section": "sec_advanced", "label": "Internal port", "type": "number", "default": 5970},
+            {"id": "debug", "section": "sec_advanced", "label": "Detailed logging (for troubleshooting; applies after Save and Start)", "type": "boolean",
+             "default": False},
         ]
-        known = _read(os.path.join(context.get("data_dir") or "", "leagues.json"), {})
+        extras = _extras(settings)
+        data = context.get("data_dir") or ""
+        known = _read(os.path.join(data, "leagues.json"), {})
+        starts = _playoff_defaults(settings, data, known) if data else {}
         for lid, entry in sorted(known.items(), key=lambda kv: _league(kv[1], kv[0])["name"]):
-            league = _league(entry, lid)
-            fields.append({"id": "head_%s" % lid, "label": "━━  %s  ━━" % league["name"], "type": "info",
-                           "description": "League screens first, then two switches for each team."})
-            fields.append({"id": "league_%s" % lid, "label": "League  |  Scoreboard", "type": "boolean", "default": False})
-            fields.append({"id": "bracket_%s" % lid, "label": "League  |  Playoff bracket (playoffs) or standings (regular season)",
-                           "type": "boolean", "default": False})
-            for tid, name in sorted(league["teams"].items(), key=lambda kv: kv[1].lower()):
-                fields.append({"id": "team_%s_%s" % (lid, tid), "label": "%s  |  Score card" % name, "type": "boolean", "default": False})
-                fields.append({"id": "win_%s_%s" % (lid, tid), "label": "%s  |  Win probability" % name, "type": "boolean", "default": False})
+            league, box, on = _league(entry, lid), "head_%s" % lid, int(lid) in extras
+            start = {k: on if v is None else v for k, v in (starts.get(lid) or {}).items()}
+            teams = sorted(league["teams"].items(), key=lambda kv: kv[1].lower())
+            fields += [
+                {"id": box, "label": "\U0001F3C8 %s" % league["name"], "type": "section", "collapsed": True},
+                {"id": "mine_%s" % lid, "section": box, "label": "My Team (highlighted in gold on this league's screens)", "type": "select",
+                 "default": "0", "options": [{"value": "0", "label": "None"}] + [{"value": tid, "label": name} for tid, name in teams]},
+                {"id": "all_%s" % lid, "section": box, "label": "WHOLE LEAGUE", "type": "info"},
+                {"id": "regular_%s" % lid, "section": box, "label": INDENT + "Regular Season", "type": "info"},
+                {"id": "league_%s" % lid, "section": box, "label": "Scoreboard", "type": "boolean", "default": on},
+                {"id": "bracket_%s" % lid, "section": box, "label": "Standings with playoff odds", "type": "boolean", "default": on},
+                {"id": "post_%s" % lid, "section": box, "label": INDENT + "Playoffs", "type": "info"},
+                {"id": "playoffs_%s" % lid, "section": box, "label": "Playoff bracket", "type": "boolean",
+                 "default": start.get("playoffs", on)},
+                {"id": "consolation_%s" % lid, "section": box, "label": "Consolation scoreboard", "type": "boolean",
+                 "default": start.get("consolation", on)}]
+            if teams:
+                fields.append({"id": "teams_%s" % lid, "section": box, "label": "TEAMS", "type": "info"})
+            for tid, name in teams:
+                fields += [
+                    {"id": "name_%s_%s" % (lid, tid), "section": box, "label": INDENT + name, "type": "info"},
+                    {"id": "team_%s_%s" % (lid, tid), "section": box, "label": "Score card", "type": "boolean", "default": False},
+                    {"id": "win_%s_%s" % (lid, tid), "section": box, "label": "Win probability", "type": "boolean", "default": False}]
         return fields
 
     def run(self, action, params, context):
@@ -285,7 +358,8 @@ class Plugin:
                     return {"status": "error", "message": "Enter both cookies and save first."}
                 season = _season(settings)
                 found = espn.find_leagues(settings["swid"], settings["espn_s2"], season)
-                ids = list(found) + [i for i in _selected(settings, data) if i not in found]
+                # extra leagues are read even when switched off, or their switches would disappear
+                ids = list(dict.fromkeys(list(found) + _selected(settings, data) + _extras(settings)))
                 leagues, failed = {}, []
                 for i in ids:  # one bad league ID must not hide the others
                     try:
@@ -303,7 +377,7 @@ class Plugin:
                     v["name"] for v in leagues.values()), note), "_dispatcharr": {"refresh": "plugin"}}
             if action == "start":
                 cfg = _config(settings, data)
-                if not (cfg["leagues"] or cfg["brackets"] or cfg["teams"] or cfg["wins"]):
+                if not any(cfg[k] for k in ("leagues", "brackets", "playoffs", "consolation", "teams", "wins")):
                     return {"status": "error", "message": "Switch on at least one screen and save."}
                 check = subprocess.run([_python(), "-c", "import PIL"], capture_output=True)
                 if check.returncode:
