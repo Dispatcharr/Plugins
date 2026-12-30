@@ -145,9 +145,12 @@ class State:
         began, updated = time.monotonic(), clock_text()
         self.retry_after = 0
         focus, wins = c.get("teams") or {}, c.get("wins") or {}
-        brackets = c.get("brackets") or []
-        show = list(c["leagues"])
-        for other in list(brackets) + [int(k) for k in list(focus) + list(wins)]:
+        scoreboards, standings = c["leagues"], c.get("brackets") or []
+        # settings started by a version before 1.14.0 have no playoff lists until the next Start
+        playoffs = c.get("playoffs", list(scoreboards) + list(standings))
+        consolation = c.get("consolation", scoreboards)
+        show = list(scoreboards)
+        for other in list(standings) + list(playoffs) + list(consolation) + [int(k) for k in list(focus) + list(wins)]:
             if other not in show:
                 show.append(other)
         for lid in show:
@@ -155,6 +158,7 @@ class State:
             try:
                 board = espn.scoreboard(c["swid"], c["espn_s2"], c["season"], lid)
                 board["league_logo"] = c.get("league_logo")
+                board["mine"] = (c.get("mine") or {}).get(str(lid))
                 hold = max(HOLD_SECONDS, len(self.pages) * PAGE_SECONDS + 15)  # at least one full rotation
                 flashing = self.changes.mark(board, time.monotonic(), hold)
                 week = board.get("scoring_period")
@@ -166,7 +170,7 @@ class State:
                         errors["nfl"] = self._problem("NFL game status", e)
                         nfl[week] = {}
                 add_chances(board, nfl[week])
-                which = (lid in c["leagues"], lid in brackets)
+                which = [lid in on for on in (scoreboards, standings, playoffs, consolation)]
                 if any(which):
                     on = score_pages(board, updated, True, nfl[week], *which)
                     blank = score_pages(board, updated, False, nfl[week], *which) if flashing else on
@@ -198,7 +202,8 @@ class State:
             except Exception as e:  # the fantasy screens carry on without it
                 errors["game day"] = self._problem("game day", e)
         done = []
-        for frames in pages or [(message_page("No leagues selected"),) * 3]:
+        empty = "Nothing is switched on for this part of the season" if show else "No leagues selected"
+        for frames in pages or [(message_page(empty),) * 3]:
             raw = {}  # identical frames share one buffer
             for img in frames:
                 if id(img) not in raw:
@@ -311,8 +316,8 @@ def main():
     logs.hide(cfg.get("swid"), cfg.get("espn_s2"))
     logs.setup(cfg.get("debug"))
     logos.UPLOADS = cfg.get("logos_dir") or ""
-    log.info("%s starting: port %s, leagues %s, brackets %s, game day %s, refresh %ss, time zone %s",
-             FOOTER, cfg.get("port"), cfg.get("leagues"), cfg.get("brackets"), bool(cfg.get("game_day")),
+    log.info("%s starting: port %s, scoreboards %s, standings %s, brackets %s, consolation %s, game day %s, refresh %ss, time zone %s",
+             FOOTER, cfg.get("port"), cfg.get("leagues"), cfg.get("brackets"), cfg.get("playoffs"), cfg.get("consolation"), bool(cfg.get("game_day")),
              cfg.get("refresh"), cfg.get("timezone"))
     try:
         state = State(cfg)
