@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:43:57Z",
+  "generated_at": "2026-12-30T19:16:32Z",
   "manifest": {
     "slug": "event-channel-managarr",
     "name": "Event Channel Managarr",
@@ -15,12 +15,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-27T21:18:35Z",
-    "download_count": 3872,
+    "download_count": 3888,
     "download_stats": {
-      "7d": 340,
-      "30d": 698,
-      "90d": 698,
-      "1y": 698
+      "7d": 356,
+      "30d": 714,
+      "90d": 714,
+      "1y": 714
     },
     "latest": {
       "version": "1.26.3611911",
@@ -37,7 +37,7 @@
       "latest_url": "event-channel-managarr-1.26.3611911/event-channel-managarr-1.26.3611911.zip",
       "url": "event-channel-managarr-1.26.3611911/event-channel-managarr-1.26.3611911.zip",
       "size": 287,
-      "download_count": 155
+      "download_count": 169
     },
     "versions": [
       {
@@ -53,7 +53,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3611911/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3611911/event-channel-managarr-1.26.3611911.zip",
         "size": 287,
-        "download_count": 155
+        "download_count": 169
       },
       {
         "version": "1.26.3611600",
@@ -68,7 +68,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3611600/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3611600/event-channel-managarr-1.26.3611600.zip",
         "size": 286,
-        "download_count": 13
+        "download_count": 14
       },
       {
         "version": "1.26.3581201",
@@ -98,7 +98,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Event-Channel-Managarr-Plugin/releases/download/v1.26.3321948/Event-Channel-Managarr.zip",
         "url": "event-channel-managarr-1.26.3321948/event-channel-managarr-1.26.3321948.zip",
         "size": 292,
-        "download_count": 645
+        "download_count": 646
       },
       {
         "version": "1.26.3302104",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazSaIwAKCRB+wDprTCI0\nzlIhAP9nSZ+VpfjrqPW2wX8M38R6sAwg7P/T924q1FmVV0Bw0wEAqRmeQD/7yoCQ\nnJm3l1lSpv3lLTopmxiKPwYisGOiWQc=\n=CpDT\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazVYlQAKCRB+wDprTCI0\nzmDVAP9G5JZxw3bLr4nBxR9cdW03MwiR2M5QPoCzBiHpnqdmmQEAjcpeH42L5Ab8\neU+/IXvVdU03uh9Dn0RtHRsvgITYfAA=\n=8Ia3\n-----END PGP SIGNATURE-----"
 }

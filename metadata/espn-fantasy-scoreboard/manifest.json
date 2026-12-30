@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:43:57Z",
+  "generated_at": "2026-12-30T19:16:32Z",
   "manifest": {
     "slug": "espn-fantasy-scoreboard",
     "name": "Fantasy Scoreboard for ESPN",
@@ -9,12 +9,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-30T03:06:04Z",
-    "download_count": 7,
+    "download_count": 11,
     "download_stats": {
-      "7d": 7,
-      "30d": 7,
-      "90d": 7,
-      "1y": 7
+      "7d": 11,
+      "30d": 11,
+      "90d": 11,
+      "1y": 11
     },
     "latest": {
       "version": "1.14.2",
@@ -30,7 +30,7 @@
       "latest_url": "espn-fantasy-scoreboard-1.14.2/espn-fantasy-scoreboard-1.14.2.zip",
       "url": "espn-fantasy-scoreboard-1.14.2/espn-fantasy-scoreboard-1.14.2.zip",
       "size": 252,
-      "download_count": 3
+      "download_count": 7
     },
     "versions": [
       {
@@ -45,7 +45,7 @@
         "min_dispatcharr_version": "v0.34.0",
         "url": "espn-fantasy-scoreboard-1.14.2/espn-fantasy-scoreboard-1.14.2.zip",
         "size": 252,
-        "download_count": 3
+        "download_count": 7
       },
       {
         "version": "1.10.3",
@@ -63,5 +63,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazSaIgAKCRB+wDprTCI0\nzrogAQCgMw1Ya4QyKA3Fkem9cM+WzCIjwMQhcLWLQhyimxD2OAD+MPf8u3CAqdgk\nLPYK3PUrK4OIpbO8wuTjV33l7CN6lAU=\n=GW9v\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazVYlQAKCRB+wDprTCI0\nzr/5AQCZF7epF7f0VcJMoDSuNG1z92tOtg7hxHivYT46Nhpl1QEAsbpcVXpti5tL\nvc7mWZBFTngjbqK3mX2t1zYCZebxHQQ=\n=QXPo\n-----END PGP SIGNATURE-----"
 }

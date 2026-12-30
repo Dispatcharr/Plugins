@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:07:04Z",
+  "generated_at": "2026-12-30T19:16:32Z",
   "manifest": {
     "slug": "telegram-alerts",
     "name": "Telegram Alerts",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-06-01T20:07:46Z",
-    "download_count": 276,
+    "download_count": 279,
     "download_stats": {
-      "7d": 3,
-      "30d": 14,
-      "90d": 14,
-      "1y": 14
+      "7d": 6,
+      "30d": 17,
+      "90d": 17,
+      "1y": 17
     },
     "latest": {
       "version": "0.4.5",
@@ -31,7 +31,7 @@
       "latest_url": "telegram-alerts-0.4.5/telegram-alerts-0.4.5.zip",
       "url": "telegram-alerts-0.4.5/telegram-alerts-0.4.5.zip",
       "size": 510,
-      "download_count": 276
+      "download_count": 279
     },
     "versions": [
       {
@@ -44,9 +44,9 @@
         "source_url": "https://github.com/R3XCHRIS/telegram-alerts/releases/download/v0.4.5/plugin-telegram-alerts-v0.4.5.zip",
         "url": "telegram-alerts-0.4.5/telegram-alerts-0.4.5.zip",
         "size": 510,
-        "download_count": 276
+        "download_count": 279
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazR1YQAKCRB+wDprTCI0\nztN7AQCRD+d2+CfuDwm9If2LoCVS8dm8Cstl6tS4F5GK1GUOTQEAoEwgqqFh1cZc\noqXBsw243igniePLDnbJ1hiD3yKZeAE=\n=i1rq\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazVYmgAKCRB+wDprTCI0\nzgenAP9WycZj1X0rhJJqqBcqBBZk9Oej98PQT/XJkwltrhb22wD/cH8UGRY4oWzT\ntw88DGczHzlLIfaGPJfJTFXWWj+KqAo=\n=eN4q\n-----END PGP SIGNATURE-----"
 }
