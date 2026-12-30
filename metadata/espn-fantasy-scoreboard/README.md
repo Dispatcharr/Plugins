@@ -2,30 +2,33 @@
 
 # Fantasy Scoreboard for ESPN
 
-**Version:** `1.10.3` | **Author:** jasonjday | **Last Updated:** Dec 28 2026, 16:00 UTC
+**Version:** `1.14.2` | **Author:** jasonjday | **Last Updated:** Dec 30 2026, 03:06 UTC
 
 A live TV channel of this week's scores for your ESPN Fantasy Football leagues. Unofficial; not affiliated with ESPN.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://spdx.org/licenses/MIT.html)
 
+![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-v0.34.0-brightgreen?style=flat-square)
+
 ## Downloads
 
 ### Latest Release
 
-- **Download:** [`espn-fantasy-scoreboard-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/espn-fantasy-scoreboard-1.10.3/espn-fantasy-scoreboard-1.10.3.zip)
-- **Built:** Dec 28 2026, 16:01 UTC
-- **Source Commit:** [`14036116`](https://github.com/Dispatcharr/Plugins/commit/1403611619c2448df8d2cb1fd77dfe87d6a84d98)
+- **Download:** [`espn-fantasy-scoreboard-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/espn-fantasy-scoreboard-1.14.2/espn-fantasy-scoreboard-1.14.2.zip)
+- **Built:** Dec 30 2026, 03:06 UTC
+- **Source Commit:** [`69091765`](https://github.com/Dispatcharr/Plugins/commit/690917651e78a182810e0e92768279b5b9df6a33)
 
 **Checksums:**
 ```
-MD5:    ad67fa6b77016750d5752fb48900f26c
-SHA256: 2080d86bd06d2fe2da5227d9b7cf611204ac79f9ce27b181fd2373d1223edc04
+MD5:    3cf9c316e5b02e967ed524013605124f
+SHA256: 2815e7911037cea6847a99f9e6aa0a14e41b32de85e0276441f773a49831b2d8
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `1.14.2` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/espn-fantasy-scoreboard-1.14.2/espn-fantasy-scoreboard-1.14.2.zip) | Dec 30 2026, 03:06 UTC | [`69091765`](https://github.com/Dispatcharr/Plugins/commit/690917651e78a182810e0e92768279b5b9df6a33) | 3cf9c316e5b02e967ed524013605124f | 2815e7911037cea6847a99f9e6aa0a14e41b32de85e0276441f773a49831b2d8 |
 | `1.10.3` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/espn-fantasy-scoreboard-1.10.3/espn-fantasy-scoreboard-1.10.3.zip) | Dec 28 2026, 16:01 UTC | [`14036116`](https://github.com/Dispatcharr/Plugins/commit/1403611619c2448df8d2cb1fd77dfe87d6a84d98) | ad67fa6b77016750d5752fb48900f26c | 2080d86bd06d2fe2da5227d9b7cf611204ac79f9ce27b181fd2373d1223edc04 |
 
 ---
@@ -46,7 +49,9 @@ Unofficial. Not affiliated with or endorsed by ESPN. It reads ESPN's undocumente
 service, which can change or stop working at any time.
 
 ## Features
-- Per league: a matchup scoreboard, plus the playoff bracket (playoffs) or standings (regular season)
+- Per league: a scoreboard and standings in the regular season, the bracket and a consolation scoreboard in the playoffs, each with its own switch
+- Playoff odds in the standings, with badges for teams that clinched a spot or are eliminated
+- My Team: pick your team in each league and it is highlighted in gold on that league's screens
 - Per team: a player-by-player score card and a win probability screen, each with its own switch
 - Optional background music: an internet radio stream, or your own files in `/data/music` (shuffled). Only play music you have the right to use
 - Projections, players left to play, game clock and red zone tags
@@ -70,10 +75,15 @@ service, which can change or stop working at any time.
 Tested on Dispatcharr 0.35.1.
 
 ## Settings
+Settings are grouped into boxes; click one to open it. Each league has its own box, with its teams inside.
+
 | Setting | What it does |
 | --- | --- |
-| League: Scoreboard | All of the week's matchups |
-| League: Playoff bracket or standings | The bracket in the playoffs, standings before them |
+| League: My Team | Highlights that team in gold on the scoreboard, standings, bracket, score cards and win probability screens. None by default. It does not switch any screen on |
+| League, Regular Season: Scoreboard | All of the week's matchups, until the playoffs start |
+| League, Regular Season: Standings with playoff odds | Standings with ESPN's own playoff odds, until the playoffs start. A red line marks the last playoff spot. The odds are left out when ESPN sends none or every team makes the playoffs |
+| League, Playoffs: Playoff bracket | The bracket with live scores, once the playoffs start |
+| League, Playoffs: Consolation scoreboard | The playoff weeks' games that are not on the bracket |
 | Team: Score card | Both lineups of that team's matchup, player by player |
 | Team: Win probability | That matchup's chances, charted through the week |
 | Music and volume | A direct radio stream address, or a file or folder in `/data/music` (`.` plays all of it). Blank is silent |
@@ -99,7 +109,8 @@ that open your ESPN account. If you would rather not install it, copy the two va
 your browser's developer tools, under cookies for espn.com.
 
 If Find misses a league, add its number (leagueId in the league's web address)
-under Extra league IDs.
+under Extra league IDs, save, then press Find and Reload Plugin. The league gets its own box.
+All of its league screens are on until you switch them off there.
 
 ## Your cookies
 They give access to your ESPN account. Do not share them, screenshots of them, or your

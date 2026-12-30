@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T06:38:26Z",
+  "generated_at": "2026-12-30T03:07:04Z",
   "manifest": {
     "slug": "espn-fantasy-scoreboard",
     "name": "Fantasy Scoreboard for ESPN",
@@ -8,7 +8,7 @@
     "license": "MIT",
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
-    "last_updated": "2026-12-28T11:00:44-05:00",
+    "last_updated": "2026-12-30T03:06:04Z",
     "download_count": 4,
     "download_stats": {
       "7d": 4,
@@ -17,22 +17,36 @@
       "1y": 4
     },
     "latest": {
-      "version": "1.10.3",
-      "commit_sha": "1403611619c2448df8d2cb1fd77dfe87d6a84d98",
-      "commit_sha_short": "14036116",
-      "changelog": "748",
-      "build_timestamp": "2026-12-28T16:01:01Z",
-      "last_updated": "2026-12-28T11:00:44-05:00",
-      "checksum_md5": "ad67fa6b77016750d5752fb48900f26c",
-      "checksum_sha256": "2080d86bd06d2fe2da5227d9b7cf611204ac79f9ce27b181fd2373d1223edc04",
+      "version": "1.14.2",
+      "commit_sha": "690917651e78a182810e0e92768279b5b9df6a33",
+      "commit_sha_short": "69091765",
+      "changelog": "769",
+      "build_timestamp": "2026-12-30T03:06:34Z",
+      "last_updated": "2026-12-30T03:06:04Z",
+      "checksum_md5": "3cf9c316e5b02e967ed524013605124f",
+      "checksum_sha256": "2815e7911037cea6847a99f9e6aa0a14e41b32de85e0276441f773a49831b2d8",
       "min_dispatcharr_version": "v0.34.0",
       "max_dispatcharr_version": "",
-      "latest_url": "espn-fantasy-scoreboard-1.10.3/espn-fantasy-scoreboard-1.10.3.zip",
-      "url": "espn-fantasy-scoreboard-1.10.3/espn-fantasy-scoreboard-1.10.3.zip",
-      "size": 248,
-      "download_count": 4
+      "latest_url": "espn-fantasy-scoreboard-1.14.2/espn-fantasy-scoreboard-1.14.2.zip",
+      "url": "espn-fantasy-scoreboard-1.14.2/espn-fantasy-scoreboard-1.14.2.zip",
+      "size": 252,
+      "download_count": 0
     },
     "versions": [
+      {
+        "version": "1.14.2",
+        "commit_sha": "690917651e78a182810e0e92768279b5b9df6a33",
+        "commit_sha_short": "69091765",
+        "changelog": "769",
+        "build_timestamp": "2026-12-30T03:06:34Z",
+        "last_updated": "2026-12-30T03:06:04Z",
+        "checksum_md5": "3cf9c316e5b02e967ed524013605124f",
+        "checksum_sha256": "2815e7911037cea6847a99f9e6aa0a14e41b32de85e0276441f773a49831b2d8",
+        "min_dispatcharr_version": "v0.34.0",
+        "url": "espn-fantasy-scoreboard-1.14.2/espn-fantasy-scoreboard-1.14.2.zip",
+        "size": 252,
+        "download_count": 0
+      },
       {
         "version": "1.10.3",
         "commit_sha": "1403611619c2448df8d2cb1fd77dfe87d6a84d98",
@@ -49,5 +63,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazNVaAAKCRB+wDprTCI0\nznYdAQC+JFx79Ll6z3Vv7GXjkMmx4ktmTNDV4zI1UEu9qPMJcwEAyAu0i2gIIzSV\nvNjbyW3PVK1NehH6vUt5IGrn0+0geQM=\n=ho28\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazR1XQAKCRB+wDprTCI0\nztOtAQCbM7ryriPu8McDxj2o0jtQdrdKuabtZmOFtODZQGz1dwEAxmQP/UG5kCev\nz87jgpmpybOQUUZwGC72F7T9TeaBagA=\n=/iv6\n-----END PGP SIGNATURE-----"
 }

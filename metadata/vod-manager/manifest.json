@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T19:47:34Z",
+  "generated_at": "2026-12-30T03:07:04Z",
   "manifest": {
     "slug": "vod-manager",
     "name": "VOD Manager",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-11-20T14:17:06Z",
-    "download_count": 769,
+    "download_count": 779,
     "download_stats": {
-      "7d": 72,
-      "30d": 227,
-      "90d": 227,
-      "1y": 227
+      "7d": 71,
+      "30d": 237,
+      "90d": 237,
+      "1y": 237
     },
     "latest": {
       "version": "2.6.5",
@@ -34,7 +34,7 @@
       "latest_url": "vod-manager-2.6.5/vod-manager-2.6.5.zip",
       "url": "vod-manager-2.6.5/vod-manager-2.6.5.zip",
       "size": 571,
-      "download_count": 365
+      "download_count": 375
     },
     "versions": [
       {
@@ -49,7 +49,7 @@
         "source_url": "https://github.com/oxios0x00/dispatcharr-vod-manager/releases/download/v2.6.5/vod_manager.zip",
         "url": "vod-manager-2.6.5/vod-manager-2.6.5.zip",
         "size": 571,
-        "download_count": 365
+        "download_count": 375
       },
       {
         "version": "2.6.4",
@@ -81,5 +81,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazQOYAAKCRB+wDprTCI0\nzlYtAP4s+Xc2pTZsw+xIZJLal0bUmrF/sLxz44FGyvqYPbWByAEA2dPJIN4pfpDy\nOFefURGbvrNUTgESa54yiNRpO8IxgQI=\n=Ng96\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazR1YwAKCRB+wDprTCI0\nzhj7AP0dcsLb5gFPJx3uLPB4sY6xuqQqVQcV4iDTsnU/ToWo4QEAh0tm0/7E/5Pz\nsfv2v+UEqQXSSzdYf6y4mVwL3Jd7ZwU=\n=lMVO\n-----END PGP SIGNATURE-----"
 }
