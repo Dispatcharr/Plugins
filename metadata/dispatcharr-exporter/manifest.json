@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:07:50Z",
+  "generated_at": "2026-12-31T02:19:27Z",
   "manifest": {
     "slug": "dispatcharr-exporter",
     "name": "Dispatcharr Exporter",
@@ -15,7 +15,7 @@
     "last_updated": "2026-11-18T20:00:19Z",
     "download_count": 841,
     "download_stats": {
-      "7d": 47,
+      "7d": 43,
       "30d": 113,
       "90d": 113,
       "1y": 113
@@ -157,5 +157,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazWAuQAKCRB+wDprTCI0\nznIhAQCOgyd4G/WhH+Q9phk6TokEc89r40uKDQmPMnQPjBzJ+gEA5TpGgqTlG5k/\ncW+H14gByzr8f8pC7wy+Dwo8V/UzAA4=\n=KbBF\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazW7tAAKCRB+wDprTCI0\nziHOAQCWyy74gITrSSBb23NUXKJVP9wyyIi+lSpYwuHNcWtfCQD/RFTy4hLbSoEQ\n0wN6AwiuQz/oYA6xahr3uOh5hmLIOQg=\n=kllO\n-----END PGP SIGNATURE-----"
 }

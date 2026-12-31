@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T19:16:32Z",
+  "generated_at": "2026-12-31T02:19:27Z",
   "manifest": {
     "slug": "uk-sport-on-tv",
     "name": "UK Sport on TV",
@@ -14,7 +14,7 @@
     "last_updated": "2026-11-12T12:07:43-05:00",
     "download_count": 202,
     "download_stats": {
-      "7d": 26,
+      "7d": 22,
       "30d": 85,
       "90d": 85,
       "1y": 85
@@ -53,5 +53,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazVYmwAKCRB+wDprTCI0\nzv5LAQCFtV1ElE4qWriJBsWBzKyqBRQNhvSMpmlTADNIsCdn6AD/Rk5JMHfhi/I3\noEyMpF4rXAatfudLmsq53lrcmA8uzA4=\n=0VPd\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazW7ugAKCRB+wDprTCI0\nznpXAP4hoMgzeaWuaq011fn61QXMu8M336MnMKfL63NchGIZRwEAjMKXu4o4y4zM\nXArZovJ3Nl7B7v3xWzxzmeWv/PdXuwE=\n=GIAi\n-----END PGP SIGNATURE-----"
 }
