@@ -6,7 +6,7 @@ A Dispatcharr plugin that records which channels are actually watched, and repor
 > **New to Dispatcharr plugins?** Start with the **[Dispatcharr Plugin Workflow guide](https://piratesirc.github.io/Dispatcharr-Plugin-Workflow/)**.
 > It explains what each plugin and tool does, where they overlap, and what order to use them in.
 
-**It never changes anything in Dispatcharr.** It reads which channels have viewers, writes its own report files, and keeps the state for the anonymous usage count in Dispatcharr's data folder for the plugin. Nothing else.
+**It never changes anything in Dispatcharr.** It reads which channels have viewers, writes its own report files, and keeps its state in Dispatcharr's data folder for the plugin. Nothing else. It sends nothing to any server.
 
 ## What it does
 
@@ -52,7 +52,7 @@ Click a heading and its tables appear.
 ## Requirements
 
 * Dispatcharr v0.34.0+ (Dispatcharr 0.33 and earlier: use Dustarr 1.26.2901903)
-* The only internet access is the anonymous usage count: an HTTPS request to plugin-stats.dpas.workers.dev, which you can switch off (see [Anonymous usage counts](#anonymous-usage-counts)). The plugin never contacts your provider, never checks for its own updates, and fetches nothing when rendering a report.
+* The plugin makes no network requests of its own. It never contacts your provider, never checks for its own updates, and fetches nothing when rendering a report.
 * The [Newsflasharr](https://github.com/PiratesIRC/Dispatcharr-Newsflasharr-Plugin) plugin, only if you want emailed reports. It is what actually sends the mail. Dustarr does not require it: with Newsflasharr absent or disabled, nothing is sent and nothing fails.
 
 ## Installation
@@ -91,64 +91,20 @@ The report and the CSV land in `/config/dustarr/`. `/config` is Dispatcharr's ex
 
 Dustarr's private state lives in Dispatcharr's data folder for the plugin, `/data/plugins/_data/dustarr/`.
 That folder holds `usage.json` (the recorded usage, the one file worth backing up),
-`scheduled_run.json`, `notify_state.json` and `usage/dustarr/`
-(the anonymous usage counter's install id and send timing). The reports Newsflasharr
+`scheduled_run.json` and `notify_state.json`. The reports Newsflasharr
 emails, when `/config` cannot be written, go to `/data/plugins/_shared/newsflasharr/dustarr/`.
 Nothing beside that folder is needed.
 
-The first start after an upgrade copies the old `/data/dustarr` and
-`/data/plugin_stats/dustarr` files into the data folder once. It never overwrites
+The first start after an upgrade copies the old `/data/dustarr` files into the data folder once. It never overwrites
 a new file, and it never deletes or edits an old one. The result is recorded in
 `migrated.json` in the data folder. While the old and new releases run side by
 side, a file the old release wrote more recently is taken over, so the usage
 history is not lost when the collector lease changes hands.
-Uninstalling with "delete data" removes the data folder, and the install id with it.
+Uninstalling with "delete data" removes the data folder.
 
-## Anonymous usage counts
+## No usage reporting
 
-The Reports Built and Active Installs badges count every install that leaves the
-"Share anonymous usage counts" setting (on by default) ticked and runs at least one
-action or builds at least one scheduled report.
-
-Reports Built counts the reports this plugin has written on the install. Its total
-is kept in /data/dustarr/report_count.json and only goes up, short of deleting that
-file: deleting old report files with the retention setting does not lower it. A report counts only once its
-HTML file is confirmed on disk, so a run that wrote nothing adds nothing. Emails
-are not counted.
-
-When an action finishes or a report is built, the plugin sends this install's
-Reports Built total and a random id for this plugin on this install to the plugin
-author's counter at plugin-stats.dpas.workers.dev. It sends at most once an hour after
-a successful send, or ten minutes after the last successful send when a report has just been built.
-A run that finishes inside that gap is not sent later: the total goes out with the
-first later action or report build that is an hour past the last successful send,
-or with a later report build once ten minutes have passed.
-
-The server stores that id with the total and the date of the last report, and keeps
-them until this install unticks the setting and the delete succeeds, or until the
-plugin author removes them by hand. An install that stops reporting still counts
-toward Reports Built. The connection shows the server your public IP address; the
-server uses it only to limit abuse and does not store it in its database, though
-when an install first registers it keeps a salted one-way hash of it (of its /64
-block for IPv6) for up to three days. Cloudflare, which hosts the server, keeps its
-own request logs. No names, channels, streams, URLs, providers or settings are sent.
-The figures are self-reported by installs and capped by the server, not verified.
-
-What counts as an active install: an install that sent at least one usage count in the
-last 30 UTC days. A badge changes after the server's hourly recount, which runs at
-the start of each UTC hour, and Shields may cache the badge for up to an hour more,
-so a new report can take up to about two hours to show.
-
-The setting is the last one in the settings form, in its own section. Unticking it
-takes effect the next time an action runs or a report is built; the plugin then asks
-the server to delete this install's figures. Once the server confirms the delete,
-the plugin forgets its id, and ticking the setting again later starts a new one; if
-the delete could not reach the server, the plugin keeps the id and retries. The
-plugin keeps that id and the timing of its reports in /data/plugins/_data/dustarr/usage/dustarr/.
-To start a new id, untick the setting and let an action run so the server deletes
-this install's figures; deleting that folder while the setting is ticked leaves
-the old figures on the server, and the new id then sends the full total again, so
-the badge counts it twice.
+This plugin does not send usage counts or any other telemetry. Earlier versions reported a work total and a random install id by default; that code and its setting were removed.
 
 ## Documentation
 
