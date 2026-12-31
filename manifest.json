@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:19:27Z",
+  "generated_at": "2026-12-31T02:23:17Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -152,7 +152,7 @@
         "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/could-not-dispatch/manifest.json",
         "author": "PilaScat",
         "license": "MIT",
-        "last_updated": "2026-11-17T19:41:30Z",
+        "last_updated": "2026-12-31T02:22:06Z",
         "download_count": 2739,
         "download_stats": {
           "7d": 102,
@@ -160,11 +160,11 @@
           "90d": 375,
           "1y": 375
         },
-        "latest_version": "0.8.0",
-        "latest_changelog": "569",
-        "latest_md5": "ba3ba719bdafb211dd4dcbd5196b94f7",
-        "latest_sha256": "bf2fad0454e17be56cf88ad8ba54bfde0994344a2fb6d2050f8c1e4d5e5e33ec",
-        "latest_url": "could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip",
+        "latest_version": "0.9.0",
+        "latest_changelog": "772",
+        "latest_md5": "30e9044d3444e42623326218a9b4f506",
+        "latest_sha256": "7631a6cbc88dc6672d8f14ad4ae0bc8e3de4cc59de2d326ef17e527c4e976413",
+        "latest_url": "could-not-dispatch-0.9.0/could-not-dispatch-0.9.0.zip",
         "latest_size": 71,
         "min_dispatcharr_version": "v0.34.0"
       },
@@ -747,12 +747,12 @@
         "author": "funkasaur",
         "license": "MIT",
         "last_updated": "2026-12-13T12:57:28Z",
-        "download_count": 172,
+        "download_count": 173,
         "download_stats": {
-          "7d": 29,
-          "30d": 118,
-          "90d": 118,
-          "1y": 118
+          "7d": 30,
+          "30d": 119,
+          "90d": 119,
+          "1y": 119
         },
         "latest_version": "1.2.4",
         "latest_changelog": "700",
@@ -929,12 +929,12 @@
         "author": "2Pixelated",
         "license": "MIT",
         "last_updated": "2026-12-29T16:01:48-05:00",
-        "download_count": 27,
+        "download_count": 28,
         "download_stats": {
-          "7d": 27,
-          "30d": 27,
-          "90d": 27,
-          "1y": 27
+          "7d": 28,
+          "30d": 28,
+          "90d": 28,
+          "1y": 28
         },
         "latest_version": "1.5.0",
         "latest_changelog": "768",
@@ -1172,5 +1172,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazW7vAAKCRB+wDprTCI0\nzitSAP4pz+IgrkBFdGU8Yqp8kieTdIEVFt7lORsqXsrkLB+/uwD/Q1BEDCigkJRa\natkeUqrrqFiafsYseMkB5ZVCEIOsugY=\n=+wEJ\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazW8mQAKCRB+wDprTCI0\nzhHXAQChB8FTZqjjTRxCYFFDoGLF2VM5CVrIbC/EzbRc6lMgcgD+N8ufMkf0oNDd\ndUBivLHuiYIzkY2q+VY4Z4TUFWIe0AQ=\n=0ToH\n-----END PGP SIGNATURE-----"
 }

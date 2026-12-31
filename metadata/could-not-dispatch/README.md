@@ -2,7 +2,7 @@
 
 # Could Not Dispatch
 
-**Version:** `0.8.0` | **Author:** PilaScat | **Last Updated:** Nov 17 2026, 19:41 UTC
+**Version:** `0.9.0` | **Author:** PilaScat | **Last Updated:** Dec 31 2026, 02:22 UTC
 
 Plays a looping image or video when every stream on a channel has failed, so viewers see a message instead of an error. It can show a second card when the provider is full, list the channels in use, and send channels back to their stream.
 
@@ -12,20 +12,21 @@ Plays a looping image or video when every stream on a channel has failed, so vie
 
 ### Latest Release
 
-- **Download:** [`could-not-dispatch-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip)
-- **Built:** Nov 17 2026, 19:41 UTC
-- **Source Commit:** [`ef58756`](https://github.com/Dispatcharr/Plugins/commit/ef58756d8de3605ffaeb134d0e1af0e3c75eb9a6)
+- **Download:** [`could-not-dispatch-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.9.0/could-not-dispatch-0.9.0.zip)
+- **Built:** Dec 31 2026, 02:22 UTC
+- **Source Commit:** [`cdd71140`](https://github.com/Dispatcharr/Plugins/commit/cdd71140391e13c682be1b5c1aacaa8c9a18860c)
 
 **Checksums:**
 ```
-MD5:    ba3ba719bdafb211dd4dcbd5196b94f7
-SHA256: bf2fad0454e17be56cf88ad8ba54bfde0994344a2fb6d2050f8c1e4d5e5e33ec
+MD5:    30e9044d3444e42623326218a9b4f506
+SHA256: 7631a6cbc88dc6672d8f14ad4ae0bc8e3de4cc59de2d326ef17e527c4e976413
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `0.9.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.9.0/could-not-dispatch-0.9.0.zip) | Dec 31 2026, 02:22 UTC | [`cdd71140`](https://github.com/Dispatcharr/Plugins/commit/cdd71140391e13c682be1b5c1aacaa8c9a18860c) | 30e9044d3444e42623326218a9b4f506 | 7631a6cbc88dc6672d8f14ad4ae0bc8e3de4cc59de2d326ef17e527c4e976413 |
 | `0.8.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.8.0/could-not-dispatch-0.8.0.zip) | Nov 17 2026, 19:41 UTC | [`ef58756`](https://github.com/Dispatcharr/Plugins/commit/ef58756d8de3605ffaeb134d0e1af0e3c75eb9a6) | ba3ba719bdafb211dd4dcbd5196b94f7 | bf2fad0454e17be56cf88ad8ba54bfde0994344a2fb6d2050f8c1e4d5e5e33ec |
 | `0.7.5` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.7.5/could-not-dispatch-0.7.5.zip) | Nov 09 2026, 13:28 UTC | [`ae0d954`](https://github.com/Dispatcharr/Plugins/commit/ae0d9547db04897d15f60bb617932f892d02b718) | e7183971f9f7eb4a8f1560b566a4ff5a | 7d8569a8cf69caeccace92019e3965062b060bef8769aabea06f25e053947b6c |
 | `0.7.4` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.7.4/could-not-dispatch-0.7.4.zip) | Nov 09 2026, 12:09 UTC | [`deb9e18`](https://github.com/Dispatcharr/Plugins/commit/deb9e180ac36ea95ed127c3fb184ceeef191b57e) | 018dfbd8f77c3e519c548204f2cdb930 | d13d10ca1c6a41d57824636a1b78bba31b1e97d3ca38dcba0fc9725f9f3508ba |
@@ -35,7 +36,6 @@ SHA256: bf2fad0454e17be56cf88ad8ba54bfde0994344a2fb6d2050f8c1e4d5e5e33ec
 | `0.7.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.7.0/could-not-dispatch-0.7.0.zip) | Oct 28 2026, 22:10 UTC | [`da05ca3`](https://github.com/Dispatcharr/Plugins/commit/da05ca3d3608fa3dffa00ca7f05268f0ba5793a7) | e5a47ea1d5743ffd7cf7b1e16c6bafc8 | 19fa6be55150c2fc24c6a72ef26db9e0dc2b18feedda699c936f1062a55be38e |
 | `0.6.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.6.0/could-not-dispatch-0.6.0.zip) | Oct 25 2026, 00:11 UTC | [`a137c8a`](https://github.com/Dispatcharr/Plugins/commit/a137c8a20c712352f11477ed6251fdfdbd025bee) | c1834c471dc81cb08f40e710a486af24 | 097a6a6337a556bea054c63608267b3f0d17ec7e3bfea88dbc0088f43de2d89b |
 | `0.5.1` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.5.1/could-not-dispatch-0.5.1.zip) | Oct 24 2026, 18:47 UTC | [`6a8a793`](https://github.com/Dispatcharr/Plugins/commit/6a8a793c03cc8709e3a02276d99494edd7739650) | 57207ad2fef6e6fc6371177179a9f674 | ab87ea90671fa95d70c547d2d035f60d2b3489d04fbb248131803ef525b9a0a4 |
-| `0.5.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/could-not-dispatch-0.5.0/could-not-dispatch-0.5.0.zip) | Oct 06 2026, 23:20 UTC | [`8e2b381`](https://github.com/Dispatcharr/Plugins/commit/8e2b381c3088d1899c334452f36bcb201678c319) | 82e6b5ae22f415dbf37b5a2204950451 | 59995d4a526216d2000b2dbe36a8dbb64aa0fb8b702685ad4c1844388e1b0ec4 |
 
 ---
 
@@ -80,6 +80,7 @@ Plugins page. Enable the plugin and approve what it asks for, fill in the settin
 | Height of the channels in use (%) | Where the first line starts, from the top. 58.5 by default |
 | Font for the channels in use | Optional `.ttf`, `.otf` or `.ttc`. Empty: the container's sans-serif |
 | Local port | Change it only on a conflict |
+| Dispatcharr URL | Change it only if `DISPATCHARR_PORT` was changed. Used with the API key |
 | Width, Height | Both at 0 to match the picture, up to 1920x1080 |
 | Frames per second | 25 by default. Keep your channels' rate: Jellyfin keeps a session's first one |
 | Stream bitrate | kbit/s, 2000 by default |
