@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:45:35Z",
+  "generated_at": "2026-12-31T19:41:53Z",
   "manifest": {
     "slug": "stream-probe",
     "name": "Stream Probe",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-14T13:17:18Z",
-    "download_count": 435,
+    "download_count": 444,
     "download_stats": {
-      "7d": 54,
-      "30d": 294,
-      "90d": 294,
-      "1y": 294
+      "7d": 63,
+      "30d": 303,
+      "90d": 303,
+      "1y": 303
     },
     "latest": {
       "version": "1.2.3",
@@ -34,7 +34,7 @@
       "latest_url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
       "url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
       "size": 198,
-      "download_count": 228
+      "download_count": 236
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-stream-probe/releases/download/v1.2.3/stream_probe-1.2.3.zip",
         "url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
         "size": 198,
-        "download_count": 228
+        "download_count": 236
       },
       {
         "version": "1.2.2",
@@ -65,7 +65,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-stream-probe/releases/download/v1.2.2/stream_probe-1.2.2.zip",
         "url": "stream-probe-1.2.2/stream-probe-1.2.2.zip",
         "size": 198,
-        "download_count": 190
+        "download_count": 191
       },
       {
         "version": "1.2.0",
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazXsBQAKCRB+wDprTCI0\nzr68AP0dAflQyWaEAYRFsvsfNggeiIYZlE9Z6TRknEnTT2u9GAEA+ogFOqBHhwwt\nkLYtPLb5B32iisbbQrcDQe84Xm8ZDQ0=\n=IB/O\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazawCQAKCRB+wDprTCI0\nzvsQAQCV7YhITcJDZfjpW2J9kgoE3XVO28xKpR+EczjwxmoGdwEAin1QxDAUq9mr\n81h8UGqB/Ir21kX1aV3xAL9LJnHfNwI=\n=gpvZ\n-----END PGP SIGNATURE-----"
 }

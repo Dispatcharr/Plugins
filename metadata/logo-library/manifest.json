@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:45:35Z",
+  "generated_at": "2026-12-31T19:41:53Z",
   "manifest": {
     "slug": "logo-library",
     "name": "Logo Library",
@@ -13,12 +13,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-11T15:40:10Z",
-    "download_count": 625,
+    "download_count": 631,
     "download_stats": {
-      "7d": 78,
-      "30d": 369,
-      "90d": 369,
-      "1y": 369
+      "7d": 84,
+      "30d": 375,
+      "90d": 375,
+      "1y": 375
     },
     "latest": {
       "version": "0.2.1",
@@ -35,7 +35,7 @@
       "latest_url": "logo-library-0.2.1/logo-library-0.2.1.zip",
       "url": "logo-library-0.2.1/logo-library-0.2.1.zip",
       "size": 70,
-      "download_count": 317
+      "download_count": 323
     },
     "versions": [
       {
@@ -51,7 +51,7 @@
         "source_url": "https://github.com/swvn-dispatch/logo-library/releases/download/v0.2.1/logo-library-0.2.1.zip",
         "url": "logo-library-0.2.1/logo-library-0.2.1.zip",
         "size": 70,
-        "download_count": 317
+        "download_count": 323
       },
       {
         "version": "0.2.0",
@@ -115,5 +115,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazXsBAAKCRB+wDprTCI0\nzqm9AQChRY93NTmWnf12P2xQjoPhwPYsnFtb41wiBYQMz8933AD+OuIOnJhftK2n\niAob++BBxl92zC99Vc2yi/Y4T/AF/wA=\n=IU0M\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazawBwAKCRB+wDprTCI0\nzkO+AP99v/jGHk+YJY7oPyvd/Z431goF3u+S9pvwNzCQH+eLOgEA5xLKd5v3eG9j\nz7TkB1mPr5PUu1snxpIWW4KDII8Evwo=\n=VklS\n-----END PGP SIGNATURE-----"
 }
