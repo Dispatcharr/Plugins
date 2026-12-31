@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T19:41:53Z",
+  "generated_at": "2026-12-31T21:09:24Z",
   "manifest": {
     "slug": "epg-janitor",
     "name": "EPG Janitor",
@@ -16,12 +16,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-27T15:50:20Z",
-    "download_count": 8963,
+    "download_count": 8965,
     "download_stats": {
-      "7d": 520,
-      "30d": 1350,
-      "90d": 1350,
-      "1y": 1350
+      "7d": 522,
+      "30d": 1352,
+      "90d": 1352,
+      "1y": 1352
     },
     "latest": {
       "version": "1.26.3611438",
@@ -38,7 +38,7 @@
       "latest_url": "epg-janitor-1.26.3611438/epg-janitor-1.26.3611438.zip",
       "url": "epg-janitor-1.26.3611438/epg-janitor-1.26.3611438.zip",
       "size": 511,
-      "download_count": 407
+      "download_count": 409
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-EPG-Janitor-Plugin/releases/download/1.26.3611438/EPG-Janitor.zip",
         "url": "epg-janitor-1.26.3611438/epg-janitor-1.26.3611438.zip",
         "size": 511,
-        "download_count": 407
+        "download_count": 409
       },
       {
         "version": "1.26.3322055",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazawBgAKCRB+wDprTCI0\nzs41AQC4ELpWyc7uKc/kYg4AfwEijpoJBBRBUECu6LJI9gO20gD+P6mLw0Hqb2Rn\nx0O8ns9dJkfpcSDOY1suY/y+vfFQeAA=\n=1Vjj\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazbEiQAKCRB+wDprTCI0\nzlZvAP9cRNNeNtaQpb3wDeNpwflTbe4H6uyTIA0oIYmJvhKnvQD6A2MOow8ffZhC\ng4y2sSZ59yd9W5cYdn42JkLAIF8cHgE=\n=/XBW\n-----END PGP SIGNATURE-----"
 }
