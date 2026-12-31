@@ -31,6 +31,7 @@ Plugins page. Enable the plugin and approve what it asks for, fill in the settin
 | Height of the channels in use (%) | Where the first line starts, from the top. 58.5 by default |
 | Font for the channels in use | Optional `.ttf`, `.otf` or `.ttc`. Empty: the container's sans-serif |
 | Local port | Change it only on a conflict |
+| Dispatcharr URL | Change it only if `DISPATCHARR_PORT` was changed. Used with the API key |
 | Width, Height | Both at 0 to match the picture, up to 1920x1080 |
 | Frames per second | 25 by default. Keep your channels' rate: Jellyfin keeps a session's first one |
 | Stream bitrate | kbit/s, 2000 by default |
