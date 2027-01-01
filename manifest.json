@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:38:01Z",
+  "generated_at": "2027-01-01T16:45:45Z",
   "manifest": {
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
@@ -290,12 +290,12 @@
         "author": "PiratesIRC",
         "license": "MIT",
         "last_updated": "2026-12-31T21:08:24Z",
-        "download_count": 1363,
+        "download_count": 1364,
         "download_stats": {
-          "7d": 100,
-          "30d": 249,
-          "90d": 249,
-          "1y": 249
+          "7d": 101,
+          "30d": 250,
+          "90d": 250,
+          "1y": 250
         },
         "latest_version": "1.26.3651905",
         "latest_changelog": "773",
@@ -497,12 +497,12 @@
         "author": "sethwv",
         "license": "MIT",
         "last_updated": "2026-12-11T15:40:10Z",
-        "download_count": 650,
+        "download_count": 651,
         "download_stats": {
-          "7d": 100,
-          "30d": 394,
-          "90d": 394,
-          "1y": 394
+          "7d": 101,
+          "30d": 395,
+          "90d": 395,
+          "1y": 395
         },
         "latest_version": "0.2.1",
         "latest_changelog": "695",
@@ -610,7 +610,7 @@
         "manifest_url": "https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/metadata/packet-slapper/manifest.json",
         "author": "write-erase",
         "license": "MIT",
-        "last_updated": "2026-12-27T17:36:04Z",
+        "last_updated": "2027-01-01T16:44:14Z",
         "download_count": 826,
         "download_stats": {
           "7d": 62,
@@ -618,11 +618,11 @@
           "90d": 243,
           "1y": 243
         },
-        "latest_version": "2.7.0",
-        "latest_changelog": "754",
-        "latest_md5": "e927732ef6a88c8354a7591bd1ea542d",
-        "latest_sha256": "7bcfa9136cb5361808cdace270b8b47a56102abe018f865ab34bb9b63a66ccc3",
-        "latest_url": "packet-slapper-2.7.0/packet-slapper-2.7.0.zip",
+        "latest_version": "2.7.1",
+        "latest_changelog": "776",
+        "latest_md5": "d1c0c4680bbaeb4e8be294657351faee",
+        "latest_sha256": "84e865baf64dcbed7b953e18f41e07064855dbd4cd0937d89357cd7dbc3a7c5f",
+        "latest_url": "packet-slapper-2.7.1/packet-slapper-2.7.1.zip",
         "latest_size": 103,
         "min_dispatcharr_version": "0.34.0"
       },
@@ -1172,5 +1172,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazfWcwAKCRB+wDprTCI0\nzpK3AP9zNFMUAU+T4AS59FLiV61QmFlnQEQwi6zQ7QP1H7D11AEAmQo7+WVbtYF5\ns8GoOpGARGrCSEDumj1p601PFMVNBgU=\n=bRcL\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazfYPQAKCRB+wDprTCI0\nzu8PAP4hc0PryLH3QhPl4TYL0UdvUmiwtSLZTImtM2yI4vtvaAD9Ge/LISkCeHd6\naI+DcNTSbVm6SvdpJADvKMmfzqUhCAo=\n=W5kO\n-----END PGP SIGNATURE-----"
 }

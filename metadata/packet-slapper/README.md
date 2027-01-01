@@ -2,7 +2,7 @@
 
 # Packet Slapper
 
-**Version:** `2.7.0` | **Author:** write-erase | **Last Updated:** Dec 27 2026, 17:36 UTC
+**Version:** `2.7.1` | **Author:** write-erase | **Last Updated:** Jan 01 2027, 16:44 UTC
 
 Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network connection, with alerts and optional Discord posts and Prometheus metrics.
 
@@ -14,20 +14,21 @@ Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network c
 
 ### Latest Release
 
-- **Download:** [`packet-slapper-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.7.0/packet-slapper-2.7.0.zip)
-- **Built:** Dec 27 2026, 17:36 UTC
-- **Source Commit:** [`cb1af91f`](https://github.com/Dispatcharr/Plugins/commit/cb1af91fec07b0c51de0fa7741ade971ebd6015a)
+- **Download:** [`packet-slapper-latest.zip`](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.7.1/packet-slapper-2.7.1.zip)
+- **Built:** Jan 01 2027, 16:44 UTC
+- **Source Commit:** [`c02f837b`](https://github.com/Dispatcharr/Plugins/commit/c02f837b92da71f7be027e4625c0c75bb77c84f7)
 
 **Checksums:**
 ```
-MD5:    e927732ef6a88c8354a7591bd1ea542d
-SHA256: 7bcfa9136cb5361808cdace270b8b47a56102abe018f865ab34bb9b63a66ccc3
+MD5:    d1c0c4680bbaeb4e8be294657351faee
+SHA256: 84e865baf64dcbed7b953e18f41e07064855dbd4cd0937d89357cd7dbc3a7c5f
 ```
 
 ### All Versions
 
 | Version | Download | Built | Commit | MD5 | SHA256 |
 |---------|----------|-------|--------|-----|--------|
+| `2.7.1` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.7.1/packet-slapper-2.7.1.zip) | Jan 01 2027, 16:44 UTC | [`c02f837b`](https://github.com/Dispatcharr/Plugins/commit/c02f837b92da71f7be027e4625c0c75bb77c84f7) | d1c0c4680bbaeb4e8be294657351faee | 84e865baf64dcbed7b953e18f41e07064855dbd4cd0937d89357cd7dbc3a7c5f |
 | `2.7.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.7.0/packet-slapper-2.7.0.zip) | Dec 27 2026, 17:36 UTC | [`cb1af91f`](https://github.com/Dispatcharr/Plugins/commit/cb1af91fec07b0c51de0fa7741ade971ebd6015a) | e927732ef6a88c8354a7591bd1ea542d | 7bcfa9136cb5361808cdace270b8b47a56102abe018f865ab34bb9b63a66ccc3 |
 | `2.6.4` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.6.4/packet-slapper-2.6.4.zip) | Dec 21 2026, 20:07 UTC | [`e1b0ce4b`](https://github.com/Dispatcharr/Plugins/commit/e1b0ce4b59fe26ed3b81ff2a28b96db28f8146d1) | 903a7b187d27782dd97a9204485cb80f | 403c37b17ac7e9c7ddf70001cd7e156980c0cde5996a2bc29769e8d79da968b3 |
 | `2.6.3` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.6.3/packet-slapper-2.6.3.zip) | Dec 20 2026, 13:35 UTC | [`804fc449`](https://github.com/Dispatcharr/Plugins/commit/804fc449811dddf8767c495c4b5fa02a8bc76b6f) | 66cabb4f1cb72c92a582cd22b17433fc | 31789fbdd891590aefcaafd7684ed28c6a9883809bc6bc055d7309f91cbcc8da |
@@ -37,7 +38,6 @@ SHA256: 7bcfa9136cb5361808cdace270b8b47a56102abe018f865ab34bb9b63a66ccc3
 | `2.4.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.4.0/packet-slapper-2.4.0.zip) | Dec 01 2026, 21:03 UTC | [`3eedb1a`](https://github.com/Dispatcharr/Plugins/commit/3eedb1ad54a487ab7dc8e422791354d5135800c0) | a060da45e81d2c8b6d219bcc7c23dfe6 | cac7305e832a73dcb5bacf31021a6311a5a9a98e6f72fd1d0375ff0f234d47ae |
 | `2.3.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.3.0/packet-slapper-2.3.0.zip) | Nov 28 2026, 21:17 UTC | [`5b18dc0`](https://github.com/Dispatcharr/Plugins/commit/5b18dc02f328fa328b10751d351d5f11bfe2b817) | 866fb32e6b2409f41f4662481c8d07c2 | 3211f0259a9a2c36152f52500545d0eee03365422953e6779624ac3f16a80834 |
 | `2.2.1` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.2.1/packet-slapper-2.2.1.zip) | Nov 24 2026, 19:55 UTC | [`fd4e198`](https://github.com/Dispatcharr/Plugins/commit/fd4e198ad4f2edeb8271cb9009d8fe8d842fc591) | 61c9888888d9eece052228ce1d0fedf3 | 61a792237ebdc5316b713a15b0fcf4880d69342c021d8ffe2aeba260d3643bb8 |
-| `2.2.0` | [Download](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.2.0/packet-slapper-2.2.0.zip) | Nov 24 2026, 18:31 UTC | [`c8e911f`](https://github.com/Dispatcharr/Plugins/commit/c8e911fc03f4c32d3ed80c359d5f8977427fe4e9) | 285033d8db36076e8d9fb2407c96e9c3 | 672bc3b714c31bc5fd2e1bfca7d69c9ec571190a5b99e29bd286beb886cd78f6 |
 
 ---
 
@@ -350,7 +350,7 @@ Every setting, grouped as on the settings page.
 | Setting | Default | Notes |
 | --- | --- | --- |
 | Speedtest server ID | Empty | When empty, Ookla chooses the server. After you use **Find servers**, this becomes a list called **Speedtest server**. |
-| Keep the Speedtest CLI up to date | On | |
+| Keep the Speedtest CLI up to date | On | A CLI older than 1.3.0 is always updated. |
 
 ### Prometheus settings
 
@@ -362,7 +362,7 @@ Every setting, grouped as on the settings page.
 
 ## The Speedtest CLI and privacy
 
-If the Speedtest CLI is not installed yet, Packet Slapper downloads it from `install.speedtest.net` in the background shortly after Dispatcharr starts. It checks for a newer version at most once a day and test-runs each new version before switching to it. To stay on your current version, turn off **Keep the Speedtest CLI up to date**.
+If the Speedtest CLI is not installed yet, Packet Slapper downloads it from `install.speedtest.net` in the background shortly after Dispatcharr starts. It checks for a newer version at most once a day and test-runs each new version before switching to it. To stay on your current version, turn off **Keep the Speedtest CLI up to date**. Version 1.3.0, released in December 2026 with updated built-in libraries, is the minimum: an older CLI is always updated to it, even with that setting off, and version 1.2.0 from 2022 is no longer used.
 
 The Speedtest CLI, your results from the last 15 days and the last exit IP are stored in the data folder that Dispatcharr provides for the plugin, normally `/data/plugins/_data/packet-slapper`, so they are kept when the plugin is updated. When you uninstall the plugin, Dispatcharr asks whether to keep or delete this folder.
 

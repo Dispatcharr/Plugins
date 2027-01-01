@@ -37,7 +37,7 @@ This branch contains all published plugin releases.
 | [`Multiview`](#multiview) | `0.7.1` | sethwv | MIT | Tile multiple Dispatcharr channel streams into multi-view outputs using FFmpeg |
 | [`Newsflasharr`](#newsflasharr) | `1.26.3652115` | PiratesIRC | MIT | Central notification service: other plugins drop events, Newsflasharr routes them to Discord, a webhook, ntfy, Apprise, email, a Dispatcharr Connect Integration, or an on-screen banner over live TV, with deduplication, storm throttling, quiet hours and per-channel retry. |
 | [`NHL Tonight`](#nhl-tonight) | `1.3.0` | mstanka11 | MIT | Companion for the NHL Tonight info channel: creates the channel, guide and stream, and keeps the container's settings and channel numbers in sync. |
-| [`Packet Slapper`](#packet-slapper) | `2.7.0` | write-erase | MIT | Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network connection, with alerts and optional Discord posts and Prometheus metrics. |
+| [`Packet Slapper`](#packet-slapper) | `2.7.1` | write-erase | MIT | Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network connection, with alerts and optional Discord posts and Prometheus metrics. |
 | [`PWS - Pirate Weatharr Station`](#pws-pirate-weatharr-station) | `1.8.3` | dexdeadly | MIT | TV-style weather channels powered by the Pirate Weather API & NOAA. Runs up to three stations, each with its own location and Dispatcharr channel. |
 | [`Profilarr`](#profilarr) | `2.1.6` | Tw1zT3d2four7 | MIT | Hybrid ffmpeg + cvlc stream profiles. ffmpeg fetches the provider stream directly with a custom user-agent and reconnect handling, and regenerates timestamps (+genpts+igndts+discardcorrupt); cvlc then buffers and delivers the already-clean stream, so downstream players don't freeze on a CDN-hiccup discontinuity. |
 | [`reservoarr`](#reservoarr) | `6.13.0` | brko7 | MIT | Delay-buffer stream profile that absorbs IPTV CDN gaps so Plex Live TV stops dying |
@@ -553,7 +553,7 @@ Companion for the NHL Tonight info channel: creates the channel, guide and strea
 
 ### [Packet Slapper](https://github.com/Dispatcharr/Plugins/blob/releases/metadata/packet-slapper/README.md)
 
-**Version:** `2.7.0` | **Author:** write-erase | **Last Updated:** Dec 27 2026, 17:36 UTC
+**Version:** `2.7.1` | **Author:** write-erase | **Last Updated:** Jan 01 2027, 16:44 UTC
 
 Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network connection, with alerts and optional Discord posts and Prometheus metrics.
 
@@ -562,10 +562,10 @@ Runs scheduled or on-demand Ookla speedtests through Dispatcharr's own network c
 ![Dispatcharr min](https://img.shields.io/badge/Dispatcharr_min-0.34.0-brightgreen?style=flat-square)
 
 **Downloads:**
-- [Latest Release (`2.7.0`)](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.7.0/packet-slapper-2.7.0.zip)
+- [Latest Release (`2.7.1`)](https://github.com/Dispatcharr/Plugins/releases/download/packet-slapper-2.7.1/packet-slapper-2.7.1.zip)
 - [All Versions (10 available)](./metadata/packet-slapper)
 
-**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/packet-slapper) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/packet-slapper/README.md) | **Last Change:** [`cb1af91f`](https://github.com/Dispatcharr/Plugins/commit/cb1af91fec07b0c51de0fa7741ade971ebd6015a)
+**Source:** [Browse](https://github.com/Dispatcharr/Plugins/tree/main/plugins/packet-slapper) | [README](https://github.com/Dispatcharr/Plugins/blob/main/plugins/packet-slapper/README.md) | **Last Change:** [`c02f837b`](https://github.com/Dispatcharr/Plugins/commit/c02f837b92da71f7be027e4625c0c75bb77c84f7)
 
 ---
 
@@ -1021,4 +1021,4 @@ curl https://raw.githubusercontent.com/Dispatcharr/Plugins/releases/manifest.jso
 
 ---
 
-*Last updated: Jan 01 2027, 16:38 UTC*
+*Last updated: Jan 01 2027, 16:45 UTC*
