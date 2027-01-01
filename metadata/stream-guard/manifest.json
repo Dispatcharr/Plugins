@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T19:41:53Z",
+  "generated_at": "2027-01-01T06:05:52Z",
   "manifest": {
     "slug": "stream-guard",
     "name": "Stream Guard",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-13T12:57:28Z",
-    "download_count": 177,
+    "download_count": 178,
     "download_stats": {
-      "7d": 34,
-      "30d": 123,
-      "90d": 123,
-      "1y": 123
+      "7d": 35,
+      "30d": 124,
+      "90d": 124,
+      "1y": 124
     },
     "latest": {
       "version": "1.2.4",
@@ -34,7 +34,7 @@
       "latest_url": "stream-guard-1.2.4/stream-guard-1.2.4.zip",
       "url": "stream-guard-1.2.4/stream-guard-1.2.4.zip",
       "size": 185,
-      "download_count": 97
+      "download_count": 98
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-stream-guard/releases/download/v1.2.4/stream_guard-1.2.4.zip",
         "url": "stream-guard-1.2.4/stream-guard-1.2.4.zip",
         "size": 185,
-        "download_count": 97
+        "download_count": 98
       },
       {
         "version": "1.2.3",
@@ -69,5 +69,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazawCQAKCRB+wDprTCI0\nzhboAP9bOivTLiT6BFe9ARvcdK/B5aOaJF8lVwqmrJUn7t/Q7AD8C5JFSpU5beXi\neGMbmnzX0dGQFWzzvoeovvvnEmq8CQI=\n=bRyO\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazdCSgAKCRB+wDprTCI0\nzsL0AQCtE/f7cz7v9/LNF8TGgo7YTsuhOp5T2Mp/yLwoiQ/V3AD9ENZwy1cHD0k1\naM5NT7RBgVEqpZFeyyoKKwFvUf7ohAU=\n=ktOl\n-----END PGP SIGNATURE-----"
 }

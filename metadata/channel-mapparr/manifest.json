@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T21:27:11Z",
+  "generated_at": "2027-01-01T06:05:52Z",
   "manifest": {
     "slug": "channel-mapparr",
     "name": "Channel Mapparr",
@@ -16,12 +16,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-27T18:27:13Z",
-    "download_count": 6043,
+    "download_count": 6073,
     "download_stats": {
-      "7d": 348,
-      "30d": 807,
-      "90d": 807,
-      "1y": 807
+      "7d": 362,
+      "30d": 837,
+      "90d": 837,
+      "1y": 837
     },
     "latest": {
       "version": "1.26.3611706",
@@ -38,7 +38,7 @@
       "latest_url": "channel-mapparr-1.26.3611706/channel-mapparr-1.26.3611706.zip",
       "url": "channel-mapparr-1.26.3611706/channel-mapparr-1.26.3611706.zip",
       "size": 786,
-      "download_count": 270
+      "download_count": 299
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Channel-Maparr-Plugin/releases/download/1.26.3611706/Channel-Maparr.zip",
         "url": "channel-mapparr-1.26.3611706/channel-mapparr-1.26.3611706.zip",
         "size": 786,
-        "download_count": 270
+        "download_count": 299
       },
       {
         "version": "1.26.3302105",
@@ -69,7 +69,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Channel-Maparr-Plugin/releases/download/1.26.3302105/Channel-Maparr.zip",
         "url": "channel-mapparr-1.26.3302105/channel-mapparr-1.26.3302105.zip",
         "size": 788,
-        "download_count": 894
+        "download_count": 895
       },
       {
         "version": "1.26.3301541",
@@ -193,5 +193,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazbIsAAKCRB+wDprTCI0\nzuV2AQDlF3A4wDHJEauTOrMmQlhEuk0/vWkRXYNwE2ViekvYBwEAyiKjac6kl1eY\nz5QtPmXqa5dYTwISN/6XbjTPOFVk+ws=\n=HElX\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazdCQwAKCRB+wDprTCI0\nzrjpAP9E1jFyvilS8Dc3InVkl+cjS2Ky6sxoQaA8xx0yH8jCxgEAwx3d3hkPhuCr\nrKqANjce9yGf4RFQGU75SmuX1/AltwM=\n=pt7Q\n-----END PGP SIGNATURE-----"
 }
