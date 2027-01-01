@@ -299,7 +299,7 @@ Every setting, grouped as on the settings page.
 | Setting | Default | Notes |
 | --- | --- | --- |
 | Speedtest server ID | Empty | When empty, Ookla chooses the server. After you use **Find servers**, this becomes a list called **Speedtest server**. |
-| Keep the Speedtest CLI up to date | On | |
+| Keep the Speedtest CLI up to date | On | A CLI older than 1.3.0 is always updated. |
 
 ### Prometheus settings
 
@@ -311,7 +311,7 @@ Every setting, grouped as on the settings page.
 
 ## The Speedtest CLI and privacy
 
-If the Speedtest CLI is not installed yet, Packet Slapper downloads it from `install.speedtest.net` in the background shortly after Dispatcharr starts. It checks for a newer version at most once a day and test-runs each new version before switching to it. To stay on your current version, turn off **Keep the Speedtest CLI up to date**.
+If the Speedtest CLI is not installed yet, Packet Slapper downloads it from `install.speedtest.net` in the background shortly after Dispatcharr starts. It checks for a newer version at most once a day and test-runs each new version before switching to it. To stay on your current version, turn off **Keep the Speedtest CLI up to date**. Version 1.3.0, released in December 2026 with updated built-in libraries, is the minimum: an older CLI is always updated to it, even with that setting off, and version 1.2.0 from 2022 is no longer used.
 
 The Speedtest CLI, your results from the last 15 days and the last exit IP are stored in the data folder that Dispatcharr provides for the plugin, normally `/data/plugins/_data/packet-slapper`, so they are kept when the plugin is updated. When you uninstall the plugin, Dispatcharr asks whether to keep or delete this folder.
 
