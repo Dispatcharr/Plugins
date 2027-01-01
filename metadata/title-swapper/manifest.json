@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:05:52Z",
+  "generated_at": "2027-01-01T16:38:01Z",
   "manifest": {
     "slug": "title-swapper",
     "name": "Title Swapper",
@@ -9,12 +9,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-29T16:01:48-05:00",
-    "download_count": 46,
+    "download_count": 49,
     "download_stats": {
-      "7d": 46,
-      "30d": 46,
-      "90d": 46,
-      "1y": 46
+      "7d": 49,
+      "30d": 49,
+      "90d": 49,
+      "1y": 49
     },
     "latest": {
       "version": "1.5.0",
@@ -30,7 +30,7 @@
       "latest_url": "title-swapper-1.5.0/title-swapper-1.5.0.zip",
       "url": "title-swapper-1.5.0/title-swapper-1.5.0.zip",
       "size": 196,
-      "download_count": 46
+      "download_count": 49
     },
     "versions": [
       {
@@ -45,9 +45,9 @@
         "min_dispatcharr_version": "0.34.0",
         "url": "title-swapper-1.5.0/title-swapper-1.5.0.zip",
         "size": 196,
-        "download_count": 46
+        "download_count": 49
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazdCTAAKCRB+wDprTCI0\nzkkqAP959Sw3uBPIyrjyuVEWJR+hKubwnnH8We28gr9MtcW1bgEAr1w64nM15Z7D\nxDisNIh4gxhwcky3KkVzSOT3gYzhtwQ=\n=oy/0\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazfWcQAKCRB+wDprTCI0\nzmhxAQD/seJUkCkIxLTxbOomOxpea/7Wfx2kC/mTdIVM1f7PrwD/WH23GXuqjiav\ndowtoYnfbMmiNL2vK8zyxW/yJ0qTVgE=\n=BpzH\n-----END PGP SIGNATURE-----"
 }

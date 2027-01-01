@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:05:52Z",
+  "generated_at": "2027-01-01T16:38:01Z",
   "manifest": {
     "slug": "stream-probe",
     "name": "Stream Probe",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-14T13:17:18Z",
-    "download_count": 449,
+    "download_count": 454,
     "download_stats": {
-      "7d": 64,
-      "30d": 308,
-      "90d": 308,
-      "1y": 308
+      "7d": 69,
+      "30d": 313,
+      "90d": 313,
+      "1y": 313
     },
     "latest": {
       "version": "1.2.3",
@@ -34,7 +34,7 @@
       "latest_url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
       "url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
       "size": 198,
-      "download_count": 241
+      "download_count": 245
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-stream-probe/releases/download/v1.2.3/stream_probe-1.2.3.zip",
         "url": "stream-probe-1.2.3/stream-probe-1.2.3.zip",
         "size": 198,
-        "download_count": 241
+        "download_count": 245
       },
       {
         "version": "1.2.2",
@@ -65,7 +65,7 @@
         "source_url": "https://github.com/funkasaur/dispatcharr-stream-probe/releases/download/v1.2.2/stream_probe-1.2.2.zip",
         "url": "stream-probe-1.2.2/stream-probe-1.2.2.zip",
         "size": 198,
-        "download_count": 191
+        "download_count": 192
       },
       {
         "version": "1.2.0",
@@ -84,5 +84,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazdCSgAKCRB+wDprTCI0\nzpoWAQCQWgMs5RdmExUtQVifKnBN/uAo8Pt3f7M7DgThbOjDkgEAzDR55ucqwc8E\n8hxgRVOLCa4mAmF4szu8rEu506suzAA=\n=79l1\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazfWcAAKCRB+wDprTCI0\nzhGdAQCcrLpWjKffDe2+Zj0diqck2CYxXsQuRVf9+PphtBXLRwEAnGn9EMYe1DKC\neHJJApZ5hPrUBQtgTb9CM52ziKx75Qk=\n=WJkF\n-----END PGP SIGNATURE-----"
 }

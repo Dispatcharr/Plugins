@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:05:52Z",
+  "generated_at": "2027-01-01T16:38:01Z",
   "manifest": {
     "slug": "m3u-expiration-notifier",
     "name": "M3U Expiration Notifier",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-07-16T20:26:29-04:00",
-    "download_count": 546,
+    "download_count": 548,
     "download_stats": {
-      "7d": 24,
-      "30d": 60,
-      "90d": 60,
-      "1y": 60
+      "7d": 26,
+      "30d": 62,
+      "90d": 62,
+      "1y": 62
     },
     "latest": {
       "version": "1.0.0",
@@ -34,7 +34,7 @@
       "latest_url": "m3u-expiration-notifier-1.0.0/m3u-expiration-notifier-1.0.0.zip",
       "url": "m3u-expiration-notifier-1.0.0/m3u-expiration-notifier-1.0.0.zip",
       "size": 37,
-      "download_count": 546
+      "download_count": 548
     },
     "versions": [
       {
@@ -49,9 +49,9 @@
         "source_url": "https://github.com/barryanderson/dispatcharr-m3u-expiration-notifier/releases/download/v1.0.0/m3u_expiration_notifier-1.0.0.zip",
         "url": "m3u-expiration-notifier-1.0.0/m3u-expiration-notifier-1.0.0.zip",
         "size": 37,
-        "download_count": 546
+        "download_count": 548
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazdCSAAKCRB+wDprTCI0\nzs6nAP0bKbiDcGcp3VSU2QNJ7MgNeSQvHoNY4ISIYuDhuml8sQEArXuoisVJhwby\nMAmFZLnn+QTyLvHzWGFE1fE0s3lJYAk=\n=d/YY\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazfWbwAKCRB+wDprTCI0\nzsekAP9PqPC8I5UeeJJWSazem1lRp2yU1xbdigzK3l40hE0SpAEAiHSpNeAbo7rN\nnI+rQHdB+lIYLhE9Uetlv1TZeJnYmAI=\n=XOik\n-----END PGP SIGNATURE-----"
 }
