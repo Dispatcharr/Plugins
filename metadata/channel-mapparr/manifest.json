@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:39:18Z",
+  "generated_at": "2027-01-02T05:35:39Z",
   "manifest": {
     "slug": "channel-mapparr",
     "name": "Channel Mapparr",
@@ -16,12 +16,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-27T18:27:13Z",
-    "download_count": 6090,
+    "download_count": 6108,
     "download_stats": {
-      "7d": 379,
-      "30d": 854,
-      "90d": 854,
-      "1y": 854
+      "7d": 369,
+      "30d": 872,
+      "90d": 872,
+      "1y": 872
     },
     "latest": {
       "version": "1.26.3611706",
@@ -38,7 +38,7 @@
       "latest_url": "channel-mapparr-1.26.3611706/channel-mapparr-1.26.3611706.zip",
       "url": "channel-mapparr-1.26.3611706/channel-mapparr-1.26.3611706.zip",
       "size": 786,
-      "download_count": 316
+      "download_count": 334
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-Channel-Maparr-Plugin/releases/download/1.26.3611706/Channel-Maparr.zip",
         "url": "channel-mapparr-1.26.3611706/channel-mapparr-1.26.3611706.zip",
         "size": 786,
-        "download_count": 316
+        "download_count": 334
       },
       {
         "version": "1.26.3302105",
@@ -193,5 +193,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazgA6AAKCRB+wDprTCI0\nzqTRAP4s8L4cCsSOGsWTvjk2QN5R4SXbBNl2lQ7x9rebBN+RPgEA99Cl8LdqZYnx\nFBwauaL3Qe/LDUJfM5clIKGeu72sgAU=\n=eiX2\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaziMrgAKCRB+wDprTCI0\nzmVEAP0aXUH5+284Puak4EStAu1F/73eCBG0iNHi9t0duSMqpQD/YSkhoPsptBDP\nlgVzxZ57henlgrO8Aj4e/RBS3NNsGAo=\n=Zzwo\n-----END PGP SIGNATURE-----"
 }

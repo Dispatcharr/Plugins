@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:39:18Z",
+  "generated_at": "2027-01-02T05:35:39Z",
   "manifest": {
     "slug": "stream-mapparr",
     "name": "Stream-Mapparr",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-27T17:16:00Z",
-    "download_count": 7102,
+    "download_count": 7146,
     "download_stats": {
-      "7d": 615,
-      "30d": 1474,
-      "90d": 1474,
-      "1y": 1474
+      "7d": 621,
+      "30d": 1518,
+      "90d": 1518,
+      "1y": 1518
     },
     "latest": {
       "version": "1.26.3611656",
@@ -34,7 +34,7 @@
       "latest_url": "stream-mapparr-1.26.3611656/stream-mapparr-1.26.3611656.zip",
       "url": "stream-mapparr-1.26.3611656/stream-mapparr-1.26.3611656.zip",
       "size": 641,
-      "download_count": 523
+      "download_count": 566
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PiratesIRC/Stream-Mapparr/releases/download/1.26.3611656/Stream-Mapparr.zip",
         "url": "stream-mapparr-1.26.3611656/stream-mapparr-1.26.3611656.zip",
         "size": 641,
-        "download_count": 523
+        "download_count": 566
       },
       {
         "version": "1.26.3331356",
@@ -65,7 +65,7 @@
         "source_url": "https://github.com/PiratesIRC/Stream-Mapparr/releases/download/1.26.3331356/Stream-Mapparr.zip",
         "url": "stream-mapparr-1.26.3331356/stream-mapparr-1.26.3331356.zip",
         "size": 645,
-        "download_count": 1429
+        "download_count": 1430
       },
       {
         "version": "1.26.3302105",
@@ -189,5 +189,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazgA7AAKCRB+wDprTCI0\nzgnsAP4kcF8Nf64bUCdqfvBKNidc3tg/S6rhrfDqH2ktKA0K9QD6AqGS6RPE4d4i\njJaEBSdVwSZpidZKVFe5iJ5qtYfqzQ0=\n=j9qV\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaziMtQAKCRB+wDprTCI0\nzu+QAP0UHXszNgU1xKLEgVEawtFe9lCPt0WpouGjr43ZiTJGQwD9FjD0QkFbedJc\nPLNkMfYMZWghcnwtNQat712ztkTM8g8=\n=wuA9\n-----END PGP SIGNATURE-----"
 }

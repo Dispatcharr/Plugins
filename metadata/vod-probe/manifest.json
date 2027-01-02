@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:38:01Z",
+  "generated_at": "2027-01-02T05:35:39Z",
   "manifest": {
     "slug": "vod-probe",
     "name": "VOD Probe",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-10-24T07:02:13Z",
-    "download_count": 525,
+    "download_count": 534,
     "download_stats": {
-      "7d": 65,
-      "30d": 151,
-      "90d": 151,
-      "1y": 151
+      "7d": 61,
+      "30d": 160,
+      "90d": 160,
+      "1y": 160
     },
     "latest": {
       "version": "1.3.4",
@@ -34,7 +34,7 @@
       "latest_url": "vod-probe-1.3.4/vod-probe-1.3.4.zip",
       "url": "vod-probe-1.3.4/vod-probe-1.3.4.zip",
       "size": 590,
-      "download_count": 357
+      "download_count": 365
     },
     "versions": [
       {
@@ -49,7 +49,7 @@
         "source_url": "https://github.com/oxios0x00/dispatcharr-vod-probe/releases/download/v1.3.4/vod_probe.zip",
         "url": "vod-probe-1.3.4/vod-probe-1.3.4.zip",
         "size": 590,
-        "download_count": 357
+        "download_count": 365
       },
       {
         "version": "1.3.3",
@@ -63,7 +63,7 @@
         "source_url": "https://github.com/oxios0x00/dispatcharr-vod-probe/releases/download/v1.3.3/vod_probe.zip",
         "url": "vod-probe-1.3.3/vod-probe-1.3.3.zip",
         "size": 590,
-        "download_count": 117
+        "download_count": 118
       },
       {
         "version": "1.3.2",
@@ -81,5 +81,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazfWcgAKCRB+wDprTCI0\nzpe9AQDK4p9VmFOXFZsY9iYclhWJoxIDYJ2/5QNu9aik4KM8NQEAiDTl9N+FsDjz\nO4JO9SXdIVOcu9ywUenROEvdlUBYJQs=\n=DHPr\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaziMtwAKCRB+wDprTCI0\nzohzAP9ELpxuOfPE0cC0u3S7nUJ+bAutA4vDfBrcw8OlbTeLsQD/cSUhSYB2Bipw\ntvrM2Wbg2JfVY5hNwJgFyg0GInxnwQs=\n=TJsG\n-----END PGP SIGNATURE-----"
 }

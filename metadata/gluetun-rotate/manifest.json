@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:39:18Z",
+  "generated_at": "2027-01-02T05:35:39Z",
   "manifest": {
     "slug": "gluetun-rotate",
     "name": "Gluetun Rotate",
@@ -12,12 +12,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-31T02:18:26Z",
-    "download_count": 926,
+    "download_count": 934,
     "download_stats": {
-      "7d": 50,
-      "30d": 198,
-      "90d": 198,
-      "1y": 198
+      "7d": 56,
+      "30d": 206,
+      "90d": 206,
+      "1y": 206
     },
     "latest": {
       "version": "0.8.0",
@@ -34,7 +34,7 @@
       "latest_url": "gluetun-rotate-0.8.0/gluetun-rotate-0.8.0.zip",
       "url": "gluetun-rotate-0.8.0/gluetun-rotate-0.8.0.zip",
       "size": 61,
-      "download_count": 27
+      "download_count": 35
     },
     "versions": [
       {
@@ -50,7 +50,7 @@
         "source_url": "https://github.com/PilaScat/gluetun-rotate/releases/download/v0.8.0/gluetun-rotate-0.8.0.zip",
         "url": "gluetun-rotate-0.8.0/gluetun-rotate-0.8.0.zip",
         "size": 61,
-        "download_count": 27
+        "download_count": 35
       },
       {
         "version": "0.7.0",
@@ -154,5 +154,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazgA6gAKCRB+wDprTCI0\nzorBAP9wYZrhknxOIjLUJ9XOXwyxCrkiOd9mNzPAej1XBqVKtgEAkHjnTjKK0oaE\nWXHpA6nB2L+zxycEZzoU7AMZ7UTucgM=\n=nnwl\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaziMsQAKCRB+wDprTCI0\nztTLAP0R4D+I6wmixu2Otr4tMlyGEnL8pao73d2vZnD/AnSrdAEA7nNkF25KO3Uf\nWDbfmFapOioCP+tVkqFriEXAV+zODwQ=\n=H6W4\n-----END PGP SIGNATURE-----"
 }

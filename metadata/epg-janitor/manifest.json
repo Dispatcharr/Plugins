@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:39:18Z",
+  "generated_at": "2027-01-02T05:35:39Z",
   "manifest": {
     "slug": "epg-janitor",
     "name": "EPG Janitor",
@@ -16,12 +16,12 @@
     "registry_url": "https://github.com/Dispatcharr/Plugins",
     "registry_name": "Dispatcharr/Plugins",
     "last_updated": "2026-12-27T15:50:20Z",
-    "download_count": 9034,
+    "download_count": 9076,
     "download_stats": {
-      "7d": 563,
-      "30d": 1421,
-      "90d": 1421,
-      "1y": 1421
+      "7d": 561,
+      "30d": 1463,
+      "90d": 1463,
+      "1y": 1463
     },
     "latest": {
       "version": "1.26.3611438",
@@ -38,7 +38,7 @@
       "latest_url": "epg-janitor-1.26.3611438/epg-janitor-1.26.3611438.zip",
       "url": "epg-janitor-1.26.3611438/epg-janitor-1.26.3611438.zip",
       "size": 511,
-      "download_count": 477
+      "download_count": 518
     },
     "versions": [
       {
@@ -54,7 +54,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-EPG-Janitor-Plugin/releases/download/1.26.3611438/EPG-Janitor.zip",
         "url": "epg-janitor-1.26.3611438/epg-janitor-1.26.3611438.zip",
         "size": 511,
-        "download_count": 477
+        "download_count": 518
       },
       {
         "version": "1.26.3322055",
@@ -68,7 +68,7 @@
         "source_url": "https://github.com/PiratesIRC/Dispatcharr-EPG-Janitor-Plugin/releases/download/1.26.3322055/EPG-Janitor.zip",
         "url": "epg-janitor-1.26.3322055/epg-janitor-1.26.3322055.zip",
         "size": 514,
-        "download_count": 1411
+        "download_count": 1412
       },
       {
         "version": "1.26.3302104",
@@ -192,5 +192,5 @@
       }
     ]
   },
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCazgA6gAKCRB+wDprTCI0\nzqAoAP9cDGiSKpPU20IR523aHz2PudsvVTVjDw45ROjLcsQrxgEAvWPDCsUnx4K2\nYOBv3nG7/ST90ZjHbasE5lyTRo0P3gI=\n=nCc8\n-----END PGP SIGNATURE-----"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRGqTBWjg+5yoNM1/h+wDprTCI0zgUCaziMsAAKCRB+wDprTCI0\nzks/AP996+Q3i8OTy4IVsv07QJk9TfSIxhp1DsVZlxIwdmnQDgEAl4Wa+kXsE+nS\nF/nWRnGO0HZQ2KkKfZkN4cE2ms8Qsg0=\n=LRm2\n-----END PGP SIGNATURE-----"
 }
